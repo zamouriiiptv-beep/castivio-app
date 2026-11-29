@@ -188,7 +188,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         stepBadge = px(52f),
         stepNumber = px(28f),
         pillHeight = px(72f),
-        pillSize = px(28f),
+        pillSize = px(27f),
         pillIcon = px(34f),
         idsHeight = maxOf(px(116f), frame.touchTarget),
         idsGap = px(50f),
