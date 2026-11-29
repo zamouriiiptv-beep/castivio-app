@@ -3975,7 +3975,7 @@ private data class CountryFlagSpec(
 )
 
 /** Local flag palette and drawing layout. No network image or animated resource is used. */
-private fun countryFlagSpec(code: String): CountryFlagSpec = when (code) {
+private fun countryFlagSpec(code: String): CountryFlagSpec? = when (code) {
     "FR" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF0055A4), Color.White, Color(0xFFEF4135)))
     "IT" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF009246), Color.White, Color(0xFFCE2B37)))
     "IE" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF169B62), Color.White, Color(0xFFFF883E)))
@@ -4019,13 +4019,13 @@ private fun countryFlagSpec(code: String): CountryFlagSpec = when (code) {
     "AR" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF74ACDF), Color.White, Color(0xFF74ACDF)))
     "AU" -> CountryFlagSpec(FlagLayout.UK, listOf(Color(0xFF012169), Color.White, Color(0xFFC8102E)))
     "ZA" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF007A4D), Color(0xFFFFB612), Color(0xFFDE3831)))
-    else -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color.White, Color(0xFF777777), Color(0xFF222222)))
+    else -> null
 }
 
 /** A compact, static pole-free waving flag, drawn once in the heading's small canvas. */
 @Composable
 private fun CountryFlag(code: String, modifier: Modifier = Modifier) {
-    val spec = remember(code) { countryFlagSpec(code) }
+    val spec = remember(code) { countryFlagSpec(code) } ?: return
     Canvas(modifier) {
         val w = size.width
         val h = size.height
