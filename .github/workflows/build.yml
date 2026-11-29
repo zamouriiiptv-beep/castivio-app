@@ -184,6 +184,8 @@ jobs:
             :playback:engine-vlc:testDebugUnitTest \
             :app:testDebugUnitTest
 
+      # Publish test reports immediately, so failures can be diagnosed before
+      # the optional measurement APK build finishes.
       # The schema is what any future migration is written against, so its export
       # is verified rather than assumed. See the script for what it catches.
       #
