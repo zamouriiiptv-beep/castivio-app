@@ -2332,29 +2332,32 @@ internal fun ChannelRow(
         // hold 60fps while paging a catalogue.
         val nameBox: @Composable (Modifier) -> Unit = { nameModifier ->
             if (heading) {
-                Row(
+                Box(
                     modifier = nameModifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(m.rowPadH),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    headingPresentation?.countryCode?.let { code ->
-                        CountryFlag(
-                            code = code,
-                            modifier = Modifier.size(
-                                width = m.rowMin * FLAG_WIDTH_OF_ROW,
-                                height = m.rowMin * FLAG_HEIGHT_OF_ROW,
-                            ),
-                        )
-                    }
-                    if (name.isNotBlank()) {
-                        Text(
-                            text = name,
-                            style = nameStyle,
-                            color = ink,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(m.rowPadH),
+                    ) {
+                        headingPresentation?.countryCode?.let { code ->
+                            CountryFlag(
+                                code = code,
+                                modifier = Modifier.size(
+                                    width = m.rowMin * FLAG_WIDTH_OF_ROW,
+                                    height = m.rowMin * FLAG_HEIGHT_OF_ROW,
+                                ),
+                            )
+                        }
+                        if (name.isNotBlank()) {
+                            Text(
+                                text = name,
+                                style = nameStyle,
+                                color = ink,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
             } else if (nameScrolls(focused = focused, pressed = pressed)) {
@@ -3902,54 +3905,54 @@ private fun providerHeadingPresentation(title: String): ProviderHeadingPresentat
 private fun countryCodeFromHeading(label: String): String? {
     val value = label.uppercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
     val first = value.substringBefore('|').trim()
+    val token = first.substringBefore(' ').trim()
     return when {
-        first == "FR" || first.startsWith("FRANCE ") || first == "FRANCE" -> "FR"
-        first == "GB" || first == "UK" || first.startsWith("UNITED KINGDOM") ||
+        token == "FR" || first.startsWith("FRANCE") -> "FR"
+        token == "GB" || token == "UK" || first.startsWith("UNITED KINGDOM") ||
             first.startsWith("GREAT BRITAIN") || first.startsWith("BRITISH") -> "GB"
-        first == "US" || first == "USA" || first.startsWith("UNITED STATES") ||
+        token == "US" || token == "USA" || first.startsWith("UNITED STATES") ||
             first.startsWith("AMERICA ") -> "US"
-        first == "CA" || first.startsWith("CANADA") -> "CA"
-        first == "DE" || first.startsWith("GERMANY") || first.startsWith("DEUTSCH") -> "DE"
-        first == "IT" || first.startsWith("ITALY") || first.startsWith("ITALIA") -> "IT"
-        first == "ES" || first.startsWith("SPAIN") || first.startsWith("ESPAÑA") -> "ES"
-        first == "PT" || first.startsWith("PORTUGAL") -> "PT"
-        first == "NL" || first.startsWith("NETHERLANDS") || first.startsWith("HOLLAND") -> "NL"
-        first == "BE" || first.startsWith("BELGIUM") -> "BE"
-        first == "CH" || first.startsWith("SWITZERLAND") -> "CH"
-        first == "AT" || first.startsWith("AUSTRIA") -> "AT"
-        first == "TR" || first.startsWith("TURKEY") || first.startsWith("TÜRK") -> "TR"
-        first == "MA" || first.startsWith("MOROCCO") -> "MA"
-        first == "DZ" || first.startsWith("ALGERIA") -> "DZ"
-        first == "TN" || first.startsWith("TUNISIA") -> "TN"
-        first == "EG" || first.startsWith("EGYPT") -> "EG"
-        first == "SA" || first.startsWith("SAUDI") -> "SA"
-        first == "AE" || first.startsWith("UAE") || first.startsWith("EMIRATES") -> "AE"
-        first == "QA" || first.startsWith("QATAR") -> "QA"
-        first == "KW" || first.startsWith("KUWAIT") -> "KW"
-        first == "JP" || first.startsWith("JAPAN") -> "JP"
-        first == "KR" || first.startsWith("KOREA") -> "KR"
-        first == "CN" || first.startsWith("CHINA") -> "CN"
-        first == "IN" || first.startsWith("INDIA") -> "IN"
-        first == "PK" || first.startsWith("PAKISTAN") -> "PK"
-        first == "BR" || first.startsWith("BRAZIL") -> "BR"
-        first == "AR" || first.startsWith("ARGENTINA") -> "AR"
-        first == "MX" || first.startsWith("MEXICO") -> "MX"
-        first == "AU" || first.startsWith("AUSTRALIA") -> "AU"
-        first == "PL" || first.startsWith("POLAND") -> "PL"
-        first == "UA" || first.startsWith("UKRAINE") -> "UA"
-        first == "RU" || first.startsWith("RUSSIA") -> "RU"
-        first == "GR" || first.startsWith("GREECE") -> "GR"
-        first == "SE" || first.startsWith("SWEDEN") -> "SE"
-        first == "NO" || first.startsWith("NORWAY") -> "NO"
-        first == "DK" || first.startsWith("DENMARK") -> "DK"
-        first == "FI" || first.startsWith("FINLAND") -> "FI"
-        first == "IE" || first.startsWith("IRELAND") -> "IE"
-        first == "RO" || first.startsWith("ROMANIA") -> "RO"
-        first == "ZA" || first.startsWith("SOUTH AFRICA") -> "ZA"
+        token == "CA" || first.startsWith("CANADA") -> "CA"
+        token == "DE" || first.startsWith("GERMANY") || first.startsWith("DEUTSCH") -> "DE"
+        token == "IT" || first.startsWith("ITALY") || first.startsWith("ITALIA") -> "IT"
+        token == "ES" || first.startsWith("SPAIN") || first.startsWith("ESPAÑA") -> "ES"
+        token == "PT" || first.startsWith("PORTUGAL") -> "PT"
+        token == "NL" || first.startsWith("NETHERLANDS") || first.startsWith("HOLLAND") -> "NL"
+        token == "BE" || first.startsWith("BELGIUM") -> "BE"
+        token == "CH" || first.startsWith("SWITZERLAND") -> "CH"
+        token == "AT" || first.startsWith("AUSTRIA") -> "AT"
+        token == "TR" || first.startsWith("TURKEY") || first.startsWith("TÜRK") -> "TR"
+        token == "MA" || first.startsWith("MOROCCO") -> "MA"
+        token == "DZ" || first.startsWith("ALGERIA") -> "DZ"
+        token == "TN" || first.startsWith("TUNISIA") -> "TN"
+        token == "EG" || first.startsWith("EGYPT") -> "EG"
+        token == "SA" || first.startsWith("SAUDI") -> "SA"
+        token == "AE" || first.startsWith("UAE") || first.startsWith("EMIRATES") -> "AE"
+        token == "QA" || first.startsWith("QATAR") -> "QA"
+        token == "KW" || first.startsWith("KUWAIT") -> "KW"
+        token == "JP" || first.startsWith("JAPAN") -> "JP"
+        token == "KR" || first.startsWith("KOREA") -> "KR"
+        token == "CN" || first.startsWith("CHINA") -> "CN"
+        token == "IN" || first.startsWith("INDIA") -> "IN"
+        token == "PK" || first.startsWith("PAKISTAN") -> "PK"
+        token == "BR" || first.startsWith("BRAZIL") -> "BR"
+        token == "AR" || first.startsWith("ARGENTINA") -> "AR"
+        token == "MX" || first.startsWith("MEXICO") -> "MX"
+        token == "AU" || first.startsWith("AUSTRALIA") -> "AU"
+        token == "PL" || first.startsWith("POLAND") -> "PL"
+        token == "UA" || first.startsWith("UKRAINE") -> "UA"
+        token == "RU" || first.startsWith("RUSSIA") -> "RU"
+        token == "GR" || first.startsWith("GREECE") -> "GR"
+        token == "SE" || first.startsWith("SWEDEN") -> "SE"
+        token == "NO" || first.startsWith("NORWAY") -> "NO"
+        token == "DK" || first.startsWith("DENMARK") -> "DK"
+        token == "FI" || first.startsWith("FINLAND") -> "FI"
+        token == "IE" || first.startsWith("IRELAND") -> "IE"
+        token == "RO" || first.startsWith("ROMANIA") -> "RO"
+        token == "ZA" || first.startsWith("SOUTH AFRICA") -> "ZA"
         else -> null
     }
 }
-
 private enum class FlagLayout {
     VERTICAL,
     HORIZONTAL,
