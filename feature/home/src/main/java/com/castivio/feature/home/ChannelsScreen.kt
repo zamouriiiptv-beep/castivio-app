@@ -3865,7 +3865,7 @@ internal const val PLATE_GROUND_TAG = "castivio.channels.plate.ground"
  * bouquet's two lines take 32. The three entries that are not bouquets -- all, favourites and
  * recent -- are one line each, and all take this.
  */
-private const val SINGLE_OF_RAIL = 0.72f
+private const val SINGLE_OF_RAIL = 0.58f
 
 /** Where a category's count will be, until it arrives: an ellipsis is the same in every language. */
 private const val PENDING_COUNT = "…"
