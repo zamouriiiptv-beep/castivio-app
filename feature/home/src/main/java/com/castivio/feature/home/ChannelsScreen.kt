@@ -5,6 +5,7 @@ import android.view.View
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -85,8 +86,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
@@ -2328,21 +2332,35 @@ internal fun ChannelRow(
         // hold 60fps while paging a catalogue.
         val nameBox: @Composable (Modifier) -> Unit = { nameModifier ->
             if (heading) {
-                Box(
+                BoxWithConstraints(
                     modifier = nameModifier
                         .fillMaxWidth()
                         .offset(x = -(m.numberWidth + m.logoWidth + m.rowPadH * 2) / 2),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = name,
-                        style = nameStyle,
-                        color = ink,
-                        textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                    val iconSize = 22.dp
+                    val iconGap = 6.dp
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                    )
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        PackageHeadingIcon(
+                            modifier = Modifier.size(iconSize),
+                            tint = colors.primary,
+                            accent = colors.tertiary,
+                        )
+                        Spacer(Modifier.width(iconGap))
+                        Text(
+                            text = name,
+                            style = nameStyle,
+                            color = ink,
+                            textAlign = TextAlign.Start,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.widthIn(max = (maxWidth - iconSize - iconGap).coerceAtLeast(0.dp)),
+                        )
+                    }
                 }
             } else if (nameScrolls(focused = focused, pressed = pressed)) {
                 Text(
@@ -3868,6 +3886,40 @@ private val SortOrder.channelsLabel: Int
 
 /** Shown where a provider numbered nothing. */
 private const val NO_NUMBER = "----"
+
+/** A small flat screen-and-play mark for provider package headings. */
+@Composable
+private fun PackageHeadingIcon(
+    modifier: Modifier = Modifier,
+    tint: Color,
+    accent: Color,
+) {
+    Canvas(modifier) {
+        val stroke = 2.dp.toPx()
+        val inset = stroke / 2
+        val radius = CornerRadius(4.dp.toPx())
+        drawRoundRect(
+            brush = Brush.linearGradient(listOf(tint, accent)),
+            topLeft = Offset(inset, inset),
+            size = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke),
+            cornerRadius = radius,
+            style = Stroke(width = stroke),
+        )
+        val play = Path().apply {
+            moveTo(size.width * 0.43f, size.height * 0.31f)
+            lineTo(size.width * 0.70f, size.height * 0.50f)
+            lineTo(size.width * 0.43f, size.height * 0.69f)
+            close()
+        }
+        drawPath(play, color = tint)
+        drawLine(
+            color = accent,
+            start = Offset(size.width * 0.35f, size.height * 0.88f),
+            end = Offset(size.width * 0.65f, size.height * 0.88f),
+            strokeWidth = stroke,
+        )
+    }
+}
 
 /** Strip the provider's decorative rule before drawing a heading as a real title. */
 private fun providerHeadingPresentation(title: String): String =
