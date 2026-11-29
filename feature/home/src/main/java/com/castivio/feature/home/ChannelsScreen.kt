@@ -2340,16 +2340,52 @@ internal fun ChannelRow(
                         .offset(x = -(m.numberWidth + m.logoWidth + m.rowPadH * 2) / 2),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (name.isNotBlank()) {
-                        Text(
-                            text = name,
-                            style = nameStyle,
-                            color = ink,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.fillMaxWidth(),
+                    Layout(
+                        content = {
+                            headingPresentation?.countryCode?.let { code ->
+                                CountryFlag(
+                                    code = code,
+                                    modifier = Modifier.size(
+                                        width = m.rowMin * FLAG_WIDTH_OF_ROW,
+                                        height = m.rowMin * FLAG_HEIGHT_OF_ROW,
+                                    ),
+                                )
+                            }
+                            if (name.isNotBlank()) {
+                                Text(
+                                    text = name,
+                                    style = nameStyle,
+                                    color = ink,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { measurables, constraints ->
+                        val textMeasurable = measurables.lastOrNull()
+                        val textPlaceable = textMeasurable?.measure(
+                            constraints.copy(minWidth = 0, minHeight = 0),
                         )
+                        val flagPlaceable = if (measurables.size > 1) {
+                            measurables.first().measure(Constraints())
+                        } else {
+                            null
+                        }
+                        val width = constraints.maxWidth
+                        val height = maxOf(textPlaceable?.height ?: 0, flagPlaceable?.height ?: 0)
+                        layout(width, height) {
+                            textPlaceable?.place(
+                                x = (width - textPlaceable.width) / 2,
+                                y = (height - textPlaceable.height) / 2,
+                            )
+                            flagPlaceable?.place(
+                                x = ((width - (textPlaceable?.width ?: 0)) / 2 -
+                                    flagPlaceable.width - m.rowPadH.roundToPx()).coerceAtLeast(0),
+                                y = (height - flagPlaceable.height) / 2,
+                            )
+                        }
                     }
                 }
             } else if (nameScrolls(focused = focused, pressed = pressed)) {
