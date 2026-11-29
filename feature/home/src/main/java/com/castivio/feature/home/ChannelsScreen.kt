@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -2334,31 +2335,21 @@ internal fun ChannelRow(
         val nameBox: @Composable (Modifier) -> Unit = { nameModifier ->
             if (heading) {
                 Box(
-                    modifier = nameModifier.fillMaxWidth(),
+                    modifier = nameModifier
+                        .fillMaxWidth()
+                        .offset(x = -(m.numberWidth + m.logoWidth + m.rowPadH * 2) / 2),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(m.rowPadH),
-                    ) {
-                        headingPresentation?.countryCode?.let { code ->
-                            CountryFlag(
-                                code = code,
-                                modifier = Modifier.size(
-                                    width = m.rowMin * FLAG_WIDTH_OF_ROW,
-                                    height = m.rowMin * FLAG_HEIGHT_OF_ROW,
-                                ),
-                            )
-                        }
-                        if (name.isNotBlank()) {
-                            Text(
-                                text = name,
-                                style = nameStyle,
-                                color = ink,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
+                    if (name.isNotBlank()) {
+                        Text(
+                            text = name,
+                            style = nameStyle,
+                            color = ink,
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
             } else if (nameScrolls(focused = focused, pressed = pressed)) {
