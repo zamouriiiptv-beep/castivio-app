@@ -186,6 +186,14 @@ jobs:
 
       # Publish test reports immediately, so failures can be diagnosed before
       # the optional measurement APK build finishes.
+      - name: Upload Android test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-reports
+          path: "**/build/reports/tests/**"
+          if-no-files-found: warn
+
       # The schema is what any future migration is written against, so its export
       # is verified rather than assumed. See the script for what it catches.
       #
@@ -223,14 +231,6 @@ jobs:
           # Downgrading this to a warning does not make a failing build pass — it only
           # removes the second place that would have said why.
           if-no-files-found: error
-
-      - name: Upload Android test reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-test-reports
-          path: "**/build/reports/tests/**"
-          if-no-files-found: warn
 
       # Printed rather than asserted, and printed for the APK rather than the keystore:
       # what matters is the certificate that actually ended up on the file a device will
