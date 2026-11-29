@@ -2009,6 +2009,7 @@ private fun ChannelList(
                     number = index + 1,
                     playing = isPlayingRow(channel.id, channel.streamUrl, pressedId, playingUrl),
                     quality = qualities[channel.id],
+                    hideCountryPrefix = state.selectedGroup != null,
                     locked = lock.isLocked(channel.id),
                     favorite = channel.id in favorites.ids,
                     // While the board is picking favourites each row says whether it is picked and
@@ -2178,6 +2179,8 @@ internal fun ChannelRow(
     caption: String? = null,
     /** The mark of a favourite. The star for a channel; the radio draws its own, which is a heart. */
     favoriteIcon: ImageVector = Icons.Rounded.Star,
+    /** Hide a repeated country/group prefix when this row belongs to a selected bouquet. */
+    hideCountryPrefix: Boolean = false,
 ) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(m.previewRadius)
@@ -2299,7 +2302,7 @@ internal fun ChannelRow(
         // The name as the provider wrote it. A tag in it -- `HD`, `UHD`, `4K` -- is the provider's
         // claim and is left where they put it: the badge beside it is measured, and the two are
         // allowed to disagree on screen, which is the point of the badge.
-        val name = channel.title
+        val name = displayChannelTitle(channel.title, hideCountryPrefix)
         val nameStyle = castivioChipStyle(m.frame.fsLabel)
             .copy(letterSpacing = if (heading) HEADING_TRACKING else TextUnit.Unspecified)
 
@@ -3843,6 +3846,13 @@ private val SortOrder.channelsLabel: Int
 
 /** Shown where a provider numbered nothing. */
 private const val NO_NUMBER = "----"
+
+/** A provider's leading country/group code, e.g. "FR|", "US|" or "UK|". */
+private val COUNTRY_GROUP_PREFIX = Regex("^[A-Za-z0-9_-]{2,12}\\s*\\|\\s*", RegexOption.IGNORE_CASE)
+
+/** The full provider title in All Channels; the shortened title only inside a bouquet. */
+private fun displayChannelTitle(title: String, hideCountryPrefix: Boolean): String =
+    if (hideCountryPrefix) title.replaceFirst(COUNTRY_GROUP_PREFIX, "") else title
 
 /** Stable across a re-import, unlike any group id, so these rows never re-animate. */
 private const val RAIL_ALL = "castivio.rail.all"
