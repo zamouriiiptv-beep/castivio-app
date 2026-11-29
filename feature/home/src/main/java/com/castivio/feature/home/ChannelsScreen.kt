@@ -6,6 +6,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -85,8 +86,12 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -156,6 +161,7 @@ import com.castivio.domain.StreamQuality
 import com.castivio.domain.SortOrder
 import com.castivio.domain.isProviderHeading
 import java.util.Calendar
+import java.util.Locale
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
@@ -2302,7 +2308,10 @@ internal fun ChannelRow(
         // The name as the provider wrote it. A tag in it -- `HD`, `UHD`, `4K` -- is the provider's
         // claim and is left where they put it: the badge beside it is measured, and the two are
         // allowed to disagree on screen, which is the point of the badge.
-        val name = displayChannelTitle(channel.title, hideCountryPrefix)
+        val headingPresentation = remember(channel.title) {
+            if (heading) providerHeadingPresentation(channel.title) else null
+        }
+        val name = headingPresentation?.label ?: displayChannelTitle(channel.title, hideCountryPrefix)
         val nameStyle = castivioChipStyle(m.frame.fsLabel)
             .copy(letterSpacing = if (heading) HEADING_TRACKING else TextUnit.Unspecified)
 
@@ -2322,7 +2331,33 @@ internal fun ChannelRow(
         // column unreadable and would animate twelve texts on a stick that has to
         // hold 60fps while paging a catalogue.
         val nameBox: @Composable (Modifier) -> Unit = { nameModifier ->
-            if (nameScrolls(focused = focused, pressed = pressed)) {
+            if (heading) {
+                Row(
+                    modifier = nameModifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(m.rowPadH),
+                ) {
+                    headingPresentation?.countryCode?.let { code ->
+                        CountryFlag(
+                            code = code,
+                            modifier = Modifier.size(
+                                width = m.rowMin * FLAG_WIDTH_OF_ROW,
+                                height = m.rowMin * FLAG_HEIGHT_OF_ROW,
+                            ),
+                        )
+                    }
+                    if (name.isNotBlank()) {
+                        Text(
+                            text = name,
+                            style = nameStyle,
+                            color = ink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            } else if (nameScrolls(focused = focused, pressed = pressed)) {
                 Text(
                     text = name,
                     style = nameStyle,
@@ -3846,6 +3881,290 @@ private val SortOrder.channelsLabel: Int
 
 /** Shown where a provider numbered nothing. */
 private const val NO_NUMBER = "----"
+
+/** A cleaned provider heading and the country it names, when that country is recognised. */
+private data class ProviderHeadingPresentation(
+    val label: String,
+    val countryCode: String?,
+)
+
+/** Strip the provider's decorative rule before drawing a heading as a real title. */
+private fun providerHeadingPresentation(title: String): ProviderHeadingPresentation {
+    val label = title
+        .trim()
+        .replace(Regex("^[#=*~+_•▬═-]{3,}\\s*"), "")
+        .replace(Regex("\\s*[#=*~+_•▬═-]{3,}$"), "")
+        .trim()
+    return ProviderHeadingPresentation(label = label, countryCode = countryCodeFromHeading(label))
+}
+
+/** Resolve common country names and codes from the beginning of a provider heading. */
+private fun countryCodeFromHeading(label: String): String? {
+    val value = label.uppercase(Locale.ROOT).replace(Regex("\\s+"), " ").trim()
+    val first = value.substringBefore('|').trim()
+    return when {
+        first == "FR" || first.startsWith("FRANCE ") || first == "FRANCE" -> "FR"
+        first == "GB" || first == "UK" || first.startsWith("UNITED KINGDOM") ||
+            first.startsWith("GREAT BRITAIN") || first.startsWith("BRITISH") -> "GB"
+        first == "US" || first == "USA" || first.startsWith("UNITED STATES") ||
+            first.startsWith("AMERICA ") -> "US"
+        first == "CA" || first.startsWith("CANADA") -> "CA"
+        first == "DE" || first.startsWith("GERMANY") || first.startsWith("DEUTSCH") -> "DE"
+        first == "IT" || first.startsWith("ITALY") || first.startsWith("ITALIA") -> "IT"
+        first == "ES" || first.startsWith("SPAIN") || first.startsWith("ESPAÑA") -> "ES"
+        first == "PT" || first.startsWith("PORTUGAL") -> "PT"
+        first == "NL" || first.startsWith("NETHERLANDS") || first.startsWith("HOLLAND") -> "NL"
+        first == "BE" || first.startsWith("BELGIUM") -> "BE"
+        first == "CH" || first.startsWith("SWITZERLAND") -> "CH"
+        first == "AT" || first.startsWith("AUSTRIA") -> "AT"
+        first == "TR" || first.startsWith("TURKEY") || first.startsWith("TÜRK") -> "TR"
+        first == "MA" || first.startsWith("MOROCCO") -> "MA"
+        first == "DZ" || first.startsWith("ALGERIA") -> "DZ"
+        first == "TN" || first.startsWith("TUNISIA") -> "TN"
+        first == "EG" || first.startsWith("EGYPT") -> "EG"
+        first == "SA" || first.startsWith("SAUDI") -> "SA"
+        first == "AE" || first.startsWith("UAE") || first.startsWith("EMIRATES") -> "AE"
+        first == "QA" || first.startsWith("QATAR") -> "QA"
+        first == "KW" || first.startsWith("KUWAIT") -> "KW"
+        first == "JP" || first.startsWith("JAPAN") -> "JP"
+        first == "KR" || first.startsWith("KOREA") -> "KR"
+        first == "CN" || first.startsWith("CHINA") -> "CN"
+        first == "IN" || first.startsWith("INDIA") -> "IN"
+        first == "PK" || first.startsWith("PAKISTAN") -> "PK"
+        first == "BR" || first.startsWith("BRAZIL") -> "BR"
+        first == "AR" || first.startsWith("ARGENTINA") -> "AR"
+        first == "MX" || first.startsWith("MEXICO") -> "MX"
+        first == "AU" || first.startsWith("AUSTRALIA") -> "AU"
+        first == "PL" || first.startsWith("POLAND") -> "PL"
+        first == "UA" || first.startsWith("UKRAINE") -> "UA"
+        first == "RU" || first.startsWith("RUSSIA") -> "RU"
+        first == "GR" || first.startsWith("GREECE") -> "GR"
+        first == "SE" || first.startsWith("SWEDEN") -> "SE"
+        first == "NO" || first.startsWith("NORWAY") -> "NO"
+        first == "DK" || first.startsWith("DENMARK") -> "DK"
+        first == "FI" || first.startsWith("FINLAND") -> "FI"
+        first == "IE" || first.startsWith("IRELAND") -> "IE"
+        first == "RO" || first.startsWith("ROMANIA") -> "RO"
+        first == "ZA" || first.startsWith("SOUTH AFRICA") -> "ZA"
+        else -> null
+    }
+}
+
+private enum class FlagLayout {
+    VERTICAL,
+    HORIZONTAL,
+    SPANISH,
+    US,
+    UK,
+    TURKEY,
+    MOROCCO,
+    BRAZIL,
+    INDIA,
+    CHINA,
+    UAE,
+    QATAR,
+    SOLID,
+}
+
+private data class CountryFlagSpec(
+    val layout: FlagLayout,
+    val colors: List<Color>,
+)
+
+/** Local flag palette and drawing layout. No network image or animated resource is used. */
+private fun countryFlagSpec(code: String): CountryFlagSpec = when (code) {
+    "FR" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF0055A4), Color.White, Color(0xFFEF4135)))
+    "IT" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF009246), Color.White, Color(0xFFCE2B37)))
+    "IE" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF169B62), Color.White, Color(0xFFFF883E)))
+    "RO" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF002B7F), Color(0xFFFCD116), Color(0xFFCE1126)))
+    "BE" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF111111), Color(0xFFFFD90C), Color(0xFFEF3340)))
+    "PT" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF006600), Color(0xFFFF0000)))
+    "DE" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF111111), Color(0xFFDD0000), Color(0xFFFFCE00)))
+    "ES" -> CountryFlagSpec(FlagLayout.SPANISH, listOf(Color(0xFFAA151B), Color(0xFFF1BF00)))
+    "NL" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFAE1C28), Color.White, Color(0xFF21468B)))
+    "RU" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color.White, Color(0xFF0039A6), Color(0xFFD52B1E)))
+    "PL" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color.White, Color(0xFFDC143C)))
+    "UA" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF0057B7), Color(0xFFFFD700)))
+    "AT" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFED2939), Color.White, Color(0xFFED2939)))
+    "HU" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFCE2939), Color.White, Color(0xFF477050)))
+    "BG" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color.White, Color(0xFF00966E), Color(0xFFD62612)))
+    "RS" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFC6363C), Color(0xFF0C4076), Color.White))
+    "HR" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFFF0000), Color.White, Color(0xFF171796)))
+    "LT" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFFDB913), Color(0xFF006A44), Color(0xFFC1272D)))
+    "EE" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF4891D9), Color(0xFF111111), Color.White))
+    "FI" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color.White, Color(0xFF003580), Color.White))
+    "SE" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF006AA7), Color(0xFFFECC00), Color(0xFF006AA7)))
+    "NO" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFBA0C2F), Color.White, Color(0xFF00205B)))
+    "DK" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFC8102E), Color.White, Color(0xFFC8102E)))
+    "GR" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF0D5EAF), Color.White, Color(0xFF0D5EAF)))
+    "CA" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFFD80621), Color.White, Color(0xFFD80621)))
+    "DZ" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF006633), Color.White))
+    "EG" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFFCE1126), Color.White, Color(0xFF111111)))
+    "SA" -> CountryFlagSpec(FlagLayout.SOLID, listOf(Color(0xFF006C35)))
+    "AE" -> CountryFlagSpec(FlagLayout.UAE, listOf(Color(0xFF00732F), Color.White, Color(0xFF111111), Color(0xFFFF0000)))
+    "QA", "KW" -> CountryFlagSpec(FlagLayout.QATAR, listOf(Color(0xFF8A1538), Color.White))
+    "TR", "TN" -> CountryFlagSpec(FlagLayout.TURKEY, listOf(Color(0xFFE30A17)))
+    "MA" -> CountryFlagSpec(FlagLayout.MOROCCO, listOf(Color(0xFFC1272D), Color(0xFF006233)))
+    "US" -> CountryFlagSpec(FlagLayout.US, listOf(Color(0xFFB22234), Color.White, Color(0xFF3C3B6E)))
+    "GB" -> CountryFlagSpec(FlagLayout.UK, listOf(Color(0xFF012169), Color.White, Color(0xFFC8102E)))
+    "BR" -> CountryFlagSpec(FlagLayout.BRAZIL, listOf(Color(0xFF009739), Color(0xFFFFDF00), Color(0xFF002776)))
+    "IN" -> CountryFlagSpec(FlagLayout.INDIA, listOf(Color(0xFFFF9933), Color.White, Color(0xFF138808), Color(0xFF000080)))
+    "CN" -> CountryFlagSpec(FlagLayout.CHINA, listOf(Color(0xFFDE2910), Color(0xFFFFDE00)))
+    "JP" -> CountryFlagSpec(FlagLayout.SOLID, listOf(Color.White, Color(0xFFBC002D)))
+    "PK" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color.White, Color(0xFF01411C)))
+    "MX" -> CountryFlagSpec(FlagLayout.VERTICAL, listOf(Color(0xFF006847), Color.White, Color(0xFFCE1126)))
+    "AR" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF74ACDF), Color.White, Color(0xFF74ACDF)))
+    "AU" -> CountryFlagSpec(FlagLayout.UK, listOf(Color(0xFF012169), Color.White, Color(0xFFC8102E)))
+    "ZA" -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color(0xFF007A4D), Color(0xFFFFB612), Color(0xFFDE3831)))
+    else -> CountryFlagSpec(FlagLayout.HORIZONTAL, listOf(Color.White, Color(0xFF777777), Color(0xFF222222)))
+}
+
+/** A compact, static pole-free waving flag, drawn once in the heading's small canvas. */
+@Composable
+private fun CountryFlag(code: String, modifier: Modifier = Modifier) {
+    val spec = remember(code) { countryFlagSpec(code) }
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val silhouette = Path().apply {
+            moveTo(0f, h * 0.12f)
+            cubicTo(w * 0.18f, h * 0.02f, w * 0.38f, h * 0.18f, w * 0.62f, h * 0.09f)
+            cubicTo(w * 0.80f, h * 0.02f, w * 0.92f, h * 0.15f, w, h * 0.08f)
+            lineTo(w, h * 0.86f)
+            cubicTo(w * 0.80f, h * 0.94f, w * 0.60f, h * 0.76f, w * 0.36f, h * 0.90f)
+            cubicTo(w * 0.18f, h * 0.98f, w * 0.08f, h * 0.82f, 0f, h * 0.90f)
+            close()
+        }
+        clipPath(silhouette) {
+            when (spec.layout) {
+                FlagLayout.VERTICAL -> drawVerticalStripes(spec.colors, w, h)
+                FlagLayout.HORIZONTAL -> drawHorizontalStripes(spec.colors, w, h)
+                FlagLayout.SPANISH -> {
+                    drawRect(spec.colors[0], size = Size(w, h * 0.25f))
+                    drawRect(spec.colors[1], topLeft = Offset(0f, h * 0.25f), size = Size(w, h * 0.5f))
+                    drawRect(spec.colors[0], topLeft = Offset(0f, h * 0.75f), size = Size(w, h * 0.25f))
+                }
+                FlagLayout.US -> {
+                    val stripe = h / 13f
+                    repeat(13) { index ->
+                        drawRect(if (index % 2 == 0) spec.colors[0] else spec.colors[1],
+                            topLeft = Offset(0f, stripe * index), size = Size(w, stripe + 0.5f))
+                    }
+                    drawRect(spec.colors[2], size = Size(w * 0.42f, h * 0.54f))
+                    val dotRadius = h * 0.018f
+                    for (row in 0..4) for (column in 0..4) {
+                        drawCircle(Color.White, dotRadius,
+                            center = Offset(w * (0.045f + column * 0.075f), h * (0.06f + row * 0.10f)))
+                    }
+                }
+                FlagLayout.UK -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    drawLine(spec.colors[1], Offset(0f, 0f), Offset(w, h), strokeWidth = h * 0.25f)
+                    drawLine(spec.colors[1], Offset(w, 0f), Offset(0f, h), strokeWidth = h * 0.25f)
+                    drawLine(spec.colors[2], Offset(0f, 0f), Offset(w, h), strokeWidth = h * 0.10f)
+                    drawLine(spec.colors[2], Offset(w, 0f), Offset(0f, h), strokeWidth = h * 0.10f)
+                    drawRect(Color.White, topLeft = Offset(w * 0.40f, 0f), size = Size(w * 0.20f, h))
+                    drawRect(Color.White, topLeft = Offset(0f, h * 0.36f), size = Size(w, h * 0.28f))
+                    drawRect(spec.colors[2], topLeft = Offset(w * 0.45f, 0f), size = Size(w * 0.10f, h))
+                    drawRect(spec.colors[2], topLeft = Offset(0f, h * 0.43f), size = Size(w, h * 0.14f))
+                }
+                FlagLayout.TURKEY -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    drawCircle(Color.White, h * 0.27f, center = Offset(w * 0.38f, h * 0.50f))
+                    drawCircle(spec.colors[0], h * 0.22f, center = Offset(w * 0.45f, h * 0.46f))
+                    drawPath(starPath(w * 0.67f, h * 0.50f, h * 0.17f, h * 0.07f), color = Color.White)
+                }
+                FlagLayout.MOROCCO -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    drawPath(starPath(w * 0.50f, h * 0.50f, h * 0.28f, h * 0.12f), color = spec.colors[1], style = Stroke(width = h * 0.035f))
+                }
+                FlagLayout.BRAZIL -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    val diamond = Path().apply {
+                        moveTo(w * 0.50f, h * 0.12f); lineTo(w * 0.88f, h * 0.50f)
+                        lineTo(w * 0.50f, h * 0.88f); lineTo(w * 0.12f, h * 0.50f); close()
+                    }
+                    drawPath(diamond, color = spec.colors[1])
+                    drawCircle(spec.colors[2], h * 0.22f, center = Offset(w * 0.50f, h * 0.50f))
+                }
+                FlagLayout.INDIA -> {
+                    drawHorizontalStripes(spec.colors.take(3), w, h)
+                    drawCircle(spec.colors[3], h * 0.13f, center = Offset(w * 0.50f, h * 0.50f), style = Stroke(width = h * 0.025f))
+                }
+                FlagLayout.CHINA -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    drawPath(starPath(w * 0.25f, h * 0.30f, h * 0.18f, h * 0.075f), color = spec.colors[1])
+                }
+                FlagLayout.UAE -> {
+                    drawHorizontalStripes(spec.colors.take(3), w, h)
+                    drawRect(spec.colors[3], size = Size(w * 0.24f, h))
+                }
+                FlagLayout.QATAR -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    drawRect(spec.colors[1], size = Size(w * 0.28f, h))
+                    val zigzag = Path().apply {
+                        moveTo(w * 0.28f, 0f)
+                        repeat(9) { index ->
+                            val y = h * (index + 1) / 10f
+                            lineTo(if (index % 2 == 0) w * 0.40f else w * 0.28f, y)
+                        }
+                        lineTo(w * 0.28f, h)
+                        close()
+                    }
+                    drawPath(zigzag, color = spec.colors[1])
+                }
+                FlagLayout.SOLID -> {
+                    drawRect(spec.colors[0], size = Size(w, h))
+                    if (code == "JP") drawCircle(spec.colors[1], h * 0.24f, center = Offset(w * 0.50f, h * 0.50f))
+                }
+            }
+            drawRect(
+                brush = Brush.horizontalGradient(
+                    listOf(Color.White.copy(alpha = 0.16f), Color.Transparent, Color.Black.copy(alpha = 0.13f)),
+                ),
+                size = Size(w, h),
+            )
+        }
+        drawPath(silhouette, color = Color.White.copy(alpha = 0.18f), style = Stroke(width = 0.8.dp.toPx()))
+    }
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawVerticalStripes(
+    colors: List<Color>,
+    width: Float,
+    height: Float,
+) {
+    val stripeWidth = width / colors.size
+    colors.forEachIndexed { index, color ->
+        drawRect(color, topLeft = Offset(stripeWidth * index, 0f), size = Size(stripeWidth + 0.5f, height))
+    }
+}
+
+private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawHorizontalStripes(
+    colors: List<Color>,
+    width: Float,
+    height: Float,
+) {
+    val stripeHeight = height / colors.size
+    colors.forEachIndexed { index, color ->
+        drawRect(color, topLeft = Offset(0f, stripeHeight * index), size = Size(width, stripeHeight + 0.5f))
+    }
+}
+
+private fun starPath(cx: Float, cy: Float, outer: Float, inner: Float): Path = Path().apply {
+    for (point in 0 until 10) {
+        val angle = Math.PI * point / 5.0 - Math.PI / 2.0
+        val radius = if (point % 2 == 0) outer else inner
+        val x = cx + kotlin.math.cos(angle).toFloat() * radius
+        val y = cy + kotlin.math.sin(angle).toFloat() * radius
+        if (point == 0) moveTo(x, y) else lineTo(x, y)
+    }
+    close()
+}
+
+/** The title flag's dimensions relative to the channel row: small, static, and never a row height. */
+private const val FLAG_WIDTH_OF_ROW = 0.62f
+private const val FLAG_HEIGHT_OF_ROW = 0.42f
 
 /** A provider's leading country/group code, e.g. "FR|", "US|" or "UK|". */
 private val COUNTRY_GROUP_PREFIX = Regex("^[A-Za-z0-9_-]{2,12}\\s*\\|\\s*", RegexOption.IGNORE_CASE)
