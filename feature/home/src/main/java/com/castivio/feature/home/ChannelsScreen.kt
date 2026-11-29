@@ -2338,6 +2338,7 @@ internal fun ChannelRow(
                         .offset(x = -(m.numberWidth + m.logoWidth + m.rowPadH * 2) / 2),
                     contentAlignment = Alignment.Center,
                 ) {
+                    val headingMaxWidth = maxWidth
                     val iconSize = 22.dp
                     val iconGap = 6.dp
                     Row(
@@ -2348,7 +2349,7 @@ internal fun ChannelRow(
                         PackageHeadingIcon(
                             modifier = Modifier.size(iconSize),
                             tint = colors.primary,
-                            accent = colors.tertiary,
+                            accent = colors.secondary,
                         )
                         Spacer(Modifier.width(iconGap))
                         Text(
@@ -2358,7 +2359,7 @@ internal fun ChannelRow(
                             textAlign = TextAlign.Start,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.widthIn(max = (maxWidth - iconSize - iconGap).coerceAtLeast(0.dp)),
+                            modifier = Modifier.widthIn(max = (headingMaxWidth - iconSize - iconGap).coerceAtLeast(0.dp)),
                         )
                     }
                 }
