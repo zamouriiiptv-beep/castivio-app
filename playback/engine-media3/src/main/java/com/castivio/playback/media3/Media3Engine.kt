@@ -707,6 +707,7 @@ class Media3Engine(
             droppedFrames = droppedFrames,
             startupMs = started?.let { it - openedAtMs },
             engine = profile.id,
+            decoderName = videoDecoderName,
         )
     }
 
