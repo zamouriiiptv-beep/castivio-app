@@ -647,6 +647,7 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
                 .joinToString(" · ")
                 .ifEmpty { unknown },
         )
+        StatRow(R.string.stat_decoder, sample?.decoderName ?: unknown)
         StatRow(R.string.stat_bitrate, sample?.bitrateBps?.let { "%.1f Mb/s".format(it / 1_000_000f) } ?: unknown)
         StatRow(R.string.stat_buffer, sample?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown)
         StatRow(R.string.stat_dropped, sample?.droppedFrames?.toString() ?: unknown)
