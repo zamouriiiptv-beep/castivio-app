@@ -143,6 +143,7 @@
     <string name="stat_resolution">الدقة</string>
     <string name="stat_frame_rate">الإطارات</string>
     <string name="stat_codec">الترميز</string>
+    <string name="stat_decoder">مُفكّك الفيديو</string>
     <string name="stat_bitrate">معدّل البت</string>
     <string name="stat_buffer">المخزون</string>
     <string name="stat_dropped">إطارات ساقطة</string>
