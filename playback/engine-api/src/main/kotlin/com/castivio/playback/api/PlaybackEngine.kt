@@ -255,6 +255,7 @@ data class PlaybackSample(
     val droppedFrames: Int = 0,
     val startupMs: Long? = null,
     val engine: EngineId = EngineId.PRIMARY,
+    val decoderName: String? = null,
 )
 
 data class MediaRequest(
