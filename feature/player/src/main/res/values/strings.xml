@@ -165,6 +165,7 @@
     <string name="stat_resolution">Resolution</string>
     <string name="stat_frame_rate">Frame rate</string>
     <string name="stat_codec">Codec</string>
+    <string name="stat_decoder">Decoder</string>
     <string name="stat_bitrate">Bitrate</string>
     <string name="stat_buffer">Buffer</string>
     <string name="stat_dropped">Dropped frames</string>
