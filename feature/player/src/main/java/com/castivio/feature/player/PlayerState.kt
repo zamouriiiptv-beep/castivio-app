@@ -57,6 +57,8 @@ data class PlayerState(
     val providerSlow: Boolean = false,
     /** Which engine is actually playing. Shown only as a small badge, and only for the backup. */
     val engine: EngineId = EngineId.PRIMARY,
+    /** The engine the viewer chose for this channel by hand, or null for automatic -- see [EngineMemory.chosen]. */
+    val engineChoice: EngineId? = null,
     val controls: Boolean = true,
     val locked: Boolean = false,
     /**

@@ -523,6 +523,8 @@ data class PlayerActions(
     val onSeekTo: (Long) -> Unit = {},
     val onToggleControls: () -> Unit = {},
     val onAspect: (AspectMode) -> Unit = {},
+    /** The settings' Player row: the next of automatic, the main engine and the second, and the channel again on it. */
+    val onEngine: () -> Unit = {},
     val onSubtitleStyle: (SubtitleStyle) -> Unit = {},
     val onFindSubtitles: (SubtitleLanguage) -> Unit = {},
     /** What the viewer typed in the search box. Held; not searched with until they ask. */

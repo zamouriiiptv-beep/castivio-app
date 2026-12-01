@@ -107,7 +107,31 @@ class EngineMemoryStore @Inject constructor(
         }
     }
 
+    /** The viewer's own choices, kept apart from what was learned: a choice is not a claim about the stream. */
+    private val choices by lazy { context.getSharedPreferences(CHOICES_FILE, Context.MODE_PRIVATE) }
+
+    override fun chosen(sourceKey: String): EngineId? =
+        when (choices.getString(sourceKey, null)) {
+            BACKUP -> EngineId.BACKUP
+            PRIMARY -> EngineId.PRIMARY
+            else -> null
+        }
+
+    override fun choose(sourceKey: String, engine: EngineId?) {
+        if (sourceKey.isEmpty()) return
+        when (engine) {
+            null -> choices.edit { remove(sourceKey) }
+            else -> {
+                if (choices.all.size >= LIMIT && !choices.contains(sourceKey)) choices.edit { clear() }
+                choices.edit { putString(sourceKey, if (engine == EngineId.BACKUP) BACKUP else PRIMARY) }
+            }
+        }
+    }
+
     private companion object {
+        const val CHOICES_FILE = "castivio.engines.chosen"
+        const val PRIMARY = "primary"
+
         /** Named for the rule it holds: an entry here is a claim about a stream. See [forgetLegacyFile]. */
         const val FILE = "castivio.engines.v2"
 

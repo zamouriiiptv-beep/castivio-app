@@ -394,6 +394,7 @@ fun PlayerRoute(
                 onSeekTo = model::seekTo,
                 onToggleControls = { model.showControls(!current.controls) },
                 onAspect = model::setAspect,
+                onEngine = model::cycleEngine,
                 onSubtitleStyle = model::setSubtitleStyle,
                 onFindSubtitles = model::findSubtitles,
                 onSubtitleQuery = model::setSubtitleQuery,

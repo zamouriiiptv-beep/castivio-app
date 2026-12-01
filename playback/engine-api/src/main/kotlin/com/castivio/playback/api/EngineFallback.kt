@@ -102,6 +102,15 @@ interface EngineMemory {
      */
     fun remembersAny(engine: EngineId): Boolean = false
 
+    /**
+     * The engine the viewer chose for this source by hand (player settings → Player, owner, 2026-12-01), or null for
+     * automatic. A choice wins over what the memory learned, and is kept until the viewer goes back to automatic.
+     */
+    fun chosen(sourceKey: String): EngineId? = null
+
+    /** Keeps the viewer's choice for this source; null goes back to automatic. */
+    fun choose(sourceKey: String, engine: EngineId?) {}
+
     /** Nothing remembered. The default in a test, and in a build with no store wired. */
     companion object {
         val NONE: EngineMemory = object : EngineMemory {
@@ -247,7 +256,14 @@ object FallbackPolicy {
      * perfectly ordinary stream on the slow engine because its filename ends in `.ts`.
      */
     fun first(sourceKey: String, memory: EngineMemory): EngineId =
-        memory.preferred(sourceKey) ?: EngineId.PRIMARY
+        memory.chosen(sourceKey) ?: memory.preferred(sourceKey) ?: EngineId.PRIMARY
+
+    /** The next choice in the player's row: automatic, then the main engine, then the second, then automatic again. */
+    fun nextChoice(current: EngineId?): EngineId? = when (current) {
+        null -> EngineId.PRIMARY
+        EngineId.PRIMARY -> EngineId.BACKUP
+        EngineId.BACKUP -> null
+    }
 
     /**
      * The engine to hand this failure to, or null when nothing is left to try.

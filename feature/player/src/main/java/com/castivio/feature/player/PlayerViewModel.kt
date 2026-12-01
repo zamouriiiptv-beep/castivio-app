@@ -405,6 +405,7 @@ class PlayerViewModel @Inject constructor(
         _state.value = PlayerState(
             request = request,
             engine = engineId,
+            engineChoice = memory.chosen(FallbackPolicy.sourceKey(request.url)),
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
             subtitleSearch = subtitleSearch,
@@ -971,6 +972,19 @@ class PlayerViewModel @Inject constructor(
      * `decideAutomatically` means an unidentified failure, the exact case a person should
      * be deciding. The path it takes is the automatic one; what differs is who chose.
      */
+    /**
+     * The settings' Player row (owner, 2026-12-01): the next choice -- automatic, the main engine, the second -- kept for
+     * this channel, and the channel opened again at once on what it now says. Automatic is the memory's and the
+     * fallback's as ever; a choice wins over both for this channel until the viewer goes back to automatic.
+     */
+    fun cycleEngine() {
+        val current = _state.value ?: return
+        val key = FallbackPolicy.sourceKey(current.request.url)
+        val next = FallbackPolicy.nextChoice(memory.chosen(key))
+        memory.choose(key, next)
+        open(current.request, force = true)
+    }
+
     fun tryBackup() {
         val current = _state.value ?: return
         backupTried = true

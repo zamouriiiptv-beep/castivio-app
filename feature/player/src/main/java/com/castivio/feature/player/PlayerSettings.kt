@@ -37,6 +37,7 @@ import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
+import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.Track
 import java.util.Locale
 
@@ -236,6 +237,23 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 value = aspectValue,
                 // Reads the mode and sets the next one, exactly as the speed row does.
                 onPick = { actions.onAspect(nextAspect(state.aspect)) },
+            ),
+        )
+        // **Which engine plays this channel** (owner, 2026-12-01): automatic, the main one or the second, one press
+        // to the next, and the channel opened again on it. Kept for the channel.
+        add(
+            SettingRow(
+                key = "engine",
+                icon = CastivioIcons.Play,
+                name = stringResource(R.string.stat_engine),
+                value = stringResource(
+                    when (state.engineChoice) {
+                        null -> R.string.player_engine_auto
+                        EngineId.PRIMARY -> R.string.stat_engine_main
+                        EngineId.BACKUP -> R.string.player_engine_backup
+                    },
+                ),
+                onPick = actions.onEngine,
             ),
         )
         if (!live) {
