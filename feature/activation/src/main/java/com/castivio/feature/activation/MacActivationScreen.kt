@@ -324,6 +324,12 @@ internal fun MacActivationScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
+                // The same arrangement in every language (owner, 2026-12-01): the phone's card
+                // and its QR on the left, the identifiers and the choice on the right, as the
+                // Arabic screen draws them. The row is pinned right to left; what is read
+                // inside each card still runs in the interface's own direction.
+                val reading = LocalLayoutDirection.current
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Row(
                     Modifier
                         .padding(top = m.cardsTop)
@@ -332,9 +338,8 @@ internal fun MacActivationScreen(
                         .testTag(ActivationTags.FIELD),
                     horizontalArrangement = Arrangement.spacedBy(m.cardGap),
                 ) {
-                    // Start first: in Arabic the identifiers and the choice take the
-                    // right, and the phone's card the left, as drawn.
                     AddHere(
+                        reading = reading,
                         identity = identity,
                         m = m,
                         onAddPlaylist = onAddPlaylist,
@@ -348,10 +353,12 @@ internal fun MacActivationScreen(
                     SendCard(
                         identity = identity,
                         m = m,
+                        reading = reading,
                         modifier = Modifier
                             .weight(SEND_WIDTH)
                             .fillMaxHeight(),
                     )
+                }
                 }
                 Note(m, Modifier.padding(top = m.noteTop))
             }
@@ -486,6 +493,7 @@ private const val TITLE_GAP = 22f
  */
 @Composable
 private fun AddHere(
+    reading: LayoutDirection,
     identity: ActivationIdentityState,
     m: Metrics,
     onAddPlaylist: () -> Unit,
@@ -495,6 +503,7 @@ private fun AddHere(
     modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
+    CompositionLocalProvider(LocalLayoutDirection provides reading) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Identifiers(identity, m, onCopied)
 
@@ -533,6 +542,8 @@ private fun AddHere(
             textAlign = TextAlign.Center,
         )
 
+        // M3U on the right and Xtream on the left in every language, as drawn.
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
         Row(
             Modifier
                 .padding(top = m.kindsTop)
@@ -561,6 +572,7 @@ private fun AddHere(
                     .testTag(ActivationTags.ACT_XTREAM),
             )
         }
+        }
 
         // On a television the remote starts here, on the one thing the screen is for, and not
         // on Refresh at the far end of the header (owner, 2026-12-01). Once, on arrival; a
@@ -587,6 +599,7 @@ private fun AddHere(
         // The trial's days, under the button (owner, 2026-12-01: "very important").
         // Absent when no trial is running, as it always was.
         identity.licenceBadge?.let { badge -> LicenceChip(m, badge) }
+    }
     }
 }
 
@@ -871,7 +884,7 @@ private const val KIND_PAD = 30f
  * address for a phone without a camera. A thin violet line round it, no glow.
  */
 @Composable
-private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Modifier = Modifier) {
+private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: LayoutDirection, modifier: Modifier = Modifier) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(m.radius)
     val inner = RoundedCornerShape(m.radius - m.innerInset / 2)
@@ -883,6 +896,7 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
             .border(BorderStroke(FRAME_LINE, colors.brandBrush), shape)
             .testTag(ActivationTags.CODE_ZONE),
     ) {
+        CompositionLocalProvider(LocalLayoutDirection provides reading) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -902,6 +916,7 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
                 tint = colors.onBackgroundStrong,
                 modifier = Modifier.size(m.sendIcon),
             )
+        }
         }
         // The inner frame: the steps, a rule and the QR above; the address under them,
         // from one edge of the frame to the other (owner, 2026-12-01).
@@ -926,9 +941,13 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
                     Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(m.stepGap),
                 ) {
-                    Step(1, stringResource(R.string.send_step_scan), m)
-                    Step(2, stringResource(R.string.send_step_ids), m)
-                    Step(3, stringResource(R.string.send_step_play), m)
+                    // Each step reads in the interface's own direction, beside a QR that
+                    // keeps its place on the left.
+                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+                        Step(1, stringResource(R.string.send_step_scan), m)
+                        Step(2, stringResource(R.string.send_step_ids), m)
+                        Step(3, stringResource(R.string.send_step_play), m)
+                    }
                 }
                 Box(
                     Modifier
