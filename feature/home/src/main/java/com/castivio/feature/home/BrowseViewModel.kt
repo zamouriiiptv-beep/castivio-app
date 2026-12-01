@@ -251,7 +251,8 @@ class BrowseViewModel @Inject constructor(
     /**
      * The order of the rail's bouquets, which is not [order]: that one is the rows', and a list of channels in another order
      * than the provider's has lost its numbers and the keys that step through it. This one orders only the rail, so the rows'
-     * query is the same whichever it is and the list does not start again when it changes.
+     * query is the same for the provider's order and both by name, and the list does not start again between them; only the
+     * newest, which a bouquet has no date for, orders the live board's channels -- see [liveRowOrder].
      */
     private val bouquetOrder = MutableStateFlow(SortOrder.PROVIDER)
 
@@ -315,7 +316,11 @@ class BrowseViewModel @Inject constructor(
             section,
             chosen,
             groups,
-            order,
+            // The live board's rows follow its one control: in the provider's order -- their numbers -- unless the viewer asked
+            // for the newest first. See [liveRowOrder].
+            combine(section, order, bouquetOrder) { current, rows, bouquets ->
+                if (current == CatalogSection.Live) bouquets.liveRowOrder() else rows
+            },
             combine(term, arrangement.map { it?.channelsOf }, favoritesOpen, recentOpen) { search, arranged, favorites, recent ->
                 Narrowing(search, arranged, favorites, recent)
             },
@@ -777,11 +782,11 @@ class BrowseViewModel @Inject constructor(
 
     /**
      * A press on the band's order control, which every board draws the same way. The rule is the holder's, which knows its
-     * section, and not the screens': the live board goes between the two orders of its bouquets -- its rows keep their numbers --
-     * and the others go round the four of their rows.
+     * section, and not the screens': every board goes round the same four orders. On the live board the two by name order its
+     * bouquets and the newest orders the channels in them -- see [liveRowOrder]; on the others they order the rows.
      */
     fun nextOrder() {
-        if (section.value == CatalogSection.Live) sortBouquetsBy(bouquetOrder.value.otherBouquetOrder())
+        if (section.value == CatalogSection.Live) sortBouquetsBy(bouquetOrder.value.next())
         else sortBy(order.value.next())
     }
 

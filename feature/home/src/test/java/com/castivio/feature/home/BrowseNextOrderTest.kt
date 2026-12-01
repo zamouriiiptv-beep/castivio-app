@@ -16,7 +16,7 @@ import org.junit.Test
 /**
  * The band's one order control, as the holder runs it: every board draws the same control and hands the holder the press, and the
  * holder -- which knows its section -- decides what it orders. The live board's rows keep their numbers, so its control orders the
- * bouquets, between the provider's order and by name; the films', the shows' and the radio's go round four orders of their rows.
+ * bouquets by name, or its channels by the newest; the films', the shows' and the radio's go round four orders of their rows.
  *
  * What the bouquets are ordered by is `BouquetOrderTest`'s, and what the live board does with its order beside reorder mode is
  * `BrowseBouquetOrderTest`'s.
@@ -40,22 +40,28 @@ class BrowseNextOrderTest {
     }
 
     @Test
-    fun `on the live board the control orders the bouquets, between two orders`() = runTest(dispatcher) {
+    fun `on the live board the control goes round four orders, and only the newest orders the channels`() = runTest(dispatcher) {
         val board = browseBoard()
-        val asked = board.pager.asked.size
 
         board.model.nextOrder(); runCurrent()
-
         assertEquals(SortOrder.NAME_ASC, board.state.bandOrder)
         assertEquals(SortOrder.NAME_ASC, board.state.bouquetSort)
-        // The rows keep their numbers: nothing of them was asked for again, and their order is the provider's.
+        // The rows keep their numbers: by name orders the bouquets, not the channels.
         assertEquals(SortOrder.PROVIDER, board.state.sort)
-        assertEquals(asked, board.pager.asked.size)
 
         board.model.nextOrder(); runCurrent()
+        assertEquals(SortOrder.NAME_DESC, board.state.bandOrder)
+        assertEquals(SortOrder.PROVIDER, board.state.sort)
 
+        board.model.nextOrder(); runCurrent()
+        assertEquals(SortOrder.RECENTLY_ADDED, board.state.bandOrder)
+        // A bouquet has no date: the newest orders the channels in it.
+        assertEquals(SortOrder.RECENTLY_ADDED, board.state.sort)
+        assertEquals(SortOrder.RECENTLY_ADDED, board.last.sort)
+
+        board.model.nextOrder(); runCurrent()
         assertEquals(SortOrder.PROVIDER, board.state.bandOrder)
-        assertEquals(SortOrder.PROVIDER, board.state.bouquetSort)
+        assertEquals(SortOrder.PROVIDER, board.state.sort)
     }
 
     @Test

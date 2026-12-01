@@ -99,14 +99,16 @@ class BouquetOrderTest {
     // ------------------------------------------------------------------------------------ the control
 
     @Test
-    fun `a press on the order goes from the provider's to by name`() {
-        assertEquals(SortOrder.NAME_ASC, SortOrder.PROVIDER.otherBouquetOrder())
+    fun `the live board's channels keep the provider's order unless the newest is asked for`() {
+        assertEquals(SortOrder.PROVIDER, SortOrder.PROVIDER.liveRowOrder())
+        assertEquals(SortOrder.PROVIDER, SortOrder.NAME_ASC.liveRowOrder())
+        assertEquals(SortOrder.PROVIDER, SortOrder.NAME_DESC.liveRowOrder())
+        assertEquals(SortOrder.RECENTLY_ADDED, SortOrder.RECENTLY_ADDED.liveRowOrder())
     }
 
     @Test
-    fun `a press on any other order goes back to the provider's`() {
-        assertEquals(SortOrder.PROVIDER, SortOrder.NAME_ASC.otherBouquetOrder())
-        assertEquals(SortOrder.PROVIDER, SortOrder.NAME_DESC.otherBouquetOrder())
-        assertEquals(SortOrder.PROVIDER, SortOrder.RECENTLY_ADDED.otherBouquetOrder())
+    fun `the newest leaves the bouquets where the provider put them`() {
+        val listed = listOf(group("b", "B"), group("a", "A"))
+        assertEquals(listed, listed.inOrder(SortOrder.RECENTLY_ADDED))
     }
 }

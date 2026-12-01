@@ -24,11 +24,12 @@ internal fun List<MediaGroup>.inOrder(order: SortOrder): List<MediaGroup> = when
 }
 
 /**
- * The channels' bouquets have two orders to choose between, and a press goes to the other one: the provider's, or by name.
- * Whatever else it was -- the films' board has four -- it goes to the provider's, which is where a bouquet is not moved.
+ * The order of the live board's channels for the order its control is in (owner, 2026-12-01). The control goes round the same
+ * four orders as every board's: the two by name order the bouquets and leave the channels in the provider's order, which is
+ * their numbers; a bouquet has no date, so the newest orders the channels within each one by the date they were added.
  */
-internal fun SortOrder.otherBouquetOrder(): SortOrder =
-    if (this == SortOrder.PROVIDER) SortOrder.NAME_ASC else SortOrder.PROVIDER
+internal fun SortOrder.liveRowOrder(): SortOrder =
+    if (this == SortOrder.RECENTLY_ADDED) SortOrder.RECENTLY_ADDED else SortOrder.PROVIDER
 
 /** Compared with the collator's primary strength -- the letters and nothing laid over them -- and one for all lists. */
 private val BY_NAME: Comparator<MediaGroup> = Collator.getInstance(Locale.ROOT)
