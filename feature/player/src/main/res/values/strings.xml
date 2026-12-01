@@ -63,6 +63,9 @@
     <string name="player_attempt">Attempt %1$d of %2$d</string>
     <string name="player_engine_backup">Player 2</string>
     <string name="player_engine_auto">Default</string>
+    <string name="player_sharpen">Sharpening</string>
+    <string name="player_sharpen_auto">Smart</string>
+    <string name="player_sharpen_off">None</string>
 
     <!-- The three failures -->
     <string name="player_error_title">This would not play</string>

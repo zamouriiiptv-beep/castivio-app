@@ -40,6 +40,8 @@ import com.castivio.core.design.theme.Spacing
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.Track
 import java.util.Locale
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 /* ============================================================================
  * The settings, as the reference draws them: a small panel hanging from the gear, five rows, each with
@@ -95,6 +97,8 @@ internal fun BoxScope.SettingsPopover(state: PlayerState, actions: PlayerActions
             // Over a ground of its own: the film and the controls under it must not show through the rows.
             .background(colors.background.copy(alpha = POPOVER_ALPHA))
             .border(HAIRLINE, colors.glassBorder, shape)
+            // Seven rows for a film: on the shortest phone they scroll rather than run off the screen.
+            .verticalScroll(rememberScrollState())
             .padding(Spacing.xs)
             .testTag(PlayerTags.POPOVER),
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
@@ -237,6 +241,16 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 value = aspectValue,
                 // Reads the mode and sets the next one, exactly as the speed row does.
                 onPick = { actions.onAspect(nextAspect(state.aspect)) },
+            ),
+        )
+        // **The picture sharpened** (owner, 2026-12-01): automatic or off, so the viewer can compare.
+        add(
+            SettingRow(
+                key = "sharpen",
+                icon = CastivioIcons.Quality,
+                name = stringResource(R.string.player_sharpen),
+                value = stringResource(if (state.sharpeningOn) R.string.player_sharpen_auto else R.string.player_sharpen_off),
+                onPick = actions.onSharpening,
             ),
         )
         // **Which engine plays this channel** (owner, 2026-12-01): automatic, the main one or the second, one press

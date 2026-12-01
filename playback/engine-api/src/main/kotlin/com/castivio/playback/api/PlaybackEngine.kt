@@ -250,6 +250,15 @@ interface PlaybackEngine {
 
     /** Whether the source in hand is being played tunneled: asked for, and a decoder on this device that can. */
     val tunneled: Boolean get() = false
+
+    /** Whether the picture is being sharpened -- see [MediaRequest.sharpen]. */
+    val sharpening: Boolean get() = false
+
+    /**
+     * Whether the device is failing to keep up while it sharpens: frames dropped since the source was opened. The player
+     * then stops asking for sharpening on this device -- a sharper picture is not worth a jerky one.
+     */
+    val struggling: Boolean get() = false
 }
 
 /**
@@ -293,6 +302,8 @@ data class PlaybackSample(
     val frameMarginUs: Long? = null,
     /** The direct path to the device's chip: null when it was not asked for, true where the device can, false where not. */
     val tunneling: Boolean? = null,
+    /** The picture sharpened on the graphics chip: null when it was not asked for, true when it is, false where the device cannot afford it. */
+    val sharpening: Boolean? = null,
     /**
      * How far behind the newest the server has sent a live picture is, in ms: the live offset where the stream states the
      * time it was made, and otherwise what is held ahead, which for a single live stream is the same thing. The delay the
@@ -335,6 +346,13 @@ data class MediaRequest(
      * tunnel plays as it would without it.
      */
     val tunneling: Boolean = false,
+    /**
+     * The picture sharpened on the device's graphics chip before it is shown (owner, 2026-12-01): edges, text and
+     * faces read crisper on a channel sent below Full HD. Adds nothing the provider did not send; costs one pass of the
+     * graphics chip a frame, so the engine applies it only where the device can afford it, and never with [tunneling],
+     * which hands the picture past the chip.
+     */
+    val sharpen: Boolean = false,
 )
 
 enum class MediaKind { LIVE, VOD, SERIES_EPISODE }

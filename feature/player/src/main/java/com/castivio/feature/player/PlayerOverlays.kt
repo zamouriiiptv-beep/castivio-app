@@ -626,6 +626,13 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
                 false -> R.string.stat_tunnel_unsupported
             },
         ),
+        stringResource(R.string.player_sharpen) to stringResource(
+            when (sample?.sharpening) {
+                null -> R.string.stat_tunnel_off
+                true -> R.string.stat_tunnel_on
+                false -> R.string.stat_tunnel_unsupported
+            },
+        ),
         stringResource(R.string.stat_dropped) to (sample?.droppedFrames?.toString() ?: unknown),
         stringResource(R.string.stat_frame_timing) to (sample?.frameMarginUs?.let { us ->
             val ms = (abs(us) / 1_000).toInt()

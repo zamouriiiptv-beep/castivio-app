@@ -545,7 +545,7 @@ class Media3Engine(
         marginTotalRead = 0
         marginCountRead = 0
         lastMargin = null
-        tunnelAsked = media.tunneling
+        tunnelAsked = media.tunneling && !(media.sharpen && !media.audioOnly && canAffordSharpening)
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -599,6 +599,15 @@ class Media3Engine(
             }
             .build()
 
+        // **Sharpened on the graphics chip**, where it was asked for and the device can afford it -- see [SharpenEffect].
+        // Set before the source, and only when it changes: an engine kept for the next channel keeps its effects, and
+        // the player never hands one a source that asks otherwise.
+        sharpenAsked = media.sharpen && !media.audioOnly
+        val sharpenOn = sharpenAsked && canAffordSharpening
+        if (sharpenOn != effectsOn) {
+            player.setVideoEffects(if (sharpenOn) listOf(SharpenEffect(SHARPEN_AMOUNT)) else emptyList())
+            effectsOn = sharpenOn
+        }
         player.setMediaItem(item)
         // A track chosen on the last channel was a choice about that channel. A fresh engine
         // has none, and this one is handed the next channel as if it were fresh.
@@ -619,7 +628,8 @@ class Media3Engine(
         val highestWas = choices.forceHighestSupportedBitrate
         // **Tunneled**, when the viewer asked for it (Settings → Player): the picture and the sound handed to the device's
         // own chip. The track selector turns it on only where the device's decoders can tunnel this source.
-        val tunnel = media.tunneling
+        // Not with sharpening: tunneling hands the picture past the graphics chip that would sharpen it.
+        val tunnel = media.tunneling && !effectsOn
         val tunnelWas = (choices as? DefaultTrackSelector.Parameters)?.tunnelingEnabled ?: false
         if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff ||
             highestWas != highest || tunnelWas != tunnel
@@ -744,6 +754,7 @@ class Media3Engine(
             networkBps = receiveRate(),
             frameMarginUs = frameMargin(),
             tunneling = if (tunnelAsked) canTunnel(video?.sampleMimeType) else null,
+            sharpening = if (sharpenAsked) effectsOn else null,
             liveLatencyMs = if (liveRequest) liveLatency() else null,
             reconnects = transferMarks?.loadErrors?.get()?.toInt() ?: 0,
             audioChannels = audio?.channelCount?.takeIf { it > 0 },
@@ -896,6 +907,22 @@ class Media3Engine(
     private var marginCountRead: Int = 0
     private var lastMargin: Long? = null
     private var tunnelAsked = false
+    private var sharpenAsked = false
+    private var effectsOn = false
+
+    /**
+     * Whether this device has the room to run a pass of its graphics chip on every frame: not a device Android itself
+     * calls low on memory, and not one that gives an application less than [SHARPEN_MEMORY_MB]. A stick with 1 GB is
+     * left to show the picture as it comes.
+     */
+    private val canAffordSharpening: Boolean by lazy {
+        val manager = appContext.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        manager != null && !manager.isLowRamDevice && manager.memoryClass >= SHARPEN_MEMORY_MB
+    }
+
+    override val sharpening: Boolean get() = effectsOn
+
+    override val struggling: Boolean get() = effectsOn && droppedFrames >= STRUGGLE_DROPS
 
     /*
      * What the stream does not declare, measured while the statistics panel reads (owner,
@@ -1742,6 +1769,15 @@ class Media3Engine(
     // even from the same module. Everything here stays inside :playback:engine-media3.
     internal companion object {
         const val TAG = "CastivioEngine"
+
+        /** How strongly an edge is pushed from its neighbours' average: firm enough to see, short of haloes. */
+        const val SHARPEN_AMOUNT = 0.6f
+
+        /** The memory an application must be given for the sharpening pass to be worth asking of a device. */
+        const val SHARPEN_MEMORY_MB = 192
+
+        /** Frames dropped while sharpening, since the source opened, that say the device is not keeping up. */
+        const val STRUGGLE_DROPS = 25
 
         /** The least span a measured frame rate or bitrate is worked out over: two of the panel's readings. */
         const val MEASURE_SPAN_MS = 2_000L

@@ -12,6 +12,7 @@ import com.castivio.domain.TimeShiftChoice
 import com.castivio.domain.TimeShiftSource
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
+import com.castivio.domain.PictureSharpening
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
@@ -117,6 +118,8 @@ class PlayerViewModel @Inject constructor(
      * highest quality, always. Defaulted to never tunneling, which is what a player with nowhere to keep it has.
      */
     private val tunneling: TunnelingVerdict = TunnelingVerdict.Never,
+    /** The picture sharpened on the graphics chip -- see [PictureSharpening]. Defaulted to never, as in a test. */
+    private val sharpening: PictureSharpening = PictureSharpening.Never,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<PlayerState?>(null)
@@ -406,6 +409,7 @@ class PlayerViewModel @Inject constructor(
             request = request,
             engine = engineId,
             engineChoice = memory.chosen(FallbackPolicy.sourceKey(request.url)),
+            sharpeningOn = sharpening.on(),
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
             subtitleSearch = subtitleSearch,
@@ -447,6 +451,9 @@ class PlayerViewModel @Inject constructor(
     private fun keeps(running: PlaybackEngine, next: EngineId, request: PlayerRequest): Boolean {
         val now = _state.value ?: return false
         return running.reusable &&
+            // Its effects are set once, before its first source: an engine kept for a channel that asks otherwise
+            // would sharpen, or not, against what was asked.
+            !(running.sharpening && !wantsSharpening()) &&
             next == engineId &&
             request.isLive && now.request.isLive &&
             running.state.value !is PlaybackState.Failed &&
@@ -565,7 +572,11 @@ class PlayerViewModel @Inject constructor(
         audioOnly = audioOnly,
         highestQuality = true,
         tunneling = tunneling.allowed(),
+        sharpen = wantsSharpening(),
     )
+
+    /** Whether openings ask for sharpening now: the viewer's switch and the device's verdict. */
+    private fun wantsSharpening(): Boolean = sharpening.on() && sharpening.allowed()
 
     /**
      * This attempt's budget, on [running]. Every open has its own, a kept engine's included.
@@ -982,6 +993,19 @@ class PlayerViewModel @Inject constructor(
         val key = FallbackPolicy.sourceKey(current.request.url)
         val next = FallbackPolicy.nextChoice(memory.chosen(key))
         memory.choose(key, next)
+        open(current.request, force = true)
+    }
+
+    /**
+     * The settings' Picture row (owner, 2026-12-01): sharpening automatic or off, for the viewer to compare with their
+     * own eyes. Effects are set before an engine's first source, so the channel is opened again on a fresh engine.
+     */
+    fun toggleSharpening() {
+        val current = _state.value ?: return
+        sharpening.setOn(!sharpening.on())
+        _state.value = current.copy(sharpeningOn = sharpening.on())
+        stopEngine()
+        releaseParked()
         open(current.request, force = true)
     }
 
@@ -1822,6 +1846,7 @@ class PlayerViewModel @Inject constructor(
                 userAgent = current.request.userAgent,
                 highestQuality = true,
                 tunneling = tunneling.allowed(),
+                sharpen = wantsSharpening(),
             ),
         )
         _state.value = _state.value?.let {
@@ -2292,6 +2317,9 @@ class PlayerViewModel @Inject constructor(
                         behindLiveMs = behindNow(current, duration, position),
                     )
                     keepUpWithLive(e, current)
+                    // A device dropping frames while it sharpens is told so once, and every later opening plays the
+                    // picture as it comes -- see [PictureSharpening].
+                    if (e.struggling && sharpening.allowed()) sharpening.refuse()
                 }
                 delay(TICK_MS)
             }
@@ -2445,6 +2473,7 @@ class PlayerViewModel @Inject constructor(
         val idle = parked ?: return null
         if (next != EngineId.PRIMARY || !request.isLive) return null
         if (idle.state.value is PlaybackState.Failed || idle.diagnosis.value != null) return null
+        if (idle.sharpening && !wantsSharpening()) return null
         parkedFor?.cancel(); parkedFor = null
         parked = null
         return idle

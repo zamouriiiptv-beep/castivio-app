@@ -525,6 +525,8 @@ data class PlayerActions(
     val onAspect: (AspectMode) -> Unit = {},
     /** The settings' Player row: the next of automatic, the main engine and the second, and the channel again on it. */
     val onEngine: () -> Unit = {},
+    /** The settings' Picture row: sharpening automatic or off, and the channel again. */
+    val onSharpening: () -> Unit = {},
     val onSubtitleStyle: (SubtitleStyle) -> Unit = {},
     val onFindSubtitles: (SubtitleLanguage) -> Unit = {},
     /** What the viewer typed in the search box. Held; not searched with until they ask. */

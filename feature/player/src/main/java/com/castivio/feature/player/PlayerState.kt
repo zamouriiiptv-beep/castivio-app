@@ -59,6 +59,8 @@ data class PlayerState(
     val engine: EngineId = EngineId.PRIMARY,
     /** The engine the viewer chose for this channel by hand, or null for automatic -- see [EngineMemory.chosen]. */
     val engineChoice: EngineId? = null,
+    /** The viewer's sharpening switch: automatic (true) or off -- see [com.castivio.domain.PictureSharpening]. */
+    val sharpeningOn: Boolean = false,
     val controls: Boolean = true,
     val locked: Boolean = false,
     /**
