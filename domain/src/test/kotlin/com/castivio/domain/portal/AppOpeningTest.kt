@@ -163,12 +163,13 @@ class AppOpeningTest {
 
     /** The case this exists for: sent from the website, the app closed and opened again. */
     @Test
-    fun `nothing here and a subscription arrives in time opens on Home and never shows activation`() = runTest {
+    fun `nothing here and a subscription sent opens the first screen, then Home`() = runTest {
         receiver.answer = Reception.Added(added = 1, rejected = 0)
 
         val shown = appOpening().opening().toList()
 
-        assertEquals(listOf<StartDestination>(StartDestination.Home), shown)
+        // No wait any more (2026-12-01): the first screen at once, Home when the answer lands.
+        assertEquals(listOf(StartDestination.Activation, StartDestination.Home), shown)
     }
 
     @Test
@@ -441,5 +442,23 @@ class AppOpeningTest {
         entitlements.serverThrows = IllegalStateException("the licence client broke")
 
         assertEquals(listOf<StartDestination>(StartDestination.Home), appOpening().opening().toList())
+    }
+
+    /** A fresh launch does not wait on the website: the first screen shows at once, Home follows. */
+    @Test
+    fun `nothing here opens the activation screen without waiting, and Home follows a late subscription`() = runTest {
+        receiver.answer = Reception.Added(added = 1, rejected = 0)
+        receiver.gate = CompletableDeferred()
+        val shown = mutableListOf<StartDestination>()
+        val opening = appOpening()
+        backgroundScope.launch { opening.opening().toList(shown) }
+
+        runCurrent()
+        assertEquals("the first screen waited", listOf<StartDestination>(StartDestination.Activation), shown)
+        assertEquals(0L, currentTime)
+
+        receiver.gate?.complete(Unit)
+        runCurrent()
+        assertEquals(listOf(StartDestination.Activation, StartDestination.Home), shown)
     }
 }

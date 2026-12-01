@@ -138,9 +138,9 @@ class SplashViewModelTest {
         assertEquals(StartDestination.Home, model.state.value.destination)
     }
 
-    /** The case this exists for: the activation screen is never drawn, so it cannot flash. */
+    /** Sent from the phone before the app opened: the first screen does not wait for it, Home follows. */
     @Test
-    fun `a subscription that arrives in time opens Home and the activation screen is never shown`() = runTest(dispatcher) {
+    fun `a subscription already sent ends on Home`() = runTest(dispatcher) {
         receiver.answer = Reception.Added(added = 1, rejected = 0)
         val seen = mutableListOf<StartDestination?>()
         val model = viewModel()
@@ -149,7 +149,8 @@ class SplashViewModelTest {
         advanceUntilIdle()
         runCurrent() // `advanceUntilIdle` does not wait for work in the background scope, which is where the collector is
 
-        assertEquals(listOf<StartDestination?>(null, StartDestination.Home), seen)
+        assertEquals(null, seen.first())
+        assertEquals(StartDestination.Home, seen.last())
     }
 
     @Test

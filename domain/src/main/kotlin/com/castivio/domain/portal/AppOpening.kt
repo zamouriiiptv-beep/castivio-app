@@ -19,15 +19,16 @@ import kotlinx.coroutines.withTimeoutOrNull
  *  licence says no ───────────────────────────────► Licence        (nothing is asked)
  *  licence says yes
  *    a subscription is already here ──────────────► Home           (asked behind it)
- *    nothing here ── asked, waited for a moment ──► Home if something arrived
- *                                                   Activation otherwise
- *                                                   …and Home later, if the answer was slow
+ *    nothing here ── asked, not waited for ───────► Activation at once
+ *                                                   …and Home a moment later, if something arrived
  * ```
  *
  * ## Why the wait is only where nothing is on the device
  *
  * A device with a subscription opens on Home at once, as it always did: a cold start does not
- * wait on a website. Whatever the website has for it is added behind Home, and Home shows it
+ * wait on a website. Nor, since 2026-12-01, does a device with nothing on it: the wait put a
+ * spinner between the mark and the first screen on every fresh launch, and the first screen now
+ * asks by itself every fifteen seconds, so the answer moves the app on whenever it comes. Whatever the website has for it is added behind Home, and Home shows it
  * when it lands. A device with *nothing* is the one whose next screen depends on the answer — it
  * is either the activation screen it would have seen anyway, or Home with the subscription its
  * owner just sent — so that is the only place a wait is worth having, and it is bounded: an
@@ -112,7 +113,11 @@ class AppOpening(
             return@flow
         }
 
-        val answer = withTimeoutOrNull(patienceMs) { asked.await() }
+        // An answer already in hand is used at once; otherwise the wait is [patienceMs], which
+        // is nothing by default now (owner, 2026-12-01): the first screen opens without a
+        // spinner, asks the portal by itself every fifteen seconds, and the late answer below
+        // moves the app on just the same.
+        val answer = if (asked.isCompleted) asked.await() else withTimeoutOrNull(patienceMs) { asked.await() }
         emit(startDestination(licence, sources.activeNow()))
 
         // The answer was slow. The first screen is already up; if the late answer put a
@@ -157,7 +162,7 @@ class AppOpening(
          * the portal answers; where it does not, the figure is the delay before the one screen
          * that works without a connection, so it is kept short.
          */
-        const val PATIENCE_MS = 5_000L
+        const val PATIENCE_MS = 0L
 
         /**
          * What a launch waits for the licence server. One small request, answered in well under a
