@@ -370,8 +370,10 @@ private fun buildGround(ground: Rect, colors: CastivioColors): Ground {
     // between them looked two colours. Now the ramp runs top to bottom -- the lift at the top, the void at the foot -- and
     // one soft light comes from the top centre, at half the old warm glow's weight; the side glow is gone (radius 0, which
     // the draw skips). Both modes keep the same geometry; only the hue is asked for again.
+    // And since 2026-12-01 not even that: the page is one colour, the portal's indigo a step darker, with no light from
+    // the top (owner: «لونا واحدا من دون تدرج»). Radius 0, which the draw skips; the waves and the motes stay.
     val warmCentre = ground.topLeft + Offset(ground.width * 0.50f, 0f)
-    val warmRadius = ground.width * 0.60f
+    val warmRadius = 0f
     val coolCentre = ground.topLeft + Offset(ground.width * 0.50f, 0f)
     val coolRadius = 0f
     return Ground(

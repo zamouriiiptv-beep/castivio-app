@@ -275,11 +275,12 @@ object Palette {
      * Castivio is; the ground is what they are seen against.
      */
 
-    /** The void's page: near-black, and neutral rather than violet. */
-    val BackdropVoid = Color(0xFF070A12)
-
-    /** Where that ramp lands, a little blue and still under 1% of white. */
-    val BackdropVoidLift = Color(0xFF0D1426)
+    /**
+     * The page: one colour, no ramp (owner, 2026-12-01) -- the portal's indigo, `#1C1F4B`, one step darker so the cards
+     * and the channels' marks stand clear of it on a television in a dark room. The same hue as the site, so the site and
+     * the app read as one family.
+     */
+    val BackdropVoid = Color(0xFF141638)
 
     /** The slate's page: the same shape, lifted clear of the void. */
 
@@ -983,7 +984,8 @@ fun castivioDarkColors() = CastivioColors(
         Palette.Violet50,
     ),
 
-    backdropStops = listOf(Palette.BackdropVoid, Palette.BackdropVoidLift),
+    // One colour: both stops are the page, so the "gradient" the backdrop draws is flat.
+    backdropStops = listOf(Palette.BackdropVoid, Palette.BackdropVoid),
     backdropWarmGlow = Palette.Violet40,
     backdropCoolGlow = Palette.Azure40,
     backdropMote = Palette.Azure80,
