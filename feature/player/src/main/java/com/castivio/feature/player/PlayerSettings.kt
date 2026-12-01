@@ -243,6 +243,18 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 onPick = { actions.onAspect(nextAspect(state.aspect)) },
             ),
         )
+        if (!live) {
+            add(
+                SettingRow(
+                    key = "speed",
+                    icon = CastivioIcons.Speed,
+                    name = stringResource(R.string.player_speed),
+                    value = speedValue,
+                    onPick = { actions.onSpeed(nextSpeed(state.speed)) },
+                ),
+            )
+        }
+        // The two rows the player added (owner, 2026-12-01) come after the reference's five, so those keep their places.
         // **The picture sharpened** (owner, 2026-12-01): automatic or off, so the viewer can compare.
         add(
             SettingRow(
@@ -270,17 +282,6 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 onPick = actions.onEngine,
             ),
         )
-        if (!live) {
-            add(
-                SettingRow(
-                    key = "speed",
-                    icon = CastivioIcons.Speed,
-                    name = stringResource(R.string.player_speed),
-                    value = speedValue,
-                    onPick = { actions.onSpeed(nextSpeed(state.speed)) },
-                ),
-            )
-        }
     }
 }
 
