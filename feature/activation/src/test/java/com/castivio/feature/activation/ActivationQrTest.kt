@@ -204,16 +204,16 @@ class ActivationQrTest {
      * Keep its single-line label within that width on every supported surface.
      */
     @Test
-    fun `the written address fits its line at a readable size, on every surface`() {
+    fun `the written address fits below the QR on every surface`() {
         val address = ActivationDestination.CONNECT_DISPLAY
         for ((name, width, height) in SURFACES) {
             val m = metricsFor(tv = name.startsWith("television"), width = width, height = height)
-            // The line runs the inner frame's width, less the frame's padding, its own and the link mark.
-            val line = m.unit * SEND_WIDTH - m.innerInset * 2 - m.innerPad * 2 - m.unit * 16f * 4 - m.pillIcon
-            // Drawn as large as the line allows, it shrinks to fit: where it settles must still be
-            // readable, and never larger than it was drawn.
-            val settles = minOf(m.pillSize.value, line.value / (ADDRESS_EM_PER_CHAR * address.length))
-            assertTrue("$name: \"$address\" settles at ${settles}sp in a $line line", settles >= READABLE_SP)
+            val qrColumn = m.plate
+            val widest = m.pillSize * ADDRESS_EM_PER_CHAR * address.length + m.pillIcon + m.unit * 16f
+            assertTrue(
+                "$name: \"$address\" wants up to $widest in a $qrColumn QR column",
+                widest <= qrColumn,
+            )
         }
     }
 }
@@ -237,9 +237,6 @@ class ActivationQrTest {
  * this constant and the address are meant to be re-measured together.
  */
 private const val ADDRESS_EM_PER_CHAR = 0.6f
-
-/** The fitted text's own floor: under it the line is broken in a way no size can answer. */
-private const val READABLE_SP = 11f
 
 /**
  * Every surface the activation screen ships to, as the plate tests read them.
