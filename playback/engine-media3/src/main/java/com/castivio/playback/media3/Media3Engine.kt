@@ -605,7 +605,7 @@ class Media3Engine(
         sharpenAsked = media.sharpen && !media.audioOnly
         val sharpenOn = sharpenAsked && canAffordSharpening
         if (sharpenOn != effectsOn) {
-            player.setVideoEffects(if (sharpenOn) listOf(SharpenEffect(SHARPEN_AMOUNT)) else emptyList())
+            player.setVideoEffects(if (sharpenOn) listOf(SharpenEffect(SHARPEN_AMOUNT, sharpenHeight)) else emptyList())
             effectsOn = sharpenOn
         }
         player.setMediaItem(item)
@@ -918,6 +918,12 @@ class Media3Engine(
     private val canAffordSharpening: Boolean by lazy {
         val manager = appContext.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
         manager != null && !manager.isLowRamDevice && manager.memoryClass >= SHARPEN_MEMORY_MB
+    }
+
+    /** The height the sharpening pass draws at: the screen's short side, never above Full HD. */
+    private val sharpenHeight: Int by lazy {
+        val metrics = appContext.resources.displayMetrics
+        minOf(metrics.widthPixels, metrics.heightPixels, SHARPEN_MAX_HEIGHT).coerceAtLeast(1)
     }
 
     override val sharpening: Boolean get() = effectsOn
@@ -1775,6 +1781,9 @@ class Media3Engine(
          * 2026-12-01); with the edge threshold in `SharpenEffect` this is firm on text and lines and leaves the grass.
          */
         const val SHARPEN_AMOUNT = 0.8f
+
+        /** The tallest the sharpening pass draws: a 4K set's own processor enlarges the rest of the way. */
+        const val SHARPEN_MAX_HEIGHT = 1080
 
         /** The memory an application must be given for the sharpening pass to be worth asking of a device. */
         const val SHARPEN_MEMORY_MB = 192

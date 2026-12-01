@@ -19,14 +19,24 @@ import androidx.media3.effect.GlShaderProgram
  * was. It adds nothing the provider did not send; it makes what was sent read crisper, the way a television's own
  * picture processor does. A picture already Full HD or larger is passed through untouched: it does not need it, and a
  * sharpened 4K picture shows its compression rather than its detail.
+ *
+ * **Enlarged first, then sharpened** (owner's report, 2026-12-01). Sharpened at its own size, a 576-line picture's
+ * edges were pushed one source pixel at a time and the screen then stretched each of those three times over: the
+ * letters of the score came out stepped. So the pass draws the picture at [targetHeight] -- the screen's own, at most
+ * 1080 -- sampling the source smoothly, and pushes the edge there, where it is a fine line rather than a magnified step.
  */
 @UnstableApi
-internal class SharpenEffect(private val amount: Float) : GlEffect {
-    override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram = SharpenProgram(useHdr, amount)
+internal class SharpenEffect(private val amount: Float, private val targetHeight: Int) : GlEffect {
+    override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram =
+        SharpenProgram(useHdr, amount, targetHeight)
 }
 
 @UnstableApi
-private class SharpenProgram(useHdr: Boolean, private val amount: Float) : BaseGlShaderProgram(useHdr, 1) {
+private class SharpenProgram(
+    useHdr: Boolean,
+    private val amount: Float,
+    private val targetHeight: Int,
+) : BaseGlShaderProgram(useHdr, 1) {
 
     private val program: GlProgram = try {
         GlProgram(VERTEX, FRAGMENT).also {
@@ -43,18 +53,27 @@ private class SharpenProgram(useHdr: Boolean, private val amount: Float) : BaseG
     private var width = 1
     private var height = 1
 
+    /** Full HD or taller, or a screen no taller than the picture: drawn as it is, and not sharpened. */
+    private var passThrough = false
+
     override fun configure(inputWidth: Int, inputHeight: Int): Size {
         width = inputWidth.coerceAtLeast(1)
         height = inputHeight.coerceAtLeast(1)
-        return Size(inputWidth, inputHeight)
+        passThrough = height >= FULL_HD || targetHeight <= height
+        if (passThrough) return Size(inputWidth, inputHeight)
+        // The picture enlarged to the screen's height, its shape kept; even, as a video surface likes.
+        val outHeight = targetHeight and 1.inv()
+        val outWidth = ((width.toLong() * outHeight / height).toInt()) and 1.inv()
+        return Size(outWidth, outHeight)
     }
 
     override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
         try {
             program.use()
             program.setSamplerTexIdUniform("uTexSampler", inputTexId, 0)
-            program.setFloatsUniform("uTexelSize", floatArrayOf(1f / width, 1f / height))
-            program.setFloatUniform("uAmount", if (height >= FULL_HD) 0f else amount)
+            // The neighbours are read [REACH] of a *source* pixel away: the edge being sharpened is the source's.
+            program.setFloatsUniform("uTexelSize", floatArrayOf(REACH / width, REACH / height))
+            program.setFloatUniform("uAmount", if (passThrough) 0f else amount)
             program.bindAttributesAndUniforms()
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         } catch (e: GlUtil.GlException) {
@@ -74,6 +93,9 @@ private class SharpenProgram(useHdr: Boolean, private val amount: Float) : BaseG
     private companion object {
         /** A picture this tall or taller is passed through. */
         const val FULL_HD = 1080
+
+        /** How far, in source pixels, the neighbours are read: under one, so the push stays a thin line once enlarged. */
+        const val REACH = 0.75f
 
         const val VERTEX = """
             attribute vec4 aFramePosition;
