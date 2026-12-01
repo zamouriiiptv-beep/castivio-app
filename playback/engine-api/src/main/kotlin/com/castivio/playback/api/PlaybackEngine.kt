@@ -273,6 +273,17 @@ data class PlaybackSample(
     val frameMarginUs: Long? = null,
     /** The direct path to the device's chip: null when it was not asked for, true where the device can, false where not. */
     val tunneling: Boolean? = null,
+    /**
+     * How far behind the newest the server has sent a live picture is, in ms: the live offset where the stream states the
+     * time it was made, and otherwise what is held ahead, which for a single live stream is the same thing. The delay the
+     * provider adds before sending is not in it: nothing here can see it. Null for a film.
+     */
+    val liveLatencyMs: Long? = null,
+    /** How many loads failed and were tried again by themselves since the source was opened. */
+    val reconnects: Int = 0,
+    /** The sound's channels (2 for stereo, 6 for 5.1) and its sample rate in Hz, when the stream states them. */
+    val audioChannels: Int? = null,
+    val audioSampleRate: Int? = null,
 )
 
 data class MediaRequest(

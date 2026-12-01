@@ -742,7 +742,18 @@ class Media3Engine(
             networkBps = networkBps.takeIf { it > 0L },
             frameMarginUs = frameMargin(),
             tunneling = if (tunnelAsked) canTunnel(video?.sampleMimeType) else null,
+            liveLatencyMs = if (liveRequest) liveLatency() else null,
+            reconnects = transferMarks?.loadErrors?.get()?.toInt() ?: 0,
+            audioChannels = audio?.channelCount?.takeIf { it > 0 },
+            audioSampleRate = audio?.sampleRate?.takeIf { it > 0 },
         )
+    }
+
+    /** Behind the newest a live stream has sent: the stated live offset, or what is held ahead. */
+    private fun liveLatency(): Long {
+        val offset = player.currentLiveOffset
+        if (offset != C.TIME_UNSET && offset >= 0) return offset
+        return (player.bufferedPosition - player.currentPosition).coerceAtLeast(0)
     }
 
     /** The frames' average margin since the last reading, from the decoder's own sums. */

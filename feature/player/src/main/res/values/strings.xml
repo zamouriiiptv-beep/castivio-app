@@ -200,5 +200,9 @@
     <string name="stat_stalls">Stalls</string>
     <string name="stat_warn_stalled">Stops to load: %1$d</string>
     <string name="stat_warn_stalled_detail">The connection barely keeps up; try a cable instead of Wi-Fi</string>
+    <string name="stat_audio">Sound</string>
+    <string name="stat_latency">Behind live</string>
+    <string name="stat_reconnects">Reconnections</string>
+    <string name="stat_share">Share the report</string>
     <string name="stat_unknown">—</string>
 </resources>

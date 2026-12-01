@@ -40,8 +40,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
@@ -602,6 +604,70 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
     val colors = CastivioTheme.colors
     val sample = state.sample
     val unknown = stringResource(R.string.stat_unknown)
+    val context = LocalContext.current
+
+    // Every row as words first, so the panel and the report it sends say the same thing.
+    val picture = listOf(
+        stringResource(R.string.stat_resolution) to (sample?.let { s ->
+            if (s.width != null && s.height != null) "${s.width}×${s.height}" else null
+        } ?: unknown),
+        stringResource(R.string.stat_frame_rate) to (sample?.frameRate?.let { "%.0f f/s".format(it) } ?: unknown),
+        stringResource(R.string.stat_codec) to listOfNotNull(sample?.videoCodec, sample?.audioCodec)
+            .map { it.substringAfterLast('/').uppercase() }
+            .joinToString(" · ")
+            .ifEmpty { unknown },
+        stringResource(R.string.stat_audio) to (audioLine(sample?.audioChannels, sample?.audioSampleRate) ?: unknown),
+        stringResource(R.string.stat_decoder) to (sample?.decoderName ?: unknown),
+        stringResource(R.string.stat_screen) to (screenLine(sample?.frameRate) ?: unknown),
+        stringResource(R.string.stat_tunneling) to stringResource(
+            when (sample?.tunneling) {
+                null -> R.string.stat_tunnel_off
+                true -> R.string.stat_tunnel_on
+                false -> R.string.stat_tunnel_unsupported
+            },
+        ),
+        stringResource(R.string.stat_dropped) to (sample?.droppedFrames?.toString() ?: unknown),
+        stringResource(R.string.stat_frame_timing) to (sample?.frameMarginUs?.let { us ->
+            val ms = (abs(us) / 1_000).toInt()
+            if (us >= 0) stringResource(R.string.stat_frame_early, ms) else stringResource(R.string.stat_frame_late, ms)
+        } ?: unknown),
+    )
+    val network = listOf(
+        stringResource(R.string.stat_bitrate) to (sample?.bitrateBps?.let { "%.1f Mb/s".format(it / 1_000_000f) } ?: unknown),
+        stringResource(R.string.stat_network_speed) to (sample?.networkBps?.let { net ->
+            val speed = "%.1f Mb/s".format(net / 1_000_000f)
+            val stream = sample.bitrateBps?.takeIf { it > 0 }
+            if (stream == null) speed else "$speed · ×%.1f".format(net.toFloat() / stream)
+        } ?: unknown),
+        stringResource(R.string.stat_buffer) to (sample?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown),
+        stringResource(R.string.stat_latency) to (sample?.liveLatencyMs?.let { "%.1f s".format(it / 1000f) } ?: unknown),
+        stringResource(R.string.stat_stalls) to (sample?.let { "${it.stalls} · %.1f s".format(it.stalledMs / 1000f) } ?: unknown),
+        stringResource(R.string.stat_reconnects) to (sample?.reconnects?.toString() ?: unknown),
+        stringResource(R.string.stat_startup) to (sample?.startupMs?.let { "%.1f s".format(it / 1000f) } ?: unknown),
+        stringResource(R.string.stat_engine) to if (state.engine == EngineId.BACKUP) {
+            stringResource(R.string.player_engine_backup)
+        } else {
+            stringResource(R.string.stat_engine_main)
+        },
+        // The two rows that make a jump control diagnosable from a photograph.
+        //
+        // It can do nothing for three unrelated reasons and they look identical on a device: the press never reaching
+        // the state holder, the source refusing to be sought, or the engine taking a position and staying where it was.
+        // The count is taken before every check, so a zero here after pressing the control rules out the last two
+        // outright -- which is the difference between reading the code and guessing at it.
+        stringResource(R.string.stat_seek) to stringResource(
+            if (state.seekable) R.string.stat_seek_allowed else R.string.stat_seek_refused,
+        ),
+        stringResource(R.string.stat_seek_asked) to (state.lastSeekMs
+            ?.let { "${state.seekRequests} · %.1f s".format(it / 1000f) }
+            ?: state.seekRequests.toString()),
+    )
+    val warnings = remember(sample) { statWarnings(sample) }
+    val warningWords = warnings.map { warningWords(it) }
+    val heading = stringResource(R.string.player_statistics)
+    val pictureTitle = stringResource(R.string.stat_picture)
+    val networkTitle = stringResource(R.string.stat_network)
+    val chooser = stringResource(R.string.stat_share)
 
     Column(
         Modifier
@@ -611,6 +677,7 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
             .clip(RoundedCornerShape(Radius.lg))
             .background(colors.overVideo)
             .border(HAIRLINE, colors.glassBorder, RoundedCornerShape(Radius.lg))
+            .verticalScroll(rememberScrollState())
             .padding(Spacing.md)
             .testTag(PlayerTags.STATISTICS),
         verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
@@ -627,11 +694,23 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
                 modifier = Modifier.size(Sizing.iconSm),
             )
             Text(
-                stringResource(R.string.player_statistics),
+                heading,
                 style = CastivioType.labelMedium,
                 color = colors.onBackground,
                 modifier = Modifier.weight(1f),
             )
+            // The panel as words, to send instead of a photograph (owner, 2026-12-01).
+            ShareReportButton(chooser) {
+                context.shareText(
+                    statReport(
+                        heading = heading,
+                        channel = state.request.title,
+                        warnings = warningWords.map { it.first },
+                        sections = listOf(pictureTitle to picture, networkTitle to network),
+                    ),
+                    chooser,
+                )
+            }
             Icon(
                 CastivioIcons.Close,
                 contentDescription = stringResource(R.string.player_close),
@@ -643,10 +722,9 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
         }
 
         // The weak points first, in words, two to a line (owner, 2026-12-01, design/mockups/player-stats-panel-ar.png).
-        val warnings = remember(sample) { statWarnings(sample) }
-        for (pair in warnings.chunked(2)) {
+        for (pair in warningWords.chunked(2)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                for (warning in pair) StatWarningCard(warning, Modifier.weight(1f))
+                for ((title, detail) in pair) StatWarningCard(title, detail, Modifier.weight(1f))
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
@@ -654,87 +732,55 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
         // Two columns: what is drawn, and how it arrives.
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                StatHeading(R.string.stat_picture)
-                StatRow(R.string.stat_resolution, sample?.let { s ->
-                    if (s.width != null && s.height != null) "${s.width}×${s.height}" else null
-                } ?: unknown)
-                StatRow(R.string.stat_frame_rate, sample?.frameRate?.let { "%.0f f/s".format(it) } ?: unknown)
-                StatRow(
-                    R.string.stat_codec,
-                    listOfNotNull(sample?.videoCodec, sample?.audioCodec)
-                        .map { it.substringAfterLast('/').uppercase() }
-                        .joinToString(" · ")
-                        .ifEmpty { unknown },
-                )
-                StatRow(R.string.stat_decoder, sample?.decoderName ?: unknown)
-                StatRow(R.string.stat_screen, screenLine(sample?.frameRate) ?: unknown)
-                StatRow(
-                    R.string.stat_tunneling,
-                    stringResource(
-                        when (sample?.tunneling) {
-                            null -> R.string.stat_tunnel_off
-                            true -> R.string.stat_tunnel_on
-                            false -> R.string.stat_tunnel_unsupported
-                        },
-                    ),
-                )
-                StatRow(R.string.stat_dropped, sample?.droppedFrames?.toString() ?: unknown)
-                StatRow(
-                    R.string.stat_frame_timing,
-                    sample?.frameMarginUs?.let { us ->
-                        val ms = (abs(us) / 1_000).toInt()
-                        if (us >= 0) stringResource(R.string.stat_frame_early, ms) else stringResource(R.string.stat_frame_late, ms)
-                    } ?: unknown,
-                )
+                StatHeading(pictureTitle)
+                for ((label, value) in picture) StatRow(label, value)
             }
             Box(Modifier.width(HAIRLINE).fillMaxHeight().background(colors.glassBorder))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
-                StatHeading(R.string.stat_network)
-                StatRow(R.string.stat_bitrate, sample?.bitrateBps?.let { "%.1f Mb/s".format(it / 1_000_000f) } ?: unknown)
-                StatRow(
-                    R.string.stat_network_speed,
-                    sample?.networkBps?.let { net ->
-                        val speed = "%.1f Mb/s".format(net / 1_000_000f)
-                        val stream = sample.bitrateBps?.takeIf { it > 0 }
-                        if (stream == null) speed else "$speed · ×%.1f".format(net.toFloat() / stream)
-                    } ?: unknown,
-                )
-                StatRow(R.string.stat_buffer, sample?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown)
-                StatRow(R.string.stat_stalls, sample?.let { "${it.stalls} · %.1f s".format(it.stalledMs / 1000f) } ?: unknown)
-                StatRow(R.string.stat_startup, sample?.startupMs?.let { "%.1f s".format(it / 1000f) } ?: unknown)
-                StatRow(
-                    R.string.stat_engine,
-                    if (state.engine == EngineId.BACKUP) {
-                        stringResource(R.string.player_engine_backup)
-                    } else {
-                        stringResource(R.string.stat_engine_main)
-                    },
-                )
-
-                // The two rows that make a jump control diagnosable from a photograph.
-                //
-                // It can do nothing for three unrelated reasons and they look identical on a
-                // device: the press never reaching the state holder, the source refusing to be
-                // sought, or the engine taking a position and staying where it was. The count is
-                // taken before every check, so a zero here after pressing the control rules out the
-                // last two outright — which is the difference between reading the code and guessing
-                // at it.
-                StatRow(
-                    R.string.stat_seek,
-                    stringResource(
-                        if (state.seekable) R.string.stat_seek_allowed else R.string.stat_seek_refused,
-                    ),
-                )
-                StatRow(
-                    R.string.stat_seek_asked,
-                    state.lastSeekMs
-                        ?.let { "${state.seekRequests} · %.1f s".format(it / 1000f) }
-                        ?: state.seekRequests.toString(),
-                )
+                StatHeading(networkTitle)
+                for ((label, value) in network) StatRow(label, value)
             }
         }
     }
 }
+
+/** "Share the report": a pill a remote can reach and a thumb can press. */
+@Composable
+private fun ShareReportButton(label: String, onClick: () -> Unit) {
+    val colors = CastivioTheme.colors
+    val shape = RoundedCornerShape(percent = 50)
+    var focused by remember { mutableStateOf(false) }
+    Row(
+        Modifier
+            .clip(shape)
+            .background(colors.primary.copy(alpha = if (focused) SHARE_FOCUSED else SHARE_WASH))
+            .border(HAIRLINE, if (focused) colors.focusRing else colors.primary.copy(alpha = SHARE_EDGE), shape)
+            .onFocusChanged { focused = it.isFocused }
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(CastivioIcons.Share, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(Sizing.iconSm))
+        Text(label, style = CastivioType.labelSmall, color = colors.onBackground, maxLines = 1)
+    }
+}
+
+/**
+ * Hands [text] to whatever the viewer picks. Wrapped, as the player's other share is: a device with nothing to receive it
+ * throws, and the right outcome is a button that did nothing this once.
+ */
+private fun android.content.Context.shareText(text: String, chooserTitle: String) {
+    val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(android.content.Intent.EXTRA_TEXT, text)
+    }
+    runCatching { startActivity(android.content.Intent.createChooser(intent, chooserTitle)) }
+}
+
+private const val SHARE_WASH = 0.22f
+private const val SHARE_FOCUSED = 0.45f
+private const val SHARE_EDGE = 0.6f
 
 /**
  * The screen's refresh now, and whether it shows the channel's frames evenly: the proof, on a television, that matching
@@ -750,24 +796,27 @@ private fun screenLine(frameRate: Float?): String? {
 }
 
 @Composable
-private fun StatHeading(label: Int) {
-    Text(stringResource(label), style = CastivioType.labelSmall, color = CastivioTheme.colors.primary, maxLines = 1)
+private fun StatHeading(label: String) {
+    Text(label, style = CastivioType.labelSmall, color = CastivioTheme.colors.primary, maxLines = 1)
 }
 
-/** One weak point, in the amber of a caution: what it is, and what can be done about it. */
+/** A warning in words: what it is, and what can be done about it. */
 @Composable
-private fun StatWarningCard(warning: StatWarning, modifier: Modifier = Modifier) {
+private fun warningWords(warning: StatWarning): Pair<String, String> = when (warning) {
+    is StatWarning.Low -> stringResource(R.string.stat_warn_low, warning.height) to stringResource(R.string.stat_warn_low_detail)
+    StatWarning.Interlaced -> stringResource(R.string.stat_warn_interlaced) to stringResource(R.string.stat_warn_interlaced_detail)
+    is StatWarning.Dropped ->
+        stringResource(R.string.stat_warn_dropped, warning.frames) to stringResource(R.string.stat_warn_dropped_detail)
+    is StatWarning.Stalled ->
+        stringResource(R.string.stat_warn_stalled, warning.times) to stringResource(R.string.stat_warn_stalled_detail)
+    StatWarning.Starved -> stringResource(R.string.stat_warn_starved) to stringResource(R.string.stat_warn_starved_detail)
+}
+
+/** One weak point, in the amber of a caution. */
+@Composable
+private fun StatWarningCard(title: String, detail: String, modifier: Modifier = Modifier) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(Radius.sm)
-    val (title, detail) = when (warning) {
-        is StatWarning.Low -> stringResource(R.string.stat_warn_low, warning.height) to stringResource(R.string.stat_warn_low_detail)
-        StatWarning.Interlaced -> stringResource(R.string.stat_warn_interlaced) to stringResource(R.string.stat_warn_interlaced_detail)
-        is StatWarning.Dropped ->
-            stringResource(R.string.stat_warn_dropped, warning.frames) to stringResource(R.string.stat_warn_dropped_detail)
-        is StatWarning.Stalled ->
-            stringResource(R.string.stat_warn_stalled, warning.times) to stringResource(R.string.stat_warn_stalled_detail)
-        StatWarning.Starved -> stringResource(R.string.stat_warn_starved) to stringResource(R.string.stat_warn_starved_detail)
-    }
     Row(
         modifier
             .padding(bottom = Spacing.xxs)
@@ -791,14 +840,14 @@ private const val WARNING_WASH = 0.13f
 private const val WARNING_EDGE = 0.55f
 
 @Composable
-private fun StatRow(label: Int, value: String) {
+private fun StatRow(label: String, value: String) {
     val colors = CastivioTheme.colors
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
         Text(
-            stringResource(label),
+            label,
             style = CastivioType.bodySmall,
             color = colors.onBackgroundVariant,
             modifier = Modifier.weight(1f),

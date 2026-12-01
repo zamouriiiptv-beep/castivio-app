@@ -178,5 +178,9 @@
     <string name="stat_stalls">التوقفات</string>
     <string name="stat_warn_stalled">توقفات التحميل: %1$d</string>
     <string name="stat_warn_stalled_detail">الشبكة بالكاد تكفي؛ جرّب الكابل بدل الويفي</string>
+    <string name="stat_audio">الصوت</string>
+    <string name="stat_latency">التأخر عن البث</string>
+    <string name="stat_reconnects">إعادة الاتصال</string>
+    <string name="stat_share">مشاركة التقرير</string>
     <string name="stat_unknown">—</string>
 </resources>
