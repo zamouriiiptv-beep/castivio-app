@@ -53,8 +53,8 @@ class ActivationQrTest {
 
     /** The whole payload, exactly, with nothing appended. */
     @Test
-    fun `the QR encodes the portal's send page and nothing else`() {
-        assertEquals(ActivationDestination.CONNECT_URL, decode())
+    fun `the QR encodes the activation page and nothing else`() {
+        assertEquals(ActivationDestination.URL, decode())
     }
 
     /**
@@ -114,7 +114,7 @@ class ActivationQrTest {
         // Asking for 1x1 returns the symbol at its natural module size: ZXing
         // never scales below one pixel per module.
         val matrix = QRCodeWriter().encode(
-            ActivationDestination.CONNECT_URL,
+            ActivationDestination.URL,
             BarcodeFormat.QR_CODE,
             1,
             1,
@@ -148,7 +148,7 @@ class ActivationQrTest {
                     "${"%.3f".format(pitch)}dp per module"
             )
         }
-        println("activation QR — $modules modules for '${ActivationDestination.CONNECT_URL}'")
+        println("activation QR — $modules modules for '${ActivationDestination.URL}'")
     }
 
     /**
@@ -196,23 +196,24 @@ class ActivationQrTest {
      */
     @Test
     fun `the scheme-less address is the address in the symbol`() {
-        assertEquals(ActivationDestination.CONNECT_DISPLAY, decode().removePrefix("https://"))
+        assertEquals(ActivationDestination.URL_DISPLAY, decode().removePrefix("https://"))
     }
 
     /**
-     * The URL is placed directly below the QR and uses the QR column's full width.
-     * Keep its single-line label within that width on every supported surface.
+     * The address runs under the steps and the QR, from one edge of the inner frame to
+     * the other (owner, 2026-12-01). Keep its single line within that width on every
+     * supported surface.
      */
     @Test
-    fun `the written address fits below the QR on every surface`() {
-        val address = ActivationDestination.CONNECT_DISPLAY
+    fun `the written address fits its line on every surface`() {
+        val address = ActivationDestination.URL_DISPLAY
         for ((name, width, height) in SURFACES) {
             val m = metricsFor(tv = name.startsWith("television"), width = width, height = height)
-            val qrColumn = m.plate
+            val line = m.unit * SEND_WIDTH - m.innerInset * 2 - m.innerPad * 2
             val widest = m.pillSize * ADDRESS_EM_PER_CHAR * address.length + m.pillIcon + m.unit * 16f
             assertTrue(
-                "$name: \"$address\" wants up to $widest in a $qrColumn QR column",
-                widest <= qrColumn,
+                "$name: \"$address\" wants up to $widest in a $line line",
+                widest <= line,
             )
         }
     }

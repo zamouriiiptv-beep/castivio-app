@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">pt-BR</string>
     <string name="setup_title">Configurar uma fonte</string>
-    <string name="send_title">Envie pelo celular</string>
-    <string name="send_step_scan">Escaneie o código</string>
-    <string name="send_step_ids">Digite os dados</string>
-    <string name="send_step_play">Assista à fonte</string>
+    <string name="activate_title">Ative pelo celular</string>
+    <string name="activate_step_scan">Escaneie o código</string>
+    <string name="activate_step_plan">Escolha a licença</string>
+    <string name="activate_step_auto">Ativa sozinho</string>
     <string name="add_heading">Adicione sua lista</string>
     <string name="add_sub">Escolha o tipo de fonte para adicionar</string>
     <string name="kind_m3u_sub">Link da lista</string>

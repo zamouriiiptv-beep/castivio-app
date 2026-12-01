@@ -45,10 +45,10 @@
 
     <string name="locale_sentinel" translatable="false">sr</string>
     <string name="setup_title">Подеси извор</string>
-    <string name="send_title">Пошаљите са телефона</string>
-    <string name="send_step_scan">Скенирајте код</string>
-    <string name="send_step_ids">Унесите податке</string>
-    <string name="send_step_play">Покрените извор</string>
+    <string name="activate_title">Активирајте са телефона</string>
+    <string name="activate_step_scan">Скенирајте код</string>
+    <string name="activate_step_plan">Изаберите лиценцу</string>
+    <string name="activate_step_auto">Активира се сам</string>
     <string name="add_heading">Додајте листу</string>
     <string name="add_sub">Изаберите врсту извора</string>
     <string name="kind_m3u_sub">Веза листе</string>

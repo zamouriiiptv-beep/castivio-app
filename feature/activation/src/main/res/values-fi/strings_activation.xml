@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">fi</string>
     <string name="setup_title">Määritä lähde</string>
-    <string name="send_title">Lähetä puhelimesta</string>
-    <string name="send_step_scan">Skannaa koodi</string>
-    <string name="send_step_ids">Syötä tiedot</string>
-    <string name="send_step_play">Toista lähde</string>
+    <string name="activate_title">Aktivoi puhelimesta</string>
+    <string name="activate_step_scan">Skannaa koodi</string>
+    <string name="activate_step_plan">Valitse lisenssi</string>
+    <string name="activate_step_auto">Aktivoituu itse</string>
     <string name="add_heading">Lisää soittolista</string>
     <string name="add_sub">Valitse lähteen tyyppi</string>
     <string name="kind_m3u_sub">Soittolistan linkki</string>

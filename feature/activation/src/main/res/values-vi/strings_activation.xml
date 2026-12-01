@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">vi</string>
     <string name="setup_title">Thiết lập nguồn xem</string>
-    <string name="send_title">Gửi từ điện thoại</string>
-    <string name="send_step_scan">Quét mã</string>
-    <string name="send_step_ids">Nhập thông tin</string>
-    <string name="send_step_play">Phát nguồn</string>
+    <string name="activate_title">Kích hoạt từ điện thoại</string>
+    <string name="activate_step_scan">Quét mã</string>
+    <string name="activate_step_plan">Chọn giấy phép</string>
+    <string name="activate_step_auto">Kích hoạt tự động</string>
     <string name="add_heading">Thêm danh sách phát</string>
     <string name="add_sub">Chọn loại nguồn muốn thêm</string>
     <string name="kind_m3u_sub">Liên kết danh sách phát</string>

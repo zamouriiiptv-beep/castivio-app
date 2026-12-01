@@ -46,10 +46,10 @@
 
     <string name="locale_sentinel" translatable="false">uk</string>
     <string name="setup_title">Налаштування джерела</string>
-    <string name="send_title">Надішліть з телефона</string>
-    <string name="send_step_scan">Відскануйте код</string>
-    <string name="send_step_ids">Введіть дані</string>
-    <string name="send_step_play">Запустіть джерело</string>
+    <string name="activate_title">Активуйте з телефона</string>
+    <string name="activate_step_scan">Відскануйте код</string>
+    <string name="activate_step_plan">Виберіть ліцензію</string>
+    <string name="activate_step_auto">Одразу активна</string>
     <string name="add_heading">Додайте плейлист</string>
     <string name="add_sub">Виберіть тип джерела</string>
     <string name="kind_m3u_sub">Посилання на плейлист</string>

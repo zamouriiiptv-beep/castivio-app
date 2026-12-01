@@ -46,10 +46,10 @@
 
     <string name="locale_sentinel" translatable="false">pl</string>
     <string name="setup_title">Skonfiguruj źródło</string>
-    <string name="send_title">Wyślij z telefonu</string>
-    <string name="send_step_scan">Zeskanuj kod</string>
-    <string name="send_step_ids">Wpisz dane</string>
-    <string name="send_step_play">Odtwórz źródło</string>
+    <string name="activate_title">Aktywuj z telefonu</string>
+    <string name="activate_step_scan">Zeskanuj kod</string>
+    <string name="activate_step_plan">Wybierz licencję</string>
+    <string name="activate_step_auto">Włącza się sam</string>
     <string name="add_heading">Dodaj playlistę</string>
     <string name="add_sub">Wybierz rodzaj źródła</string>
     <string name="kind_m3u_sub">Link do playlisty</string>

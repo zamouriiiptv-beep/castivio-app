@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">th</string>
     <string name="setup_title">ตั้งค่าแหล่งรับชม</string>
-    <string name="send_title">ส่งจากโทรศัพท์</string>
-    <string name="send_step_scan">สแกนโค้ด</string>
-    <string name="send_step_ids">กรอกข้อมูล</string>
-    <string name="send_step_play">เล่นแหล่ง</string>
+    <string name="activate_title">เปิดใช้งานจากโทรศัพท์</string>
+    <string name="activate_step_scan">สแกนโค้ด</string>
+    <string name="activate_step_plan">เลือกไลเซนส์</string>
+    <string name="activate_step_auto">เปิดใช้เอง</string>
     <string name="add_heading">เพิ่มเพลย์ลิสต์</string>
     <string name="add_sub">เลือกประเภทแหล่งที่จะเพิ่ม</string>
     <string name="kind_m3u_sub">ลิงก์เพลย์ลิสต์</string>

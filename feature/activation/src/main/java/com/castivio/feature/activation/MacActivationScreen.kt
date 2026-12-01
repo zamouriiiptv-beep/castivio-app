@@ -271,10 +271,11 @@ internal const val QUIET_ZONE = 0.062f
  *
  *  - **Home's header band**, with the screen's name in its middle: the lockup,
  *    Refresh, Language, Exit, a rule and the clock.
- *  - **Send it from your phone**, on the one side by itself: the QR — the portal's
- *    send page, castivio.app/connect — three numbered steps and the address.
+ *  - **Activate it from your phone**, on the one side by itself: the QR — the portal's
+ *    activation page, castivio.app/activate, and nothing else (owner, 2026-12-01) —
+ *    three numbered steps and the address.
  *  - **On the other side**, with no frame round it: the MAC address and the device key,
- *    each with its copy button, because they are what the send page asks for; then
+ *    each with its copy button, for a provider far from the television to send to; then
  *    "Add your playlist", its two kinds — M3U and Xtream, each opening its own form —
  *    and "Add a new source", which opens the full choice.
  *  - The player-only line at the foot.
@@ -889,7 +890,7 @@ private const val KIND_PAD = 30f
 /* ---------------------------------------------------------------- send card */
 
 /**
- * Send it from your phone: the QR on the portal's send page, three steps, and the
+ * Activate it from your phone: the QR on the portal's activation page, three steps, and the
  * address for a phone without a camera. A thin violet line round it, no glow.
  */
 @Composable
@@ -913,11 +914,11 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
             horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = stringResource(R.string.send_title),
+            CastivioFittedText(
+                text = stringResource(R.string.activate_title),
                 style = text(CastivioType.headlineMedium, m.sendTitleSize, FontWeight.Bold),
                 color = colors.onBackgroundStrong,
-                maxLines = 1,
+                modifier = Modifier.weight(1f, fill = false),
             )
             Icon(
                 Icons.AutoMirrored.Rounded.Send,
@@ -953,9 +954,9 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
                     // Each step reads in the interface's own direction, beside a QR that
                     // keeps its place on the left.
                     CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                        Step(1, stringResource(R.string.send_step_scan), m)
-                        Step(2, stringResource(R.string.send_step_ids), m)
-                        Step(3, stringResource(R.string.send_step_play), m)
+                        Step(1, stringResource(R.string.activate_step_scan), m)
+                        Step(2, stringResource(R.string.activate_step_plan), m)
+                        Step(3, stringResource(R.string.activate_step_auto), m)
                     }
                 }
                 Box(
@@ -994,7 +995,7 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
                     ) {
                         Icon(Icons.Rounded.Link, contentDescription = null, tint = colors.hueAzure, modifier = Modifier.size(m.pillIcon))
                         Text(
-                            text = ActivationDestination.CONNECT_DISPLAY,
+                            text = ActivationDestination.URL_DISPLAY,
                             style = text(CastivioType.titleMedium, m.pillSize, FontWeight.Bold),
                             color = colors.hueAzure,
                             maxLines = 1,

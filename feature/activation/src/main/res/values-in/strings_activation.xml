@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">id</string>
     <string name="setup_title">Atur sumber tontonan</string>
-    <string name="send_title">Kirim dari ponsel</string>
-    <string name="send_step_scan">Pindai kode</string>
-    <string name="send_step_ids">Masukkan data</string>
-    <string name="send_step_play">Putar sumber</string>
+    <string name="activate_title">Aktifkan dari ponsel</string>
+    <string name="activate_step_scan">Pindai kode</string>
+    <string name="activate_step_plan">Pilih lisensi</string>
+    <string name="activate_step_auto">Aktif otomatis</string>
     <string name="add_heading">Tambahkan playlist</string>
     <string name="add_sub">Pilih jenis sumber</string>
     <string name="kind_m3u_sub">Tautan playlist</string>

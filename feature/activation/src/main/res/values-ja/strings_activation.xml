@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">ja</string>
     <string name="setup_title">視聴ソースの設定</string>
-    <string name="send_title">スマホから送信</string>
-    <string name="send_step_scan">コードを読み取る</string>
-    <string name="send_step_ids">情報を入力</string>
-    <string name="send_step_play">ソースを再生</string>
+    <string name="activate_title">スマホで有効化</string>
+    <string name="activate_step_scan">コードを読み取る</string>
+    <string name="activate_step_plan">ライセンスを選ぶ</string>
+    <string name="activate_step_auto">自動で有効化</string>
     <string name="add_heading">プレイリストを追加</string>
     <string name="add_sub">追加するソースの種類を選択</string>
     <string name="kind_m3u_sub">プレイリストのリンク</string>

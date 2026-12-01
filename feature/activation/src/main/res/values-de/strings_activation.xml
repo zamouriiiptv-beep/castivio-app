@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">de</string>
     <string name="setup_title">Quelle einrichten</string>
-    <string name="send_title">Vom Handy senden</string>
-    <string name="send_step_scan">Code scannen</string>
-    <string name="send_step_ids">Daten eingeben</string>
-    <string name="send_step_play">Quelle abspielen</string>
+    <string name="activate_title">Vom Handy aktivieren</string>
+    <string name="activate_step_scan">Code scannen</string>
+    <string name="activate_step_plan">Lizenz wählen</string>
+    <string name="activate_step_auto">Wird selbst aktiviert</string>
     <string name="add_heading">Playlist hinzufügen</string>
     <string name="add_sub">Wähle die Art der Quelle</string>
     <string name="kind_m3u_sub">Playlist-Link</string>

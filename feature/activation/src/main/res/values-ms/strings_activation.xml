@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">ms</string>
     <string name="setup_title">Sediakan sumber tontonan</string>
-    <string name="send_title">Hantar dari telefon</string>
-    <string name="send_step_scan">Imbas kod</string>
-    <string name="send_step_ids">Masukkan butiran</string>
-    <string name="send_step_play">Main sumber</string>
+    <string name="activate_title">Aktifkan dari telefon</string>
+    <string name="activate_step_scan">Imbas kod</string>
+    <string name="activate_step_plan">Pilih lesen</string>
+    <string name="activate_step_auto">Terus aktif</string>
     <string name="add_heading">Tambah senarai main</string>
     <string name="add_sub">Pilih jenis sumber</string>
     <string name="kind_m3u_sub">Pautan senarai main</string>

@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">tr</string>
     <string name="setup_title">İzleme kaynağını ayarla</string>
-    <string name="send_title">Telefonundan gönder</string>
-    <string name="send_step_scan">Kodu tara</string>
-    <string name="send_step_ids">Bilgileri gir</string>
-    <string name="send_step_play">Kaynağı oynat</string>
+    <string name="activate_title">Telefonundan etkinleştir</string>
+    <string name="activate_step_scan">Kodu tara</string>
+    <string name="activate_step_plan">Lisansı seç</string>
+    <string name="activate_step_auto">Otomatik açılır</string>
     <string name="add_heading">Oynatma listeni ekle</string>
     <string name="add_sub">Eklemek istediğin kaynak türünü seç</string>
     <string name="kind_m3u_sub">Oynatma listesi bağlantısı</string>

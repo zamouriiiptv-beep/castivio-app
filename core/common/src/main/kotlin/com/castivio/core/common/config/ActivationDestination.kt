@@ -55,14 +55,11 @@ object ActivationDestination {
     const val HOST: String = "castivio.app"
 
     /**
-     * The portal's send page, where a phone adds a playlist to this device with its MAC
-     * address and device key. The first screen's QR opens it (owner, 2026-11-26): that
-     * screen is where a source is set up, and sending one from a phone is its other way.
+     * [URL] as a person types it, under the first screen's QR. That QR activates the app
+     * and nothing else (owner, 2026-12-01): the screen adds Xtream and M3U itself, and the
+     * MAC address and device key beside it are for a provider far from the television.
      */
-    const val CONNECT_URL: String = "https://castivio.app/connect"
-
-    /** [CONNECT_URL] as a person types it. */
-    val CONNECT_DISPLAY: String = CONNECT_URL.removePrefix("https://")
+    val URL_DISPLAY: String = URL.removePrefix("https://")
 
     /**
      * Where a user goes when the app cannot help them.

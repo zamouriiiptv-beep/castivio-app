@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">bg</string>
     <string name="setup_title">Настройка на източник</string>
-    <string name="send_title">Изпратете от телефона</string>
-    <string name="send_step_scan">Сканирайте кода</string>
-    <string name="send_step_ids">Въведете данните</string>
-    <string name="send_step_play">Пуснете източника</string>
+    <string name="activate_title">Активирайте от телефона</string>
+    <string name="activate_step_scan">Сканирайте кода</string>
+    <string name="activate_step_plan">Изберете лиценз</string>
+    <string name="activate_step_auto">Активира се сам</string>
     <string name="add_heading">Добавете плейлиста</string>
     <string name="add_sub">Изберете вида източник</string>
     <string name="kind_m3u_sub">Връзка към плейлиста</string>

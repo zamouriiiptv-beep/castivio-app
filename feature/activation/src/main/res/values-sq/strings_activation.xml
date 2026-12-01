@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">sq</string>
     <string name="setup_title">Cakto burimin</string>
-    <string name="send_title">Dërgoje nga telefoni</string>
-    <string name="send_step_scan">Skano kodin</string>
-    <string name="send_step_ids">Fut të dhënat</string>
-    <string name="send_step_play">Luaj burimin</string>
+    <string name="activate_title">Aktivizoje nga telefoni</string>
+    <string name="activate_step_scan">Skano kodin</string>
+    <string name="activate_step_plan">Zgjidh licencën</string>
+    <string name="activate_step_auto">Aktivizim automatik</string>
     <string name="add_heading">Shto listën</string>
     <string name="add_sub">Zgjidh llojin e burimit</string>
     <string name="kind_m3u_sub">Lidhja e listës</string>

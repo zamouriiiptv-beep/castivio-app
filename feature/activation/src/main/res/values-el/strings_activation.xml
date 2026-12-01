@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">el</string>
     <string name="setup_title">Ρύθμιση πηγής</string>
-    <string name="send_title">Στείλτε από το κινητό</string>
-    <string name="send_step_scan">Σαρώστε τον κωδικό</string>
-    <string name="send_step_ids">Εισαγάγετε στοιχεία</string>
-    <string name="send_step_play">Παίξτε την πηγή</string>
+    <string name="activate_title">Ενεργοποίηση από το κινητό</string>
+    <string name="activate_step_scan">Σαρώστε τον κωδικό</string>
+    <string name="activate_step_plan">Επιλέξτε άδεια</string>
+    <string name="activate_step_auto">Ενεργή αμέσως</string>
     <string name="add_heading">Προσθέστε τη λίστα</string>
     <string name="add_sub">Επιλέξτε το είδος της πηγής</string>
     <string name="kind_m3u_sub">Σύνδεσμος λίστας</string>

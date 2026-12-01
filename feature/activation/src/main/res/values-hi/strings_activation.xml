@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">hi</string>
     <string name="setup_title">देखने का स्रोत सेट करें</string>
-    <string name="send_title">फ़ोन से भेजें</string>
-    <string name="send_step_scan">कोड स्कैन करें</string>
-    <string name="send_step_ids">विवरण डालें</string>
-    <string name="send_step_play">स्रोत चलाएँ</string>
+    <string name="activate_title">फ़ोन से सक्रिय करें</string>
+    <string name="activate_step_scan">कोड स्कैन करें</string>
+    <string name="activate_step_plan">लाइसेंस चुनें</string>
+    <string name="activate_step_auto">अपने आप सक्रिय</string>
     <string name="add_heading">प्लेलिस्ट जोड़ें</string>
     <string name="add_sub">जोड़ने के लिए स्रोत का प्रकार चुनें</string>
     <string name="kind_m3u_sub">प्लेलिस्ट लिंक</string>

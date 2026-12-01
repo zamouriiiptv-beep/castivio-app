@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">sv</string>
     <string name="setup_title">Konfigurera en källa</string>
-    <string name="send_title">Skicka från telefonen</string>
-    <string name="send_step_scan">Skanna koden</string>
-    <string name="send_step_ids">Ange uppgifterna</string>
-    <string name="send_step_play">Spela upp källan</string>
+    <string name="activate_title">Aktivera från telefonen</string>
+    <string name="activate_step_scan">Skanna koden</string>
+    <string name="activate_step_plan">Välj licens</string>
+    <string name="activate_step_auto">Aktiveras själv</string>
     <string name="add_heading">Lägg till spellistan</string>
     <string name="add_sub">Välj typ av källa</string>
     <string name="kind_m3u_sub">Länk till spellista</string>

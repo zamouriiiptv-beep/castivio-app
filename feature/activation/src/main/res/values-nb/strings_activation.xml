@@ -44,10 +44,10 @@
 
     <string name="locale_sentinel" translatable="false">nb</string>
     <string name="setup_title">Sett opp en kilde</string>
-    <string name="send_title">Send fra telefonen</string>
-    <string name="send_step_scan">Skann koden</string>
-    <string name="send_step_ids">Skriv inn detaljer</string>
-    <string name="send_step_play">Spill av kilden</string>
+    <string name="activate_title">Aktiver fra telefonen</string>
+    <string name="activate_step_scan">Skann koden</string>
+    <string name="activate_step_plan">Velg lisens</string>
+    <string name="activate_step_auto">Aktiveres selv</string>
     <string name="add_heading">Legg til spillelisten</string>
     <string name="add_sub">Velg type kilde</string>
     <string name="kind_m3u_sub">Lenke til spilleliste</string>

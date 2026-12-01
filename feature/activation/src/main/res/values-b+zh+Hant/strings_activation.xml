@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">zh-Hant</string>
     <string name="setup_title">設定觀看來源</string>
-    <string name="send_title">從手機傳送</string>
-    <string name="send_step_scan">掃描條碼</string>
-    <string name="send_step_ids">輸入資料</string>
-    <string name="send_step_play">播放來源</string>
+    <string name="activate_title">用手機啟用</string>
+    <string name="activate_step_scan">掃描條碼</string>
+    <string name="activate_step_plan">選擇授權</string>
+    <string name="activate_step_auto">自動啟用</string>
     <string name="add_heading">新增播放清單</string>
     <string name="add_sub">選擇要新增的來源類型</string>
     <string name="kind_m3u_sub">播放清單連結</string>

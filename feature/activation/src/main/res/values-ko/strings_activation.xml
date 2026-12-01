@@ -43,10 +43,10 @@
 
     <string name="locale_sentinel" translatable="false">ko</string>
     <string name="setup_title">시청 소스 설정</string>
-    <string name="send_title">휴대폰에서 보내기</string>
-    <string name="send_step_scan">코드 스캔</string>
-    <string name="send_step_ids">정보 입력</string>
-    <string name="send_step_play">소스 재생</string>
+    <string name="activate_title">휴대폰으로 활성화</string>
+    <string name="activate_step_scan">코드 스캔</string>
+    <string name="activate_step_plan">라이선스 선택</string>
+    <string name="activate_step_auto">자동 활성화</string>
     <string name="add_heading">재생목록 추가</string>
     <string name="add_sub">추가할 소스 유형 선택</string>
     <string name="kind_m3u_sub">재생목록 링크</string>
