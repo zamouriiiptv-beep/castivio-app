@@ -167,6 +167,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
 import com.castivio.domain.headingFlag
+import com.castivio.domain.headingShortenings
 
 /**
  * Live TV, drawn as the approved Channels reference draws it.
@@ -2358,6 +2359,17 @@ internal fun ChannelRow(
                     // the logo of the first channel under it, else the package mark (owner, 2026-12-01).
                     val markWidth = if (flag == null && headingLogo != null) iconSize * HEADING_LOGO_ASPECT else iconSize
                     val iconGap = iconSize / 3
+                    // The longest form of the provider's rule that fits beside the mark (owner, 2026-12-01): one `#`
+                    // fewer a side at a time, then none -- the name is cut only when even it alone does not fit.
+                    val room = (headingMaxWidth - markWidth - iconGap).coerceAtLeast(0.dp)
+                    val measurer = rememberTextMeasurer()
+                    val roomPx = with(LocalDensity.current) { room.roundToPx() }
+                    val shown = remember(channel.title, roomPx, nameStyle) {
+                        val forms = headingShortenings(channel.title)
+                        forms.firstOrNull { form ->
+                            measurer.measure(form, nameStyle, maxLines = 1).size.width <= roomPx
+                        } ?: forms.last()
+                    }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -2388,13 +2400,13 @@ internal fun ChannelRow(
                         }
                         Spacer(Modifier.width(iconGap))
                         Text(
-                            text = name,
+                            text = shown,
                             style = nameStyle,
                             color = ink,
                             textAlign = TextAlign.Start,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.widthIn(max = (headingMaxWidth - markWidth - iconGap).coerceAtLeast(0.dp)),
+                            modifier = Modifier.widthIn(max = room),
                         )
                     }
                 }

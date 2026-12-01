@@ -43,6 +43,35 @@ fun isProviderHeading(title: String): Boolean {
     return trimmed.leadingRun() >= HEADING_RUN || trimmed.trailingRun() >= HEADING_RUN
 }
 
+/**
+ * The ways to draw a heading, longest first, for a row too narrow for the provider's whole rule (owner, 2026-12-01):
+ * `##### FRANCE 4K #####`, then one mark fewer on each side, and so on to one, then the name alone. The board shows
+ * the first that fits; a name still too long without its marks is the last, and is the one cut.
+ *
+ * A title that is not a heading, or one that is only marks, is its only way.
+ */
+fun headingShortenings(title: String): List<String> {
+    val trimmed = title.trim()
+    if (!isProviderHeading(trimmed)) return listOf(trimmed)
+    val lead = trimmed.leadingRun()
+    val trail = trimmed.trailingRun()
+    if (lead + trail >= trimmed.length) return listOf(trimmed)
+    val name = trimmed.substring(lead, trimmed.length - trail).trim()
+    if (name.isEmpty()) return listOf(trimmed)
+    val leadMark = if (lead > 0) trimmed.first() else null
+    val trailMark = if (trail > 0) trimmed.last() else null
+    val most = maxOf(lead, trail)
+    return buildList {
+        add(trimmed)
+        for (n in most - 1 downTo 1) {
+            val left = leadMark?.let { it.toString().repeat(minOf(n, lead)) + " " }.orEmpty()
+            val right = trailMark?.let { " " + it.toString().repeat(minOf(n, trail)) }.orEmpty()
+            add(left + name + right)
+        }
+        add(name)
+    }.distinct()
+}
+
 /** How many times the first character repeats, if it is one of [HEADING_MARKS]. */
 private fun String.leadingRun(): Int {
     val mark = first()
