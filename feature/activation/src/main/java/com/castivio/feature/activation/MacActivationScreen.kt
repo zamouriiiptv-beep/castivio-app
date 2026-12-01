@@ -211,7 +211,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         idLabelSize = px(30f),
         idValueSize = px(34f),
         copy = maxOf(px(66f), frame.touchTarget),
-        headingTop = px(24f),
+        headingTop = px(28f),
         headingSize = px(52f),
         headingIcon = px(60f),
         subSize = px(32f),
@@ -223,7 +223,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         kindSubSize = px(26f),
         ctaTop = px(28f),
         ctaHeight = maxOf(px(88f), frame.touchTarget),
-        trialTop = px(14f),
+        trialTop = px(10f),
         trialHeight = px(56f),
         trialSize = px(26f),
         ctaSize = px(36f),
@@ -507,6 +507,10 @@ private fun AddHere(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Identifiers(identity, m, onCopied)
 
+        // The licence -- a trial's days, an active licence and its end, or its expiry --
+        // under the identifiers it belongs to (owner, 2026-12-01), with room above and below.
+        identity.licenceBadge?.let { badge -> LicenceChip(m, badge) }
+
         if (identity.provenance == IdentityProvenance.INSTALLATION) {
             CastivioFittedText(
                 text = stringResource(R.string.mac_installation_note),
@@ -598,7 +602,6 @@ private fun AddHere(
 
         // The trial's days, under the button (owner, 2026-12-01: "very important").
         // Absent when no trial is running, as it always was.
-        identity.licenceBadge?.let { badge -> LicenceChip(m, badge) }
     }
     }
 }
