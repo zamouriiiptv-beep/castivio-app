@@ -56,5 +56,5 @@
     <string name="kind_xtream_sub">Jméno a heslo</string>
     <string name="add_new_source">Přidat zdroj</string>
     <string name="activation_exit">Ukončit</string>
-    <string name="mac_installation_note">Tato adresa patří aplikaci v tomto zařízení. Smazáním dat aplikace získá zařízení novou, kterou budete muset znovu poslat poskytovateli.</string>
+    <string name="mac_installation_note">Tato adresa se změní, pokud smažete data aplikace.</string>
 </resources>

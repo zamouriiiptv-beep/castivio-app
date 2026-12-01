@@ -210,6 +210,27 @@ internal class ActivationIdentityViewModel @Inject constructor(
     }
 
     /**
+     * Ask the portal again, quietly: the first screen's own fifteen-second check.
+     *
+     * Not [refresh]. Nothing turns and nothing is reported unless a subscription has
+     * arrived -- then it is [RefreshState.Found] and [ActivationIdentityState.arrived],
+     * exactly as a press of Refresh would have made it, so the screen leaves by the same
+     * door. "Play the source", the third step the phone card promises, is true without a
+     * press (owner, 2026-12-01). It stands aside while the user's own Refresh is running
+     * and while its own last question is unanswered.
+     */
+    fun poll() {
+        if (_state.value.refresh == RefreshState.Checking || pollJob?.isActive == true) return
+        pollJob = viewModelScope.launch {
+            if (portal.receive().toRefreshState() == RefreshState.Found) {
+                _state.update { it.copy(refresh = RefreshState.Found, arrived = true) }
+            }
+        }
+    }
+
+    private var pollJob: kotlinx.coroutines.Job? = null
+
+    /**
      * Takes the arrival off the state, having acted on it.
      *
      * Called by the route the moment it sees one, before it tells anyone, so a route torn
@@ -295,3 +316,6 @@ internal class ActivationIdentityViewModel @Inject constructor(
  */
 private fun EntitlementState.trialDaysRemaining(): Int? =
     (this as? EntitlementState.TrialActive)?.daysRemaining?.coerceAtLeast(0)
+
+/** How often the first screen asks the portal by itself: the licence screen's fifteen seconds. */
+internal const val ACTIVATION_POLL_MS = 15_000L

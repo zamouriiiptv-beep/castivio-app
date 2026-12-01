@@ -58,5 +58,4 @@
     <string name="kind_xtream_sub">اسم المستخدم وكلمة المرور</string>
     <string name="add_new_source">إضافة مصدر جديد</string>
     <string name="activation_exit">خروج</string>
-    <string name="mac_installation_note">هذا العنوان خاص بالتطبيق على هذا الجهاز. مسح بيانات التطبيق يمنح الجهاز عنوانًا جديدًا، وسيلزمك إرساله إلى مزوّدك مرة أخرى.</string>
 </resources>

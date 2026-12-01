@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">ইউজারনেম ও পাসওয়ার্ড</string>
     <string name="add_new_source">নতুন উৎস যোগ করুন</string>
     <string name="activation_exit">প্রস্থান</string>
-    <string name="mac_installation_note">এই ঠিকানাটি এই ডিভাইসের অ্যাপের। অ্যাপের ডেটা মুছলে নতুন ঠিকানা তৈরি হবে, এবং সেটি আবার আপনার প্রদানকারীকে পাঠাতে হবে।</string>
+    <string name="mac_installation_note">অ্যাপের ডেটা মুছলে এই ঠিকানা বদলে যাবে।</string>
 </resources>

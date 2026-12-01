@@ -109,5 +109,5 @@
     <string name="licence_blocked_action">إغلاق</string>
     <!-- شاشة اختيار طريقة الإضافة. -->
     <string name="field_portal_url_placeholder">http://portal.example.com/c/</string>
-    <string name="mac_installation_note">هذا العنوان مرتبط ببيانات التطبيق على هذا الجهاز. مسح بيانات التطبيق يمنح الجهاز عنوانًا جديدًا، وسيلزمك إرساله إلى مزوّد الخدمة من جديد.</string>
+    <string name="mac_installation_note">يتغير هذا العنوان إذا مُسحت بيانات التطبيق.</string>
 </resources>

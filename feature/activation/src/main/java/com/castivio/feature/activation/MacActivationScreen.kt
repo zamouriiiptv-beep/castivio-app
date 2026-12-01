@@ -47,6 +47,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -491,11 +494,11 @@ private fun AddHere(
         Identifiers(identity, m, onCopied)
 
         if (identity.provenance == IdentityProvenance.INSTALLATION) {
-            Text(
+            CastivioFittedText(
                 text = stringResource(R.string.mac_installation_note),
                 style = text(CastivioType.bodySmall, m.kindSubSize, FontWeight.Normal),
                 color = colors.onBackgroundMuted,
-                maxLines = 1,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.testTag(ActivationTags.MAC_INSTALLATION_NOTE),
             )
         }
@@ -554,6 +557,12 @@ private fun AddHere(
             )
         }
 
+        // On a television the remote starts here, on the one thing the screen is for, and not
+        // on Refresh at the far end of the header (owner, 2026-12-01). Once, on arrival; a
+        // phone is left alone, where a focus ring a thumb did not ask for is noise.
+        val start = remember { FocusRequester() }
+        val tv = CastivioTheme.device.isTv
+        LaunchedEffect(tv) { if (tv) runCatching { start.requestFocus() } }
         CastivioButton(
             text = stringResource(R.string.add_new_source),
             weight = ButtonWeight.Primary,
@@ -562,6 +571,7 @@ private fun AddHere(
             modifier = Modifier
                 .padding(top = m.ctaTop)
                 .fillMaxWidth(CTA_SHARE)
+                .focusRequester(start)
                 .testTag(ActivationTags.ACTIONS),
             fill = colors.primaryBrush,
             corner = m.radius,

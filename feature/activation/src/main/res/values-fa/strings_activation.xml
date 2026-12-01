@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">نام کاربری و رمز عبور</string>
     <string name="add_new_source">افزودن منبع جدید</string>
     <string name="activation_exit">خروج</string>
-    <string name="mac_installation_note">این آدرس متعلق به برنامه روی این دستگاه است. پاک کردن داده‌های برنامه آدرس تازه‌ای می‌دهد که باید دوباره برای فروشنده‌تان بفرستید.</string>
+    <string name="mac_installation_note">با پاک کردن داده‌های برنامه این آدرس تغییر می‌کند.</string>
 </resources>

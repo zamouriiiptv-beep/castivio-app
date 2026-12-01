@@ -53,5 +53,5 @@
     <string name="kind_xtream_sub">Tên người dùng và mật khẩu</string>
     <string name="add_new_source">Thêm nguồn mới</string>
     <string name="activation_exit">Thoát</string>
-    <string name="mac_installation_note">Địa chỉ này thuộc về ứng dụng trên thiết bị này. Xóa dữ liệu ứng dụng sẽ tạo địa chỉ mới, và bạn cần gửi lại cho nhà cung cấp.</string>
+    <string name="mac_installation_note">Địa chỉ này sẽ đổi nếu xóa dữ liệu ứng dụng.</string>
 </resources>

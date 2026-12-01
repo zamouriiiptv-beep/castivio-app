@@ -181,7 +181,7 @@
          Each carries the fact its detail does not — which box this is for, what the
          screen lets you do — in as few words as that holds. -->
     <string name="field_portal_url_placeholder">http://portal.example.com/c/</string>
-    <string name="mac_installation_note">This address belongs to the app on this device. Clearing the app’s data gives this device a new one, and you would need to send it to your provider again.</string>
+    <string name="mac_installation_note">This address changes if the app\'s data is cleared.</string>
     <!-- The two folder choosers: the top of each picker's tree. -->
     <!-- The theme control in every header. Named by what pressing it does. -->
     <!-- The local-media chooser: the line under its name, and its own footnote. -->

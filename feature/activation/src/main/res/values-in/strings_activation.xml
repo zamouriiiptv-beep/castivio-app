@@ -53,5 +53,5 @@
     <string name="kind_xtream_sub">Nama pengguna dan kata sandi</string>
     <string name="add_new_source">Tambah sumber baru</string>
     <string name="activation_exit">Keluar</string>
-    <string name="mac_installation_note">Alamat ini milik aplikasi di perangkat ini. Menghapus data aplikasi akan memberi alamat baru, dan Anda perlu mengirimkannya lagi ke penyedia.</string>
+    <string name="mac_installation_note">Alamat ini berubah jika data aplikasi dihapus.</string>
 </resources>

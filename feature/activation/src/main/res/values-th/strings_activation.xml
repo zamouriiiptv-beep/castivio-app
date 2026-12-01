@@ -53,5 +53,5 @@
     <string name="kind_xtream_sub">ชื่อผู้ใช้และรหัสผ่าน</string>
     <string name="add_new_source">เพิ่มแหล่งใหม่</string>
     <string name="activation_exit">ออก</string>
-    <string name="mac_installation_note">ที่อยู่นี้เป็นของแอปบนอุปกรณ์นี้ การล้างข้อมูลแอปจะได้ที่อยู่ใหม่ ซึ่งต้องส่งให้ผู้ให้บริการอีกครั้ง</string>
+    <string name="mac_installation_note">ที่อยู่นี้จะเปลี่ยนหากล้างข้อมูลแอป</string>
 </resources>

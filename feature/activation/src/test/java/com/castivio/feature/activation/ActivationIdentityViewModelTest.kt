@@ -128,6 +128,32 @@ class ActivationIdentityViewModelTest {
         assertFalse(model.state.value.arrived)
     }
 
+    /** The fifteen-second check is quiet: it says nothing unless a subscription arrived. */
+    @Test
+    fun `a quiet check reports an arrival and nothing else`() = runTest {
+        receiver.answer = Reception.Unreachable
+        val model = viewModel()
+        advanceUntilIdle()
+
+        model.poll()
+        runCurrent()
+        assertEquals("a quiet check looked busy", RefreshState.Idle, model.state.value.refresh)
+        advanceUntilIdle()
+        assertEquals("a quiet check reported its failure", RefreshState.Idle, model.state.value.refresh)
+        assertFalse(model.state.value.arrived)
+
+        receiver.answer = Reception.NothingSent
+        model.poll()
+        advanceUntilIdle()
+        assertEquals(RefreshState.Idle, model.state.value.refresh)
+
+        receiver.answer = Reception.Added(1, 0)
+        model.poll()
+        advanceUntilIdle()
+        assertEquals(RefreshState.Found, model.state.value.refresh)
+        assertTrue("an arrival found quietly did not leave the screen", model.state.value.arrived)
+    }
+
     @Test
     fun `nothing sent says so and reports no arrival`() = runTest {
         receiver.answer = Reception.NothingSent

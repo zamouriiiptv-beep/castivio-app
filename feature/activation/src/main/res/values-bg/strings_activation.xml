@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">Потребител и парола</string>
     <string name="add_new_source">Нов източник</string>
     <string name="activation_exit">Изход</string>
-    <string name="mac_installation_note">Този адрес принадлежи на приложението на това устройство. Изтриването на данните му дава нов адрес, който ще трябва да изпратите отново на доставчика си.</string>
+    <string name="mac_installation_note">Адресът се променя, ако данните на приложението бъдат изтрити.</string>
 </resources>

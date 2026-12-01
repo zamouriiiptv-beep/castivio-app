@@ -53,5 +53,5 @@
     <string name="kind_xtream_sub">사용자 이름과 비밀번호</string>
     <string name="add_new_source">새 소스 추가</string>
     <string name="activation_exit">나가기</string>
-    <string name="mac_installation_note">이 주소는 이 기기의 앱에 속합니다. 앱 데이터를 지우면 새 주소가 생기며, 이를 다시 제공업체에 보내야 합니다.</string>
+    <string name="mac_installation_note">앱 데이터를 지우면 이 주소가 바뀝니다.</string>
 </resources>

@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">Felhasználónév és jelszó</string>
     <string name="add_new_source">Új forrás</string>
     <string name="activation_exit">Kilépés</string>
-    <string name="mac_installation_note">Ez a cím az eszközön lévő alkalmazásé. Az alkalmazásadatok törlése új címet ad, amelyet újra el kell küldened a szolgáltatónak.</string>
+    <string name="mac_installation_note">A cím megváltozik, ha törlöd az alkalmazás adatait.</string>
 </resources>

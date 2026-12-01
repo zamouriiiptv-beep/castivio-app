@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">Usuario y contraseña</string>
     <string name="add_new_source">Añadir una fuente</string>
     <string name="activation_exit">Salir</string>
-    <string name="mac_installation_note">Esta dirección pertenece a la app en este dispositivo. Borrar los datos de la app le da una nueva, y tendrías que enviarla otra vez a tu proveedor.</string>
+    <string name="mac_installation_note">Esta dirección cambia si se borran los datos de la app.</string>
 </resources>

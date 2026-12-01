@@ -53,5 +53,5 @@
     <string name="kind_xtream_sub">ユーザー名とパスワード</string>
     <string name="add_new_source">ソースを追加</string>
     <string name="activation_exit">終了</string>
-    <string name="mac_installation_note">このアドレスはこのデバイスのアプリのものです。アプリのデータを消去すると新しいアドレスになり、販売元に再送する必要があります。</string>
+    <string name="mac_installation_note">アプリのデータを消去するとこのアドレスは変わります。</string>
 </resources>

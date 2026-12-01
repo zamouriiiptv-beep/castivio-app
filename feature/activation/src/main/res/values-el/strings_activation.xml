@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">Όνομα χρήστη και κωδικός</string>
     <string name="add_new_source">Νέα πηγή</string>
     <string name="activation_exit">Έξοδος</string>
-    <string name="mac_installation_note">Αυτή η διεύθυνση ανήκει στην εφαρμογή σε αυτή τη συσκευή. Η διαγραφή των δεδομένων της δίνει νέα διεύθυνση, που θα πρέπει να στείλετε ξανά στον πάροχό σας.</string>
+    <string name="mac_installation_note">Η διεύθυνση αλλάζει αν διαγραφούν τα δεδομένα της εφαρμογής.</string>
 </resources>

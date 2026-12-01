@@ -54,5 +54,5 @@
     <string name="kind_xtream_sub">Përdoruesi dhe fjalëkalimi</string>
     <string name="add_new_source">Shto burim</string>
     <string name="activation_exit">Dil</string>
-    <string name="mac_installation_note">Kjo adresë i përket aplikacionit në këtë pajisje. Fshirja e të dhënave të aplikacionit jep një adresë të re, që duhet ta dërgoni sërish te ofruesi.</string>
+    <string name="mac_installation_note">Adresa ndryshon nëse fshihen të dhënat e aplikacionit.</string>
 </resources>
