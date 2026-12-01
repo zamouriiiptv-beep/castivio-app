@@ -58,6 +58,9 @@ internal object ActivationTags {
     const val ACT_M3U = "activation.kind.m3u"
     const val ACT_XTREAM = "activation.kind.xtream"
 
+    /** The trial's chip under the first screen's button. */
+    const val TRIAL = "activation.trial"
+
     /**
      * The source choice: its two cards and its Back.
      *

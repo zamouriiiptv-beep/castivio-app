@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -77,6 +78,7 @@ import com.castivio.core.design.components.CastivioLockup
 import com.castivio.core.design.components.CopyButton
 import com.castivio.core.design.components.QrPlate
 import com.castivio.core.design.components.castivioFocusScale
+import com.castivio.core.design.components.emphasiseNumber
 import com.castivio.core.design.theme.CastivioMetrics
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.CastivioType
@@ -148,6 +150,11 @@ internal data class Metrics(
     val kindSubSize: Dp,
     val ctaTop: Dp,
     val ctaHeight: Dp,
+
+    /* the trial's chip, under the button */
+    val trialTop: Dp,
+    val trialHeight: Dp,
+    val trialSize: Dp,
     val ctaSize: Dp,
 
     /* the line at the foot */
@@ -196,18 +203,21 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         idLabelSize = px(30f),
         idValueSize = px(34f),
         copy = maxOf(px(66f), frame.touchTarget),
-        headingTop = px(44f),
+        headingTop = px(24f),
         headingSize = px(52f),
         headingIcon = px(60f),
         subSize = px(32f),
-        kindsTop = px(34f),
+        kindsTop = px(20f),
         kindHeight = maxOf(px(150f), frame.touchTarget),
         kindDisc = px(96f),
         kindIcon = px(48f),
         kindNameSize = px(40f),
         kindSubSize = px(26f),
-        ctaTop = px(40f),
+        ctaTop = px(28f),
         ctaHeight = maxOf(px(88f), frame.touchTarget),
+        trialTop = px(14f),
+        trialHeight = px(56f),
+        trialSize = px(26f),
         ctaSize = px(36f),
         noteTop = px(NOTE_TOP),
         noteSize = px(28f),
@@ -224,7 +234,7 @@ internal fun Metrics.rowWidth(): Dp = unit * ROW_WIDTH
 /** What the right-hand column stacks under the identifiers, which must fit the card's height. */
 internal fun Metrics.rightColumnHeight(): Dp =
     idsHeight + headingTop + (headingSize.value * LEADING).dp + (subSize.value * LEADING).dp +
-        kindsTop + kindHeight + ctaTop + ctaHeight
+        kindsTop + kindHeight + ctaTop + ctaHeight + trialTop + trialHeight
 
 private const val DRAWING_HEIGHT = 1080f
 internal const val SEND_WIDTH = 742f
@@ -552,8 +562,56 @@ private fun AddHere(
             labelStyle = text(CastivioType.titleLarge, m.ctaSize, FontWeight.Bold),
             minHeight = m.ctaHeight,
         )
+
+        // The trial's days, under the button (owner, 2026-12-01: "very important").
+        // Absent when no trial is running, as it always was.
+        identity.trialDaysRemaining?.let { days -> TrialChip(m, days) }
     }
 }
+
+/**
+ * "7-day trial", the count set apart in the brand's blue: the chip the first screen
+ * has always worn, moved under the button by the drawing.
+ */
+@Composable
+private fun TrialChip(m: Metrics, days: Int) {
+    val colors = CastivioTheme.colors
+    val shape = RoundedCornerShape(percent = 50)
+    Row(
+        Modifier
+            .padding(top = m.trialTop)
+            .height(m.trialHeight)
+            .clip(shape)
+            .background(colors.trialChipBrush)
+            .border(BorderStroke(1.dp, colors.edgeCard), shape)
+            .padding(horizontal = m.unit * TRIAL_PAD)
+            .testTag(ActivationTags.TRIAL),
+        horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(m.unit * TRIAL_DOT)
+                .clip(CircleShape)
+                .background(colors.hueAzure),
+        )
+        Text(
+            text = emphasiseNumber(
+                pluralStringResource(R.plurals.trial_badge, days, days),
+                days,
+                colors.hueAzure,
+                FontWeight.Bold,
+            ),
+            style = text(CastivioType.bodyMedium, m.trialSize, FontWeight.SemiBold),
+            color = colors.onBackgroundStrong,
+            maxLines = 1,
+        )
+    }
+}
+
+private const val TRIAL_PAD = 26f
+private const val TRIAL_GAP = 14f
+private const val TRIAL_DOT = 12f
 
 /** The button against the column: narrower than the two kinds above it, as drawn. */
 private const val CTA_SHARE = 0.7f
