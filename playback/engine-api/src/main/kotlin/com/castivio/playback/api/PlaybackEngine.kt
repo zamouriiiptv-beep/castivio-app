@@ -261,6 +261,18 @@ data class PlaybackSample(
      * says so in its own header; null when it does not, or the engine cannot read it.
      */
     val interlaced: Boolean? = null,
+    /** How many times the picture stopped to load more since it first appeared, and for how long in all (ms). */
+    val stalls: Int = 0,
+    val stalledMs: Long = 0,
+    /** How fast the connection delivers, in bits a second, as the engine's own meter estimates it; null before it knows. */
+    val networkBps: Long? = null,
+    /**
+     * How early, on average, the frames of the last reading were ready before they were due, in microseconds: a margin
+     * near or under nothing is a device that is barely keeping up, which shows as uneven motion before any frame drops.
+     */
+    val frameMarginUs: Long? = null,
+    /** The direct path to the device's chip: null when it was not asked for, true where the device can, false where not. */
+    val tunneling: Boolean? = null,
 )
 
 data class MediaRequest(

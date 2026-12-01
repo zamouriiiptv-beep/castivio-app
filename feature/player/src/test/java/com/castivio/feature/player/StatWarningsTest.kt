@@ -38,10 +38,16 @@ class StatWarningsTest {
     }
 
     @Test
+    fun `one stop is not warned about, two are`() {
+        assertEquals(emptyList<StatWarning>(), statWarnings(good.copy(stalls = 1)))
+        assertEquals(listOf(StatWarning.Stalled(2)), statWarnings(good.copy(stalls = 2)))
+    }
+
+    @Test
     fun `the warnings come in the panel's order`() {
-        val all = good.copy(height = 576, interlaced = true, droppedFrames = 3, bufferedMs = 0)
+        val all = good.copy(height = 576, interlaced = true, droppedFrames = 3, stalls = 4, bufferedMs = 0)
         assertEquals(
-            listOf(StatWarning.Low(576), StatWarning.Interlaced, StatWarning.Dropped(3), StatWarning.Starved),
+            listOf(StatWarning.Low(576), StatWarning.Interlaced, StatWarning.Dropped(3), StatWarning.Stalled(4), StatWarning.Starved),
             statWarnings(all),
         )
     }

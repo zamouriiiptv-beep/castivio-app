@@ -162,5 +162,21 @@
     <string name="stat_warn_dropped_detail">الجهاز لم يلحق بكل الإطارات</string>
     <string name="stat_warn_starved">الشبكة أبطأ من البث</string>
     <string name="stat_warn_starved_detail">المخزون أقل من ثانية؛ جرّب الكابل بدل الويفي</string>
+    <string name="stat_picture">الصورة</string>
+    <string name="stat_network">الشبكة</string>
+    <string name="stat_screen">الشاشة</string>
+    <string name="stat_screen_matched">مطابقة</string>
+    <string name="stat_screen_unmatched">غير مطابقة</string>
+    <string name="stat_tunneling">التشغيل المباشر</string>
+    <string name="stat_tunnel_off">مطفأ</string>
+    <string name="stat_tunnel_on">يعمل</string>
+    <string name="stat_tunnel_unsupported">غير مدعوم</string>
+    <string name="stat_frame_timing">توقيت الإطارات</string>
+    <string name="stat_frame_early">مبكرة %1$d ms</string>
+    <string name="stat_frame_late">متأخرة %1$d ms</string>
+    <string name="stat_network_speed">سرعة الشبكة</string>
+    <string name="stat_stalls">التوقفات</string>
+    <string name="stat_warn_stalled">توقفات التحميل: %1$d</string>
+    <string name="stat_warn_stalled_detail">الشبكة بالكاد تكفي؛ جرّب الكابل بدل الويفي</string>
     <string name="stat_unknown">—</string>
 </resources>

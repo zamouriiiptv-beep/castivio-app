@@ -184,5 +184,21 @@
     <string name="stat_warn_dropped_detail">The device could not keep up with every frame</string>
     <string name="stat_warn_starved">The network is slower than the stream</string>
     <string name="stat_warn_starved_detail">Less than a second is held ahead; try a cable instead of Wi-Fi</string>
+    <string name="stat_picture">Picture</string>
+    <string name="stat_network">Network</string>
+    <string name="stat_screen">Screen</string>
+    <string name="stat_screen_matched">matched</string>
+    <string name="stat_screen_unmatched">not matched</string>
+    <string name="stat_tunneling">Direct playback</string>
+    <string name="stat_tunnel_off">off</string>
+    <string name="stat_tunnel_on">on</string>
+    <string name="stat_tunnel_unsupported">not supported</string>
+    <string name="stat_frame_timing">Frame timing</string>
+    <string name="stat_frame_early">%1$d ms early</string>
+    <string name="stat_frame_late">%1$d ms late</string>
+    <string name="stat_network_speed">Network speed</string>
+    <string name="stat_stalls">Stalls</string>
+    <string name="stat_warn_stalled">Stops to load: %1$d</string>
+    <string name="stat_warn_stalled_detail">The connection barely keeps up; try a cable instead of Wi-Fi</string>
     <string name="stat_unknown">—</string>
 </resources>

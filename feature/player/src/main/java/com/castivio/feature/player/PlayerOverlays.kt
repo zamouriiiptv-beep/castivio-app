@@ -1,7 +1,7 @@
 package com.castivio.feature.player
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,12 +23,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,10 +40,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -51,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.castivio.core.design.components.CastivioTextField
 import com.castivio.core.design.components.ProviderArtwork
@@ -60,10 +63,11 @@ import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
-import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.AspectMode
+import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PlaybackDiagnosis
 import com.castivio.playback.api.PlaybackError
+import com.castivio.playback.api.RefreshMatch
 import com.castivio.playback.api.Track
 import kotlin.math.abs
 import kotlinx.coroutines.delay
@@ -587,11 +591,11 @@ internal fun BoxScope.LockPill(state: PlayerState, actions: PlayerActions, inset
  *
  * ## The rule this panel is the test of
  *
- * Nothing here is computed until it is composed. There is no bitrate being tracked, no
- * dropped-frame counter running, no codec string cached in case somebody asks. The view
- * model starts a one-second sampler when this opens and cancels it when it closes, and
- * [PlaybackEngine.sample] reads fields the engine already holds -- and, for a stream that does
- * not declare its frame rate or bitrate, measures them from two of those readings.
+ * Nothing here is computed until it is composed. The view model starts a one-second sampler
+ * when this opens and cancels it when it closes, and [PlaybackEngine.sample] reads what the
+ * engine already holds: its few counters (frames dropped, stops to load more, the network
+ * meter's estimate), the decoder's own sums, and -- for a stream that does not declare its
+ * frame rate or bitrate -- a measurement from two of those readings.
  */
 @Composable
 internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions, inset: Dp) {
@@ -638,60 +642,121 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
             )
         }
 
-        // The weak points first, in words (owner, 2026-12-01, design/mockups/player-stats-warnings-ar.png).
-        for (warning in remember(sample) { statWarnings(sample) }) StatWarningCard(warning)
+        // The weak points first, in words, two to a line (owner, 2026-12-01, design/mockups/player-stats-panel-ar.png).
+        val warnings = remember(sample) { statWarnings(sample) }
+        for (pair in warnings.chunked(2)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                for (warning in pair) StatWarningCard(warning, Modifier.weight(1f))
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
 
-        StatRow(R.string.stat_resolution, sample?.let { s ->
-            if (s.width != null && s.height != null) "${s.width}×${s.height}" else null
-        } ?: unknown)
-        StatRow(R.string.stat_frame_rate, sample?.frameRate?.let { "%.0f f/s".format(it) } ?: unknown)
-        StatRow(
-            R.string.stat_codec,
-            listOfNotNull(sample?.videoCodec, sample?.audioCodec)
-                .map { it.substringAfterLast('/').uppercase() }
-                .joinToString(" · ")
-                .ifEmpty { unknown },
-        )
-        StatRow(R.string.stat_decoder, sample?.decoderName ?: unknown)
-        StatRow(R.string.stat_bitrate, sample?.bitrateBps?.let { "%.1f Mb/s".format(it / 1_000_000f) } ?: unknown)
-        StatRow(R.string.stat_buffer, sample?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown)
-        StatRow(R.string.stat_dropped, sample?.droppedFrames?.toString() ?: unknown)
-        StatRow(R.string.stat_startup, sample?.startupMs?.let { "%.1f s".format(it / 1000f) } ?: unknown)
-        StatRow(
-            R.string.stat_engine,
-            if (state.engine == EngineId.BACKUP) {
-                stringResource(R.string.player_engine_backup)
-            } else {
-                stringResource(R.string.stat_engine_main)
-            },
-        )
+        // Two columns: what is drawn, and how it arrives.
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                StatHeading(R.string.stat_picture)
+                StatRow(R.string.stat_resolution, sample?.let { s ->
+                    if (s.width != null && s.height != null) "${s.width}×${s.height}" else null
+                } ?: unknown)
+                StatRow(R.string.stat_frame_rate, sample?.frameRate?.let { "%.0f f/s".format(it) } ?: unknown)
+                StatRow(
+                    R.string.stat_codec,
+                    listOfNotNull(sample?.videoCodec, sample?.audioCodec)
+                        .map { it.substringAfterLast('/').uppercase() }
+                        .joinToString(" · ")
+                        .ifEmpty { unknown },
+                )
+                StatRow(R.string.stat_decoder, sample?.decoderName ?: unknown)
+                StatRow(R.string.stat_screen, screenLine(sample?.frameRate) ?: unknown)
+                StatRow(
+                    R.string.stat_tunneling,
+                    stringResource(
+                        when (sample?.tunneling) {
+                            null -> R.string.stat_tunnel_off
+                            true -> R.string.stat_tunnel_on
+                            false -> R.string.stat_tunnel_unsupported
+                        },
+                    ),
+                )
+                StatRow(R.string.stat_dropped, sample?.droppedFrames?.toString() ?: unknown)
+                StatRow(
+                    R.string.stat_frame_timing,
+                    sample?.frameMarginUs?.let { us ->
+                        val ms = (abs(us) / 1_000).toInt()
+                        if (us >= 0) stringResource(R.string.stat_frame_early, ms) else stringResource(R.string.stat_frame_late, ms)
+                    } ?: unknown,
+                )
+            }
+            Box(Modifier.width(HAIRLINE).fillMaxHeight().background(colors.glassBorder))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
+                StatHeading(R.string.stat_network)
+                StatRow(R.string.stat_bitrate, sample?.bitrateBps?.let { "%.1f Mb/s".format(it / 1_000_000f) } ?: unknown)
+                StatRow(
+                    R.string.stat_network_speed,
+                    sample?.networkBps?.let { net ->
+                        val speed = "%.1f Mb/s".format(net / 1_000_000f)
+                        val stream = sample.bitrateBps?.takeIf { it > 0 }
+                        if (stream == null) speed else "$speed · ×%.1f".format(net.toFloat() / stream)
+                    } ?: unknown,
+                )
+                StatRow(R.string.stat_buffer, sample?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown)
+                StatRow(R.string.stat_stalls, sample?.let { "${it.stalls} · %.1f s".format(it.stalledMs / 1000f) } ?: unknown)
+                StatRow(R.string.stat_startup, sample?.startupMs?.let { "%.1f s".format(it / 1000f) } ?: unknown)
+                StatRow(
+                    R.string.stat_engine,
+                    if (state.engine == EngineId.BACKUP) {
+                        stringResource(R.string.player_engine_backup)
+                    } else {
+                        stringResource(R.string.stat_engine_main)
+                    },
+                )
 
-        // The two rows that make a jump control diagnosable from a photograph.
-        //
-        // It can do nothing for three unrelated reasons and they look identical on a
-        // device: the press never reaching the state holder, the source refusing to be
-        // sought, or the engine taking a position and staying where it was. The count is
-        // taken before every check, so a zero here after pressing the control rules out the
-        // last two outright — which is the difference between reading the code and guessing
-        // at it.
-        StatRow(
-            R.string.stat_seek,
-            stringResource(
-                if (state.seekable) R.string.stat_seek_allowed else R.string.stat_seek_refused,
-            ),
-        )
-        StatRow(
-            R.string.stat_seek_asked,
-            state.lastSeekMs
-                ?.let { "${state.seekRequests} · %.1f s".format(it / 1000f) }
-                ?: state.seekRequests.toString(),
-        )
+                // The two rows that make a jump control diagnosable from a photograph.
+                //
+                // It can do nothing for three unrelated reasons and they look identical on a
+                // device: the press never reaching the state holder, the source refusing to be
+                // sought, or the engine taking a position and staying where it was. The count is
+                // taken before every check, so a zero here after pressing the control rules out the
+                // last two outright — which is the difference between reading the code and guessing
+                // at it.
+                StatRow(
+                    R.string.stat_seek,
+                    stringResource(
+                        if (state.seekable) R.string.stat_seek_allowed else R.string.stat_seek_refused,
+                    ),
+                )
+                StatRow(
+                    R.string.stat_seek_asked,
+                    state.lastSeekMs
+                        ?.let { "${state.seekRequests} · %.1f s".format(it / 1000f) }
+                        ?: state.seekRequests.toString(),
+                )
+            }
+        }
     }
+}
+
+/**
+ * The screen's refresh now, and whether it shows the channel's frames evenly: the proof, on a television, that matching
+ * the frame rate took. Read from the window's display as the panel draws, which it does every second.
+ */
+@Composable
+private fun screenLine(frameRate: Float?): String? {
+    val hz = LocalView.current.display?.refreshRate?.takeIf { it > 0f } ?: return null
+    val shown = "%.0f Hz".format(hz)
+    val rate = frameRate?.let { RefreshMatch.standardRate(it) } ?: return shown
+    val even = stringResource(if (RefreshMatch.even(hz, rate)) R.string.stat_screen_matched else R.string.stat_screen_unmatched)
+    return "$shown · $even"
+}
+
+@Composable
+private fun StatHeading(label: Int) {
+    Text(stringResource(label), style = CastivioType.labelSmall, color = CastivioTheme.colors.primary, maxLines = 1)
 }
 
 /** One weak point, in the amber of a caution: what it is, and what can be done about it. */
 @Composable
-private fun StatWarningCard(warning: StatWarning) {
+private fun StatWarningCard(warning: StatWarning, modifier: Modifier = Modifier) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(Radius.sm)
     val (title, detail) = when (warning) {
@@ -699,11 +764,12 @@ private fun StatWarningCard(warning: StatWarning) {
         StatWarning.Interlaced -> stringResource(R.string.stat_warn_interlaced) to stringResource(R.string.stat_warn_interlaced_detail)
         is StatWarning.Dropped ->
             stringResource(R.string.stat_warn_dropped, warning.frames) to stringResource(R.string.stat_warn_dropped_detail)
+        is StatWarning.Stalled ->
+            stringResource(R.string.stat_warn_stalled, warning.times) to stringResource(R.string.stat_warn_stalled_detail)
         StatWarning.Starved -> stringResource(R.string.stat_warn_starved) to stringResource(R.string.stat_warn_starved_detail)
     }
     Row(
-        Modifier
-            .fillMaxWidth()
+        modifier
             .padding(bottom = Spacing.xxs)
             .clip(shape)
             .background(colors.hueAmber.copy(alpha = WARNING_WASH))
@@ -738,7 +804,7 @@ private fun StatRow(label: Int, value: String) {
             modifier = Modifier.weight(1f),
             maxLines = 1,
         )
-        Text(value, style = CastivioType.labelSmall, color = colors.onBackground, maxLines = 1)
+        Text(value, style = CastivioType.labelSmall, color = colors.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -1353,7 +1419,7 @@ internal fun nextSpeed(current: Float): Float {
 private const val SPEED_EPSILON = 0.01f
 
 private const val CARD_WIDTH = 0.62f
-private const val STATS_WIDTH = 0.42f
+private const val STATS_WIDTH = 0.74f
 
 /**
  * The four fits offered, in the order the row steps through them.

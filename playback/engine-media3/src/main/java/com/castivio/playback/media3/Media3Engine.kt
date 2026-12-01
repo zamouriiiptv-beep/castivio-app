@@ -537,6 +537,13 @@ class Media3Engine(
             epochMs = openedAtMs,
         )
         droppedFrames = 0
+        stalls = 0
+        stalledMs = 0
+        stallStartedAt = 0
+        marginTotalRead = 0
+        marginCountRead = 0
+        lastMargin = null
+        tunnelAsked = media.tunneling
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -730,7 +737,32 @@ class Media3Engine(
             engine = profile.id,
             decoderName = videoDecoderName,
             interlaced = interlaced(video),
+            stalls = stalls,
+            stalledMs = stalledMs + (stallStartedAt.takeIf { it != 0L }?.let { SystemClock.elapsedRealtime() - it } ?: 0L),
+            networkBps = networkBps.takeIf { it > 0L },
+            frameMarginUs = frameMargin(),
+            tunneling = if (tunnelAsked) canTunnel(video?.sampleMimeType) else null,
         )
+    }
+
+    /** The frames' average margin since the last reading, from the decoder's own sums. */
+    private fun frameMargin(): Long? {
+        val counters = player.videoDecoderCounters ?: return null
+        counters.ensureUpdated()
+        val total = counters.totalVideoFrameProcessingOffsetUs
+        val count = counters.videoFrameProcessingOffsetCount
+        val frames = count - marginCountRead
+        val margin = if (frames > 0) (total - marginTotalRead) / frames else lastMargin
+        marginTotalRead = total
+        marginCountRead = count
+        lastMargin = margin
+        return margin
+    }
+
+    /** Whether the device has a decoder that can tunnel [mime]. The platform's list is cached by Media3. */
+    private fun canTunnel(mime: String?): Boolean {
+        if (mime == null) return false
+        return runCatching { MediaCodecUtil.getDecoderInfos(mime, false, true).isNotEmpty() }.getOrDefault(false)
     }
 
     /**
@@ -826,6 +858,16 @@ class Media3Engine(
 
     private var droppedFrames: Int = 0
 
+    /* The stops to load more once the picture is up, the meter's estimate and the frames' margin: read by [sample]. */
+    private var stalls: Int = 0
+    private var stalledMs: Long = 0
+    private var stallStartedAt: Long = 0
+    @Volatile private var networkBps: Long = 0
+    private var marginTotalRead: Long = 0
+    private var marginCountRead: Int = 0
+    private var lastMargin: Long? = null
+    private var tunnelAsked = false
+
     /*
      * What the stream does not declare, measured while the statistics panel reads (owner,
      * 2026-12-01): frames rendered against the clock, and bytes received against the media
@@ -874,6 +916,11 @@ class Media3Engine(
                     _state.value = if (_firstFrameAtMs.value == null) {
                         PlaybackState.Opening
                     } else {
+                        // A stop to load more, with the picture already up: counted, and timed until it is ready again.
+                        if (stallStartedAt == 0L) {
+                            stalls++
+                            stallStartedAt = SystemClock.elapsedRealtime()
+                        }
                         PlaybackState.Buffering(
                             bufferedMs = (player.bufferedPosition - player.currentPosition)
                                 .coerceAtLeast(0),
@@ -888,6 +935,10 @@ class Media3Engine(
                     // Noted for the opening panel, and for that alone: ready is the engine's word that its input is
                     // running -- see [OpeningMarks.readyMs] -- and is never taken for the picture.
                     if (readyAt == 0L) readyAt = SystemClock.elapsedRealtime()
+                    if (stallStartedAt != 0L) {
+                        stalledMs += SystemClock.elapsedRealtime() - stallStartedAt
+                        stallStartedAt = 0
+                    }
                     when {
                         _firstFrameAtMs.value != null -> pushPlaying()
                         isAudioOnly() -> markOpened()
@@ -1190,6 +1241,16 @@ class Media3Engine(
          * Frames the decoder dropped for being late: counted for the statistics panel, which has always shown this figure and
          * which nothing was writing, and for the decoder's health in a measuring build.
          */
+        /** The connection's speed, as the player's own meter estimates it from what it has loaded. */
+        override fun onBandwidthEstimate(
+            eventTime: AnalyticsListener.EventTime,
+            totalLoadTimeMs: Int,
+            totalBytesLoaded: Long,
+            bitrateEstimate: Long,
+        ) {
+            networkBps = bitrateEstimate
+        }
+
         override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
             if (!current) return
             this@Media3Engine.droppedFrames += droppedFrames
