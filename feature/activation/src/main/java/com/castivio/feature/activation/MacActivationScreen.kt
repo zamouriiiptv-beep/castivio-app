@@ -683,11 +683,16 @@ private fun Identifier(
             // remote can see where the control is; focus still draws its ring.
             ring = colors.edgeQuiet,
             iconTint = colors.onBackgroundStrong,
+            // A smaller grey disc (owner, 2026-12-01); the press target stays the floor.
+            disc = m.copy * COPY_DISC,
         )
     }
 }
 
 private const val ID_GAP = 24f
+
+/** The copy disc against its press target. */
+private const val COPY_DISC = 0.72f
 
 /** One kind of source: its name, what it asks for, and its mark in a disc. It opens that kind's form. */
 @Composable

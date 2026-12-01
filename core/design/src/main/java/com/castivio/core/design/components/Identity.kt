@@ -557,6 +557,13 @@ fun CopyButton(
      * the control *does*.
      */
     icon: ImageVector = Icons.Rounded.ContentCopy,
+    /**
+     * The drawn disc, when it is smaller than the control. [size] stays the press
+     * target -- the floor a thumb and a remote need -- and the disc sits in its middle,
+     * so a screen can draw a quieter control without a smaller target. Null draws the
+     * disc at [size], as every caller did before.
+     */
+    disc: Dp? = null,
 ) {
     val colors = CastivioTheme.colors
     val interaction = remember { MutableInteractionSource() }
@@ -577,23 +584,29 @@ fun CopyButton(
             .size(size)
             .castivioFocusScale(Motion.focusScaleIcon, interaction)
             .onFocusChanged { focused = it.isFocused || it.hasFocus }
-            .clip(shape)
-            .background(fillBrush ?: SolidColor(fill ?: colors.glassFillStrong))
-            .border(BorderStroke(1.dp, border), shape)
             .clickable(interaction, indication = null, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = if (isCopied) Icons.Rounded.Check else icon,
-            contentDescription = null,
-            tint = when {
-                isCopied -> colors.success
-                iconTint != null -> iconTint
-                else -> colors.onBackgroundVariant
-            },
-            modifier = Modifier.size(Sizing.iconSm),
-        )
+        Box(
+            Modifier
+                .size(disc ?: size)
+                .clip(shape)
+                .background(fillBrush ?: SolidColor(fill ?: colors.glassFillStrong))
+                .border(BorderStroke(1.dp, border), shape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = if (isCopied) Icons.Rounded.Check else icon,
+                contentDescription = null,
+                tint = when {
+                    isCopied -> colors.success
+                    iconTint != null -> iconTint
+                    else -> colors.onBackgroundVariant
+                },
+                modifier = Modifier.size(Sizing.iconSm),
+            )
+        }
     }
 }
 
