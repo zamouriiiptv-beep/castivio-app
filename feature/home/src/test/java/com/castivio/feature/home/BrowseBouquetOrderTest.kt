@@ -84,13 +84,13 @@ class BrowseBouquetOrderTest {
 
     @Test
     fun `the rail's field narrows the list that is in order`() = runTest(dispatcher) {
-        val arts = MediaGroup(id = "arts", name = "Arts", kind = MediaKind.LIVE, itemCount = 6)
+        val arts = MediaGroup(id = "arts", name = "Arts & Sport", kind = MediaKind.LIVE, itemCount = 6)
         val board = browseBoard(groups = listOf(SPORTS, NEWS, KIDS, arts))
         board.model.sortBouquetsBy(SortOrder.NAME_ASC); runCurrent()
 
-        board.model.filterGroups("ts"); runCurrent()
+        board.model.filterGroups("sport"); runCurrent()
 
-        // "Sports" and "Arts" hold "ts", "News" and "Kids" do not -- and the two stand in the alphabet's order, not the provider's.
+        // "Sports" and "Arts & Sport" have a word starting "sport", "News" and "Kids" do not -- and the two stand in the alphabet's order, not the provider's.
         assertEquals(listOf("arts", "sports"), board.bouquets)
     }
 
@@ -99,7 +99,7 @@ class BrowseBouquetOrderTest {
         val board = browseBoard()
         board.model.sortBouquetsBy(SortOrder.NAME_ASC); runCurrent()
 
-        board.catalogue.held.value = listOf(SPORTS, NEWS, KIDS, MediaGroup(id = "arts", name = "Arts", kind = MediaKind.LIVE, itemCount = 6))
+        board.catalogue.held.value = listOf(SPORTS, NEWS, KIDS, MediaGroup(id = "arts", name = "Arts & Sport", kind = MediaKind.LIVE, itemCount = 6))
         runCurrent()
 
         assertEquals(listOf("arts", "kids", "news", "sports"), board.bouquets)

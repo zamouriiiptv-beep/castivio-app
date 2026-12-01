@@ -809,20 +809,32 @@ class BrowseViewModel @Inject constructor(
 }
 
 /**
- * The categories whose names contain [filter], or all of them when nothing is typed.
+ * The categories whose names have a word starting with each word typed, or all of them when nothing is typed (owner,
+ * 2026-12-01).
  *
- * Case-insensitive and a plain `contains` rather than the FTS index, and deliberately:
- * this is a list of hundreds already in memory, the field is answering a keystroke, and
- * putting a query on the database for it would be slower than the scan as well as more
- * code. `Locale.ROOT` so a Turkish device does not fold `I` differently from every
- * other one and hide a category from its own name.
+ * **By the start of a word, not anywhere in the name.** It was a plain `contains`, and a viewer who typed "AR" for the Arabic
+ * bouquets got "|EN| DOCUMENTARIES", "HALLMARK" and "STARZ" -- every name with those two letters inside a word. A provider's
+ * names are a country tag and words, so the start of a word is what is typed: "ar" finds "|AR| SPORTS" and "ARABIC", "sport"
+ * finds "beIN SPORTS". The same prefix rule the search over the index keeps. Words are what lies between anything that is not a
+ * letter or a digit, so "|AR|" is the word "ar".
+ *
+ * A scan of a list already in memory rather than a query, and deliberately: hundreds of names, answering a keystroke.
+ * `Locale.ROOT` so a Turkish device does not fold `I` differently from every other one and hide a category from its own name.
  */
-private fun List<MediaGroup>.filtered(typed: String): List<MediaGroup> {
-    val needle = typed.trim()
-    if (needle.isEmpty()) return this
-    val lowered = needle.lowercase(Locale.ROOT)
-    return filter { it.name.lowercase(Locale.ROOT).contains(lowered) }
+private fun List<MediaGroup>.filtered(typed: String): List<MediaGroup> = filter { it.name.matchesTyped(typed) }
+
+/** Whether every word of [typed] starts a word of this name -- see [filtered]. Nothing typed matches everything. */
+internal fun String.matchesTyped(typed: String): Boolean {
+    val wanted = typed.wordsForFilter()
+    if (wanted.isEmpty()) return true
+    val words = wordsForFilter()
+    return wanted.all { part -> words.any { it.startsWith(part) } }
 }
+
+private val NOT_A_WORD = Regex("[^\\p{L}\\p{N}]+")
+
+private fun String.wordsForFilter(): List<String> =
+    lowercase(Locale.ROOT).split(NOT_A_WORD).filter { it.isNotEmpty() }
 
 /** A row this leaves out: a channel hidden by itself or with its bouquet. Films and episodes are never hidden here. */
 internal fun HiddenNow.hides(item: MediaItem): Boolean =
