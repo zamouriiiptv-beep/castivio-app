@@ -46,9 +46,9 @@
     <string name="locale_sentinel" translatable="false">ro</string>
     <string name="setup_title">Configurează o sursă</string>
     <string name="send_title">Trimite de pe telefon</string>
-    <string name="send_step_scan">Scanează codul cu camera</string>
-    <string name="send_step_ids">Introdu adresa MAC și cheia dispozitivului</string>
-    <string name="send_step_play">Adaugă sursa și redă aici</string>
+    <string name="send_step_scan">Scanează codul</string>
+    <string name="send_step_ids">Introdu datele</string>
+    <string name="send_step_play">Redă sursa</string>
     <string name="add_heading">Adaugă lista</string>
     <string name="add_sub">Alege tipul sursei</string>
     <string name="kind_m3u_sub">Linkul listei</string>

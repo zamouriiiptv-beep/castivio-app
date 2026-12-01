@@ -47,9 +47,9 @@
     <string name="locale_sentinel" translatable="false">sk</string>
     <string name="setup_title">Nastaviť zdroj</string>
     <string name="send_title">Pošlite z telefónu</string>
-    <string name="send_step_scan">Naskenujte kód fotoaparátom</string>
-    <string name="send_step_ids">Zadajte adresu MAC a kľúč zariadenia</string>
-    <string name="send_step_play">Pridajte zdroj a prehrávajte tu</string>
+    <string name="send_step_scan">Naskenujte kód</string>
+    <string name="send_step_ids">Zadajte údaje</string>
+    <string name="send_step_play">Spustite zdroj</string>
     <string name="add_heading">Pridajte playlist</string>
     <string name="add_sub">Vyberte druh zdroja</string>
     <string name="kind_m3u_sub">Odkaz na playlist</string>
