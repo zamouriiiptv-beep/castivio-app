@@ -44,7 +44,7 @@
 
     <string name="locale_sentinel" translatable="false">fr</string>
     <string name="setup_title">Configurer une source</string>
-    <string name="send_title">Envoyez-la depuis votre téléphone</string>
+    <string name="send_title">Depuis votre téléphone</string>
     <string name="send_step_scan">Scannez le code</string>
     <string name="send_step_ids">Saisissez les infos</string>
     <string name="send_step_play">Lancez la source</string>

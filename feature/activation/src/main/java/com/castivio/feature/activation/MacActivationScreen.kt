@@ -382,7 +382,35 @@ private fun Header(
                 horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
             ) {
                 CastivioLockup(markSize = frame.brand, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
-                Spacer(Modifier.weight(1f))
+                // The name, in the middle of the room the lockup and the buttons leave, and
+                // never across either: a longer language's name shrinks to fit rather than
+                // running into Refresh on a short phone (2026-12-01).
+                Box(
+                    Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                Icons.Rounded.Layers,
+                                contentDescription = null,
+                                tint = colors.hueViolet,
+                                modifier = Modifier.size(m.titleIcon),
+                            )
+                            CastivioFittedText(
+                                text = stringResource(R.string.setup_title),
+                                style = text(CastivioType.headlineMedium, m.titleSize, FontWeight.Bold),
+                                color = colors.onBackgroundStrong,
+                                modifier = Modifier.weight(1f, fill = false),
+                            )
+                        }
+                    }
+                }
                 CastivioHeaderRule(frame)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -434,28 +462,6 @@ private fun Header(
                 }
                 CastivioHeaderRule(frame)
                 CastivioClock(fsTime = frame.fsTitle, fsDate = frame.fsChip)
-            }
-
-            // The name, in the middle of the band whatever the two ends measure.
-            CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                Row(
-                    Modifier.align(Alignment.Center),
-                    horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        Icons.Rounded.Layers,
-                        contentDescription = null,
-                        tint = colors.hueViolet,
-                        modifier = Modifier.size(m.titleIcon),
-                    )
-                    Text(
-                        text = stringResource(R.string.setup_title),
-                        style = text(CastivioType.headlineMedium, m.titleSize, FontWeight.Bold),
-                        color = colors.onBackgroundStrong,
-                        maxLines = 1,
-                    )
-                }
             }
         }
     }
@@ -959,15 +965,22 @@ private fun Step(number: Int, words: String, m: Metrics) {
                 maxLines = 1,
             )
         }
-        CastivioFittedText(
+        // Two lines where a language needs them: the column beside the QR is narrow and
+        // its type already at the floor, so a longer step wraps rather than being cut.
+        Text(
             text = words,
             style = text(CastivioType.bodyLarge, m.stepSize, FontWeight.Normal),
             color = colors.onBackground,
+            maxLines = STEP_LINES,
+            modifier = Modifier.weight(1f, fill = false),
         )
     }
 }
 
 private const val STEP_GAP = 18f
+
+/** A step's lines at most, beside the QR. */
+private const val STEP_LINES = 2
 private const val STEP_RADIUS = 14f
 
 /* -------------------------------------------------------------------- footer */
