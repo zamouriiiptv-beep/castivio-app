@@ -159,8 +159,7 @@ internal data class Metrics(
     val ctaTop: Dp,
     val ctaHeight: Dp,
 
-    /* the trial's chip, under the button */
-    val trialTop: Dp,
+    /* the licence's chip, at the heading's other end */
     val trialHeight: Dp,
     val trialSize: Dp,
     val ctaSize: Dp,
@@ -211,11 +210,11 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         idLabelSize = px(30f),
         idValueSize = px(34f),
         copy = maxOf(px(66f), frame.touchTarget),
-        headingTop = px(28f),
+        headingTop = px(40f),
         headingSize = px(52f),
         headingIcon = px(60f),
         subSize = px(32f),
-        kindsTop = px(20f),
+        kindsTop = px(30f),
         kindHeight = maxOf(px(150f), frame.touchTarget),
         kindDisc = px(96f),
         kindIcon = px(48f),
@@ -223,7 +222,6 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         kindSubSize = px(26f),
         ctaTop = px(28f),
         ctaHeight = maxOf(px(88f), frame.touchTarget),
-        trialTop = px(10f),
         trialHeight = px(56f),
         trialSize = px(26f),
         ctaSize = px(36f),
@@ -242,7 +240,7 @@ internal fun Metrics.rowWidth(): Dp = unit * ROW_WIDTH
 /** What the right-hand column stacks under the identifiers, which must fit the card's height. */
 internal fun Metrics.rightColumnHeight(): Dp =
     idsHeight + headingTop + (headingSize.value * LEADING).dp + (subSize.value * LEADING).dp +
-        kindsTop + kindHeight + ctaTop + ctaHeight + trialTop + trialHeight
+        kindsTop + kindHeight + ctaTop + ctaHeight
 
 private const val DRAWING_HEIGHT = 1080f
 internal const val SEND_WIDTH = 742f
@@ -507,10 +505,6 @@ private fun AddHere(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Identifiers(identity, m, onCopied)
 
-        // The licence -- a trial's days, an active licence and its end, or its expiry --
-        // under the identifiers it belongs to (owner, 2026-12-01), with room above and below.
-        identity.licenceBadge?.let { badge -> LicenceChip(m, badge) }
-
         if (identity.provenance == IdentityProvenance.INSTALLATION) {
             CastivioFittedText(
                 text = stringResource(R.string.mac_installation_note),
@@ -521,30 +515,43 @@ private fun AddHere(
             )
         }
 
+        // The heading at the reading start -- right in Arabic, left elsewhere -- and the
+        // licence at the other end of the same line (owner, 2026-12-01), so neither crowds
+        // the other and the identifiers keep their own line.
         Row(
-            Modifier.padding(top = m.headingTop),
+            Modifier
+                .fillMaxWidth()
+                .padding(top = m.headingTop),
             horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                Icons.Rounded.Layers,
-                contentDescription = null,
-                tint = colors.hueViolet,
-                modifier = Modifier.size(m.headingIcon),
-            )
-            Text(
-                text = stringResource(R.string.add_heading),
-                style = text(CastivioType.headlineMedium, m.headingSize, FontWeight.Bold),
-                color = colors.onBackgroundStrong,
-                maxLines = 1,
-            )
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.Start) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        Icons.Rounded.Layers,
+                        contentDescription = null,
+                        tint = colors.hueViolet,
+                        modifier = Modifier.size(m.headingIcon),
+                    )
+                    CastivioFittedText(
+                        text = stringResource(R.string.add_heading),
+                        style = text(CastivioType.headlineMedium, m.headingSize, FontWeight.Bold),
+                        color = colors.onBackgroundStrong,
+                        textAlign = TextAlign.Start,
+                    )
+                }
+                CastivioFittedText(
+                    text = stringResource(R.string.add_sub),
+                    style = text(CastivioType.bodyLarge, m.subSize, FontWeight.Normal),
+                    color = colors.onBackgroundVariant,
+                    textAlign = TextAlign.Start,
+                )
+            }
+            identity.licenceBadge?.let { badge -> LicenceChip(m, badge) }
         }
-        CastivioFittedText(
-            text = stringResource(R.string.add_sub),
-            style = text(CastivioType.bodyLarge, m.subSize, FontWeight.Normal),
-            color = colors.onBackgroundVariant,
-            textAlign = TextAlign.Center,
-        )
 
         // M3U on the right and Xtream on the left in every language, as drawn.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
@@ -607,7 +614,7 @@ private fun AddHere(
 }
 
 /**
- * The device's licence, under the button (owner, 2026-12-01): a trial's days in the
+ * The device's licence, at the end of the heading's line (owner, 2026-12-01): a trial's days in the
  * brand's blue, an active licence and the day it ends in green, one that has ended and
  * when in red. The fact a reader needs -- the count or the date -- is the coloured part.
  */
@@ -634,7 +641,6 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge) {
     }
     Row(
         Modifier
-            .padding(top = m.trialTop)
             .height(m.trialHeight)
             .clip(shape)
             .background(if (badge is LicenceBadge.Trial) colors.trialChipBrush else SolidColor(tone.copy(alpha = BADGE_WASH)))
