@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Telefonnummer, åpningstider og vanlige spørsmål står på støttesiden.</string>
     <string name="prefs_on_site">Hele teksten står på nettstedet.</string>
     <string name="prefs_open_browser">Åpne i nettleseren</string>
+    <string name="prefs_match_rate">Tilpass skjermens bildefrekvens</string>
+    <string name="prefs_match_rate_detail">Setter TV-en til kanalens frekvens (50 eller 60) for jevnere bevegelse i kamper</string>
+    <string name="prefs_highest_quality">Alltid høyeste kvalitet</string>
+    <string name="prefs_highest_quality_detail">Når en kanal har flere kvaliteter, spilles den høyeste fra start</string>
 </resources>

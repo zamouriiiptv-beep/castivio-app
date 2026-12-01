@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Numer telefonu, godziny pracy i częste pytania są na stronie wsparcia.</string>
     <string name="prefs_on_site">Pełny tekst jest na stronie internetowej.</string>
     <string name="prefs_open_browser">Otwórz w przeglądarce</string>
+    <string name="prefs_match_rate">Dopasuj częstotliwość ekranu</string>
+    <string name="prefs_match_rate_detail">Ustawia telewizor na częstotliwość kanału (50 lub 60) dla płynniejszych meczów</string>
+    <string name="prefs_highest_quality">Zawsze najwyższa jakość</string>
+    <string name="prefs_highest_quality_detail">Gdy kanał ma kilka jakości, od początku gra najwyższa</string>
 </resources>

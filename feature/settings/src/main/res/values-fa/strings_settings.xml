@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">شمارهٔ تلفن، ساعات کاری و پرسش‌های رایج در صفحهٔ پشتیبانی است.</string>
     <string name="prefs_on_site">متن کامل در وب‌سایت است.</string>
     <string name="prefs_open_browser">باز کردن در مرورگر</string>
+    <string name="prefs_match_rate">تطبیق نرخ فریم صفحه</string>
+    <string name="prefs_match_rate_detail">تلویزیون را روی نرخ کانال (۵۰ یا ۶۰) تنظیم می‌کند تا حرکت در مسابقه‌ها نرم‌تر باشد</string>
+    <string name="prefs_highest_quality">همیشه بالاترین کیفیت</string>
+    <string name="prefs_highest_quality_detail">اگر کانال چند کیفیت داشته باشد، از ابتدا بالاترین پخش می‌شود</string>
 </resources>

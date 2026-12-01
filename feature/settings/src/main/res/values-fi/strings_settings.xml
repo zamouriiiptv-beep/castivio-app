@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Puhelinnumero, aukioloajat ja usein kysytyt kysymykset ovat tukisivulla.</string>
     <string name="prefs_on_site">Koko teksti on verkkosivustolla.</string>
     <string name="prefs_open_browser">Avaa selaimessa</string>
+    <string name="prefs_match_rate">Sovita näytön virkistystaajuus</string>
+    <string name="prefs_match_rate_detail">Asettaa television kanavan taajuuteen (50 tai 60) sulavampaa liikettä varten</string>
+    <string name="prefs_highest_quality">Aina paras laatu</string>
+    <string name="prefs_highest_quality_detail">Kun kanavalla on useita laatuja, paras toistetaan alusta asti</string>
 </resources>

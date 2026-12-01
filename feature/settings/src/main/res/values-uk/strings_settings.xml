@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Телефон, години роботи й поширені запитання — на сторінці підтримки.</string>
     <string name="prefs_on_site">Повний текст — на сайті.</string>
     <string name="prefs_open_browser">Відкрити в браузері</string>
+    <string name="prefs_match_rate">Підлаштування частоти екрана</string>
+    <string name="prefs_match_rate_detail">Ставить телевізор на частоту каналу (50 або 60) для плавнішого руху в матчах</string>
+    <string name="prefs_highest_quality">Завжди найвища якість</string>
+    <string name="prefs_highest_quality_detail">Якщо канал має кілька якостей, від початку грає найвища</string>
 </resources>

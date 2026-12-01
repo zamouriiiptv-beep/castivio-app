@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">電話號碼、服務時間和常見問題都在支援頁面上。</string>
     <string name="prefs_on_site">完整內容在網站上。</string>
     <string name="prefs_open_browser">在瀏覽器中開啟</string>
+    <string name="prefs_match_rate">匹配螢幕影格率</string>
+    <string name="prefs_match_rate_detail">將電視設為頻道的影格率（50 或 60），比賽畫面更流暢</string>
+    <string name="prefs_highest_quality">一律最高畫質</string>
+    <string name="prefs_highest_quality_detail">頻道有多種畫質時，從一開始就播放最高畫質</string>
 </resources>

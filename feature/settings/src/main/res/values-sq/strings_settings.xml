@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Numri i telefonit, orari dhe pyetjet e shpeshta janë në faqen e mbështetjes.</string>
     <string name="prefs_on_site">Teksti i plotë është në faqen e internetit.</string>
     <string name="prefs_open_browser">Hape në shfletues</string>
+    <string name="prefs_match_rate">Përshtat shpeshtësinë e ekranit</string>
+    <string name="prefs_match_rate_detail">Vendos televizorin në shpeshtësinë e kanalit (50 ose 60) për lëvizje më të butë në ndeshje</string>
+    <string name="prefs_highest_quality">Gjithmonë cilësia më e lartë</string>
+    <string name="prefs_highest_quality_detail">Kur kanali ka disa cilësi, luhet më e larta që në fillim</string>
 </resources>

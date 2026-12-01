@@ -2,6 +2,7 @@ package com.castivio.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.castivio.domain.PlaybackQualitySettings
 import com.castivio.domain.AutoLoadSetting
 import com.castivio.domain.PictureCache
 import com.castivio.domain.TrackLanguage
@@ -23,9 +24,18 @@ class SettingsViewModel @Inject constructor(
     private val languages: TrackLanguagePreferences,
     private val pictures: PictureCache,
     private val autoLoad: AutoLoadSetting,
+    /** How the picture reaches the screen (Settings → Player). Defaulted to neither, for a Settings with nowhere to keep them. */
+    private val quality: PlaybackQualitySettings = PlaybackQualitySettings.Off,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(SettingsState(audio = languages.audio(), subtitle = languages.subtitle()))
+    private val _state = MutableStateFlow(
+        SettingsState(
+            audio = languages.audio(),
+            subtitle = languages.subtitle(),
+            matchFrameRate = quality.matchFrameRate(),
+            highestQuality = quality.highestQuality(),
+        ),
+    )
     val state: StateFlow<SettingsState> = _state.asStateFlow()
 
     init {
@@ -36,6 +46,18 @@ class SettingsViewModel @Inject constructor(
     /** The films, the series and the radio brought in by themselves, or not (Settings → Library). */
     fun setAutoLoad(on: Boolean) {
         autoLoad.set(on)
+    }
+
+    /** The screen set to the channel's rate while a channel plays, or left as the system set it (Settings → Player). */
+    fun setMatchFrameRate(on: Boolean) {
+        quality.setMatchFrameRate(on)
+        _state.value = _state.value.copy(matchFrameRate = on)
+    }
+
+    /** A channel offered at several qualities played at its highest from the start, or not (Settings → Player). */
+    fun setHighestQuality(on: Boolean) {
+        quality.setHighestQuality(on)
+        _state.value = _state.value.copy(highestQuality = on)
     }
 
     fun setAudio(language: TrackLanguage?) {
@@ -87,4 +109,8 @@ data class SettingsState(
     val clearing: Boolean = false,
     /** Whether the sections are brought in by themselves: on until the viewer turns it off. */
     val autoLoad: Boolean = true,
+    /** The screen matched to the channel's frame rate: on until the viewer turns it off. */
+    val matchFrameRate: Boolean = true,
+    /** The highest of a channel's qualities from the start: on until the viewer turns it off. */
+    val highestQuality: Boolean = true,
 )

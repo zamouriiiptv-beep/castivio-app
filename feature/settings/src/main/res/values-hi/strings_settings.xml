@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">फ़ोन नंबर, काम के घंटे और आम सवाल सहायता पेज पर हैं।</string>
     <string name="prefs_on_site">पूरा पाठ वेबसाइट पर है।</string>
     <string name="prefs_open_browser">ब्राउज़र में खोलें</string>
+    <string name="prefs_match_rate">स्क्रीन का फ़्रेम रेट मिलाएँ</string>
+    <string name="prefs_match_rate_detail">मैचों में सहज गति के लिए टीवी को चैनल की दर (50 या 60) पर सेट करता है</string>
+    <string name="prefs_highest_quality">हमेशा सबसे ऊँची गुणवत्ता</string>
+    <string name="prefs_highest_quality_detail">चैनल में कई गुणवत्ताएँ हों तो शुरू से सबसे ऊँची चलती है</string>
 </resources>

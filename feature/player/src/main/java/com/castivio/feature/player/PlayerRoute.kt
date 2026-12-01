@@ -20,6 +20,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.castivio.playback.api.RefreshMatch
+import com.castivio.playback.api.ScreenMode
 import com.castivio.core.platform.PerformanceLog
 import com.castivio.core.design.input.KeyRelay
 import com.castivio.core.design.input.LocalKeyRelay
@@ -208,6 +210,13 @@ fun PlayerRoute(
         activity?.window?.addFlags(KEEP_SCREEN_ON)
         onDispose { activity?.window?.clearFlags(KEEP_SCREEN_ON) }
     }
+
+    // **The screen at the channel's rate** (Settings → Player, owner, 2026-12-01): a mode of the same size whose refresh
+    // shows every frame for the same time -- 50 Hz for a 50-frame match -- asked of the window while the player is on
+    // screen, and given back to the system as it leaves. See `RefreshMatch`.
+    val screenRate by model.screenRate.collectAsStateWithLifecycle()
+    LaunchedEffect(activity, screenRate) { activity?.let { askScreenMode(it, screenRate) } }
+    DisposableEffect(activity) { onDispose { activity?.let { askScreenMode(it, null) } } }
 
     val chooser = stringResource(R.string.player_share)
 
@@ -463,6 +472,31 @@ internal tailrec fun android.content.Context.findActivity(): Activity? = when (t
     is android.content.ContextWrapper -> baseContext.findActivity()
     else -> null
 }
+
+/**
+ * Asks the window for the screen mode that shows frames at [rate] evenly, or for none -- the system's own -- when [rate] is
+ * null or no mode of the screen's size does. Only a change is written, so a channel at the rate already set costs nothing.
+ */
+private fun askScreenMode(activity: Activity, rate: Float?) {
+    val window = activity.window ?: return
+    @Suppress("DEPRECATION")
+    val display = window.windowManager.defaultDisplay ?: return
+    val wanted = rate?.let {
+        val now = display.mode
+        RefreshMatch.pick(
+            current = ScreenMode(now.modeId, now.physicalWidth, now.physicalHeight, now.refreshRate),
+            modes = display.supportedModes.map { mode -> ScreenMode(mode.modeId, mode.physicalWidth, mode.physicalHeight, mode.refreshRate) },
+            frameRate = it,
+        )
+    } ?: SYSTEM_MODE
+    val attributes = window.attributes
+    if (attributes.preferredDisplayModeId == wanted) return
+    attributes.preferredDisplayModeId = wanted
+    window.attributes = attributes
+}
+
+/** `preferredDisplayModeId` for no preference: the system chooses the mode. */
+private const val SYSTEM_MODE = 0
 
 /** `WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON`, named rather than imported wholesale. */
 private const val KEEP_SCREEN_ON = 128

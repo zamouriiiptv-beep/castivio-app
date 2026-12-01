@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Nombor telefon, waktu operasi dan soalan lazim ada di halaman sokongan.</string>
     <string name="prefs_on_site">Teks penuh ada di laman web.</string>
     <string name="prefs_open_browser">Buka dalam pelayar</string>
+    <string name="prefs_match_rate">Padankan kadar bingkai skrin</string>
+    <string name="prefs_match_rate_detail">Menetapkan TV pada kadar saluran (50 atau 60) untuk pergerakan perlawanan yang lebih lancar</string>
+    <string name="prefs_highest_quality">Sentiasa kualiti tertinggi</string>
+    <string name="prefs_highest_quality_detail">Jika saluran ada beberapa kualiti, yang tertinggi dimainkan dari awal</string>
 </resources>

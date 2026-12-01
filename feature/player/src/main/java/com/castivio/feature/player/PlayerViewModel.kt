@@ -11,6 +11,7 @@ import com.castivio.domain.TimeShiftAddress
 import com.castivio.domain.TimeShiftChoice
 import com.castivio.domain.TimeShiftSource
 import com.castivio.domain.TrackLanguage
+import com.castivio.domain.PlaybackQualitySettings
 import com.castivio.domain.TrackLanguagePreferences
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
@@ -30,6 +31,7 @@ import com.castivio.playback.api.Track
 import com.castivio.playback.api.TrackType
 import com.castivio.playback.api.VideoOutput
 import com.castivio.playback.api.EngineFactory
+import com.castivio.playback.api.RefreshMatch
 import com.castivio.data.subtitles.SubtitleAllowance
 import com.castivio.data.subtitles.SubtitleFailure
 import com.castivio.data.subtitles.SubtitleOffer
@@ -108,6 +110,11 @@ class PlayerViewModel @Inject constructor(
      * none, which is what a player with no Settings behind it -- a test -- has.
      */
     private val languages: TrackLanguagePreferences = TrackLanguagePreferences.None,
+    /**
+     * How the picture is brought to the screen (Settings → Player): the screen matched to the channel's rate, and the
+     * highest quality from the start. Defaulted to neither, which is what a player with no Settings behind it has.
+     */
+    private val quality: PlaybackQualitySettings = PlaybackQualitySettings.Off,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<PlayerState?>(null)
@@ -180,6 +187,17 @@ class PlayerViewModel @Inject constructor(
 
     /** The preferred languages being looked for in what the engine opened: see [preferLanguages]. */
     private var languageJob: Job? = null
+
+    /**
+     * The frame rate the screen should be set to, for [PlayerRoute] to ask the window for: the channel's own, measured
+     * after its first frame when the viewer has frame-rate matching on, and null when the screen is to be left as the
+     * system set it. Its own flow, outside [state], because it outlives a channel: the next channel at the same rate
+     * keeps the screen where it is, rather than letting it go back and then switch again -- each switch can darken a
+     * television for a second.
+     */
+    private val _screenRate = MutableStateFlow<Float?>(null)
+    val screenRate: StateFlow<Float?> = _screenRate.asStateFlow()
+    private var rateJob: Job? = null
 
     /** The kinds of track the viewer picked by hand in this opening: a preference never undoes their choice. */
     private val pickedByHand = mutableSetOf<TrackType>()
@@ -540,6 +558,7 @@ class PlayerViewModel @Inject constructor(
         headers = headers,
         userAgent = userAgent,
         audioOnly = audioOnly,
+        highestQuality = quality.highestQuality(),
     )
 
     /**
@@ -829,6 +848,35 @@ class PlayerViewModel @Inject constructor(
         // The archive is asked about after the picture and not before it, and once per source: not by a first frame that is the
         // archive's own.
         if (shift == null) offerTimeShift(current.request)
+        matchScreen(current.request)
+    }
+
+    /**
+     * The channel's frame rate, for the screen to be set to it (Settings → Player).
+     *
+     * Read after the first frame and not before it, so the opening is not slowed by it: the rate a stream declares when
+     * it declares one, and otherwise the frames the engine renders, counted over two seconds. A station has no picture to
+     * match; with the setting off the screen is let go. A rate that is none of the standard ones is no reason to move the
+     * screen, and the last one is kept.
+     */
+    private fun matchScreen(request: PlayerRequest) {
+        rateJob?.cancel(); rateJob = null
+        if (!quality.matchFrameRate()) {
+            _screenRate.value = null
+            return
+        }
+        if (request.audioOnly) return
+        rateJob = viewModelScope.launch {
+            repeat(RATE_READINGS) {
+                val measured = engine?.sample()?.frameRate
+                val rate = measured?.let { RefreshMatch.standardRate(it) }
+                if (rate != null) {
+                    _screenRate.value = rate
+                    return@launch
+                }
+                delay(STATS_INTERVAL_MS)
+            }
+        }
     }
 
     /**
@@ -1738,6 +1786,7 @@ class PlayerViewModel @Inject constructor(
                 kind = MediaKind.LIVE,
                 headers = current.request.headers,
                 userAgent = current.request.userAgent,
+                highestQuality = quality.highestQuality(),
             ),
         )
         _state.value = _state.value?.let {
@@ -2232,6 +2281,7 @@ class PlayerViewModel @Inject constructor(
         sizeJob?.cancel(); sizeJob = null
         cueJob?.cancel(); cueJob = null
         languageJob?.cancel(); languageJob = null
+        rateJob?.cancel(); rateJob = null
         val running = engine
         running?.setVideoOutput(null)
         engine = null
@@ -2433,6 +2483,9 @@ class PlayerViewModel @Inject constructor(
 
         private const val MS_PER_SECOND = 1_000L
         const val STATS_INTERVAL_MS = 1_000L
+
+        /** How many readings, a second apart, the channel's frame rate is looked for before the screen is left as it is. */
+        private const val RATE_READINGS = 8
 
         /**
          * How long an opening says nothing before it says "opening": two seconds, from the press.

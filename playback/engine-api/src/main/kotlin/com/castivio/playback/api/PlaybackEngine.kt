@@ -276,6 +276,11 @@ data class MediaRequest(
      * with no picture in it.
      */
     val audioOnly: Boolean = false,
+    /**
+     * A source offered at several qualities plays at its highest from the start, rather than beginning low and climbing
+     * as the connection proves itself (Settings → Player, owner, 2026-12-01). A source with one quality is unchanged.
+     */
+    val highestQuality: Boolean = false,
 )
 
 enum class MediaKind { LIVE, VOD, SERIES_EPISODE }

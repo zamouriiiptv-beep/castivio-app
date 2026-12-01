@@ -34,11 +34,13 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.DisplaySettings
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.HeadsetMic
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Hd
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
@@ -222,6 +224,24 @@ fun SettingsScreen(
                                 state.subtitle?.endonym ?: stringResource(R.string.prefs_subtitles_none),
                                 m,
                                 onClick = { choosing = LanguageKind.SUBTITLE },
+                            )
+                            // How the picture reaches the screen (owner, 2026-12-01,
+                            // design/mockups/settings-player-quality-ar.png).
+                            SwitchRow(
+                                Icons.Rounded.DisplaySettings,
+                                stringResource(R.string.prefs_match_rate),
+                                stringResource(R.string.prefs_match_rate_detail),
+                                on = state.matchFrameRate,
+                                m = m,
+                                onChange = model::setMatchFrameRate,
+                            )
+                            SwitchRow(
+                                Icons.Rounded.Hd,
+                                stringResource(R.string.prefs_highest_quality),
+                                stringResource(R.string.prefs_highest_quality_detail),
+                                on = state.highestQuality,
+                                m = m,
+                                onChange = model::setHighestQuality,
                             )
                         }
                     }

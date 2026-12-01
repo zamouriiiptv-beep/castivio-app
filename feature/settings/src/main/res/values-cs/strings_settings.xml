@@ -31,4 +31,8 @@
     <string name="prefs_support_detail">Telefon, provozní doba a časté dotazy jsou na stránce podpory.</string>
     <string name="prefs_on_site">Celý text je na webu.</string>
     <string name="prefs_open_browser">Otevřít v prohlížeči</string>
+    <string name="prefs_match_rate">Přizpůsobit obnovovací frekvenci</string>
+    <string name="prefs_match_rate_detail">Nastaví televizi na frekvenci kanálu (50 nebo 60) pro plynulejší pohyb v zápasech</string>
+    <string name="prefs_highest_quality">Vždy nejvyšší kvalita</string>
+    <string name="prefs_highest_quality_detail">Má-li kanál více kvalit, hraje od začátku tu nejvyšší</string>
 </resources>

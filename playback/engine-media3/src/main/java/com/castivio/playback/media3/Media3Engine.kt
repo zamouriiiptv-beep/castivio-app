@@ -602,11 +602,16 @@ class Media3Engine(
         // and a decoder fed for nothing is battery spent on a screen that is not there. Anything else gets video back.
         val videoOff = media.audioOnly
         val videoWasOff = C.TRACK_TYPE_VIDEO in choices.disabledTrackTypes
-        if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff) {
+        // **The highest quality from the start**, when the viewer asked for it (Settings → Player): a source offered at
+        // several qualities is not begun low and climbed, and a source with one is unchanged.
+        val highest = media.highestQuality
+        val highestWas = choices.forceHighestSupportedBitrate
+        if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff || highestWas != highest) {
             player.trackSelectionParameters = choices.buildUpon()
                 .clearOverrides()
                 .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, textOff)
                 .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, videoOff)
+                .setForceHighestSupportedBitrate(highest)
                 .build()
         }
         // Behind the new source on the playback thread, so it arrives here after everything
