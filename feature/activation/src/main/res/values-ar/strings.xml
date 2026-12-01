@@ -18,6 +18,7 @@
     <string name="saved_sources_title">اشتراكاتي</string>
     <string name="saved_sources_subtitle">إدارة جميع الاشتراكات المحفوظة على هذا الجهاز</string>
     <string name="saved_sources_empty">لا توجد اشتراكات محفوظة على هذا الجهاز بعد.</string>
+    <string name="saved_sources_empty_hint">كل اشتراك تضيفه يظهر هنا لتعديله أو حذفه</string>
     <string name="saved_sources_active">نشط الآن</string>
     <string name="saved_sources_unnamed">قائمة بلا اسم</string>
     <string name="saved_sources_added">أضيف في %1$s</string>

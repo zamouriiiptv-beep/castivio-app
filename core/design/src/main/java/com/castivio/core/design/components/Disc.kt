@@ -55,6 +55,11 @@ fun CastivioDisc(
     hue: Color,
     icon: ImageVector,
     modifier: Modifier = Modifier,
+    /**
+     * Filled with its hue and the glyph in white, as the first screen's kinds and Home's marks are drawn (owner,
+     * 2026-12-01), rather than a tinted glass disc with a lit glyph.
+     */
+    solid: Boolean = false,
 ) {
     val colors = CastivioTheme.colors
     val round = RoundedCornerShape(percent = 50)
@@ -62,14 +67,21 @@ fun CastivioDisc(
         modifier
             .size(size)
             .clip(round)
-            .background(colors.discFill(hue))
-            .border(BorderStroke(1.dp, colors.discBorder(hue)), round),
+            .then(
+                if (solid) {
+                    Modifier.background(hue)
+                } else {
+                    Modifier
+                        .background(colors.discFill(hue))
+                        .border(BorderStroke(1.dp, colors.discBorder(hue)), round)
+                },
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = colors.discGlyph(hue),
+            tint = if (solid) colors.onPrimary else colors.discGlyph(hue),
             modifier = Modifier.size(size * DISC_ICON),
         )
     }

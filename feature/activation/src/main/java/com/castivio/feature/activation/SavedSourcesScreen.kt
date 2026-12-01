@@ -1,8 +1,8 @@
 package com.castivio.feature.activation
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,8 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.Icon
@@ -38,23 +38,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.castivio.core.common.format.CastivioDates
 import com.castivio.core.design.components.ButtonWeight
 import com.castivio.core.design.components.CastivioDialog
+import com.castivio.core.design.components.CastivioDisc
 import com.castivio.core.design.components.CastivioTextField
 import com.castivio.core.design.components.InteractiveGlassCard
 import com.castivio.core.design.components.castivioBodyStyle
+import com.castivio.core.design.components.castivioCardNameStyle
 import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.components.castivioDescriptionColor
 import com.castivio.core.design.components.ltrToken
@@ -259,12 +263,32 @@ private fun ColumnScope.SavedBand(
         SavedSourcesState.Loading -> Spacer(band)
 
         is SavedSourcesState.Ready -> if (state.isEmpty) {
-            Box(band.padding(m.cardPad), contentAlignment = Alignment.Center) {
+            // Nothing saved yet, said in a card of Home's (owner, 2026-12-01): the mark of this screen,
+            // the fact, and what will appear here -- rather than one line alone in an empty band.
+            val colors = CastivioTheme.colors
+            val shape = RoundedCornerShape(m.radius)
+            Column(
+                band
+                    .clip(shape)
+                    .background(colors.homeCardSurface)
+                    .border(BorderStroke(1.dp, colors.brandBrush), shape)
+                    .padding(m.cardPad),
+                verticalArrangement = Arrangement.spacedBy(m.cardGap, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                CastivioDisc(size = m.disc, hue = colors.hueGreen, icon = Icons.Rounded.Group)
                 Text(
                     text = stringResource(R.string.saved_sources_empty),
+                    style = castivioCardNameStyle(m.fsCard),
+                    color = colors.onBackgroundStrong,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.testTag(ActivationTags.SAVED_EMPTY),
+                )
+                Text(
+                    text = stringResource(R.string.saved_sources_empty_hint),
                     style = castivioBodyStyle(m.fsDetail),
                     color = castivioDescriptionColor,
-                    modifier = Modifier.testTag(ActivationTags.SAVED_EMPTY),
+                    textAlign = TextAlign.Center,
                 )
             }
         } else {
@@ -380,7 +404,9 @@ private fun SavedSourceRow(
                 contentDescription = if (isActive) "$title. $inUse" else title
             },
         shape = RoundedCornerShape(m.radius),
-        fill = SolidColor(if (isActive) colors.glassFillStrong else colors.glassFill),
+        // Home's card; the one in use is told by its line, which is the brand's while the others are quiet.
+        fill = colors.homeCardSurface,
+        restEdge = if (isActive) colors.brandBrush else null,
     ) {
         Row(
             Modifier
@@ -390,19 +416,13 @@ private fun SavedSourceRow(
             horizontalArrangement = Arrangement.spacedBy(rows.pad),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(
-                Modifier
-                    .size(rows.disc)
-                    .background(hue.copy(alpha = DISC_FILL), RoundedCornerShape(rows.discRadius)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = if (xtream) Icons.Rounded.Dns else Icons.Rounded.Link,
-                    contentDescription = null,
-                    tint = colors.onBackground,
-                    modifier = Modifier.size(Sizing.iconMd),
-                )
-            }
+            // The kind's mark in a disc of its hue, as the chooser draws it.
+            CastivioDisc(
+                size = rows.disc,
+                hue = hue,
+                icon = if (xtream) Icons.Rounded.Dns else Icons.Rounded.Link,
+                solid = true,
+            )
 
             Text(
                 text = title,
@@ -736,7 +756,6 @@ private const val DOT = 10f / 720f
  * form's title is the same pill as the one on a saved row, and two numbers for one
  * pill is how the two stop matching.
  */
-private const val DISC_FILL = 0.92f
 internal const val BADGE_STRONG = 0.85f
 private const val BADGE_FILL = 0.12f
 

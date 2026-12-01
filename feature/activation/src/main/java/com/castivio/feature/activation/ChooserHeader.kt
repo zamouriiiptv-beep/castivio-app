@@ -1,17 +1,25 @@
 package com.castivio.feature.activation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -21,17 +29,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.ui.Alignment
-import com.castivio.core.design.components.CastivioBackChip
 import com.castivio.core.design.components.CastivioClock
 import com.castivio.core.design.components.CastivioHeader
+import com.castivio.core.design.components.CastivioHeaderAction
+import com.castivio.core.design.components.CastivioHeaderRule
 import com.castivio.core.design.components.CastivioHeaderTitle
 import com.castivio.core.design.components.CastivioLockup
 import com.castivio.core.design.components.castivioBodyStyle
 import com.castivio.core.design.components.castivioChipStyle
-import com.castivio.core.design.components.castivioGlyphGlow
 import com.castivio.core.design.components.castivioTitleStyle
 import com.castivio.core.design.theme.CastivioTheme
 
@@ -166,28 +171,34 @@ internal fun ChooserHeader(
             // between, and the title is fitted text that yields. So the longest
             // translation on the shortest frame loses a step of type, and no control
             // loses any of its hit area.
+            // **Home's band** (owner, 2026-12-01, design/mockups/sources-unified-*.png): the way
+            // back is a header action -- its mark over its word, no frame -- then the rule and
+            // the clock at the far end, as the first screen and Home draw them. The row is
+            // pinned left to right so the clock keeps its edge; the action is handed the
+            // reader's direction back, so its arrow points the way a reader goes back.
             val reading = LocalLayoutDirection.current
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(
+                    Modifier.height(m.header),
                     horizontalArrangement = Arrangement.spacedBy(m.chipsGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+                        CastivioHeaderAction(
+                            icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                            label = stringResource(R.string.action_back),
+                            labelled = true,
+                            frame = m.frame,
+                            onClick = onBack,
+                            modifier = Modifier.testTag(backTag),
+                        )
+                    }
+                    CastivioHeaderRule(m.frame)
                     CastivioClock(
                         fsTime = m.fsTitle,
                         fsDate = m.fsBadge,
                         modifier = Modifier.testTag(ActivationTags.HEADER_CLOCK),
                     )
-                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                        CastivioBackChip(
-                            chip = m.back,
-                            touchTarget = m.frame.touchTarget,
-                            pad = m.backPad,
-                            fontSize = m.fsBack,
-                            label = stringResource(R.string.action_back),
-                            onClick = onBack,
-                            modifier = Modifier.testTag(backTag),
-                        )
-                    }
                 }
             }
         },
@@ -205,9 +216,9 @@ internal fun ChooserHeader(
  * amber for a portal, green for the subscriptions already saved -- the four hues the
  * chooser already spends, in the same order.
  *
- * It is bare and lit rather than in a disc. A disc is a card's mark; a header has the
- * lockup at one end and the chips at the other, and a third round object between them
- * would read as a fourth control.
+ * It sits in a disc of its hue, as the cards' marks and the first screen's kinds do
+ * (owner, 2026-12-01): one way of drawing a mark across the flow, rather than a bare
+ * glowing glyph here and discs everywhere else.
  *
  * ## Which side it is on
  *
@@ -241,14 +252,19 @@ private fun GlyphTitle(
             horizontalArrangement = Arrangement.spacedBy(m.fsTitle * TITLE_GLYPH_GAP),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(size).testTag(ActivationTags.HEADER_GLYPH)) {
+            Box(
+                Modifier
+                    .size(size)
+                    .clip(CircleShape)
+                    .background(hue)
+                    .testTag(ActivationTags.HEADER_GLYPH),
+                contentAlignment = Alignment.Center,
+            ) {
                 Icon(
                     imageVector = glyph,
                     contentDescription = null, // the name beside it says it
-                    tint = colors.discGlyph(hue),
-                    modifier = Modifier
-                        .size(size)
-                        .castivioGlyphGlow(hue, colors.discTop * TITLE_GLOW, TITLE_GLOW_REACH),
+                    tint = colors.onPrimary,
+                    modifier = Modifier.size(size * DISC_GLYPH),
                 )
                 if (badge != null) {
                     // The saved row's kind pill, at the mark's own scale. Silent: the
@@ -282,8 +298,9 @@ private const val WORD_RATIO = 0.80f
  * because this one is read from across the room. */
 private const val TITLE_GLYPH = 1.35f
 private const val TITLE_GLYPH_GAP = 0.5f
-private const val TITLE_GLOW = 1.3f
-private const val TITLE_GLOW_REACH = 1.1f
+
+/** The glyph against its disc. */
+private const val DISC_GLYPH = 0.55f
 
 /* The badge on the mark's corner, as fractions of the mark: its type, how far it
  * stands out past the mark's edge and below it, its corner and its side padding. */

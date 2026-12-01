@@ -104,6 +104,11 @@ fun InteractiveGlassCard(
      */
     restBorder: Color? = null,
     restGlow: Color? = null,
+    /**
+     * The edge at rest as a brush: Home's thin line in the brand's two hues, for a card drawn the way Home draws its
+     * own (owner, 2026-12-01). Focus still draws the ring over it. Wins over [restBorder] when both are given.
+     */
+    restEdge: Brush? = null,
     content: @Composable () -> Unit,
 ) {
     val colors = CastivioTheme.colors
@@ -132,7 +137,7 @@ fun InteractiveGlassCard(
             .shadow(elevation, shape, ambientColor = Elevation.ambient, spotColor = glow)
             .clip(shape)
             .background(fill)
-            .border(BorderStroke(1.dp, border), shape)
+            .border(if (!focused && restEdge != null) BorderStroke(1.dp, restEdge) else BorderStroke(1.dp, border), shape)
             .clickable(interaction, indication = null, onClick = onClick),
     ) { content() }
 }

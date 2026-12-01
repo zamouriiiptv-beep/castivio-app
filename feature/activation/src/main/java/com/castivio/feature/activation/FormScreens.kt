@@ -1131,8 +1131,8 @@ private fun SourceFrameBox(
         modifier
             .shadow(Elevation.level2, shape, ambientColor = Elevation.ambient, spotColor = Elevation.spot)
             .clip(shape)
-            .background(colors.glassFillBrush)
-            .border(BorderStroke(1.dp, Brush.linearGradient(listOf(colors.hueViolet, colors.hueAzure))), shape)
+            .background(colors.homeCardSurface)
+            .border(BorderStroke(1.dp, colors.brandBrush), shape)
             .padding(horizontal = padH),
         contentAlignment = Alignment.Center,
         content = content,

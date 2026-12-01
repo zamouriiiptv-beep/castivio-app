@@ -560,7 +560,9 @@ private fun SourceCard(
                 contentDescription = "$title. $detail $hint"
             },
         shape = RoundedCornerShape(m.radius),
-        fill = colors.glassFillBrush,
+        // Home's card: its surface and its thin line in the brand's two hues (owner, 2026-12-01).
+        fill = colors.homeCardSurface,
+        restEdge = colors.brandBrush,
     ) {
         Row(
             Modifier.fillMaxSize().padding(m.cardPad),
@@ -575,7 +577,7 @@ private fun SourceCard(
             // height it is left, so it stays round, stays centred where it was, and the
             // name and description beside it do not move.
             BoxWithConstraints(Modifier.size(m.disc), contentAlignment = Alignment.Center) {
-                CastivioDisc(if (maxHeight < maxWidth) maxHeight else m.disc, hue, icon)
+                CastivioDisc(if (maxHeight < maxWidth) maxHeight else m.disc, hue, icon, solid = true)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(m.cardPad * TEXT_GAP)) {
                 // Fitted, not clipped. A card's name is one line by design -- it sits
