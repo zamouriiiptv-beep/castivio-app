@@ -711,8 +711,10 @@ private fun Kind(
             .clip(shape)
             .background(colors.homeCardSurface)
             .background(colors.primaryBrush, alpha = KIND_TINT)
+            // A very thin line in the brand's violet into blue at rest (owner, 2026-12-01);
+            // the focus ring, heavier, under the remote.
             .border(
-                BorderStroke(if (focused) m.unit * 5f else m.unit * 2.5f, if (focused) colors.focusRing else colors.hueViolet.copy(alpha = KIND_EDGE)),
+                if (focused) BorderStroke(m.unit * 5f, colors.focusRing) else BorderStroke(FRAME_LINE, colors.brandBrush),
                 shape,
             )
             .clickable(interaction, indication = null, onClick = onClick)
@@ -748,7 +750,6 @@ private fun Kind(
 }
 
 private const val KIND_TINT = 0.18f
-private const val KIND_EDGE = 0.6f
 private const val KIND_PAD = 30f
 
 /* ---------------------------------------------------------------- send card */
@@ -767,7 +768,7 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
             .clip(shape)
             .background(colors.homeCardSurface)
             .background(colors.primaryBrush, alpha = SEND_TINT)
-            .border(BorderStroke(1.dp, colors.hueViolet.copy(alpha = SEND_EDGE)), shape)
+            .border(BorderStroke(FRAME_LINE, colors.brandBrush), shape)
             .testTag(ActivationTags.CODE_ZONE),
     ) {
         Row(
@@ -866,7 +867,9 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
 }
 
 private const val SEND_TINT = 0.22f
-private const val SEND_EDGE = 0.7f
+
+/** The frames' line: very thin, violet into blue (owner, 2026-12-01). */
+private val FRAME_LINE = 1.dp
 private const val PILL_WASH = 0.12f
 private const val PILL_EDGE = 0.5f
 private const val PILL_GAP = 16f
