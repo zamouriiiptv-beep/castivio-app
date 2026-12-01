@@ -12,8 +12,6 @@ class MotionLevelTest {
     @Test
     fun `full animates everything the identity is made of`() {
         val level = MotionLevel.FULL
-
-        assertTrue(level.backdropAnimates)
         assertTrue(level.focusTravels)
         assertTrue(level.meterAnimates)
         assertTrue(level.countsTick)
@@ -29,8 +27,6 @@ class MotionLevelTest {
     @Test
     fun `reduced keeps the interface responsive and stops it travelling`() {
         val level = MotionLevel.REDUCED
-
-        assertFalse(level.backdropAnimates)
         assertFalse(level.focusTravels)
         assertFalse(level.meterAnimates)
         assertFalse(level.countsTick)
@@ -41,8 +37,6 @@ class MotionLevelTest {
     @Test
     fun `disabled moves nothing at all`() {
         val level = MotionLevel.DISABLED
-
-        assertFalse(level.backdropAnimates)
         assertFalse(level.focusTravels)
         assertFalse(level.meterAnimates)
         assertFalse(level.countsTick)

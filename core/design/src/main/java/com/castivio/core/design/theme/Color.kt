@@ -262,7 +262,7 @@ object Palette {
      * colour the window flashes before Compose exists. That is not a gradient that can
      * be tuned; it is three decisions welded together.
      *
-     * So the ramp has its own names. Nothing but `backdropStops` may read them, and
+     * So the ramp has its own names. Nothing but `backdrop` may read them, and
      * nothing they are near may be expressed in terms of them: a surface that wants to
      * match the ground is a surface that will be wrong the next time the ground moves.
      *
@@ -505,15 +505,11 @@ class CastivioColors(
      * there are two. The dark values here are the same numbers that file used.
      */
 
-    /** The diagonal, corner to corner: violet at the start, azure at the end. */
-    val backdropStops: List<Color>,
-
-    /** The two aurora glows -- the lower-leading one and the upper-trailing one. */
-    val backdropWarmGlow: Color,
-    val backdropCoolGlow: Color,
-
-    /** The drifting motes. */
-    val backdropMote: Color,
+    /**
+     * The page: one colour, with nothing drawn on it and nothing moving (owner, 2026-12-01). The waves, the motes and
+     * the glows are gone: an animated ground kept the screen redrawing under the video, which made the picture judder.
+     */
+    val backdrop: Color,
 
     /* ----------------------------------------------------------------- the edges
      *
@@ -563,16 +559,6 @@ class CastivioColors(
     val discEdge: Float,
     val discInk: Float,
 
-    /**
-     * How strongly the backdrop's two aurora glows are laid on.
-     *
-     * The same two circles in the same two corners at the same radii on both grounds —
-     * only the strength is asked for again, and it is the single number that decides
-     * whether a light page reads as tinted or as stained. Thirty per cent is a bloom
-     * on black and a blot on white.
-     */
-    val backdropGlowWarm: Float,
-    val backdropGlowCool: Float,
 ) {
 
     /**
@@ -591,10 +577,6 @@ class CastivioColors(
 
     /** A disc's glyph: the hue itself, which reads on the void's disc (one ground since 2026-11-25). */
     fun discGlyph(hue: Color): Color = hue
-
-    /** The Castivio signature gradient — background washes and hero fills. */
-    val auroraBrush: Brush
-        get() = Brush.linearGradient(backdropStops)
 
     /** Primary action fill. Three stops so the ramp stays smooth on large buttons. */
     val primaryBrush: Brush
@@ -984,11 +966,7 @@ fun castivioDarkColors() = CastivioColors(
         Palette.Violet50,
     ),
 
-    // One colour: both stops are the page, so the "gradient" the backdrop draws is flat.
-    backdropStops = listOf(Palette.BackdropVoid, Palette.BackdropVoid),
-    backdropWarmGlow = Palette.Violet40,
-    backdropCoolGlow = Palette.Azure40,
-    backdropMote = Palette.Azure80,
+    backdrop = Palette.BackdropVoid,
 
     edgeQuiet = Palette.EdgeQuiet,
     edgeCard = Palette.EdgeCard,
@@ -1008,9 +986,6 @@ fun castivioDarkColors() = CastivioColors(
     // Unused on this ground: the glyph is its own hue. Stated anyway so the two
     // palettes answer the same set and neither can be read as "not applicable".
     discInk = 0f,
-
-    backdropGlowWarm = 0.30f,
-    backdropGlowCool = 0.26f,
 )
 
 /**

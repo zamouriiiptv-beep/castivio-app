@@ -69,10 +69,6 @@ class ThemeColorsTest {
      */
     @Test
     fun `the colours that moved out of the features kept their values`() {
-        assertEquals(Palette.Violet40, dark.backdropWarmGlow)
-        assertEquals(Palette.Azure40, dark.backdropCoolGlow)
-        assertEquals(Palette.Azure80, dark.backdropMote)
-
         assertEquals(Palette.EdgeQuiet, dark.edgeQuiet)
         assertEquals(Palette.EdgeCard, dark.edgeCard)
         assertEquals(Palette.EdgeAccent, dark.edgeAccent)
@@ -105,14 +101,13 @@ class ThemeColorsTest {
                 "glassFill" to colors.glassFill,
                 "glassFillStrong" to colors.glassFillStrong,
             )
-            for (stop in colors.backdropStops) {
-                for ((role, surface) in surfaces) {
-                    assertTrue(
-                        "the $name backdrop stop $stop is also $role, so the ground " +
-                            "cannot move without that surface moving with it",
-                        stop != surface,
-                    )
-                }
+            val stop = colors.backdrop
+            for ((role, surface) in surfaces) {
+                assertTrue(
+                    "the $name backdrop $stop is also $role, so the ground " +
+                        "cannot move without that surface moving with it",
+                    stop != surface,
+                )
             }
         }
     }

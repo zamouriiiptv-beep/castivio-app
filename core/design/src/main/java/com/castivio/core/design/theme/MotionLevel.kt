@@ -34,9 +34,6 @@ enum class MotionLevel {
     /** Nothing moves anywhere. Every transition is a state swap. */
     DISABLED;
 
-    /** The aurora backdrop animates. The single most expensive ambient effect. */
-    val backdropAnimates: Boolean get() = this == FULL
-
     /** A focused surface animates its lift, rather than simply being lifted. */
     val focusTravels: Boolean get() = this == FULL
 

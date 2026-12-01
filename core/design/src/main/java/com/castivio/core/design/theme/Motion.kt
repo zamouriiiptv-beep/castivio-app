@@ -36,9 +36,7 @@ object Motion {
     /** Delay between staggered section entrances. */
     const val staggerStep = 100
 
-    /** Ambient loops: background waves, floating hero card. */
-    const val ambientWave = 11_000
-    const val ambientDrift = 26_000
+    /** Ambient loop: the floating hero card. */
     const val ambientFloat = 3_000
 
     // -- Easings ------------------------------------------------------------

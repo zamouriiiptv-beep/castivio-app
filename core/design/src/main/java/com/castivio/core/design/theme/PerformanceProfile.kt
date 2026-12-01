@@ -25,8 +25,6 @@ data class PerformanceProfile(
      * in force, so a person's choice in Settings is honoured in both directions.
      */
     val animatedBackdrop: Boolean,
-    /** Drifting particles. Cheap individually, pointless without the animation. */
-    val backdropParticles: Boolean,
     /** Ambient float on hero cards. */
     val ambientMotion: Boolean,
     /** Soft shadows on every card cost fill rate on old GPUs. */
@@ -48,7 +46,6 @@ data class PerformanceProfile(
         /** Shield, modern Google TV: everything on. */
         val FULL = PerformanceProfile(
             animatedBackdrop = true,
-            backdropParticles = true,
             ambientMotion = true,
             elevationShadows = true,
             posterWidthPx = 480,
@@ -57,7 +54,6 @@ data class PerformanceProfile(
         /** Mid-range boxes: keep the identity, trim the extras. */
         val BALANCED = PerformanceProfile(
             animatedBackdrop = true,
-            backdropParticles = false,
             ambientMotion = true,
             elevationShadows = true,
             posterWidthPx = 360,
@@ -70,7 +66,6 @@ data class PerformanceProfile(
          */
         val LEAN = PerformanceProfile(
             animatedBackdrop = false,
-            backdropParticles = false,
             ambientMotion = false,
             elevationShadows = false,
             posterWidthPx = 240,
