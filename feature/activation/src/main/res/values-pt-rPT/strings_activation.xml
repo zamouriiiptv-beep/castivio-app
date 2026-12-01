@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Utilizador e palavra-passe</string>
     <string name="add_new_source">Adicionar fonte</string>
     <string name="activation_exit">Sair</string>
+    <string name="mac_installation_note">Este endereço pertence à aplicação neste dispositivo. Limpar os dados da aplicação gera um novo, que terá de enviar de novo ao seu fornecedor.</string>
 </resources>

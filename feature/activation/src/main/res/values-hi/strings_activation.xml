@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">यूज़रनेम और पासवर्ड</string>
     <string name="add_new_source">नया स्रोत जोड़ें</string>
     <string name="activation_exit">बाहर निकलें</string>
+    <string name="mac_installation_note">यह पता इस डिवाइस पर ऐप का है। ऐप का डेटा मिटाने पर नया पता बनेगा, जिसे आपको अपने प्रदाता को फिर से भेजना होगा।</string>
 </resources>

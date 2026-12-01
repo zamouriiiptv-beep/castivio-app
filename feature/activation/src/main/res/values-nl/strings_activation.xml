@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Gebruikersnaam en wachtwoord</string>
     <string name="add_new_source">Nieuwe bron toevoegen</string>
     <string name="activation_exit">Afsluiten</string>
+    <string name="mac_installation_note">Dit adres hoort bij de app op dit apparaat. Als je de appgegevens wist, krijgt het apparaat een nieuw adres dat je opnieuw naar je aanbieder moet sturen.</string>
 </resources>

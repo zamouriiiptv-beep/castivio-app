@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Nom d\'utilisateur et mot de passe</string>
     <string name="add_new_source">Ajouter une source</string>
     <string name="activation_exit">Quitter</string>
+    <string name="mac_installation_note">Cette adresse appartient à l\'application sur cet appareil. Effacer les données de l\'application lui en donne une nouvelle, qu\'il faudra renvoyer à votre fournisseur.</string>
 </resources>

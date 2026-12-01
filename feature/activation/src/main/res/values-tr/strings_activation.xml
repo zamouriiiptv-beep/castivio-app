@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Kullanıcı adı ve şifre</string>
     <string name="add_new_source">Yeni kaynak ekle</string>
     <string name="activation_exit">Çıkış</string>
+    <string name="mac_installation_note">Bu adres bu cihazdaki uygulamaya aittir. Uygulama verilerini silmek cihaza yeni bir adres verir ve onu sağlayıcınıza yeniden göndermeniz gerekir.</string>
 </resources>

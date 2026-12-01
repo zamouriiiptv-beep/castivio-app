@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Username at password</string>
     <string name="add_new_source">Magdagdag ng source</string>
     <string name="activation_exit">Lumabas</string>
+    <string name="mac_installation_note">Ang address na ito ay para sa app sa device na ito. Kapag binura ang data ng app, bagong address ang makukuha nito at kailangan mo itong ipadala ulit sa provider mo.</string>
 </resources>

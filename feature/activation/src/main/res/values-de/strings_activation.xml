@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Benutzername und Passwort</string>
     <string name="add_new_source">Neue Quelle hinzufügen</string>
     <string name="activation_exit">Beenden</string>
+    <string name="mac_installation_note">Diese Adresse gehört zur App auf diesem Gerät. Wenn du die App-Daten löschst, bekommt das Gerät eine neue, die du deinem Anbieter erneut senden musst.</string>
 </resources>

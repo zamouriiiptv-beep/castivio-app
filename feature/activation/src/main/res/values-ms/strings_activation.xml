@@ -53,4 +53,5 @@
     <string name="kind_xtream_sub">Nama pengguna dan kata laluan</string>
     <string name="add_new_source">Tambah sumber baharu</string>
     <string name="activation_exit">Keluar</string>
+    <string name="mac_installation_note">Alamat ini milik aplikasi pada peranti ini. Mengosongkan data aplikasi memberi alamat baharu, dan anda perlu menghantarnya semula kepada pembekal.</string>
 </resources>

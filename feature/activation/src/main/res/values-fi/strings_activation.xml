@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Käyttäjätunnus ja salasana</string>
     <string name="add_new_source">Lisää lähde</string>
     <string name="activation_exit">Poistu</string>
+    <string name="mac_installation_note">Tämä osoite kuuluu tämän laitteen sovellukselle. Sovelluksen tietojen tyhjentäminen antaa uuden osoitteen, joka pitää lähettää palveluntarjoajalle uudelleen.</string>
 </resources>

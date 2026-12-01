@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">Brukernavn og passord</string>
     <string name="add_new_source">Legg til kilde</string>
     <string name="activation_exit">Avslutt</string>
+    <string name="mac_installation_note">Denne adressen tilhører appen på denne enheten. Sletter du appdataene, får enheten en ny som du må sende til leverandøren igjen.</string>
 </resources>

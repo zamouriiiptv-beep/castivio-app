@@ -53,4 +53,5 @@
     <string name="kind_xtream_sub">用户名和密码</string>
     <string name="add_new_source">添加新来源</string>
     <string name="activation_exit">退出</string>
+    <string name="mac_installation_note">此地址属于本设备上的应用。清除应用数据会生成新地址，您需要重新发送给服务商。</string>
 </resources>

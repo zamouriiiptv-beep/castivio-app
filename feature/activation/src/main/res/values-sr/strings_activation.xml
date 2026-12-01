@@ -55,4 +55,5 @@
     <string name="kind_xtream_sub">Корисничко име и лозинка</string>
     <string name="add_new_source">Додај извор</string>
     <string name="activation_exit">Излаз</string>
+    <string name="mac_installation_note">Ова адреса припада апликацији на овом уређају. Брисањем података апликације уређај добија нову, коју ћете морати поново да пошаљете добављачу.</string>
 </resources>

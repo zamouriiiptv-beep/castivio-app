@@ -56,4 +56,5 @@
     <string name="kind_xtream_sub">Логін і пароль</string>
     <string name="add_new_source">Додати джерело</string>
     <string name="activation_exit">Вихід</string>
+    <string name="mac_installation_note">Ця адреса належить застосунку на цьому пристрої. Очищення даних застосунку дасть нову адресу, яку доведеться знову надіслати постачальнику.</string>
 </resources>

@@ -56,4 +56,5 @@
     <string name="kind_xtream_sub">Nazwa użytkownika i hasło</string>
     <string name="add_new_source">Dodaj źródło</string>
     <string name="activation_exit">Wyjdź</string>
+    <string name="mac_installation_note">Ten adres należy do aplikacji na tym urządzeniu. Wyczyszczenie danych aplikacji nada nowy adres, który trzeba będzie ponownie wysłać dostawcy.</string>
 </resources>

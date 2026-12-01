@@ -54,4 +54,5 @@
     <string name="kind_xtream_sub">یوزرنیم اور پاس ورڈ</string>
     <string name="add_new_source">نیا ذریعہ شامل کریں</string>
     <string name="activation_exit">باہر نکلیں</string>
+    <string name="mac_installation_note">یہ ایڈریس اس ڈیوائس پر ایپ کا ہے۔ ایپ کا ڈیٹا صاف کرنے سے نیا ایڈریس بنے گا، جسے دوبارہ اپنے فراہم کنندہ کو بھیجنا ہوگا۔</string>
 </resources>
