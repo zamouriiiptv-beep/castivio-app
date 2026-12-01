@@ -589,7 +589,8 @@ internal fun BoxScope.LockPill(state: PlayerState, actions: PlayerActions, inset
  * Nothing here is computed until it is composed. There is no bitrate being tracked, no
  * dropped-frame counter running, no codec string cached in case somebody asks. The view
  * model starts a one-second sampler when this opens and cancels it when it closes, and
- * [PlaybackEngine.sample] reads fields the engine already holds.
+ * [PlaybackEngine.sample] reads fields the engine already holds -- and, for a stream that does
+ * not declare its frame rate or bitrate, measures them from two of those readings.
  */
 @Composable
 internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions, inset: Dp) {

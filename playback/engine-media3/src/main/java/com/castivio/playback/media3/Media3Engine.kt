@@ -44,6 +44,9 @@ import com.castivio.core.platform.DevDiagnostics
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
+import com.castivio.playback.api.MeasuredRate
+import com.castivio.playback.api.bytesPerMsToBps
+import com.castivio.playback.api.perSecond
 import com.castivio.playback.api.DecoderReport
 import com.castivio.playback.api.FormatReport
 import com.castivio.playback.api.EngineId
@@ -518,6 +521,8 @@ class Media3Engine(
         current = false
         val mine = ++generation
         openedAtMs = SystemClock.elapsedRealtime()
+        frameMeter.reset()
+        bitMeter.reset()
         // The tries at the address are kept only by a measuring build: a release build has no log, and the listener below
         // does what it did before.
         transferMarks = TransferMarks(
@@ -688,8 +693,9 @@ class Media3Engine(
     /**
      * One reading, from what the player already holds.
      *
-     * Every line is a field access. Nothing here starts a measurement, and nothing here
-     * runs unless the user has opened the panel.
+     * Every line is a field access, except the frame rate and the bitrate a stream does not
+     * declare: those are measured from two readings of counters the engine already keeps
+     * (owner, 2026-12-01). Nothing here runs unless the user has opened the panel.
      */
     override fun sample(): PlaybackSample? {
         if (_state.value is PlaybackState.Idle) return null
@@ -699,10 +705,10 @@ class Media3Engine(
         return PlaybackSample(
             width = shownSize(displayWidth, video?.width),
             height = shownSize(displayHeight, video?.height),
-            frameRate = video?.frameRate?.takeIf { it > 0f },
+            frameRate = video?.frameRate?.takeIf { it > 0f } ?: measuredFrameRate(),
             videoCodec = video?.sampleMimeType,
             audioCodec = audio?.sampleMimeType,
-            bitrateBps = currentBitrate(),
+            bitrateBps = currentBitrate() ?: measuredBitrate(),
             bufferedMs = (player.bufferedPosition - player.currentPosition).coerceAtLeast(0),
             droppedFrames = droppedFrames,
             startupMs = started?.let { it - openedAtMs },
@@ -791,6 +797,26 @@ class Media3Engine(
     /* ------------------------------------------------------------------- the player */
 
     private var droppedFrames: Int = 0
+
+    /*
+     * What the stream does not declare, measured while the statistics panel reads (owner,
+     * 2026-12-01): frames rendered against the clock, and bytes received against the media
+     * time they carry. Read only from [sample], so nothing is measured while nobody looks.
+     */
+    private val frameMeter = MeasuredRate(MEASURE_SPAN_MS)
+    private val bitMeter = MeasuredRate(MEASURE_SPAN_MS)
+
+    private fun measuredFrameRate(): Float? {
+        val counters = player.videoDecoderCounters ?: return null
+        counters.ensureUpdated()
+        return frameMeter.read(counters.renderedOutputBufferCount.toLong(), SystemClock.elapsedRealtime())
+            ?.perSecond()?.toFloat()?.takeIf { it > 0f }
+    }
+
+    private fun measuredBitrate(): Long? {
+        val received = transferMarks?.received?.get() ?: return null
+        return bitMeter.read(received, player.bufferedPosition)?.bytesPerMsToBps()?.takeIf { it > 0L }
+    }
 
     private fun currentBitrate(): Long? {
         val declared = videoFormat?.bitrate ?: Format.NO_VALUE
@@ -1593,6 +1619,9 @@ class Media3Engine(
     // even from the same module. Everything here stays inside :playback:engine-media3.
     internal companion object {
         const val TAG = "CastivioEngine"
+
+        /** The least span a measured frame rate or bitrate is worked out over: two of the panel's readings. */
+        const val MEASURE_SPAN_MS = 2_000L
 
         /**
          * Which of the two sizes a person is actually looking at.
