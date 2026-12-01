@@ -234,6 +234,22 @@ interface PlaybackEngine {
      * moment later when it was not.
      */
     fun release()
+
+    /**
+     * The picture's frame rate: what the stream declares, or what the engine has measured rendering it. Null when it
+     * does not know yet. Read by the player to match the screen to it; not a statistics reading, so it may be asked
+     * while no panel is open.
+     */
+    fun frameRate(): Float? = null
+
+    /**
+     * Keeps a live channel near the broadcast: called by the player about once a second while one plays, and the
+     * engine decides its own speed -- see [LiveCatchUp]. An engine that cannot change speed does nothing.
+     */
+    fun keepUpWithLive() {}
+
+    /** Whether the source in hand is being played tunneled: asked for, and a decoder on this device that can. */
+    val tunneled: Boolean get() = false
 }
 
 /**
@@ -264,7 +280,11 @@ data class PlaybackSample(
     /** How many times the picture stopped to load more since it first appeared, and for how long in all (ms). */
     val stalls: Int = 0,
     val stalledMs: Long = 0,
-    /** How fast the connection delivers, in bits a second, as the engine's own meter estimates it; null before it knows. */
+    /**
+     * How fast the stream is arriving, in bits a second, measured over the last two seconds of what was received; null
+     * before it knows. Against [bitrateBps] it says whether the server sends more than the stream needs (a margin) or
+     * barely what it needs -- which is what a live stream that stops to load more looks like.
+     */
     val networkBps: Long? = null,
     /**
      * How early, on average, the frames of the last reading were ready before they were due, in microseconds: a margin

@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">전화번호, 운영 시간, 자주 묻는 질문은 지원 페이지에 있습니다.</string>
     <string name="prefs_on_site">전체 내용은 웹사이트에 있습니다.</string>
     <string name="prefs_open_browser">브라우저에서 열기</string>
-    <string name="prefs_match_rate">화면 프레임 속도 맞추기</string>
-    <string name="prefs_match_rate_detail">TV를 채널의 속도(50 또는 60)에 맞춰 경기 화면을 더 부드럽게 합니다</string>
-    <string name="prefs_highest_quality">항상 최고 화질</string>
-    <string name="prefs_highest_quality_detail">채널에 여러 화질이 있으면 처음부터 최고 화질로 재생합니다</string>
-    <string name="prefs_tunneling">직접 재생(터널링)</string>
-    <string name="prefs_tunneling_detail">영상과 소리를 TV 칩으로 바로 보냅니다. 화면이 검게 되면 끄세요</string>
 </resources>

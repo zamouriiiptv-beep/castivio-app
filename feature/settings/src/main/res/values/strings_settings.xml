@@ -36,10 +36,4 @@
     <string name="prefs_support_detail">Phone number, opening hours and common questions are on the support page.</string>
     <string name="prefs_on_site">The full text is on the website.</string>
     <string name="prefs_open_browser">Open in the browser</string>
-    <string name="prefs_match_rate">Match the screen\'s frame rate</string>
-    <string name="prefs_match_rate_detail">Sets the TV to the channel\'s rate (50 or 60) for smoother motion in matches</string>
-    <string name="prefs_highest_quality">Always the highest quality</string>
-    <string name="prefs_highest_quality_detail">When a channel has several qualities, it plays the highest from the start</string>
-    <string name="prefs_tunneling">Direct playback (tunneling)</string>
-    <string name="prefs_tunneling_detail">Picture and sound straight to the TV\'s chip; if the screen goes black, turn it off</string>
 </resources>

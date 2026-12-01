@@ -45,6 +45,7 @@ import com.castivio.core.platform.DevDiagnostics
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
+import com.castivio.playback.api.LiveCatchUp
 import com.castivio.playback.api.MeasuredRate
 import com.castivio.playback.api.NalStart
 import com.castivio.playback.api.bytesPerMsToBps
@@ -525,6 +526,7 @@ class Media3Engine(
         openedAtMs = SystemClock.elapsedRealtime()
         frameMeter.reset()
         bitMeter.reset()
+        receiveMeter.reset()
         // The tries at the address are kept only by a measuring build: a release build has no log, and the listener below
         // does what it did before.
         transferMarks = TransferMarks(
@@ -739,7 +741,7 @@ class Media3Engine(
             interlaced = interlaced(video),
             stalls = stalls,
             stalledMs = stalledMs + (stallStartedAt.takeIf { it != 0L }?.let { SystemClock.elapsedRealtime() - it } ?: 0L),
-            networkBps = networkBps.takeIf { it > 0L },
+            networkBps = receiveRate(),
             frameMarginUs = frameMargin(),
             tunneling = if (tunnelAsked) canTunnel(video?.sampleMimeType) else null,
             liveLatencyMs = if (liveRequest) liveLatency() else null,
@@ -747,6 +749,23 @@ class Media3Engine(
             audioChannels = audio?.channelCount?.takeIf { it > 0 },
             audioSampleRate = audio?.sampleRate?.takeIf { it > 0 },
         )
+    }
+
+    override fun frameRate(): Float? = videoFormat?.frameRate?.takeIf { it > 0f } ?: measuredFrameRate()
+
+    override val tunneled: Boolean
+        get() = tunnelAsked && canTunnel(videoFormat?.sampleMimeType)
+
+    /**
+     * A live channel a few per cent fast while it is far behind the broadcast, and normal once it is near -- see
+     * [LiveCatchUp]. Only a live source opened as one, with its picture up; the speed is the player's own, so a viewer's
+     * speed on a film is never touched here.
+     */
+    override fun keepUpWithLive() {
+        if (!liveRequest || !current || _firstFrameAtMs.value == null) return
+        val now = player.playbackParameters.speed
+        val speed = LiveCatchUp.speedFor(liveLatency(), now, stalls)
+        if (speed != now) player.setPlaybackSpeed(speed)
     }
 
     /** Behind the newest a live stream has sent: the stated live offset, or what is held ahead. */
@@ -873,7 +892,6 @@ class Media3Engine(
     private var stalls: Int = 0
     private var stalledMs: Long = 0
     private var stallStartedAt: Long = 0
-    @Volatile private var networkBps: Long = 0
     private var marginTotalRead: Long = 0
     private var marginCountRead: Int = 0
     private var lastMargin: Long? = null
@@ -890,8 +908,23 @@ class Media3Engine(
     private fun measuredFrameRate(): Float? {
         val counters = player.videoDecoderCounters ?: return null
         counters.ensureUpdated()
+        // Frames rendered per second of the clock, at the speed the player is running -- a live channel catching up
+        // plays a few per cent fast, and the channel's own rate is what is asked.
+        val speed = player.playbackParameters.speed.takeIf { it > 0f } ?: 1f
         return frameMeter.read(counters.renderedOutputBufferCount.toLong(), SystemClock.elapsedRealtime())
-            ?.perSecond()?.toFloat()?.takeIf { it > 0f }
+            ?.perSecond()?.div(speed)?.toFloat()?.takeIf { it > 0f }
+    }
+
+    /**
+     * How fast the bytes are arriving, over the last two seconds: the transfer's own count against the clock. Not the
+     * player's bandwidth meter, which reports when a transfer ends -- and a live stream is one transfer that does not
+     * (owner's report, 2026-12-01: a dash, or a speed below the stream it was playing without a stop).
+     */
+    private val receiveMeter = MeasuredRate(MEASURE_SPAN_MS)
+
+    private fun receiveRate(): Long? {
+        val received = transferMarks?.received?.get() ?: return null
+        return receiveMeter.read(received, SystemClock.elapsedRealtime())?.bytesPerMsToBps()?.takeIf { it > 0L }
     }
 
     private fun measuredBitrate(): Long? {
@@ -1252,16 +1285,6 @@ class Media3Engine(
          * Frames the decoder dropped for being late: counted for the statistics panel, which has always shown this figure and
          * which nothing was writing, and for the decoder's health in a measuring build.
          */
-        /** The connection's speed, as the player's own meter estimates it from what it has loaded. */
-        override fun onBandwidthEstimate(
-            eventTime: AnalyticsListener.EventTime,
-            totalLoadTimeMs: Int,
-            totalBytesLoaded: Long,
-            bitrateEstimate: Long,
-        ) {
-            networkBps = bitrateEstimate
-        }
-
         override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
             if (!current) return
             this@Media3Engine.droppedFrames += droppedFrames

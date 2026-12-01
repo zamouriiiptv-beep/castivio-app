@@ -174,7 +174,7 @@
     <string name="stat_frame_timing">توقيت الإطارات</string>
     <string name="stat_frame_early">مبكرة %1$d ms</string>
     <string name="stat_frame_late">متأخرة %1$d ms</string>
-    <string name="stat_network_speed">سرعة الشبكة</string>
+    <string name="stat_network_speed">سرعة الاستلام</string>
     <string name="stat_stalls">التوقفات</string>
     <string name="stat_warn_stalled">توقفات التحميل: %1$d</string>
     <string name="stat_warn_stalled_detail">الشبكة بالكاد تكفي؛ جرّب الكابل بدل الويفي</string>

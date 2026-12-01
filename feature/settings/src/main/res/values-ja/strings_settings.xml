@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">電話番号、受付時間、よくある質問はサポートページにあります。</string>
     <string name="prefs_on_site">全文はウェブサイトにあります。</string>
     <string name="prefs_open_browser">ブラウザで開く</string>
-    <string name="prefs_match_rate">画面のフレームレートを合わせる</string>
-    <string name="prefs_match_rate_detail">テレビをチャンネルのレート（50 または 60）に合わせ、試合の動きを滑らかにします</string>
-    <string name="prefs_highest_quality">常に最高画質</string>
-    <string name="prefs_highest_quality_detail">複数の画質があるチャンネルは最初から最高画質で再生します</string>
-    <string name="prefs_tunneling">ダイレクト再生（トンネリング）</string>
-    <string name="prefs_tunneling_detail">映像と音声をテレビのチップへ直接送ります。画面が黒くなったらオフにしてください</string>
 </resources>

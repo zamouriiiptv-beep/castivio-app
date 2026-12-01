@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Το τηλέφωνο, οι ώρες και οι συχνές ερωτήσεις βρίσκονται στη σελίδα υποστήριξης.</string>
     <string name="prefs_on_site">Το πλήρες κείμενο βρίσκεται στον ιστότοπο.</string>
     <string name="prefs_open_browser">Άνοιγμα στο πρόγραμμα περιήγησης</string>
-    <string name="prefs_match_rate">Ταίριασμα ρυθμού οθόνης</string>
-    <string name="prefs_match_rate_detail">Ρυθμίζει την τηλεόραση στον ρυθμό του καναλιού (50 ή 60) για πιο ομαλή κίνηση στους αγώνες</string>
-    <string name="prefs_highest_quality">Πάντα η υψηλότερη ποιότητα</string>
-    <string name="prefs_highest_quality_detail">Όταν ένα κανάλι έχει πολλές ποιότητες, παίζει η υψηλότερη από την αρχή</string>
-    <string name="prefs_tunneling">Άμεση αναπαραγωγή (tunneling)</string>
-    <string name="prefs_tunneling_detail">Εικόνα και ήχος απευθείας στο τσιπ της τηλεόρασης· αν μαυρίσει η οθόνη, απενεργοποιήστε το</string>
 </resources>

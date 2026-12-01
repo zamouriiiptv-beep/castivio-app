@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Telefonnummer, Öffnungszeiten und häufige Fragen stehen auf der Support-Seite.</string>
     <string name="prefs_on_site">Der vollständige Text steht auf der Website.</string>
     <string name="prefs_open_browser">Im Browser öffnen</string>
-    <string name="prefs_match_rate">Bildrate des Bildschirms anpassen</string>
-    <string name="prefs_match_rate_detail">Stellt den Fernseher auf die Bildrate des Senders (50 oder 60) für flüssigere Spiele</string>
-    <string name="prefs_highest_quality">Immer höchste Qualität</string>
-    <string name="prefs_highest_quality_detail">Hat ein Sender mehrere Qualitäten, läuft von Anfang an die höchste</string>
-    <string name="prefs_tunneling">Direkte Wiedergabe (Tunneling)</string>
-    <string name="prefs_tunneling_detail">Bild und Ton direkt an den Chip des Fernsehers; bei schwarzem Bild ausschalten</string>
 </resources>

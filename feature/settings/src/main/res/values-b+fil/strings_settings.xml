@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Nasa pahina ng suporta ang numero ng telepono, oras, at mga karaniwang tanong.</string>
     <string name="prefs_on_site">Nasa website ang buong teksto.</string>
     <string name="prefs_open_browser">Buksan sa browser</string>
-    <string name="prefs_match_rate">Itugma ang frame rate ng screen</string>
-    <string name="prefs_match_rate_detail">Itinatakda ang TV sa rate ng channel (50 o 60) para mas makinis ang galaw sa laro</string>
-    <string name="prefs_highest_quality">Laging pinakamataas na kalidad</string>
-    <string name="prefs_highest_quality_detail">Kapag may ilang kalidad ang channel, ang pinakamataas ang ipe-play mula sa simula</string>
-    <string name="prefs_tunneling">Direktang pag-play (tunneling)</string>
-    <string name="prefs_tunneling_detail">Diretso sa chip ng TV ang larawan at tunog; kung mangitim ang screen, i-off ito</string>
 </resources>

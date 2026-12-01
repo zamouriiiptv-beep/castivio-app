@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">หมายเลขโทรศัพท์ เวลาทำการ และคำถามที่พบบ่อยอยู่ในหน้าการสนับสนุน</string>
     <string name="prefs_on_site">ข้อความฉบับเต็มอยู่บนเว็บไซต์</string>
     <string name="prefs_open_browser">เปิดในเบราว์เซอร์</string>
-    <string name="prefs_match_rate">ปรับอัตราเฟรมของจอ</string>
-    <string name="prefs_match_rate_detail">ตั้งทีวีให้ตรงกับอัตราของช่อง (50 หรือ 60) เพื่อภาพการแข่งขันที่ลื่นขึ้น</string>
-    <string name="prefs_highest_quality">คุณภาพสูงสุดเสมอ</string>
-    <string name="prefs_highest_quality_detail">ถ้าช่องมีหลายคุณภาพ จะเล่นคุณภาพสูงสุดตั้งแต่ต้น</string>
-    <string name="prefs_tunneling">เล่นโดยตรง (tunneling)</string>
-    <string name="prefs_tunneling_detail">ส่งภาพและเสียงตรงไปที่ชิปของทีวี หากจอดำให้ปิดตัวเลือกนี้</string>
 </resources>

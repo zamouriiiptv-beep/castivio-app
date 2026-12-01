@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">A telefonszám, a nyitvatartás és a gyakori kérdések a támogatási oldalon vannak.</string>
     <string name="prefs_on_site">A teljes szöveg a weboldalon van.</string>
     <string name="prefs_open_browser">Megnyitás böngészőben</string>
-    <string name="prefs_match_rate">Képfrissítés igazítása</string>
-    <string name="prefs_match_rate_detail">A tévét a csatorna frekvenciájára (50 vagy 60) állítja a simább mozgásért</string>
-    <string name="prefs_highest_quality">Mindig a legjobb minőség</string>
-    <string name="prefs_highest_quality_detail">Ha a csatornának több minősége van, rögtön a legjobb indul</string>
-    <string name="prefs_tunneling">Közvetlen lejátszás (tunneling)</string>
-    <string name="prefs_tunneling_detail">Kép és hang közvetlenül a tévé chipjére; ha elsötétül a kép, kapcsold ki</string>
 </resources>

@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Số điện thoại, giờ làm việc và câu hỏi thường gặp có trên trang hỗ trợ.</string>
     <string name="prefs_on_site">Toàn văn có trên trang web.</string>
     <string name="prefs_open_browser">Mở trong trình duyệt</string>
-    <string name="prefs_match_rate">Khớp tần số quét màn hình</string>
-    <string name="prefs_match_rate_detail">Đặt TV theo tần số của kênh (50 hoặc 60) để trận đấu mượt hơn</string>
-    <string name="prefs_highest_quality">Luôn chất lượng cao nhất</string>
-    <string name="prefs_highest_quality_detail">Khi kênh có nhiều chất lượng, phát chất lượng cao nhất ngay từ đầu</string>
-    <string name="prefs_tunneling">Phát trực tiếp (tunneling)</string>
-    <string name="prefs_tunneling_detail">Hình và tiếng đi thẳng tới chip của TV; nếu màn hình đen, hãy tắt</string>
 </resources>

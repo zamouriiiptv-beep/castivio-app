@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Telefonul, programul și întrebările frecvente sunt pe pagina de asistență.</string>
     <string name="prefs_on_site">Textul complet este pe site.</string>
     <string name="prefs_open_browser">Deschide în browser</string>
-    <string name="prefs_match_rate">Potrivește frecvența ecranului</string>
-    <string name="prefs_match_rate_detail">Setează televizorul la frecvența canalului (50 sau 60) pentru meciuri mai fluide</string>
-    <string name="prefs_highest_quality">Mereu cea mai bună calitate</string>
-    <string name="prefs_highest_quality_detail">Dacă un canal are mai multe calități, cea mai înaltă rulează de la început</string>
-    <string name="prefs_tunneling">Redare directă (tunneling)</string>
-    <string name="prefs_tunneling_detail">Imaginea și sunetul direct la cipul televizorului; dacă ecranul se înnegrește, dezactivează</string>
 </resources>

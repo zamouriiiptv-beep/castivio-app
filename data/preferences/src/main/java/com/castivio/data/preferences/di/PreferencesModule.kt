@@ -5,19 +5,19 @@ import com.castivio.data.preferences.CatchUpBackfillStore
 import com.castivio.data.preferences.ChannelLockStore
 import com.castivio.data.preferences.ChannelQualityStore
 import com.castivio.data.preferences.PinStore
-import com.castivio.data.preferences.PlaybackQualityStore
 import com.castivio.data.preferences.ProviderStatusStore
 import com.castivio.data.preferences.SectionCatalogueStore
 import com.castivio.data.preferences.TrackLanguageStore
+import com.castivio.data.preferences.TunnelingStore
 import com.castivio.domain.AutoLoadSetting
 import com.castivio.domain.CatchUpBackfillMarks
 import com.castivio.domain.ChannelLocks
 import com.castivio.domain.ChannelQualities
 import com.castivio.domain.PinVault
-import com.castivio.domain.PlaybackQualitySettings
 import com.castivio.domain.ProviderStatusCatalogue
 import com.castivio.domain.SectionCatalogue
 import com.castivio.domain.TrackLanguagePreferences
+import com.castivio.domain.TunnelingVerdict
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -73,8 +73,8 @@ abstract class PreferencesModule {
     @Singleton
     abstract fun autoLoad(store: AutoLoadStore): AutoLoadSetting
 
-    /** How the picture is brought to the screen: switched in Settings, read by the player at each opening. */
+    /** Whether this device shows a tunneled picture: found out by the player, and kept. */
     @Binds
     @Singleton
-    abstract fun playbackQuality(store: PlaybackQualityStore): PlaybackQualitySettings
+    abstract fun tunneling(store: TunnelingStore): TunnelingVerdict
 }

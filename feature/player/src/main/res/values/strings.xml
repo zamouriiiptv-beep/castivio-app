@@ -196,7 +196,7 @@
     <string name="stat_frame_timing">Frame timing</string>
     <string name="stat_frame_early">%1$d ms early</string>
     <string name="stat_frame_late">%1$d ms late</string>
-    <string name="stat_network_speed">Network speed</string>
+    <string name="stat_network_speed">Receiving</string>
     <string name="stat_stalls">Stalls</string>
     <string name="stat_warn_stalled">Stops to load: %1$d</string>
     <string name="stat_warn_stalled_detail">The connection barely keeps up; try a cable instead of Wi-Fi</string>

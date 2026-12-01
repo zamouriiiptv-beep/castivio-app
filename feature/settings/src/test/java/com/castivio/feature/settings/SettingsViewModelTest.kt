@@ -2,7 +2,6 @@ package com.castivio.feature.settings
 
 import com.castivio.domain.AutoLoadSetting
 import com.castivio.domain.PictureCache
-import com.castivio.domain.PlaybackQualitySettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
@@ -62,44 +61,6 @@ class SettingsViewModelTest {
         override fun set(on: Boolean) {
             state.value = on
         }
-    }
-
-    private class Quality(var match: Boolean = true, var highest: Boolean = true, var tunnel: Boolean = false) : PlaybackQualitySettings {
-        override fun matchFrameRate() = match
-        override fun highestQuality() = highest
-        override fun setMatchFrameRate(on: Boolean) { match = on }
-        override fun setHighestQuality(on: Boolean) { highest = on }
-        override fun tunneling() = tunnel
-        override fun setTunneling(on: Boolean) { tunnel = on }
-    }
-
-    @Test
-    fun `the picture switches show what is kept, and a change is kept`() = runTest(dispatcher) {
-        val quality = Quality()
-        val model = SettingsViewModel(Kept(), Pictures(), Auto(), quality)
-        advanceUntilIdle()
-        assertTrue(model.state.value.matchFrameRate)
-        assertTrue(model.state.value.highestQuality)
-
-        model.setMatchFrameRate(false)
-        model.setHighestQuality(false)
-
-        assertFalse(quality.match)
-        assertFalse(quality.highest)
-        assertFalse(model.state.value.matchFrameRate)
-        assertFalse(model.state.value.highestQuality)
-    }
-
-    @Test
-    fun `the direct path is off until it is turned on, and the switch is kept`() = runTest(dispatcher) {
-        val quality = Quality()
-        val model = SettingsViewModel(Kept(), Pictures(), Auto(), quality)
-        assertFalse(model.state.value.tunneling)
-
-        model.setTunneling(true)
-
-        assertTrue(quality.tunnel)
-        assertTrue(model.state.value.tunneling)
     }
 
     @Test

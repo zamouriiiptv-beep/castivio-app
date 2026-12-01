@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Broj telefona, radno vrijeme i česta pitanja nalaze se na stranici podrške.</string>
     <string name="prefs_on_site">Cijeli tekst nalazi se na web-mjestu.</string>
     <string name="prefs_open_browser">Otvori u pregledniku</string>
-    <string name="prefs_match_rate">Uskladi frekvenciju zaslona</string>
-    <string name="prefs_match_rate_detail">Postavlja televizor na frekvenciju kanala (50 ili 60) za glađe kretanje u utakmicama</string>
-    <string name="prefs_highest_quality">Uvijek najviša kvaliteta</string>
-    <string name="prefs_highest_quality_detail">Ako kanal ima više kvaliteta, od početka se reproducira najviša</string>
-    <string name="prefs_tunneling">Izravna reprodukcija (tunneling)</string>
-    <string name="prefs_tunneling_detail">Slika i zvuk izravno na čip televizora; ako zaslon pocrni, isključite</string>
 </resources>

@@ -31,10 +31,4 @@
     <string name="prefs_support_detail">Телефон, часы работы и частые вопросы — на странице поддержки.</string>
     <string name="prefs_on_site">Полный текст — на сайте.</string>
     <string name="prefs_open_browser">Открыть в браузере</string>
-    <string name="prefs_match_rate">Подстройка частоты экрана</string>
-    <string name="prefs_match_rate_detail">Ставит телевизор на частоту канала (50 или 60) для плавного движения в матчах</string>
-    <string name="prefs_highest_quality">Всегда высшее качество</string>
-    <string name="prefs_highest_quality_detail">Если у канала несколько качеств, с самого начала играет наивысшее</string>
-    <string name="prefs_tunneling">Прямое воспроизведение (tunneling)</string>
-    <string name="prefs_tunneling_detail">Изображение и звук напрямую в чип телевизора; если экран чёрный, выключите</string>
 </resources>
