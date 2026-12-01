@@ -300,8 +300,9 @@ class FrameSweepTest {
 
         passes.forEachIndexed { i, pass ->
             // The stage is untagged here, so the row's own span is the claim: the mark
-            // starts it, Back ends it, and the two are the frame's usable width apart.
-            val span = backs[i].right - marks[i].left
+            // starts it, the clock ends it (Home's band, owner 2026-12-01: Back, a rule,
+            // then the clock), and the two are the frame's usable width apart.
+            val span = clocks[i].right - marks[i].left
             val usable = pass.width - pass.frame.edge * 2
             assertTrue(
                 "$pass: the header spans $span, not the frame's usable $usable",
@@ -318,8 +319,8 @@ class FrameSweepTest {
             // above would then be the one that fails — which is the point of asserting
             // both rather than either.
             assertTrue(
-                "$pass: the clock is not between the title and Back",
-                clocks[i].left >= titles[i].right && clocks[i].right <= backs[i].left,
+                "$pass: Back is not between the title and the clock",
+                backs[i].left >= titles[i].right && backs[i].right <= clocks[i].left,
             )
             // The stage is untagged, so the row's own span stands in for it — the two
             // are the same span, which is what the assertion above this one just
@@ -329,12 +330,12 @@ class FrameSweepTest {
                 panel = DpRect(
                     left = marks[i].left,
                     top = marks[i].top,
-                    right = backs[i].right,
+                    right = clocks[i].right,
                     bottom = marks[i].bottom,
                 ),
                 mark = marks[i],
                 title = titles[i],
-                chips = clocks[i],
+                chips = backs[i],
             )
             assertTrue(
                 "$pass: Back's box is ${backs[i].height}, below the " +
@@ -457,7 +458,7 @@ class FrameSweepTest {
 
             // The tag sits on the stage *inside* its own padding, so the stage's own
             // edges already are the frame's margin -- the mark starts on the stage's
-            // leading edge and Back ends on its trailing one, with nothing between.
+            // leading edge and the clock ends on its trailing one, Back just before it.
             // Stated in physical coordinates and asserted in both directions, because
             // the row does not mirror; only the text inside each slot does.
             assertTrue(
@@ -465,15 +466,19 @@ class FrameSweepTest {
                 abs((mark.left - panel.left).value) <= 1f,
             )
             assertTrue(
-                "$pass: Back ends at ${backBox.right}, the stage at ${panel.right}",
-                abs((backBox.right - panel.right).value) <= 1f,
+                "$pass: the clock ends at ${clocks[i].right}, the stage at ${panel.right}",
+                abs((clocks[i].right - panel.right).value) <= 1f,
+            )
+            assertTrue(
+                "$pass: Back ${backBox.left}..${backBox.right} is not before the clock at ${clocks[i].left}",
+                backBox.right <= clocks[i].left,
             )
             assertTrue(
                 "$pass: the title ${title.left}..${title.right} is not between the mark " +
                     "(${mark.right}) and Back (${backBox.left})",
                 title.left >= mark.right && title.right <= backBox.left,
             )
-            assertCentred(pass, panel, mark, title, chips = clocks[i])
+            assertCentred(pass, panel, mark, title, chips = backBox)
 
             // One row: the three share a band. A title pushed onto a second line, or a
             // chip fallen below the lockup, breaks this and nothing else.

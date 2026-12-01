@@ -205,12 +205,18 @@ class SourceChoiceLayoutTest {
             back.top >= 0.dp && back.bottom <= frame.height,
         )
 
-        // On the stage's trailing edge, whichever direction the screen is read in.
-        // This is the half of the statement that mirroring would break.
+        // The clock on the stage's trailing edge and Back just before it, whichever
+        // direction the screen is read in (Home's band, owner 2026-12-01). This is the
+        // half of the statement that mirroring would break.
+        val clock = bounds(ActivationTags.HEADER_CLOCK)
         assertTrue(
-            "$direction: Back is not on the stage's trailing edge — ${back.right} " +
+            "$direction: the clock is not on the stage's trailing edge — ${clock.right} " +
                 "against ${stage.right}",
-            abs((back.right - stage.right).value) <= 1f,
+            abs((clock.right - stage.right).value) <= 1f,
+        )
+        assertTrue(
+            "$direction: Back ${back.left}..${back.right} is not before the clock at ${clock.left}",
+            back.right <= clock.left,
         )
 
         // And above the grid, because it is in the header now rather than under it.
