@@ -55,4 +55,8 @@
     <string name="add_new_source">Νέα πηγή</string>
     <string name="activation_exit">Έξοδος</string>
     <string name="mac_installation_note">Η διεύθυνση αλλάζει αν διαγραφούν τα δεδομένα της εφαρμογής.</string>
+    <string name="activation_licence_active">Η άδεια είναι ενεργή · λήγει στις %s</string>
+    <string name="activation_licence_lifetime">Η άδεια είναι ενεργή εφ\' όρου ζωής</string>
+    <string name="activation_licence_ended">Η άδεια έληξε στις %s</string>
+    <string name="activation_licence_ended_undated">Η άδεια έληξε</string>
 </resources>

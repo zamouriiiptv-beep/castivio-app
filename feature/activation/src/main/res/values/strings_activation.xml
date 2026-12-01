@@ -68,4 +68,8 @@
     <string name="kind_xtream_sub">Username and password</string>
     <string name="add_new_source">Add a new source</string>
     <string name="activation_exit">Exit</string>
+    <string name="activation_licence_active">Licence active · ends on %s</string>
+    <string name="activation_licence_lifetime">Licence active for life</string>
+    <string name="activation_licence_ended">Licence ended on %s</string>
+    <string name="activation_licence_ended_undated">Licence ended</string>
 </resources>

@@ -55,4 +55,8 @@
     <string name="add_new_source">নতুন উৎস যোগ করুন</string>
     <string name="activation_exit">প্রস্থান</string>
     <string name="mac_installation_note">অ্যাপের ডেটা মুছলে এই ঠিকানা বদলে যাবে।</string>
+    <string name="activation_licence_active">লাইসেন্স সক্রিয় · শেষ হবে %s</string>
+    <string name="activation_licence_lifetime">লাইসেন্স আজীবন সক্রিয়</string>
+    <string name="activation_licence_ended">লাইসেন্স শেষ হয়েছে %s</string>
+    <string name="activation_licence_ended_undated">লাইসেন্স শেষ হয়েছে</string>
 </resources>

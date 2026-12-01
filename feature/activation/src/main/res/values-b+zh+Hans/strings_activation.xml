@@ -54,4 +54,8 @@
     <string name="add_new_source">添加新来源</string>
     <string name="activation_exit">退出</string>
     <string name="mac_installation_note">清除应用数据后此地址会改变。</string>
+    <string name="activation_licence_active">许可证有效 · %s 到期</string>
+    <string name="activation_licence_lifetime">许可证终身有效</string>
+    <string name="activation_licence_ended">许可证已于 %s 到期</string>
+    <string name="activation_licence_ended_undated">许可证已到期</string>
 </resources>

@@ -62,6 +62,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import com.castivio.core.design.components.ltrIsolate
+import com.castivio.core.common.format.CastivioDates
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -581,25 +586,43 @@ private fun AddHere(
 
         // The trial's days, under the button (owner, 2026-12-01: "very important").
         // Absent when no trial is running, as it always was.
-        identity.trialDaysRemaining?.let { days -> TrialChip(m, days) }
+        identity.licenceBadge?.let { badge -> LicenceChip(m, badge) }
     }
 }
 
 /**
- * "7-day trial", the count set apart in the brand's blue: the chip the first screen
- * has always worn, moved under the button by the drawing.
+ * The device's licence, under the button (owner, 2026-12-01): a trial's days in the
+ * brand's blue, an active licence and the day it ends in green, one that has ended and
+ * when in red. The fact a reader needs -- the count or the date -- is the coloured part.
  */
 @Composable
-private fun TrialChip(m: Metrics, days: Int) {
+private fun LicenceChip(m: Metrics, badge: LicenceBadge) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(percent = 50)
+    val tone = when (badge) {
+        is LicenceBadge.Trial -> colors.hueAzure
+        is LicenceBadge.Active, LicenceBadge.Lifetime -> colors.success
+        is LicenceBadge.Ended -> colors.danger
+    }
+    val words: AnnotatedString = when (badge) {
+        is LicenceBadge.Trial -> emphasiseNumber(
+            pluralStringResource(R.plurals.trial_badge, badge.days, badge.days),
+            badge.days,
+            tone,
+            FontWeight.Bold,
+        )
+        is LicenceBadge.Active -> datedLine(R.string.activation_licence_active, badge.endsAtMs, tone)
+        LicenceBadge.Lifetime -> AnnotatedString(stringResource(R.string.activation_licence_lifetime))
+        is LicenceBadge.Ended -> badge.endedAtMs?.let { datedLine(R.string.activation_licence_ended, it, tone) }
+            ?: AnnotatedString(stringResource(R.string.activation_licence_ended_undated))
+    }
     Row(
         Modifier
             .padding(top = m.trialTop)
             .height(m.trialHeight)
             .clip(shape)
-            .background(colors.trialChipBrush)
-            .border(BorderStroke(1.dp, colors.edgeCard), shape)
+            .background(if (badge is LicenceBadge.Trial) colors.trialChipBrush else SolidColor(tone.copy(alpha = BADGE_WASH)))
+            .border(BorderStroke(1.dp, if (badge is LicenceBadge.Trial) colors.edgeCard else tone.copy(alpha = BADGE_EDGE)), shape)
             .padding(horizontal = m.unit * TRIAL_PAD)
             .testTag(ActivationTags.TRIAL),
         horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP),
@@ -609,15 +632,10 @@ private fun TrialChip(m: Metrics, days: Int) {
             Modifier
                 .size(m.unit * TRIAL_DOT)
                 .clip(CircleShape)
-                .background(colors.hueAzure),
+                .background(tone),
         )
         Text(
-            text = emphasiseNumber(
-                pluralStringResource(R.plurals.trial_badge, days, days),
-                days,
-                colors.hueAzure,
-                FontWeight.Bold,
-            ),
+            text = words,
             style = text(CastivioType.bodyMedium, m.trialSize, FontWeight.SemiBold),
             color = colors.onBackgroundStrong,
             maxLines = 1,
@@ -625,6 +643,21 @@ private fun TrialChip(m: Metrics, days: Int) {
     }
 }
 
+/** A sentence with a date in it, the date in [tone] and bold, isolated left to right. */
+@Composable
+private fun datedLine(sentence: Int, atMs: Long, tone: androidx.compose.ui.graphics.Color): AnnotatedString {
+    val date = remember(atMs) { CastivioDates.date(atMs) }
+    val shown = ltrIsolate(date)
+    val line = stringResource(sentence, shown)
+    return buildAnnotatedString {
+        append(line)
+        val at = line.indexOf(shown)
+        if (at >= 0) addStyle(SpanStyle(color = tone, fontWeight = FontWeight.Bold), at, at + shown.length)
+    }
+}
+
+private const val BADGE_WASH = 0.14f
+private const val BADGE_EDGE = 0.45f
 private const val TRIAL_PAD = 26f
 private const val TRIAL_GAP = 14f
 private const val TRIAL_DOT = 12f

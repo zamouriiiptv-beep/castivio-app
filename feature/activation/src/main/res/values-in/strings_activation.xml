@@ -54,4 +54,8 @@
     <string name="add_new_source">Tambah sumber baru</string>
     <string name="activation_exit">Keluar</string>
     <string name="mac_installation_note">Alamat ini berubah jika data aplikasi dihapus.</string>
+    <string name="activation_licence_active">Lisensi aktif · berakhir %s</string>
+    <string name="activation_licence_lifetime">Lisensi aktif seumur hidup</string>
+    <string name="activation_licence_ended">Lisensi berakhir pada %s</string>
+    <string name="activation_licence_ended_undated">Lisensi telah berakhir</string>
 </resources>

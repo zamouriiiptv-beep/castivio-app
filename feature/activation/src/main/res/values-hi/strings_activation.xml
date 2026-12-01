@@ -55,4 +55,8 @@
     <string name="add_new_source">नया स्रोत जोड़ें</string>
     <string name="activation_exit">बाहर निकलें</string>
     <string name="mac_installation_note">ऐप का डेटा मिटाने पर यह पता बदल जाएगा।</string>
+    <string name="activation_licence_active">लाइसेंस सक्रिय · %s को समाप्त</string>
+    <string name="activation_licence_lifetime">लाइसेंस आजीवन सक्रिय</string>
+    <string name="activation_licence_ended">लाइसेंस %s को समाप्त हुआ</string>
+    <string name="activation_licence_ended_undated">लाइसेंस समाप्त</string>
 </resources>

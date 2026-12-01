@@ -54,4 +54,8 @@
     <string name="add_new_source">Thêm nguồn mới</string>
     <string name="activation_exit">Thoát</string>
     <string name="mac_installation_note">Địa chỉ này sẽ đổi nếu xóa dữ liệu ứng dụng.</string>
+    <string name="activation_licence_active">Giấy phép còn hiệu lực · hết hạn %s</string>
+    <string name="activation_licence_lifetime">Giấy phép trọn đời</string>
+    <string name="activation_licence_ended">Giấy phép đã hết hạn ngày %s</string>
+    <string name="activation_licence_ended_undated">Giấy phép đã hết hạn</string>
 </resources>

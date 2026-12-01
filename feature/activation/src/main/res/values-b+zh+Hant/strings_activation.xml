@@ -54,4 +54,8 @@
     <string name="add_new_source">新增來源</string>
     <string name="activation_exit">離開</string>
     <string name="mac_installation_note">清除應用程式資料後此位址會改變。</string>
+    <string name="activation_licence_active">授權有效 · %s 到期</string>
+    <string name="activation_licence_lifetime">授權終身有效</string>
+    <string name="activation_licence_ended">授權已於 %s 到期</string>
+    <string name="activation_licence_ended_undated">授權已到期</string>
 </resources>

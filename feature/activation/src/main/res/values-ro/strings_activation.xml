@@ -56,4 +56,8 @@
     <string name="add_new_source">Adaugă sursă</string>
     <string name="activation_exit">Ieșire</string>
     <string name="mac_installation_note">Adresa se schimbă dacă ștergi datele aplicației.</string>
+    <string name="activation_licence_active">Licență activă · expiră pe %s</string>
+    <string name="activation_licence_lifetime">Licență activă pe viață</string>
+    <string name="activation_licence_ended">Licență expirată pe %s</string>
+    <string name="activation_licence_ended_undated">Licență expirată</string>
 </resources>

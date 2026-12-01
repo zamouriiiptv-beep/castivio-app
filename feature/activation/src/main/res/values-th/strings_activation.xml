@@ -54,4 +54,8 @@
     <string name="add_new_source">เพิ่มแหล่งใหม่</string>
     <string name="activation_exit">ออก</string>
     <string name="mac_installation_note">ที่อยู่นี้จะเปลี่ยนหากล้างข้อมูลแอป</string>
+    <string name="activation_licence_active">ไลเซนส์ใช้งานได้ · หมดอายุ %s</string>
+    <string name="activation_licence_lifetime">ไลเซนส์ใช้งานได้ตลอดชีพ</string>
+    <string name="activation_licence_ended">ไลเซนส์หมดอายุเมื่อ %s</string>
+    <string name="activation_licence_ended_undated">ไลเซนส์หมดอายุแล้ว</string>
 </resources>

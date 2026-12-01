@@ -55,4 +55,8 @@
     <string name="add_new_source">Aggiungi sorgente</string>
     <string name="activation_exit">Esci</string>
     <string name="mac_installation_note">Questo indirizzo cambia se si cancellano i dati dell\'app.</string>
+    <string name="activation_licence_active">Licenza attiva · scade il %s</string>
+    <string name="activation_licence_lifetime">Licenza attiva a vita</string>
+    <string name="activation_licence_ended">Licenza scaduta il %s</string>
+    <string name="activation_licence_ended_undated">Licenza scaduta</string>
 </resources>

@@ -55,4 +55,8 @@
     <string name="add_new_source">افزودن منبع جدید</string>
     <string name="activation_exit">خروج</string>
     <string name="mac_installation_note">با پاک کردن داده‌های برنامه این آدرس تغییر می‌کند.</string>
+    <string name="activation_licence_active">مجوز فعال است · پایان در %s</string>
+    <string name="activation_licence_lifetime">مجوز مادام‌العمر فعال است</string>
+    <string name="activation_licence_ended">مجوز در %s پایان یافت</string>
+    <string name="activation_licence_ended_undated">مجوز پایان یافته است</string>
 </resources>

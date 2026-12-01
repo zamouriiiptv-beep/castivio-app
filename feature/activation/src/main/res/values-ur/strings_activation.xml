@@ -55,4 +55,8 @@
     <string name="add_new_source">نیا ذریعہ شامل کریں</string>
     <string name="activation_exit">باہر نکلیں</string>
     <string name="mac_installation_note">ایپ کا ڈیٹا صاف کرنے پر یہ ایڈریس بدل جائے گا۔</string>
+    <string name="activation_licence_active">لائسنس فعال · %s کو ختم</string>
+    <string name="activation_licence_lifetime">لائسنس تاحیات فعال</string>
+    <string name="activation_licence_ended">لائسنس %s کو ختم ہوا</string>
+    <string name="activation_licence_ended_undated">لائسنس ختم ہو گیا</string>
 </resources>

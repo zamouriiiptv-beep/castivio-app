@@ -55,4 +55,8 @@
     <string name="add_new_source">Új forrás</string>
     <string name="activation_exit">Kilépés</string>
     <string name="mac_installation_note">A cím megváltozik, ha törlöd az alkalmazás adatait.</string>
+    <string name="activation_licence_active">A licenc aktív · lejár: %s</string>
+    <string name="activation_licence_lifetime">A licenc élethosszig aktív</string>
+    <string name="activation_licence_ended">A licenc lejárt: %s</string>
+    <string name="activation_licence_ended_undated">A licenc lejárt</string>
 </resources>

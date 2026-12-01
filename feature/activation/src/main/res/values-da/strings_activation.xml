@@ -55,4 +55,8 @@
     <string name="add_new_source">Tilføj kilde</string>
     <string name="activation_exit">Afslut</string>
     <string name="mac_installation_note">Adressen ændres, hvis appens data ryddes.</string>
+    <string name="activation_licence_active">Licens aktiv · udløber %s</string>
+    <string name="activation_licence_lifetime">Licens aktiv for livstid</string>
+    <string name="activation_licence_ended">Licens udløbet %s</string>
+    <string name="activation_licence_ended_undated">Licens udløbet</string>
 </resources>

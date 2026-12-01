@@ -58,4 +58,8 @@
     <string name="kind_xtream_sub">اسم المستخدم وكلمة المرور</string>
     <string name="add_new_source">إضافة مصدر جديد</string>
     <string name="activation_exit">خروج</string>
+    <string name="activation_licence_active">الترخيص مفعّل · ينتهي في %s</string>
+    <string name="activation_licence_lifetime">الترخيص مفعّل مدى الحياة</string>
+    <string name="activation_licence_ended">انتهى الترخيص في %s</string>
+    <string name="activation_licence_ended_undated">انتهى الترخيص</string>
 </resources>

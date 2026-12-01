@@ -55,4 +55,8 @@
     <string name="add_new_source">Añadir una fuente</string>
     <string name="activation_exit">Salir</string>
     <string name="mac_installation_note">Esta dirección cambia si se borran los datos de la app.</string>
+    <string name="activation_licence_active">Licencia activa · vence el %s</string>
+    <string name="activation_licence_lifetime">Licencia activa de por vida</string>
+    <string name="activation_licence_ended">Licencia vencida el %s</string>
+    <string name="activation_licence_ended_undated">Licencia vencida</string>
 </resources>

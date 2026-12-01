@@ -55,4 +55,8 @@
     <string name="add_new_source">Magdagdag ng source</string>
     <string name="activation_exit">Lumabas</string>
     <string name="mac_installation_note">Magbabago ang address na ito kapag binura ang data ng app.</string>
+    <string name="activation_licence_active">Aktibo ang lisensya · matatapos sa %s</string>
+    <string name="activation_licence_lifetime">Aktibo ang lisensya habambuhay</string>
+    <string name="activation_licence_ended">Natapos ang lisensya noong %s</string>
+    <string name="activation_licence_ended_undated">Natapos na ang lisensya</string>
 </resources>

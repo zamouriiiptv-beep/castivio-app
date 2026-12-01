@@ -55,4 +55,8 @@
     <string name="add_new_source">Нов източник</string>
     <string name="activation_exit">Изход</string>
     <string name="mac_installation_note">Адресът се променя, ако данните на приложението бъдат изтрити.</string>
+    <string name="activation_licence_active">Лицензът е активен · изтича на %s</string>
+    <string name="activation_licence_lifetime">Лицензът е активен доживотно</string>
+    <string name="activation_licence_ended">Лицензът изтече на %s</string>
+    <string name="activation_licence_ended_undated">Лицензът изтече</string>
 </resources>

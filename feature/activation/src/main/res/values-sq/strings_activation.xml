@@ -55,4 +55,8 @@
     <string name="add_new_source">Shto burim</string>
     <string name="activation_exit">Dil</string>
     <string name="mac_installation_note">Adresa ndryshon nëse fshihen të dhënat e aplikacionit.</string>
+    <string name="activation_licence_active">Licenca aktive · mbaron më %s</string>
+    <string name="activation_licence_lifetime">Licenca aktive përgjithmonë</string>
+    <string name="activation_licence_ended">Licenca mbaroi më %s</string>
+    <string name="activation_licence_ended_undated">Licenca ka mbaruar</string>
 </resources>

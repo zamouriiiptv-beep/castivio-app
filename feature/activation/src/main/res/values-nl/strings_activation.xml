@@ -55,4 +55,8 @@
     <string name="add_new_source">Nieuwe bron toevoegen</string>
     <string name="activation_exit">Afsluiten</string>
     <string name="mac_installation_note">Dit adres verandert als de appgegevens worden gewist.</string>
+    <string name="activation_licence_active">Licentie actief · verloopt op %s</string>
+    <string name="activation_licence_lifetime">Licentie levenslang actief</string>
+    <string name="activation_licence_ended">Licentie verlopen op %s</string>
+    <string name="activation_licence_ended_undated">Licentie verlopen</string>
 </resources>

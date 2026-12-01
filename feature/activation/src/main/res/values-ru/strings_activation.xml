@@ -57,4 +57,8 @@
     <string name="add_new_source">Добавить источник</string>
     <string name="activation_exit">Выход</string>
     <string name="mac_installation_note">Адрес изменится, если очистить данные приложения.</string>
+    <string name="activation_licence_active">Лицензия активна · до %s</string>
+    <string name="activation_licence_lifetime">Лицензия активна бессрочно</string>
+    <string name="activation_licence_ended">Лицензия истекла %s</string>
+    <string name="activation_licence_ended_undated">Лицензия истекла</string>
 </resources>

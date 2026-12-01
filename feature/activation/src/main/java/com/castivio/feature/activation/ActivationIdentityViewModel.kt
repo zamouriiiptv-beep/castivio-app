@@ -85,7 +85,38 @@ internal data class ActivationIdentityState(
      * why the field is nullable rather than zero.
      */
     val trialDaysRemaining: Int? = null,
+
+    /**
+     * What the first screen says about this device's licence, under its button: the
+     * trial's days, an active licence and when it ends, or one that has ended and when
+     * (owner, 2026-12-01). Null says nothing -- before the read, and for the states a
+     * date or a count does not describe.
+     */
+    val licenceBadge: LicenceBadge? = null,
 )
+
+/** The first screen's licence line: one of four, each with the one fact it needs. */
+internal sealed interface LicenceBadge {
+    data class Trial(val days: Int) : LicenceBadge
+    data class Active(val endsAtMs: Long) : LicenceBadge
+    data object Lifetime : LicenceBadge
+    data class Ended(val endedAtMs: Long?) : LicenceBadge
+}
+
+/**
+ * The line for a licence, decided once and testable without a screen. A date of zero
+ * or less is treated as no date: a record repaired after a clock rollback can hold one,
+ * and "ends on 1-1-1970" is worse than no date at all.
+ */
+internal fun licenceBadge(licence: EntitlementState): LicenceBadge? = when (licence) {
+    is EntitlementState.TrialActive -> LicenceBadge.Trial(licence.daysRemaining.coerceAtLeast(0))
+    is EntitlementState.AnnualActive ->
+        licence.expiresAtMs.takeIf { it > 0L }?.let { LicenceBadge.Active(it) }
+    EntitlementState.Lifetime -> LicenceBadge.Lifetime
+    is EntitlementState.AnnualExpired -> LicenceBadge.Ended(licence.expiredAtMs?.takeIf { it > 0L })
+    EntitlementState.TrialExpired -> LicenceBadge.Ended(null)
+    else -> null
+}
 
 /**
  * The identity this device shows, and the two controls that act on it.
@@ -128,7 +159,7 @@ internal class ActivationIdentityViewModel @Inject constructor(
         // fall instead of showing yesterday's number until it is restarted.
         viewModelScope.launch {
             entitlement.state.collect { licence ->
-                _state.update { it.copy(trialDaysRemaining = licence.trialDaysRemaining()) }
+                _state.update { it.copy(trialDaysRemaining = licence.trialDaysRemaining(), licenceBadge = licenceBadge(licence)) }
             }
         }
 

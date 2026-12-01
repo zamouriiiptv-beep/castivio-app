@@ -55,4 +55,8 @@
     <string name="add_new_source">Lisää lähde</string>
     <string name="activation_exit">Poistu</string>
     <string name="mac_installation_note">Osoite vaihtuu, jos sovelluksen tiedot tyhjennetään.</string>
+    <string name="activation_licence_active">Lisenssi voimassa · päättyy %s</string>
+    <string name="activation_licence_lifetime">Lisenssi voimassa elinikäisesti</string>
+    <string name="activation_licence_ended">Lisenssi päättyi %s</string>
+    <string name="activation_licence_ended_undated">Lisenssi päättynyt</string>
 </resources>

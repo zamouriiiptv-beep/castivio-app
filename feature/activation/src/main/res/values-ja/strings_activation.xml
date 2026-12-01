@@ -54,4 +54,8 @@
     <string name="add_new_source">ソースを追加</string>
     <string name="activation_exit">終了</string>
     <string name="mac_installation_note">アプリのデータを消去するとこのアドレスは変わります。</string>
+    <string name="activation_licence_active">ライセンス有効 · %s まで</string>
+    <string name="activation_licence_lifetime">ライセンス永久有効</string>
+    <string name="activation_licence_ended">ライセンスは %s に終了</string>
+    <string name="activation_licence_ended_undated">ライセンス終了</string>
 </resources>

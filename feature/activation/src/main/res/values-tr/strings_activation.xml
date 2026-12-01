@@ -55,4 +55,8 @@
     <string name="add_new_source">Yeni kaynak ekle</string>
     <string name="activation_exit">Çıkış</string>
     <string name="mac_installation_note">Uygulama verileri silinirse bu adres değişir.</string>
+    <string name="activation_licence_active">Lisans etkin · bitiş %s</string>
+    <string name="activation_licence_lifetime">Lisans ömür boyu etkin</string>
+    <string name="activation_licence_ended">Lisans %s tarihinde sona erdi</string>
+    <string name="activation_licence_ended_undated">Lisans sona erdi</string>
 </resources>

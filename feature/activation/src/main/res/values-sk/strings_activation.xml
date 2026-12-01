@@ -57,4 +57,8 @@
     <string name="add_new_source">Pridať zdroj</string>
     <string name="activation_exit">Ukončiť</string>
     <string name="mac_installation_note">Adresa sa zmení, ak vymažete údaje aplikácie.</string>
+    <string name="activation_licence_active">Licencia aktívna · vyprší %s</string>
+    <string name="activation_licence_lifetime">Licencia aktívna doživotne</string>
+    <string name="activation_licence_ended">Licencia vypršala %s</string>
+    <string name="activation_licence_ended_undated">Licencia vypršala</string>
 </resources>

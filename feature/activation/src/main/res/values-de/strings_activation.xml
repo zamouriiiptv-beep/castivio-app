@@ -55,4 +55,8 @@
     <string name="add_new_source">Neue Quelle hinzufügen</string>
     <string name="activation_exit">Beenden</string>
     <string name="mac_installation_note">Diese Adresse ändert sich, wenn die App-Daten gelöscht werden.</string>
+    <string name="activation_licence_active">Lizenz aktiv · endet am %s</string>
+    <string name="activation_licence_lifetime">Lizenz lebenslang aktiv</string>
+    <string name="activation_licence_ended">Lizenz abgelaufen am %s</string>
+    <string name="activation_licence_ended_undated">Lizenz abgelaufen</string>
 </resources>

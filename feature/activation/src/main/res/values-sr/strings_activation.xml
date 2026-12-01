@@ -56,4 +56,8 @@
     <string name="add_new_source">Додај извор</string>
     <string name="activation_exit">Излаз</string>
     <string name="mac_installation_note">Адреса се мења ако се обришу подаци апликације.</string>
+    <string name="activation_licence_active">Лиценца активна · истиче %s</string>
+    <string name="activation_licence_lifetime">Лиценца активна доживотно</string>
+    <string name="activation_licence_ended">Лиценца је истекла %s</string>
+    <string name="activation_licence_ended_undated">Лиценца је истекла</string>
 </resources>
