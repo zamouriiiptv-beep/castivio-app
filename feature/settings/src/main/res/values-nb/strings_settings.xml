@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Setter TV-en til kanalens frekvens (50 eller 60) for jevnere bevegelse i kamper</string>
     <string name="prefs_highest_quality">Alltid høyeste kvalitet</string>
     <string name="prefs_highest_quality_detail">Når en kanal har flere kvaliteter, spilles den høyeste fra start</string>
+    <string name="prefs_tunneling">Direkte avspilling (tunneling)</string>
+    <string name="prefs_tunneling_detail">Bilde og lyd rett til TV-ens brikke; blir skjermen svart, slå det av</string>
 </resources>

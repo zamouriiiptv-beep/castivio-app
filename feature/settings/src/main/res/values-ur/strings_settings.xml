@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">میچوں میں ہموار حرکت کے لیے ٹی وی کو چینل کی شرح (50 یا 60) پر سیٹ کرتا ہے</string>
     <string name="prefs_highest_quality">ہمیشہ اعلیٰ ترین معیار</string>
     <string name="prefs_highest_quality_detail">اگر چینل کے کئی معیار ہوں تو شروع سے اعلیٰ ترین چلتا ہے</string>
+    <string name="prefs_tunneling">براہِ راست پلے بیک (tunneling)</string>
+    <string name="prefs_tunneling_detail">تصویر اور آواز سیدھے ٹی وی کی چپ تک؛ اسکرین سیاہ ہو تو اسے بند کریں</string>
 </resources>

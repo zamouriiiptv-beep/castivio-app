@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Ustawia telewizor na częstotliwość kanału (50 lub 60) dla płynniejszych meczów</string>
     <string name="prefs_highest_quality">Zawsze najwyższa jakość</string>
     <string name="prefs_highest_quality_detail">Gdy kanał ma kilka jakości, od początku gra najwyższa</string>
+    <string name="prefs_tunneling">Odtwarzanie bezpośrednie (tunneling)</string>
+    <string name="prefs_tunneling_detail">Obraz i dźwięk prosto do układu telewizora; gdy ekran zrobi się czarny, wyłącz</string>
 </resources>

@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Mengatur TV ke rate saluran (50 atau 60) agar gerakan pertandingan lebih halus</string>
     <string name="prefs_highest_quality">Selalu kualitas tertinggi</string>
     <string name="prefs_highest_quality_detail">Jika saluran punya beberapa kualitas, yang tertinggi diputar sejak awal</string>
+    <string name="prefs_tunneling">Pemutaran langsung (tunneling)</string>
+    <string name="prefs_tunneling_detail">Gambar dan suara langsung ke chip TV; jika layar hitam, matikan</string>
 </resources>

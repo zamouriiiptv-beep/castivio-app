@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Règle le téléviseur sur la fréquence de la chaîne (50 ou 60) pour des matchs plus fluides</string>
     <string name="prefs_highest_quality">Toujours la meilleure qualité</string>
     <string name="prefs_highest_quality_detail">Si une chaîne a plusieurs qualités, la plus haute est lue dès le début</string>
+    <string name="prefs_tunneling">Lecture directe (tunneling)</string>
+    <string name="prefs_tunneling_detail">Image et son directement vers la puce du téléviseur ; si l\'écran devient noir, désactivez-la</string>
 </resources>

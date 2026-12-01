@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">将电视设为频道的帧率（50 或 60），比赛画面更流畅</string>
     <string name="prefs_highest_quality">始终最高画质</string>
     <string name="prefs_highest_quality_detail">频道有多种画质时，从一开始就播放最高画质</string>
+    <string name="prefs_tunneling">直接播放（隧道模式）</string>
+    <string name="prefs_tunneling_detail">画面和声音直接送往电视芯片；若出现黑屏，请关闭</string>
 </resources>

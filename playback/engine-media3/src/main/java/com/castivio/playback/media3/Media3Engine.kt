@@ -18,6 +18,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.container.NalUnitUtil
 import androidx.media3.datasource.DataSink
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
@@ -45,6 +46,7 @@ import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
 import com.castivio.playback.api.MeasuredRate
+import com.castivio.playback.api.NalStart
 import com.castivio.playback.api.bytesPerMsToBps
 import com.castivio.playback.api.perSecond
 import com.castivio.playback.api.DecoderReport
@@ -606,13 +608,21 @@ class Media3Engine(
         // several qualities is not begun low and climbed, and a source with one is unchanged.
         val highest = media.highestQuality
         val highestWas = choices.forceHighestSupportedBitrate
-        if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff || highestWas != highest) {
-            player.trackSelectionParameters = choices.buildUpon()
+        // **Tunneled**, when the viewer asked for it (Settings → Player): the picture and the sound handed to the device's
+        // own chip. The track selector turns it on only where the device's decoders can tunnel this source.
+        val tunnel = media.tunneling
+        val tunnelWas = (choices as? DefaultTrackSelector.Parameters)?.tunnelingEnabled ?: false
+        if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff ||
+            highestWas != highest || tunnelWas != tunnel
+        ) {
+            val chosen = choices.buildUpon()
                 .clearOverrides()
                 .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, textOff)
                 .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, videoOff)
                 .setForceHighestSupportedBitrate(highest)
                 .build()
+            player.trackSelectionParameters =
+                (chosen as? DefaultTrackSelector.Parameters)?.buildUpon()?.setTunnelingEnabled(tunnel)?.build() ?: chosen
         }
         // Behind the new source on the playback thread, so it arrives here after everything
         // the player said about the old one and before anything it says about this one.
@@ -719,7 +729,20 @@ class Media3Engine(
             startupMs = started?.let { it - openedAtMs },
             engine = profile.id,
             decoderName = videoDecoderName,
+            interlaced = interlaced(video),
         )
+    }
+
+    /**
+     * Whether an H.264 picture is interlaced, from its own sequence header: a picture coded in frames only is not. Read
+     * from the header the container already handed over -- nothing is fetched or decoded for it -- and only while the
+     * statistics panel reads. Null for another codec, or a header that cannot be read.
+     */
+    private fun interlaced(format: Format?): Boolean? {
+        if (format?.sampleMimeType != MimeTypes.VIDEO_H264) return null
+        val sps = format.initializationData.firstOrNull() ?: return null
+        val header = NalStart.headerOf(sps) ?: return null
+        return runCatching { !NalUnitUtil.parseSpsNalUnit(sps, header, sps.size).frameMbsOnlyFlag }.getOrNull()
     }
 
     /**

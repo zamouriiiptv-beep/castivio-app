@@ -64,11 +64,13 @@ class SettingsViewModelTest {
         }
     }
 
-    private class Quality(var match: Boolean = true, var highest: Boolean = true) : PlaybackQualitySettings {
+    private class Quality(var match: Boolean = true, var highest: Boolean = true, var tunnel: Boolean = false) : PlaybackQualitySettings {
         override fun matchFrameRate() = match
         override fun highestQuality() = highest
         override fun setMatchFrameRate(on: Boolean) { match = on }
         override fun setHighestQuality(on: Boolean) { highest = on }
+        override fun tunneling() = tunnel
+        override fun setTunneling(on: Boolean) { tunnel = on }
     }
 
     @Test
@@ -86,6 +88,18 @@ class SettingsViewModelTest {
         assertFalse(quality.highest)
         assertFalse(model.state.value.matchFrameRate)
         assertFalse(model.state.value.highestQuality)
+    }
+
+    @Test
+    fun `the direct path is off until it is turned on, and the switch is kept`() = runTest(dispatcher) {
+        val quality = Quality()
+        val model = SettingsViewModel(Kept(), Pictures(), Auto(), quality)
+        assertFalse(model.state.value.tunneling)
+
+        model.setTunneling(true)
+
+        assertTrue(quality.tunnel)
+        assertTrue(model.state.value.tunneling)
     }
 
     @Test

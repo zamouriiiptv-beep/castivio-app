@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
@@ -637,6 +638,9 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
             )
         }
 
+        // The weak points first, in words (owner, 2026-12-01, design/mockups/player-stats-warnings-ar.png).
+        for (warning in remember(sample) { statWarnings(sample) }) StatWarningCard(warning)
+
         StatRow(R.string.stat_resolution, sample?.let { s ->
             if (s.width != null && s.height != null) "${s.width}×${s.height}" else null
         } ?: unknown)
@@ -684,6 +688,41 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
         )
     }
 }
+
+/** One weak point, in the amber of a caution: what it is, and what can be done about it. */
+@Composable
+private fun StatWarningCard(warning: StatWarning) {
+    val colors = CastivioTheme.colors
+    val shape = RoundedCornerShape(Radius.sm)
+    val (title, detail) = when (warning) {
+        is StatWarning.Low -> stringResource(R.string.stat_warn_low, warning.height) to stringResource(R.string.stat_warn_low_detail)
+        StatWarning.Interlaced -> stringResource(R.string.stat_warn_interlaced) to stringResource(R.string.stat_warn_interlaced_detail)
+        is StatWarning.Dropped ->
+            stringResource(R.string.stat_warn_dropped, warning.frames) to stringResource(R.string.stat_warn_dropped_detail)
+        StatWarning.Starved -> stringResource(R.string.stat_warn_starved) to stringResource(R.string.stat_warn_starved_detail)
+    }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(bottom = Spacing.xxs)
+            .clip(shape)
+            .background(colors.hueAmber.copy(alpha = WARNING_WASH))
+            .border(HAIRLINE, colors.hueAmber.copy(alpha = WARNING_EDGE), shape)
+            .padding(horizontal = Spacing.sm, vertical = Spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(Spacing.sm).clip(CircleShape).background(colors.hueAmber))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = CastivioType.labelMedium, color = colors.onBackground)
+            Text(detail, style = CastivioType.bodySmall, color = colors.onBackgroundVariant)
+        }
+    }
+}
+
+/** The amber's wash behind a warning, and its edge. */
+private const val WARNING_WASH = 0.13f
+private const val WARNING_EDGE = 0.55f
 
 @Composable
 private fun StatRow(label: Int, value: String) {

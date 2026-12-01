@@ -154,5 +154,13 @@
     <string name="stat_seek_allowed">متاح</string>
     <string name="stat_seek_refused">غير متاح</string>
     <string name="stat_seek_asked">طلبات القفز</string>
+    <string name="stat_warn_low">القناة بدقة %1$d</string>
+    <string name="stat_warn_low_detail">المزوّد يرسلها هكذا، ابحث عن نسخة FHD منها</string>
+    <string name="stat_warn_interlaced">بث متشابك</string>
+    <string name="stat_warn_interlaced_detail">قد تظهر خطوط على الحواف المتحركة في بعض الشاشات</string>
+    <string name="stat_warn_dropped">إطارات ساقطة: %1$d</string>
+    <string name="stat_warn_dropped_detail">الجهاز لم يلحق بكل الإطارات</string>
+    <string name="stat_warn_starved">الشبكة أبطأ من البث</string>
+    <string name="stat_warn_starved_detail">المخزون أقل من ثانية؛ جرّب الكابل بدل الويفي</string>
     <string name="stat_unknown">—</string>
 </resources>

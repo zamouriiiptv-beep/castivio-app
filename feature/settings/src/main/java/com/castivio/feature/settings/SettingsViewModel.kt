@@ -34,6 +34,7 @@ class SettingsViewModel @Inject constructor(
             subtitle = languages.subtitle(),
             matchFrameRate = quality.matchFrameRate(),
             highestQuality = quality.highestQuality(),
+            tunneling = quality.tunneling(),
         ),
     )
     val state: StateFlow<SettingsState> = _state.asStateFlow()
@@ -58,6 +59,12 @@ class SettingsViewModel @Inject constructor(
     fun setHighestQuality(on: Boolean) {
         quality.setHighestQuality(on)
         _state.value = _state.value.copy(highestQuality = on)
+    }
+
+    /** The picture and the sound straight to the set's own chip, or through the app (Settings → Player, on a television). */
+    fun setTunneling(on: Boolean) {
+        quality.setTunneling(on)
+        _state.value = _state.value.copy(tunneling = on)
     }
 
     fun setAudio(language: TrackLanguage?) {
@@ -113,4 +120,6 @@ data class SettingsState(
     val matchFrameRate: Boolean = true,
     /** The highest of a channel's qualities from the start: on until the viewer turns it off. */
     val highestQuality: Boolean = true,
+    /** The direct path to the set's chip: off until the viewer turns it on. */
+    val tunneling: Boolean = false,
 )

@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Nastaví televízor na frekvenciu kanála (50 alebo 60) pre plynulejší pohyb v zápasoch</string>
     <string name="prefs_highest_quality">Vždy najvyššia kvalita</string>
     <string name="prefs_highest_quality_detail">Ak má kanál viac kvalít, od začiatku hrá tá najvyššia</string>
+    <string name="prefs_tunneling">Priame prehrávanie (tunneling)</string>
+    <string name="prefs_tunneling_detail">Obraz a zvuk priamo do čipu televízora; ak obrazovka sčernie, vypnite ho</string>
 </resources>

@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.HeadsetMic
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Hd
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.SettingsInputHdmi
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
@@ -242,6 +243,15 @@ fun SettingsScreen(
                                 on = state.highestQuality,
                                 m = m,
                                 onChange = model::setHighestQuality,
+                            )
+                            // A television's alone: a phone has no set's chip to hand the picture to.
+                            if (tv) SwitchRow(
+                                Icons.Rounded.SettingsInputHdmi,
+                                stringResource(R.string.prefs_tunneling),
+                                stringResource(R.string.prefs_tunneling_detail),
+                                on = state.tunneling,
+                                m = m,
+                                onChange = model::setTunneling,
                             )
                         }
                     }

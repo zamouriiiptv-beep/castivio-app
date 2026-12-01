@@ -256,6 +256,11 @@ data class PlaybackSample(
     val startupMs: Long? = null,
     val engine: EngineId = EngineId.PRIMARY,
     val decoderName: String? = null,
+    /**
+     * Whether the picture is interlaced -- made of two half-pictures, as a satellite feed often is -- when the stream
+     * says so in its own header; null when it does not, or the engine cannot read it.
+     */
+    val interlaced: Boolean? = null,
 )
 
 data class MediaRequest(
@@ -281,6 +286,12 @@ data class MediaRequest(
      * as the connection proves itself (Settings → Player, owner, 2026-12-01). A source with one quality is unchanged.
      */
     val highestQuality: Boolean = false,
+    /**
+     * The picture and the sound handed straight to the device's own chip (tunneled playback), where the device can
+     * (Settings → Player, owner, 2026-12-01). Off by default: a few sets show nothing with it. A device that cannot
+     * tunnel plays as it would without it.
+     */
+    val tunneling: Boolean = false,
 )
 
 enum class MediaKind { LIVE, VOD, SERIES_EPISODE }

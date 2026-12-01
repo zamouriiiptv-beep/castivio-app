@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">খেলায় মসৃণ গতির জন্য টিভিকে চ্যানেলের রেটে (50 বা 60) সেট করে</string>
     <string name="prefs_highest_quality">সবসময় সর্বোচ্চ মান</string>
     <string name="prefs_highest_quality_detail">চ্যানেলের একাধিক মান থাকলে শুরু থেকেই সর্বোচ্চটি চলে</string>
+    <string name="prefs_tunneling">সরাসরি প্লেব্যাক (tunneling)</string>
+    <string name="prefs_tunneling_detail">ছবি ও শব্দ সরাসরি টিভির চিপে; স্ক্রিন কালো হলে এটি বন্ধ করুন</string>
 </resources>

@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Imposta la TV sulla frequenza del canale (50 o 60) per partite più fluide</string>
     <string name="prefs_highest_quality">Sempre la qualità più alta</string>
     <string name="prefs_highest_quality_detail">Se un canale ha più qualità, parte subito la più alta</string>
+    <string name="prefs_tunneling">Riproduzione diretta (tunneling)</string>
+    <string name="prefs_tunneling_detail">Immagine e audio direttamente al chip della TV; se lo schermo diventa nero, disattivala</string>
 </resources>

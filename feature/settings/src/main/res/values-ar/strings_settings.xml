@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">يضبط التلفاز على تردد القناة (50 أو 60) لحركة أنعم في المباريات</string>
     <string name="prefs_highest_quality">أعلى جودة دائمًا</string>
     <string name="prefs_highest_quality_detail">إن كانت للقناة عدة جودات تُشغَّل بأعلاها من البداية</string>
+    <string name="prefs_tunneling">التشغيل المباشر (Tunneling)</string>
+    <string name="prefs_tunneling_detail">الصورة والصوت مباشرة إلى شريحة التلفاز؛ إن ظهرت شاشة سوداء أطفئه</string>
 </resources>

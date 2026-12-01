@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Asettaa television kanavan taajuuteen (50 tai 60) sulavampaa liikettä varten</string>
     <string name="prefs_highest_quality">Aina paras laatu</string>
     <string name="prefs_highest_quality_detail">Kun kanavalla on useita laatuja, paras toistetaan alusta asti</string>
+    <string name="prefs_tunneling">Suora toisto (tunneling)</string>
+    <string name="prefs_tunneling_detail">Kuva ja ääni suoraan television sirulle; jos ruutu pimenee, poista se käytöstä</string>
 </resources>

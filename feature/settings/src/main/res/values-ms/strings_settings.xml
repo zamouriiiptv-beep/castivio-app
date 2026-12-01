@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Menetapkan TV pada kadar saluran (50 atau 60) untuk pergerakan perlawanan yang lebih lancar</string>
     <string name="prefs_highest_quality">Sentiasa kualiti tertinggi</string>
     <string name="prefs_highest_quality_detail">Jika saluran ada beberapa kualiti, yang tertinggi dimainkan dari awal</string>
+    <string name="prefs_tunneling">Main terus (tunneling)</string>
+    <string name="prefs_tunneling_detail">Gambar dan bunyi terus ke cip TV; jika skrin hitam, matikannya</string>
 </resources>

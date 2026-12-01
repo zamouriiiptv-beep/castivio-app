@@ -176,5 +176,13 @@
     <string name="stat_seek_allowed">available</string>
     <string name="stat_seek_refused">not available</string>
     <string name="stat_seek_asked">Jumps asked for</string>
+    <string name="stat_warn_low">Channel at %1$dp</string>
+    <string name="stat_warn_low_detail">The provider sends it this way; look for a Full HD copy of it</string>
+    <string name="stat_warn_interlaced">Interlaced picture</string>
+    <string name="stat_warn_interlaced_detail">Some screens show lines on moving edges</string>
+    <string name="stat_warn_dropped">Dropped frames: %1$d</string>
+    <string name="stat_warn_dropped_detail">The device could not keep up with every frame</string>
+    <string name="stat_warn_starved">The network is slower than the stream</string>
+    <string name="stat_warn_starved_detail">Less than a second is held ahead; try a cable instead of Wi-Fi</string>
     <string name="stat_unknown">—</string>
 </resources>

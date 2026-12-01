@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">ตั้งทีวีให้ตรงกับอัตราของช่อง (50 หรือ 60) เพื่อภาพการแข่งขันที่ลื่นขึ้น</string>
     <string name="prefs_highest_quality">คุณภาพสูงสุดเสมอ</string>
     <string name="prefs_highest_quality_detail">ถ้าช่องมีหลายคุณภาพ จะเล่นคุณภาพสูงสุดตั้งแต่ต้น</string>
+    <string name="prefs_tunneling">เล่นโดยตรง (tunneling)</string>
+    <string name="prefs_tunneling_detail">ส่งภาพและเสียงตรงไปที่ชิปของทีวี หากจอดำให้ปิดตัวเลือกนี้</string>
 </resources>

@@ -559,6 +559,7 @@ class PlayerViewModel @Inject constructor(
         userAgent = userAgent,
         audioOnly = audioOnly,
         highestQuality = quality.highestQuality(),
+        tunneling = quality.tunneling(),
     )
 
     /**
@@ -1787,6 +1788,7 @@ class PlayerViewModel @Inject constructor(
                 headers = current.request.headers,
                 userAgent = current.request.userAgent,
                 highestQuality = quality.highestQuality(),
+                tunneling = quality.tunneling(),
             ),
         )
         _state.value = _state.value?.let {

@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Zet de tv op de frequentie van de zender (50 of 60) voor vloeiendere wedstrijden</string>
     <string name="prefs_highest_quality">Altijd de hoogste kwaliteit</string>
     <string name="prefs_highest_quality_detail">Heeft een zender meerdere kwaliteiten, dan speelt meteen de hoogste</string>
+    <string name="prefs_tunneling">Direct afspelen (tunneling)</string>
+    <string name="prefs_tunneling_detail">Beeld en geluid rechtstreeks naar de chip van de tv; wordt het scherm zwart, zet het uit</string>
 </resources>

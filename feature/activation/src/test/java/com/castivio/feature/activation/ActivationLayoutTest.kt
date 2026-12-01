@@ -409,7 +409,7 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
     byTag("the trial's chip", ActivationTags.TRIAL)
     byText("the trial's days", "7-day trial")
 
-    byText("the send card's title", "Send it from your phone")
+    byText("the send card's title", "Activate it from your phone")
     byTag("the QR fixture", ActivationTags.QR, min = 100.dp)
     byTag("the send address", ActivationTags.ADDRESS)
 

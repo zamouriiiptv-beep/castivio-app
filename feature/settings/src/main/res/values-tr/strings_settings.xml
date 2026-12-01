@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Maçlarda daha akıcı hareket için TV\'yi kanalın hızına (50 veya 60) ayarlar</string>
     <string name="prefs_highest_quality">Her zaman en yüksek kalite</string>
     <string name="prefs_highest_quality_detail">Kanalın birden çok kalitesi varsa baştan en yükseği oynatılır</string>
+    <string name="prefs_tunneling">Doğrudan oynatma (tunneling)</string>
+    <string name="prefs_tunneling_detail">Görüntü ve ses doğrudan TV çipine; ekran kararırsa kapatın</string>
 </resources>

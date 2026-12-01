@@ -35,4 +35,6 @@
     <string name="prefs_match_rate_detail">Ставить телевізор на частоту каналу (50 або 60) для плавнішого руху в матчах</string>
     <string name="prefs_highest_quality">Завжди найвища якість</string>
     <string name="prefs_highest_quality_detail">Якщо канал має кілька якостей, від початку грає найвища</string>
+    <string name="prefs_tunneling">Пряме відтворення (tunneling)</string>
+    <string name="prefs_tunneling_detail">Зображення і звук напряму в чип телевізора; якщо екран чорний, вимкніть</string>
 </resources>
