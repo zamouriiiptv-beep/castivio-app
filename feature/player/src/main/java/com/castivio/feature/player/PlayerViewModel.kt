@@ -12,6 +12,7 @@ import com.castivio.domain.TimeShiftChoice
 import com.castivio.domain.TimeShiftSource
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
+import com.castivio.domain.PictureColours
 import com.castivio.domain.PictureSharpening
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.playback.api.AspectMode
@@ -120,6 +121,8 @@ class PlayerViewModel @Inject constructor(
     private val tunneling: TunnelingVerdict = TunnelingVerdict.Never,
     /** The picture sharpened on the graphics chip -- see [PictureSharpening]. Defaulted to never, as in a test. */
     private val sharpening: PictureSharpening = PictureSharpening.Never,
+    /** The viewer's colours -- see [PictureColours]. Defaulted to the provider's own. */
+    private val colours: PictureColours = PictureColours.Natural,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<PlayerState?>(null)
@@ -410,6 +413,7 @@ class PlayerViewModel @Inject constructor(
             engine = engineId,
             engineChoice = memory.chosen(FallbackPolicy.sourceKey(request.url)),
             sharpeningOn = sharpening.on(),
+            vividOn = colours.vivid(),
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
             subtitleSearch = subtitleSearch,
@@ -454,6 +458,7 @@ class PlayerViewModel @Inject constructor(
             // Its effects are set once, before its first source: an engine kept for a channel that asks otherwise
             // would sharpen, or not, against what was asked.
             !(running.sharpening && !wantsSharpening()) &&
+            !(running.vivid && !colours.vivid()) &&
             next == engineId &&
             request.isLive && now.request.isLive &&
             running.state.value !is PlaybackState.Failed &&
@@ -573,6 +578,7 @@ class PlayerViewModel @Inject constructor(
         highestQuality = true,
         tunneling = tunneling.allowed(),
         sharpen = wantsSharpening(),
+        vivid = colours.vivid(),
     )
 
     /** Whether openings ask for sharpening now: the viewer's switch and the device's verdict. */
@@ -1004,6 +1010,19 @@ class PlayerViewModel @Inject constructor(
         val current = _state.value ?: return
         sharpening.setOn(!sharpening.on())
         _state.value = current.copy(sharpeningOn = sharpening.on())
+        stopEngine()
+        releaseParked()
+        open(current.request, force = true)
+    }
+
+    /**
+     * The settings' Colours row (owner, 2026-12-01): the provider's own or vivid. Effects are set before an engine's
+     * first source, so the channel is opened again on a fresh engine.
+     */
+    fun toggleColours() {
+        val current = _state.value ?: return
+        colours.setVivid(!colours.vivid())
+        _state.value = current.copy(vividOn = colours.vivid())
         stopEngine()
         releaseParked()
         open(current.request, force = true)
@@ -1847,6 +1866,7 @@ class PlayerViewModel @Inject constructor(
                 highestQuality = true,
                 tunneling = tunneling.allowed(),
                 sharpen = wantsSharpening(),
+                vivid = colours.vivid(),
             ),
         )
         _state.value = _state.value?.let {
@@ -2474,6 +2494,7 @@ class PlayerViewModel @Inject constructor(
         if (next != EngineId.PRIMARY || !request.isLive) return null
         if (idle.state.value is PlaybackState.Failed || idle.diagnosis.value != null) return null
         if (idle.sharpening && !wantsSharpening()) return null
+        if (idle.vivid && !colours.vivid()) return null
         parkedFor?.cancel(); parkedFor = null
         parked = null
         return idle

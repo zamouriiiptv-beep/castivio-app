@@ -12,28 +12,37 @@ import androidx.media3.effect.GlEffect
 import androidx.media3.effect.GlShaderProgram
 
 /**
- * The picture sharpened on the graphics chip (owner, 2026-12-01): an unsharp mask, one pass a frame.
+ * How the picture is improved on the graphics chip (owner, 2026-12-01): one pass a frame, four steps in it.
  *
- * Each pixel is pushed away from the average of its four neighbours by [amount] of the difference, so an edge -- a
- * letter of the news ticker, a line of the pitch, a face in the crowd -- gains contrast and a flat area is left as it
- * was. It adds nothing the provider did not send; it makes what was sent read crisper, the way a television's own
- * picture processor does. A picture already Full HD or larger is passed through untouched: it does not need it, and a
- * sharpened 4K picture shows its compression rather than its detail.
+ *  1. **Blocks smoothed.** Where the picture is flat -- grass, a wall, a face -- it takes a share of its neighbours'
+ *     average, which melts the square steps a starved stream is made of.
+ *  2. **Bands broken.** A dither under one level of eight-bit colour, so a sky or a dark stand shades smoothly rather
+ *     than in rings.
+ *  3. **Edges sharpened**, on the picture already enlarged to the screen ([targetHeight], at most 1080): a letter, a
+ *     line, a player gain a thin firm edge rather than a magnified step (owner's report, 2026-12-01). Only a real edge:
+ *     below a luma step of 0.035 nothing is pushed.
+ *  4. **Colours vivid**, when the viewer chose it: saturation up 18 per cent and contrast 8 -- the grass greener and the
+ *     shirts stronger, short of faces turning orange. Off by default: the default is the provider's own colour.
  *
- * **Enlarged first, then sharpened** (owner's report, 2026-12-01). Sharpened at its own size, a 576-line picture's
- * edges were pushed one source pixel at a time and the screen then stretched each of those three times over: the
- * letters of the score came out stepped. So the pass draws the picture at [targetHeight] -- the screen's own, at most
- * 1080 -- sampling the source smoothly, and pushes the edge there, where it is a fine line rather than a magnified step.
+ * Steps 1 to 3 are for a picture below Full HD, and only when [sharpen] is on; a Full HD or 4K picture is drawn as it is
+ * and only coloured if [vivid] asks. Adds nothing the provider did not send.
  */
 @UnstableApi
-internal class SharpenEffect(private val amount: Float, private val targetHeight: Int) : GlEffect {
+internal class PictureEffect(
+    private val sharpen: Boolean,
+    private val vivid: Boolean,
+    private val amount: Float,
+    private val targetHeight: Int,
+) : GlEffect {
     override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram =
-        SharpenProgram(useHdr, amount, targetHeight)
+        PictureProgram(useHdr, sharpen, vivid, amount, targetHeight)
 }
 
 @UnstableApi
-private class SharpenProgram(
+private class PictureProgram(
     useHdr: Boolean,
+    private val sharpen: Boolean,
+    private val vivid: Boolean,
     private val amount: Float,
     private val targetHeight: Int,
 ) : BaseGlShaderProgram(useHdr, 1) {
@@ -53,14 +62,14 @@ private class SharpenProgram(
     private var width = 1
     private var height = 1
 
-    /** Full HD or taller, or a screen no taller than the picture: drawn as it is, and not sharpened. */
-    private var passThrough = false
+    /** Steps 1 to 3 apply: sharpening asked for, and a picture below Full HD on a screen taller than it. */
+    private var improve = false
 
     override fun configure(inputWidth: Int, inputHeight: Int): Size {
         width = inputWidth.coerceAtLeast(1)
         height = inputHeight.coerceAtLeast(1)
-        passThrough = height >= FULL_HD || targetHeight <= height
-        if (passThrough) return Size(inputWidth, inputHeight)
+        improve = sharpen && height < FULL_HD && targetHeight > height
+        if (!improve) return Size(inputWidth, inputHeight)
         // The picture enlarged to the screen's height, its shape kept; even, as a video surface likes.
         val outHeight = targetHeight and 1.inv()
         val outWidth = ((width.toLong() * outHeight / height).toInt()) and 1.inv()
@@ -73,7 +82,9 @@ private class SharpenProgram(
             program.setSamplerTexIdUniform("uTexSampler", inputTexId, 0)
             // The neighbours are read [REACH] of a *source* pixel away: the edge being sharpened is the source's.
             program.setFloatsUniform("uTexelSize", floatArrayOf(REACH / width, REACH / height))
-            program.setFloatUniform("uAmount", if (passThrough) 0f else amount)
+            program.setFloatUniform("uAmount", if (improve) amount else 0f)
+            program.setFloatUniform("uClean", if (improve) 1f else 0f)
+            program.setFloatUniform("uVivid", if (vivid) 1f else 0f)
             program.bindAttributesAndUniforms()
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         } catch (e: GlUtil.GlException) {
@@ -91,7 +102,7 @@ private class SharpenProgram(
     }
 
     private companion object {
-        /** A picture this tall or taller is passed through. */
+        /** A picture this tall or taller is not smoothed, enlarged or sharpened. */
         const val FULL_HD = 1080
 
         /** How far, in source pixels, the neighbours are read: under one, so the push stays a thin line once enlarged. */
@@ -106,18 +117,13 @@ private class SharpenProgram(
             }
         """
 
-        /**
-         * A Gaussian 3x3 blur of the pixel and its eight neighbours, and the pixel pushed away from it -- but only where
-         * the difference is an edge. Below [EDGE_FROM] in luma nothing is touched: the small steps between a
-         * compressed picture's blocks and the bands of a mown pitch are exactly what a plain unsharp mask turns into
-         * lines (owner's report, 2026-12-01). Between [EDGE_FROM] and twice it the push fades in, so no edge appears
-         * where there was none.
-         */
         const val FRAGMENT = """
             precision mediump float;
             uniform sampler2D uTexSampler;
             uniform vec2 uTexelSize;
             uniform float uAmount;
+            uniform float uClean;
+            uniform float uVivid;
             varying vec2 vTexSamplingCoord;
             vec3 at(float x, float y) {
               return texture2D(uTexSampler, vTexSamplingCoord + vec2(x * uTexelSize.x, y * uTexelSize.y)).rgb;
@@ -128,10 +134,19 @@ private class SharpenProgram(
               vec3 corners = at(1.0, 1.0) + at(-1.0, 1.0) + at(1.0, -1.0) + at(-1.0, -1.0);
               vec3 blur = (centre.rgb * 4.0 + edges * 2.0 + corners) / 16.0;
               vec3 detail = centre.rgb - blur;
-              float luma = abs(dot(detail, vec3(0.299, 0.587, 0.114)));
-              float edge = smoothstep(0.035, 0.07, luma);
-              vec3 sharp = centre.rgb + uAmount * edge * detail;
-              gl_FragColor = vec4(clamp(sharp, 0.0, 1.0), centre.a);
+              float edge = smoothstep(0.035, 0.07, abs(dot(detail, vec3(0.299, 0.587, 0.114))));
+              // 1. Flat areas take a share of the average: the blocks melt, the edges are left alone.
+              vec3 colour = mix(centre.rgb, blur, uClean * (1.0 - edge) * 0.6);
+              // 3. A real edge pushed from the average.
+              colour += uAmount * edge * detail;
+              // 2. A dither under one level, so shading does not step into bands.
+              float noise = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+              colour += uClean * (noise - 0.5) / 255.0;
+              // 4. Vivid: saturation 1.18, contrast 1.08, when asked for.
+              float luma = dot(colour, vec3(0.299, 0.587, 0.114));
+              vec3 vivid = (mix(vec3(luma), colour, 1.18) - 0.5) * 1.08 + 0.5;
+              colour = mix(colour, vivid, uVivid);
+              gl_FragColor = vec4(clamp(colour, 0.0, 1.0), centre.a);
             }
         """
     }

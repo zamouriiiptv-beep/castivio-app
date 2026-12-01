@@ -254,6 +254,9 @@ interface PlaybackEngine {
     /** Whether the picture is being sharpened -- see [MediaRequest.sharpen]. */
     val sharpening: Boolean get() = false
 
+    /** Whether the colours are being made vivid -- see [MediaRequest.vivid]. */
+    val vivid: Boolean get() = false
+
     /**
      * Whether the device is failing to keep up while it sharpens: frames dropped since the source was opened. The player
      * then stops asking for sharpening on this device -- a sharper picture is not worth a jerky one.
@@ -353,6 +356,8 @@ data class MediaRequest(
      * which hands the picture past the chip.
      */
     val sharpen: Boolean = false,
+    /** The colours made vivid -- saturation and contrast up a little -- when the viewer chose it. Off: the provider's own. */
+    val vivid: Boolean = false,
 )
 
 enum class MediaKind { LIVE, VOD, SERIES_EPISODE }

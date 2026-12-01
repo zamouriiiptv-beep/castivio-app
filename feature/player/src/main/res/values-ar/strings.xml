@@ -56,6 +56,9 @@
     <string name="player_sharpen">تحسين الصورة</string>
     <string name="player_sharpen_auto">تلقائي</string>
     <string name="player_sharpen_off">بدون</string>
+    <string name="player_colours">الألوان</string>
+    <string name="player_colours_natural">طبيعية</string>
+    <string name="player_colours_vivid">حيوية</string>
 
     <string name="player_error_title">تعذّر التشغيل</string>
     <string name="player_error_detail">المشغّل الأساسي لا يدعم هذا الترميز. يمكن للمشغّل الاحتياطي تجربته.</string>

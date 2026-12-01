@@ -396,6 +396,7 @@ fun PlayerRoute(
                 onAspect = model::setAspect,
                 onEngine = model::cycleEngine,
                 onSharpening = model::toggleSharpening,
+                onColours = model::toggleColours,
                 onSubtitleStyle = model::setSubtitleStyle,
                 onFindSubtitles = model::findSubtitles,
                 onSubtitleQuery = model::setSubtitleQuery,

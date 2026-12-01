@@ -545,7 +545,7 @@ class Media3Engine(
         marginTotalRead = 0
         marginCountRead = 0
         lastMargin = null
-        tunnelAsked = media.tunneling && !(media.sharpen && !media.audioOnly && canAffordSharpening)
+        tunnelAsked = media.tunneling && !((media.sharpen || media.vivid) && !media.audioOnly && canAffordSharpening)
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -599,14 +599,22 @@ class Media3Engine(
             }
             .build()
 
-        // **Sharpened on the graphics chip**, where it was asked for and the device can afford it -- see [SharpenEffect].
+        // **Sharpened on the graphics chip**, where it was asked for and the device can afford it -- see [PictureEffect].
         // Set before the source, and only when it changes: an engine kept for the next channel keeps its effects, and
         // the player never hands one a source that asks otherwise.
         sharpenAsked = media.sharpen && !media.audioOnly
         val sharpenOn = sharpenAsked && canAffordSharpening
-        if (sharpenOn != effectsOn) {
-            player.setVideoEffects(if (sharpenOn) listOf(SharpenEffect(SHARPEN_AMOUNT, sharpenHeight)) else emptyList())
+        val vividOn = media.vivid && !media.audioOnly && canAffordSharpening
+        if (sharpenOn != effectsOn || vividOn != vividApplied) {
+            player.setVideoEffects(
+                if (sharpenOn || vividOn) {
+                    listOf(PictureEffect(sharpenOn, vividOn, SHARPEN_AMOUNT, sharpenHeight))
+                } else {
+                    emptyList()
+                },
+            )
             effectsOn = sharpenOn
+            vividApplied = vividOn
         }
         player.setMediaItem(item)
         // A track chosen on the last channel was a choice about that channel. A fresh engine
@@ -629,7 +637,7 @@ class Media3Engine(
         // **Tunneled**, when the viewer asked for it (Settings → Player): the picture and the sound handed to the device's
         // own chip. The track selector turns it on only where the device's decoders can tunnel this source.
         // Not with sharpening: tunneling hands the picture past the graphics chip that would sharpen it.
-        val tunnel = media.tunneling && !effectsOn
+        val tunnel = media.tunneling && !effectsOn && !vividApplied
         val tunnelWas = (choices as? DefaultTrackSelector.Parameters)?.tunnelingEnabled ?: false
         if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff ||
             highestWas != highest || tunnelWas != tunnel
@@ -909,6 +917,9 @@ class Media3Engine(
     private var tunnelAsked = false
     private var sharpenAsked = false
     private var effectsOn = false
+    private var vividApplied = false
+
+    override val vivid: Boolean get() = vividApplied
 
     /**
      * Whether this device has the room to run a pass of its graphics chip on every frame: not a device Android itself
@@ -1778,7 +1789,7 @@ class Media3Engine(
 
         /**
          * How strongly an edge is pushed from its neighbours' average. 0.6 drew lines on a compressed pitch (owner,
-         * 2026-12-01); with the edge threshold in `SharpenEffect` this is firm on text and lines and leaves the grass.
+         * 2026-12-01); with the edge threshold in `PictureEffect` this is firm on text and lines and leaves the grass.
          */
         const val SHARPEN_AMOUNT = 0.8f
 

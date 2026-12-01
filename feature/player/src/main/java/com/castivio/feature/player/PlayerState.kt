@@ -61,6 +61,8 @@ data class PlayerState(
     val engineChoice: EngineId? = null,
     /** The viewer's sharpening switch: automatic (true) or off -- see [com.castivio.domain.PictureSharpening]. */
     val sharpeningOn: Boolean = false,
+    /** The viewer's colours: vivid (true) or the provider's own -- see [com.castivio.domain.PictureColours]. */
+    val vividOn: Boolean = false,
     val controls: Boolean = true,
     val locked: Boolean = false,
     /**

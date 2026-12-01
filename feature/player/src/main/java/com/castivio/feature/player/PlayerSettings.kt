@@ -265,6 +265,16 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 onPick = actions.onSharpening,
             ),
         )
+        // **The colours** (owner, 2026-12-01): the provider's own by default, or vivid.
+        add(
+            SettingRow(
+                key = "colours",
+                icon = CastivioIcons.Aspect,
+                name = stringResource(R.string.player_colours),
+                value = stringResource(if (state.vividOn) R.string.player_colours_vivid else R.string.player_colours_natural),
+                onPick = actions.onColours,
+            ),
+        )
         // **Which engine plays this channel** (owner, 2026-12-01): automatic, the main one or the second, one press
         // to the next, and the channel opened again on it. Kept for the channel.
         add(

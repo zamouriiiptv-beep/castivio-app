@@ -4,6 +4,7 @@ import com.castivio.data.preferences.AutoLoadStore
 import com.castivio.data.preferences.CatchUpBackfillStore
 import com.castivio.data.preferences.ChannelLockStore
 import com.castivio.data.preferences.ChannelQualityStore
+import com.castivio.data.preferences.PictureColoursStore
 import com.castivio.data.preferences.PictureSharpeningStore
 import com.castivio.data.preferences.PinStore
 import com.castivio.data.preferences.ProviderStatusStore
@@ -14,6 +15,7 @@ import com.castivio.domain.AutoLoadSetting
 import com.castivio.domain.CatchUpBackfillMarks
 import com.castivio.domain.ChannelLocks
 import com.castivio.domain.ChannelQualities
+import com.castivio.domain.PictureColours
 import com.castivio.domain.PictureSharpening
 import com.castivio.domain.PinVault
 import com.castivio.domain.ProviderStatusCatalogue
@@ -84,4 +86,9 @@ abstract class PreferencesModule {
     @Binds
     @Singleton
     abstract fun sharpening(store: PictureSharpeningStore): PictureSharpening
+
+    /** The viewer's colours: the provider's own, or vivid. */
+    @Binds
+    @Singleton
+    abstract fun colours(store: PictureColoursStore): PictureColours
 }

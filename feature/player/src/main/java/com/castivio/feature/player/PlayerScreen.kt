@@ -527,6 +527,8 @@ data class PlayerActions(
     val onEngine: () -> Unit = {},
     /** The settings' Picture row: sharpening automatic or off, and the channel again. */
     val onSharpening: () -> Unit = {},
+    /** The settings' Colours row: the provider's own or vivid, and the channel again. */
+    val onColours: () -> Unit = {},
     val onSubtitleStyle: (SubtitleStyle) -> Unit = {},
     val onFindSubtitles: (SubtitleLanguage) -> Unit = {},
     /** What the viewer typed in the search box. Held; not searched with until they ask. */
