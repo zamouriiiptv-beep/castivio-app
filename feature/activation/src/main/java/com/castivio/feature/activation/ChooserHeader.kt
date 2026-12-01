@@ -179,7 +179,9 @@ internal fun ChooserHeader(
             val reading = LocalLayoutDirection.current
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(
-                    Modifier.height(m.header),
+                    // Never under the touch target: Back's box is a control's, and the band on a television (54dp)
+                    // is shorter than the floor (56dp) a remote's control keeps.
+                    Modifier.height(maxOf(m.header, m.frame.touchTarget)),
                     horizontalArrangement = Arrangement.spacedBy(m.chipsGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
