@@ -790,35 +790,39 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
                 modifier = Modifier.size(m.sendIcon),
             )
         }
-        Row(
+        // The inner frame: the steps, a rule and the QR above; the address under them,
+        // from one edge of the frame to the other (owner, 2026-12-01).
+        Column(
             Modifier
                 .padding(start = m.innerInset, end = m.innerInset, bottom = m.innerInset)
                 .fillMaxSize()
                 .clip(inner)
                 .background(colors.surfaceWell)
                 .border(BorderStroke(1.dp, colors.edgeQuiet), inner)
-                .padding(horizontal = m.innerPad),
-            horizontalArrangement = Arrangement.spacedBy(m.innerGap),
-            verticalAlignment = Alignment.CenterVertically,
+                .padding(horizontal = m.innerPad, vertical = m.innerPad / 2),
+            verticalArrangement = Arrangement.spacedBy(m.stepGap),
         ) {
-            Column(
-                Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(m.stepGap),
-            ) {
-                Step(1, stringResource(R.string.send_step_scan), m)
-                Step(2, stringResource(R.string.send_step_ids), m)
-                Step(3, stringResource(R.string.send_step_play), m)
-            }
-            Box(
+            Row(
                 Modifier
-                    .fillMaxHeight(DIVIDER_SHARE)
-                    .width(1.dp)
-                    .background(colors.edgeQuiet),
-            )
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(m.stepGap),
+                    .fillMaxWidth()
+                    .weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(m.innerGap),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
+                Column(
+                    Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(m.stepGap),
+                ) {
+                    Step(1, stringResource(R.string.send_step_scan), m)
+                    Step(2, stringResource(R.string.send_step_ids), m)
+                    Step(3, stringResource(R.string.send_step_play), m)
+                }
+                Box(
+                    Modifier
+                        .fillMaxHeight(DIVIDER_SHARE)
+                        .width(1.dp)
+                        .background(colors.edgeQuiet),
+                )
                 val bitmap = remember(identity.qr) { identity.qr?.asImageBitmap() }
                 if (bitmap != null) {
                     QrPlate(
@@ -830,30 +834,30 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, modifier: Mo
                 } else {
                     Spacer(Modifier.size(m.plate))
                 }
-                Row(
-                    Modifier
-                        .width(m.plate)
-                        .height(m.pillHeight)
-                        .clip(RoundedCornerShape(percent = 50))
-                        .background(colors.hueAzure.copy(alpha = PILL_WASH))
-                        .border(BorderStroke(1.dp, colors.hueAzure.copy(alpha = PILL_EDGE)), RoundedCornerShape(percent = 50))
-                        .testTag(ActivationTags.ADDRESS),
-                    horizontalArrangement = Arrangement.spacedBy(m.unit * PILL_GAP, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(m.unit * PILL_GAP),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(Icons.Rounded.Link, contentDescription = null, tint = colors.hueAzure, modifier = Modifier.size(m.pillIcon))
-                            Text(
-                                text = ActivationDestination.CONNECT_DISPLAY,
-                                style = text(CastivioType.titleMedium, m.pillSize, FontWeight.Bold),
-                                color = colors.hueAzure,
-                                maxLines = 1,
-                            )
-                        }
+            }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .height(m.pillHeight)
+                    .clip(RoundedCornerShape(percent = 50))
+                    .background(colors.hueAzure.copy(alpha = PILL_WASH))
+                    .border(BorderStroke(1.dp, colors.hueAzure.copy(alpha = PILL_EDGE)), RoundedCornerShape(percent = 50))
+                    .testTag(ActivationTags.ADDRESS),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(m.unit * PILL_GAP),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(Icons.Rounded.Link, contentDescription = null, tint = colors.hueAzure, modifier = Modifier.size(m.pillIcon))
+                        Text(
+                            text = ActivationDestination.CONNECT_DISPLAY,
+                            style = text(CastivioType.titleMedium, m.pillSize, FontWeight.Bold),
+                            color = colors.hueAzure,
+                            maxLines = 1,
+                        )
                     }
                 }
             }
