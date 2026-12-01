@@ -548,6 +548,11 @@ interface MediaDao {
      * the search is a `series_id IN (...)` over the whole show and not a filter of the rows being counted. With
      * no search, [match] is null and the subquery is never run: SQLite stops at the first true side of an `OR`.
      *
+     * **The index is read once, in a list of its own** -- `m.id IN (SELECT media_id FROM media_fts ...)` -- and not joined
+     * (owner, 2026-12-01: "the films' search is instant, the shows' arrives late"). Written as a join inside the `IN`, SQLite
+     * put the index in the inner loop of the show rows and ran the search again for every one of them: a library of thirty
+     * thousand rows took a minute and a half in a measurement where this shape takes twenty milliseconds.
+     *
      * **The order is a parameter**, and a series list is the one place that is right: it is grouped, so there is
      * no index for an order by to use whichever way it is written, and the rows are shows -- hundreds, a few
      * thousand at the most -- and not the library. A name is the show's own row's sort title where the provider
@@ -567,10 +572,9 @@ interface MediaDao {
         FROM media
         WHERE source_id = $ACTIVE_SOURCE AND kind = 'SERIES' AND series_id IS NOT NULL
           AND (:match IS NULL OR series_id IN (
-              SELECT m.series_id FROM media_fts f
-              INNER JOIN media m ON m.id = f.media_id
-              WHERE f.search_text MATCH :match AND m.source_id = $ACTIVE_SOURCE AND m.kind = 'SERIES'
-                AND m.series_id IS NOT NULL))
+              SELECT m.series_id FROM media m
+              WHERE m.id IN (SELECT media_id FROM media_fts WHERE search_text MATCH :match)
+                AND m.source_id = $ACTIVE_SOURCE AND m.kind = 'SERIES' AND m.series_id IS NOT NULL))
         GROUP BY series_id
         ORDER BY CASE :sort WHEN 'NAME_ASC' THEN $SHOW_SORT_TITLE END,
                  CASE :sort WHEN 'NAME_DESC' THEN $SHOW_SORT_TITLE END DESC,
@@ -593,10 +597,9 @@ interface MediaDao {
         FROM media
         WHERE source_id = $ACTIVE_SOURCE AND kind = 'SERIES' AND series_id IS NOT NULL AND group_id = :groupId
           AND (:match IS NULL OR series_id IN (
-              SELECT m.series_id FROM media_fts f
-              INNER JOIN media m ON m.id = f.media_id
-              WHERE f.search_text MATCH :match AND m.source_id = $ACTIVE_SOURCE AND m.kind = 'SERIES'
-                AND m.series_id IS NOT NULL))
+              SELECT m.series_id FROM media m
+              WHERE m.id IN (SELECT media_id FROM media_fts WHERE search_text MATCH :match)
+                AND m.source_id = $ACTIVE_SOURCE AND m.kind = 'SERIES' AND m.series_id IS NOT NULL))
         GROUP BY series_id
         ORDER BY CASE :sort WHEN 'NAME_ASC' THEN $SHOW_SORT_TITLE END,
                  CASE :sort WHEN 'NAME_DESC' THEN $SHOW_SORT_TITLE END DESC,
