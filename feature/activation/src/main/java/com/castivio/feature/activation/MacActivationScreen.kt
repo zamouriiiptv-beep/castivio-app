@@ -202,9 +202,9 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         stepGap = px(30f),
         stepBadge = px(52f),
         stepNumber = px(28f),
-        pillHeight = px(72f),
-        pillSize = px(27f),
-        pillIcon = px(34f),
+        pillHeight = px(84f),
+        pillSize = px(56f),
+        pillIcon = px(50f),
         idsHeight = maxOf(px(116f), frame.touchTarget),
         idsGap = px(50f),
         idIcon = px(52f),
@@ -979,16 +979,19 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    // The address as large as the line allows (owner, 2026-12-01): drawn at
+                    // the size of the line's height and shrunk only as far as its width needs.
                     Row(
+                        Modifier.padding(horizontal = m.unit * PILL_GAP * 2),
                         horizontalArrangement = Arrangement.spacedBy(m.unit * PILL_GAP),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(Icons.Rounded.Link, contentDescription = null, tint = colors.hueAzure, modifier = Modifier.size(m.pillIcon))
-                        Text(
+                        CastivioFittedText(
                             text = ActivationDestination.CONNECT_DISPLAY,
-                            style = text(CastivioType.titleMedium, m.pillSize, FontWeight.Bold),
+                            style = text(CastivioType.titleMedium, m.pillSize, FontWeight.Bold, 1.1f),
                             color = colors.hueAzure,
-                            maxLines = 1,
+                            modifier = Modifier.weight(1f, fill = false),
                         )
                     }
                 }
