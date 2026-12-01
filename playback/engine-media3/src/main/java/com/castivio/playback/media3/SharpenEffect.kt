@@ -84,19 +84,31 @@ private class SharpenProgram(useHdr: Boolean, private val amount: Float) : BaseG
             }
         """
 
+        /**
+         * A Gaussian 3x3 blur of the pixel and its eight neighbours, and the pixel pushed away from it -- but only where
+         * the difference is an edge. Below [EDGE_FROM] in luma nothing is touched: the small steps between a
+         * compressed picture's blocks and the bands of a mown pitch are exactly what a plain unsharp mask turns into
+         * lines (owner's report, 2026-12-01). Between [EDGE_FROM] and twice it the push fades in, so no edge appears
+         * where there was none.
+         */
         const val FRAGMENT = """
             precision mediump float;
             uniform sampler2D uTexSampler;
             uniform vec2 uTexelSize;
             uniform float uAmount;
             varying vec2 vTexSamplingCoord;
+            vec3 at(float x, float y) {
+              return texture2D(uTexSampler, vTexSamplingCoord + vec2(x * uTexelSize.x, y * uTexelSize.y)).rgb;
+            }
             void main() {
               vec4 centre = texture2D(uTexSampler, vTexSamplingCoord);
-              vec3 around = texture2D(uTexSampler, vTexSamplingCoord + vec2(uTexelSize.x, 0.0)).rgb
-                + texture2D(uTexSampler, vTexSamplingCoord - vec2(uTexelSize.x, 0.0)).rgb
-                + texture2D(uTexSampler, vTexSamplingCoord + vec2(0.0, uTexelSize.y)).rgb
-                + texture2D(uTexSampler, vTexSamplingCoord - vec2(0.0, uTexelSize.y)).rgb;
-              vec3 sharp = centre.rgb + uAmount * (centre.rgb - around * 0.25);
+              vec3 edges = at(1.0, 0.0) + at(-1.0, 0.0) + at(0.0, 1.0) + at(0.0, -1.0);
+              vec3 corners = at(1.0, 1.0) + at(-1.0, 1.0) + at(1.0, -1.0) + at(-1.0, -1.0);
+              vec3 blur = (centre.rgb * 4.0 + edges * 2.0 + corners) / 16.0;
+              vec3 detail = centre.rgb - blur;
+              float luma = abs(dot(detail, vec3(0.299, 0.587, 0.114)));
+              float edge = smoothstep(0.035, 0.07, luma);
+              vec3 sharp = centre.rgb + uAmount * edge * detail;
               gl_FragColor = vec4(clamp(sharp, 0.0, 1.0), centre.a);
             }
         """

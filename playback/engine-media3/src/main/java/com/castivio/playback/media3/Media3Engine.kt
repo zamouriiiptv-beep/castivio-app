@@ -1770,8 +1770,11 @@ class Media3Engine(
     internal companion object {
         const val TAG = "CastivioEngine"
 
-        /** How strongly an edge is pushed from its neighbours' average: firm enough to see, short of haloes. */
-        const val SHARPEN_AMOUNT = 0.6f
+        /**
+         * How strongly an edge is pushed from its neighbours' average. 0.6 drew lines on a compressed pitch (owner,
+         * 2026-12-01); with the edge threshold in `SharpenEffect` this is firm on text and lines and leaves the grass.
+         */
+        const val SHARPEN_AMOUNT = 0.8f
 
         /** The memory an application must be given for the sharpening pass to be worth asking of a device. */
         const val SHARPEN_MEMORY_MB = 192
