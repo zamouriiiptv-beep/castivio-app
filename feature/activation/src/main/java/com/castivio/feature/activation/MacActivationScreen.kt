@@ -516,17 +516,18 @@ private fun AddHere(
             )
         }
 
-        // The heading at the reading start -- right in Arabic, left elsewhere -- and the
-        // licence at the other end of the same line (owner, 2026-12-01), so neither crowds
-        // the other and the identifiers keep their own line.
+        // The heading first in the reading direction and the licence after it, on one line,
+        // the two together in the middle of the card (owner, 2026-12-01): the licence keeps
+        // its whole width, the heading takes what is left and only shrinks when it must, and
+        // a gap keeps the chip out of the heading.
         Row(
             Modifier
                 .fillMaxWidth()
                 .padding(top = m.headingTop),
-            horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP),
+            horizontalArrangement = Arrangement.spacedBy(m.unit * HEADING_CHIP_GAP, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.weight(1f), horizontalAlignment = Alignment.Start) {
+            Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.Start) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(m.unit * TITLE_GAP),
                     verticalAlignment = Alignment.CenterVertically,
@@ -1053,6 +1054,9 @@ private const val STEP_GAP = 18f
 
 /** A step's lines at most, beside the QR. */
 private const val STEP_LINES = 2
+
+/** Between the heading and the licence, when the two share the line: drawing pixels. */
+private const val HEADING_CHIP_GAP = 72f
 private const val STEP_RADIUS = 14f
 
 /* -------------------------------------------------------------------- footer */
