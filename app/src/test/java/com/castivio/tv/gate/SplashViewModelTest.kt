@@ -149,7 +149,6 @@ class SplashViewModelTest {
         advanceUntilIdle()
         runCurrent() // `advanceUntilIdle` does not wait for work in the background scope, which is where the collector is
 
-        assertEquals(null, seen.first())
         assertEquals(StartDestination.Home, seen.last())
     }
 
@@ -173,15 +172,17 @@ class SplashViewModelTest {
     // ----------------------------------------------------------- coming forward
 
     @Test
-    fun `coming forward while the opening is still deciding asks nobody and changes nothing`() = runTest(dispatcher) {
+    fun `coming forward while the opening's ask is still out asks nobody and changes nothing`() = runTest(dispatcher) {
         receiver.gate = CompletableDeferred() // the opening's own ask is still out
         val model = viewModel()
         runCurrent()
+        // The first screen does not wait for that ask any more (2026-12-01): it is up already.
+        assertEquals(StartDestination.Activation, model.state.value.destination)
 
         model.cameForward()
         runCurrent()
 
-        assertNull(model.state.value.destination)
+        assertEquals(StartDestination.Activation, model.state.value.destination)
         assertEquals("only the opening asked", 1, receiver.asked)
     }
 
