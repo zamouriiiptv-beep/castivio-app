@@ -1,4 +1,5 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
     id("castivio.android.library")
@@ -46,4 +47,11 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.coroutines.test)
+}
+
+// `media3-effect` -- the sharpening pass, see `SharpenEffect` -- ships compiled by Kotlin 2.2, and this project is on
+// 2.0, whose compiler refuses the newer metadata outright. It reads only the library's Java-shaped API here, so the
+// check is skipped for this module alone; the day the project's Kotlin catches up, this block goes.
+tasks.withType<KotlinCompilationTask<*>>().configureEach {
+    compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
 }
