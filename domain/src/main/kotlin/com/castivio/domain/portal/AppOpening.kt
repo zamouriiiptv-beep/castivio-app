@@ -71,7 +71,11 @@ class AppOpening(
      * state as it was.
      */
     private suspend fun licence(patienceMs: Long): EntitlementState {
-        val held = entitlement.establish()
+        // The server first, and what the device holds only if it is silent. The other way round
+        // asked twice on a fresh install -- `establish` with nothing stored asks the server
+        // itself -- and the second ask was a wait in front of the first screen (owner,
+        // 2026-12-01). A signed answer is stored by `refresh`, so it is everything `establish`
+        // would have made of it.
         // A fault in the ask is not the reason the app does not open: it is silence, like no answer.
         // Cancellation is not a fault, and passes through.
         val told = try {
@@ -81,7 +85,7 @@ class AppOpening(
         } catch (fault: Exception) {
             null
         }
-        return (told as? Outcome.Success)?.value ?: held
+        return (told as? Outcome.Success)?.value ?: entitlement.establish()
     }
 
     /**

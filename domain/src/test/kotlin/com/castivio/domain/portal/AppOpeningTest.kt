@@ -416,6 +416,28 @@ class AppOpeningTest {
         assertEquals(listOf<StartDestination>(StartDestination.Home), appOpening().opening().toList())
     }
 
+    /**
+     * A fresh install's `establish` asks the server itself, so asking it first and again after
+     * was two waits in front of the first screen. An answer is taken as it is, and the device's
+     * own state is read only when the server is silent.
+     */
+    @Test
+    fun `an answering licence server is asked once and nothing else is waited for`() = runTest {
+        entitlements.server = Outcome.Success(trial)
+
+        assertEquals(listOf<StartDestination>(StartDestination.Activation), appOpening().opening().toList())
+        assertEquals(1, entitlements.refreshed)
+        assertEquals("the server's answer is the licence", 0, entitlements.established)
+    }
+
+    @Test
+    fun `a silent licence server falls back to what the device establishes`() = runTest {
+        entitlements.server = Outcome.Failure(AppError.NETWORK_UNAVAILABLE)
+
+        assertEquals(listOf<StartDestination>(StartDestination.Activation), appOpening().opening().toList())
+        assertEquals(1, entitlements.established)
+    }
+
     @Test
     fun `an unreachable licence server is silence and the device opens on what it holds`() = runTest {
         sources.active = existing
