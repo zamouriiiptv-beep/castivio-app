@@ -163,6 +163,10 @@ import com.castivio.domain.isProviderHeading
 import java.util.Calendar
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import com.castivio.domain.headingFlag
 
 /**
  * Live TV, drawn as the approved Channels reference draws it.
@@ -2007,6 +2011,8 @@ private fun ChannelList(
                     ?.let { rowArrangeOf(Held.Channel(channel.id), it, onMove, onMark) }
                 ChannelRow(
                     channel = channel,
+                    // A heading with no country in it wears the logo of the first channel under it.
+                    headingLogo = if (isProviderHeading(channel.title)) (rows.peek(index + 1) as? Channel)?.artworkUrl else null,
                     arrange = arrange,
                     // The reference's badge: where this row is in the list as ordered,
                     // one-based. See `ChannelsViewModel.position` for why it is not read
@@ -2161,6 +2167,11 @@ internal fun ChannelRow(
      */
     pressed: Boolean = false,
     /**
+     * For a provider's heading row only: the logo of the first channel under it, drawn before a heading that names no
+     * country (owner, 2026-12-01). Null when there is none, and the package mark is drawn instead.
+     */
+    headingLogo: String? = null,
+    /**
      * This channel is locked: a small lock closes the row, and pressing it asks for the password
      * before anything plays. Drawn on the row and not said in its name -- the name is the provider's.
      */
@@ -2307,8 +2318,10 @@ internal fun ChannelRow(
         // The name as the provider wrote it. A tag in it -- `HD`, `UHD`, `4K` -- is the provider's
         // claim and is left where they put it: the badge beside it is measured, and the two are
         // allowed to disagree on screen, which is the point of the badge.
+        // A heading keeps the provider's own rule -- `##### FRANCE 4K #####` -- as the provider wrote it (owner,
+        // 2026-12-01): it is how the viewer recognises the section from every other app.
         val name = if (heading) {
-            providerHeadingPresentation(channel.title)
+            channel.title.trim()
         } else {
             displayChannelTitle(channel.title, hideCountryPrefix)
         }
@@ -2339,18 +2352,40 @@ internal fun ChannelRow(
                     contentAlignment = Alignment.Center,
                 ) {
                     val headingMaxWidth = maxWidth
-                    val iconSize = 22.dp
-                    val iconGap = 6.dp
+                    val iconSize = m.rowMin * HEADING_MARK_OF_ROW
+                    val flag = remember(channel.title) { headingFlag(channel.title)?.let(::flagDrawable) }
+                    // The mark before the heading, the two centred together: the flag of the country it names, else
+                    // the logo of the first channel under it, else the package mark (owner, 2026-12-01).
+                    val markWidth = if (flag == null && headingLogo != null) iconSize * HEADING_LOGO_ASPECT else iconSize
+                    val iconGap = iconSize / 3
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
-                        PackageHeadingIcon(
-                            modifier = Modifier.size(iconSize),
-                            tint = colors.primary,
-                            accent = colors.secondary,
-                        )
+                        when {
+                            flag != null -> Image(
+                                painter = painterResource(flag),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .size(iconSize)
+                                    .clip(CircleShape)
+                                    .border(1.dp, colors.edgeQuiet, CircleShape),
+                            )
+                            headingLogo != null -> ProviderArtwork(
+                                url = headingLogo,
+                                description = null,
+                                modifier = Modifier.width(markWidth).height(iconSize),
+                                imageScale = LOGO_SCALE,
+                                seed = channel.title,
+                            )
+                            else -> PackageHeadingIcon(
+                                modifier = Modifier.size(iconSize),
+                                tint = colors.primary,
+                                accent = colors.secondary,
+                            )
+                        }
                         Spacer(Modifier.width(iconGap))
                         Text(
                             text = name,
@@ -2359,7 +2394,7 @@ internal fun ChannelRow(
                             textAlign = TextAlign.Start,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.widthIn(max = (headingMaxWidth - iconSize - iconGap).coerceAtLeast(0.dp)),
+                            modifier = Modifier.widthIn(max = (headingMaxWidth - markWidth - iconGap).coerceAtLeast(0.dp)),
                         )
                     }
                 }
@@ -3922,13 +3957,9 @@ private fun PackageHeadingIcon(
     }
 }
 
-/** Strip the provider's decorative rule before drawing a heading as a real title. */
-private fun providerHeadingPresentation(title: String): String =
-    title
-        .trim()
-        .replace(Regex("^[#=*~+_•▬═-]{3,}\\s*"), "")
-        .replace(Regex("\\s*[#=*~+_•▬═-]{3,}$"), "")
-        .trim()
+/** The mark before a heading, against the row's height; a channel's logo there is wider than tall, as on its own row. */
+private const val HEADING_MARK_OF_ROW = 0.5f
+private const val HEADING_LOGO_ASPECT = 1.6f
 /** A provider's leading country/group code, e.g. "FR|", "US|" or "UK|". */
 private val COUNTRY_GROUP_PREFIX = Regex("^[A-Za-z0-9_-]{2,12}\\s*\\|\\s*", RegexOption.IGNORE_CASE)
 

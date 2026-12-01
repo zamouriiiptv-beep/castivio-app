@@ -23,6 +23,7 @@ import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.Spacing
 import com.castivio.domain.Channel
 import com.castivio.domain.StreamQuality
+import com.castivio.domain.isProviderHeading
 
 /**
  * The rows of the list of channels in the large player: the board's own rows over a window-at-a-time list.
@@ -106,6 +107,8 @@ internal fun ChannelListRows(
                 ChannelRow(
                     channel = channel,
                     number = index + 1,
+                    // As on the board: a heading with no country wears the logo of the channel under it, when loaded.
+                    headingLogo = if (isProviderHeading(channel.title)) channelAt(index + 1)?.artworkUrl else null,
                     playing = channel.id == playingId,
                     m = m,
                     onClick = { onPick(channel, index) },
