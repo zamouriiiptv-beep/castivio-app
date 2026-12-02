@@ -567,6 +567,8 @@ class OpenSubtitlesApi(
         withContext(Dispatchers.IO) {
             runCatching(work).getOrElse { error ->
                 Log.w(TAG, "subtitle request failed", error)
+                // No status to show: what was thrown, for a development build's line -- see [lastRefusal].
+                lastRefusal = "error · ${error.javaClass.simpleName}" + (error.message?.let { ": ${it.take(80)}" } ?: "")
                 SubtitleResult.Refused(SubtitleFailure.NETWORK)
             }
         }
