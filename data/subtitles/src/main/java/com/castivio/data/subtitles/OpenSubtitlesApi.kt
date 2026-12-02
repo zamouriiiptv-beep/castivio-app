@@ -155,6 +155,22 @@ class OpenSubtitlesApi(
     private var sessionBase: HttpUrl? = null
 
     /**
+     * The last step OpenSubtitles refused, as one line -- `login · 429 · retry 10s` -- or null after a step that worked.
+     * For a development build to show under the sentence a viewer reads, so a refusal can be told apart without a cable
+     * to a computer (owner, 2026-12-02). Not shown in a release build; see the player's subtitle sheet.
+     */
+    @Volatile
+    var lastRefusal: String? = null
+        private set
+
+    private fun refusedAt(step: String, status: Int, retryAfter: String?) {
+        lastRefusal = buildString {
+            append(step).append(" · ").append(status)
+            retryAfter?.takeIf { it.isNotBlank() }?.let { append(" · retry ").append(it.trim()).append('s') }
+        }
+    }
+
+    /**
      * What is available for [query], and nothing that is available for something else.
      *
      * ## The work is identified before its subtitles are asked for
@@ -347,6 +363,7 @@ class OpenSubtitlesApi(
      */
     suspend fun link(fileId: Long): SubtitleResult<String> = call {
         if (!credentials.configured) return@call SubtitleResult.Refused(SubtitleFailure.NOT_CONFIGURED)
+        lastRefusal = null
 
         var attempt = requestLink(fileId)
         if (attempt is SubtitleResult.Refused && attempt.reason == SubtitleFailure.REFUSED) {
@@ -379,6 +396,7 @@ class OpenSubtitlesApi(
         response.use {
             val status = it.code
             if (!it.isSuccessful) {
+                refusedAt("file", status, it.header("Retry-After"))
                 return@call refusedDownload(fileId, status, "HTTP_ERROR", failure(status))
             }
             val body = it.body
@@ -434,6 +452,7 @@ class OpenSubtitlesApi(
             if (!it.isSuccessful) {
                 // Which of the three steps refused, and how: what "the service is busy" on a screen cannot say.
                 Log.w(TAG, "step=link host=${server.host} subtitleId=$fileId httpStatus=${it.code} retryAfter=${it.header("Retry-After")}")
+                refusedAt("download", it.code, it.header("Retry-After"))
                 return SubtitleResult.Refused(failure(it.code))
             }
             val text = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
@@ -460,6 +479,7 @@ class OpenSubtitlesApi(
         client.newCall(request).execute().use {
             if (!it.isSuccessful) {
                 Log.w(TAG, "step=login httpStatus=${it.code} retryAfter=${it.header("Retry-After")}")
+                refusedAt("login", it.code, it.header("Retry-After"))
                 return SubtitleResult.Refused(failure(it.code))
             }
             val text = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)

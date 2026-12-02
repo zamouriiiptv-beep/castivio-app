@@ -61,6 +61,9 @@ interface SubtitleSource {
 
     /** One of them, downloaded and parsed. Nothing is written to disk. */
     suspend fun download(offer: SubtitleOffer): SubtitleResult<SubtitleTrack>
+
+    /** The step the service last refused and how, for a development build to show -- see `OpenSubtitlesApi.lastRefusal`. */
+    val lastRefusal: String? get() = null
 }
 
 /**
@@ -81,6 +84,8 @@ class OpenSubtitles @Inject constructor(
 ) : SubtitleSource {
 
     override val available: Boolean = credentials.configured
+
+    override val lastRefusal: String? get() = api.lastRefusal
 
     override suspend fun search(
         url: String,

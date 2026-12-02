@@ -1587,7 +1587,9 @@ class PlayerViewModel @Inject constructor(
                             "dailyDownloadsBefore=$before dailyDownloadsAfter=${allowance.spentToday()}",
                     )
                     _state.value = _state.value?.let {
-                        it.copy(subtitleSearch = it.subtitleSearch.copy(hunt = SubtitleHunt.Failed(outcome.reason)))
+                        // In a development build, which step refused and how, under the sentence -- see `lastRefusal`.
+                        val detail = if (BuildConfig.DEBUG) hunt.lastRefusal else null
+                        it.copy(subtitleSearch = it.subtitleSearch.copy(hunt = SubtitleHunt.Failed(outcome.reason, detail)))
                     }
                 }
 

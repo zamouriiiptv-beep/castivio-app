@@ -45,7 +45,11 @@ sealed interface SubtitleHunt {
     data class Fetching(val offer: SubtitleOffer) : SubtitleHunt
 
     /** Why it could not be done, in a form the sheet turns into a sentence. */
-    data class Failed(val reason: SubtitleFailure) : SubtitleHunt
+    data class Failed(
+        val reason: SubtitleFailure,
+        /** Which step refused and how, under the sentence in a development build only -- null in a release one. */
+        val detail: String? = null,
+    ) : SubtitleHunt
 }
 
 /**

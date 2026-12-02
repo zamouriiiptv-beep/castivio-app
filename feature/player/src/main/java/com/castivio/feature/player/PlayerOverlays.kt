@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.castivio.core.design.components.CastivioTextField
 import com.castivio.core.design.components.ProviderArtwork
+import com.castivio.core.design.components.ltrToken
 import com.castivio.core.design.icons.CastivioIcons
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.CastivioType
@@ -1209,7 +1210,11 @@ private fun sheetRows(sheet: Sheet, state: PlayerState): List<SheetRow> = when (
 
             is SubtitleHunt.Fetching -> add(note(R.string.player_subtitle_fetching))
 
-            is SubtitleHunt.Failed -> add(note(stage.reason.label()))
+            is SubtitleHunt.Failed -> {
+                add(note(stage.reason.label()))
+                // A development build's line under it: which step refused, and how.
+                stage.detail?.let { add(SheetRow(icon = CastivioIcons.Subtitles, name = ltrToken(it), heading = true)) }
+            }
 
             is SubtitleHunt.Offers -> {
                 add(heading(R.string.player_subtitle_results))
