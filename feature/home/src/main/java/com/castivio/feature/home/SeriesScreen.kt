@@ -51,6 +51,7 @@ import com.castivio.core.platform.LoadTrace
 import com.castivio.core.platform.PerfSection
 import com.castivio.domain.SectionLoad
 import com.castivio.domain.SeriesSummary
+import com.castivio.domain.titleInBouquet
 
 /**
  * The shows, on the films' board: the same band over the same panel, the bouquets in the same rail on the leading
@@ -257,7 +258,7 @@ private fun SeriesPane(
                 onShowAll = { model.choose(null) },
                 onClearSearch = { model.search("") },
             ) {
-                ShowWall(shows, m, columns, cardWidth, poster, gridState, onOpenShow, prefetch)
+                ShowWall(shows, m, columns, cardWidth, poster, gridState, onOpenShow, prefetch, state.bouquetTag)
             }
         }
     }
@@ -274,6 +275,8 @@ private fun ShowWall(
     gridState: LazyGridState,
     onOpenShow: (SeriesSummary) -> Unit,
     prefetch: ShowPrefetchViewModel? = null,
+    /** The open bouquet's language tag, which a card leaves off a show's title -- see [BrowseState.bouquetTag]. */
+    bouquetTag: String? = null,
 ) {
     val titleStep = filmTitleStep(m)
     // The covers of the next rows are asked for as the wall moves, so they are on the device when their cards arrive.
@@ -308,7 +311,8 @@ private fun ShowWall(
                 contentAlignment = Alignment.TopCenter,
             ) {
                 MediaCard(
-                    title = show.title,
+                    // The show's own "EN - " left off inside an `|EN|` bouquet, and kept everywhere else.
+                    title = remember(show.title, bouquetTag) { titleInBouquet(show.title, bouquetTag) },
                     shape = CardShape.Poster,
                     artworkSeed = index,
                     onClick = { onOpenShow(show) },

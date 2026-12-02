@@ -54,6 +54,7 @@ import com.castivio.core.platform.PerfSection
 import com.castivio.domain.MediaItem
 import com.castivio.domain.Movie
 import com.castivio.domain.SectionLoad
+import com.castivio.domain.titleInBouquet
 
 /**
  * The films, on the channels board's own frame: the same band over the same panel, the bouquets in the
@@ -256,7 +257,7 @@ private fun MoviesPane(
                 onShowAll = { model.choose(null) },
                 onClearSearch = { model.search("") },
             ) {
-                MovieWall(rows, m, columns, cardWidth, poster, gridState, onOpenMovie)
+                MovieWall(rows, m, columns, cardWidth, poster, gridState, onOpenMovie, state.bouquetTag)
             }
         }
     }
@@ -275,6 +276,8 @@ private fun MovieWall(
     poster: Dp,
     gridState: LazyGridState,
     onOpenMovie: (Movie) -> Unit,
+    /** The open bouquet's language tag, which a card leaves off a film's title -- see [BrowseState.bouquetTag]. */
+    bouquetTag: String? = null,
 ) {
     val titleStep = filmTitleStep(m)
     // The posters of the next rows are asked for as the wall moves, so they are on the device when their cards arrive.
@@ -298,7 +301,8 @@ private fun MovieWall(
             // between the cards rather than left beside a poster inside one.
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 MediaCard(
-                    title = movie.title,
+                    // The film's own "EN - " left off inside an `|EN|` bouquet, and kept everywhere else.
+                    title = remember(movie.title, bouquetTag) { titleInBouquet(movie.title, bouquetTag) },
                     shape = CardShape.Poster,
                     artworkSeed = index,
                     onClick = { onOpenMovie(movie) },
