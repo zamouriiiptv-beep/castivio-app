@@ -2,21 +2,25 @@ package com.castivio.feature.player
 
 import android.content.Context
 import com.castivio.data.subtitles.OpenSubtitlesApi
+import com.castivio.data.subtitles.PortalSubtitleFiles
+import com.castivio.data.subtitles.SubtitleDevice
 import com.castivio.data.subtitles.SubtitleHash
 import com.castivio.data.subtitles.SubtitleOffer
 import com.castivio.data.subtitles.SubtitleQuery
 import com.castivio.data.subtitles.SubtitleResult
 import com.castivio.data.subtitles.SubtitleTrack
+import com.castivio.domain.identity.DeviceIdentity
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.FileInputStream
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Where the player gets subtitles it does not already have.
@@ -81,11 +85,13 @@ class OpenSubtitles @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val api: OpenSubtitlesApi,
     credentials: com.castivio.data.subtitles.OpenSubtitlesCredentials,
+    /** Where a chosen file comes from: the portal, which keeps what OpenSubtitles gave it -- see [PortalSubtitleFiles]. */
+    private val files: PortalSubtitleFiles,
 ) : SubtitleSource {
 
     override val available: Boolean = credentials.configured
 
-    override val lastRefusal: String? get() = api.lastRefusal
+    override val lastRefusal: String? get() = files.lastRefusal
 
     override suspend fun search(
         url: String,
@@ -98,19 +104,11 @@ class OpenSubtitles @Inject constructor(
     )
 
     /**
-     * A link, then the file. Two requests, one operation, and no counting in either.
-     *
-     * A failure to get the link is a failure to download — the file never existed as far as
-     * this device is concerned — so it is returned as it came, with the reason intact. `406`
-     * here is the provider saying the day's allowance is gone, and it is the one refusal
-     * that means anything about the tally; what is done about that is decided where the
-     * tally lives, not here.
+     * The file, from the portal: kept there after the first device asked for it, or fetched from OpenSubtitles then (owner,
+     * 2026-12-02). A `406` -- the portal's account out of downloads for the day -- is still [SubtitleFailure.OUT_OF_DOWNLOADS],
+     * and every other refusal comes back with its reason.
      */
-    override suspend fun download(offer: SubtitleOffer): SubtitleResult<SubtitleTrack> =
-        when (val link = api.link(offer.fileId)) {
-            is SubtitleResult.Refused -> link
-            is SubtitleResult.Found -> api.fetch(link.value, offer.fileId)
-        }
+    override suspend fun download(offer: SubtitleOffer): SubtitleResult<SubtitleTrack> = files.fetch(offer.fileId)
 
     /**
      * The file's hash, or null when there is no file to hash.
@@ -150,4 +148,11 @@ class OpenSubtitles @Inject constructor(
 internal abstract class SubtitleSourceModule {
     @Binds
     abstract fun source(real: OpenSubtitles): SubtitleSource
+
+    companion object {
+        /** The address and key the portal asks for, from the one place that derives them. */
+        @Provides
+        fun subtitleDevice(identity: DeviceIdentity): SubtitleDevice =
+            SubtitleDevice { identity.current().macAddress.value to identity.key().value }
+    }
 }

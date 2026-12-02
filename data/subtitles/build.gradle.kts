@@ -15,7 +15,8 @@ android {
         unitTests.isIncludeAndroidResources = true
     }
 
-    // The three OpenSubtitles credentials reach the code through here and nowhere else.
+    // The OpenSubtitles key reaches the code through here and nowhere else. Only the key: the account that downloads is
+    // in the portal's secrets, not in the app (owner, 2026-12-02 -- see `PortalSubtitleFiles`).
     // `Secrets` reads them from `local.properties` — which `.gitignore` has excluded since
     // the first commit — or from the environment on CI, and returns an empty string when
     // there is neither. An unconfigured clone therefore compiles and its tests pass; the
@@ -26,8 +27,6 @@ android {
 
     defaultConfig {
         buildConfigField("String", "OPENSUBTITLES_API_KEY", Secrets.quoted(project, "OPENSUBTITLES_API_KEY"))
-        buildConfigField("String", "OPENSUBTITLES_USERNAME", Secrets.quoted(project, "OPENSUBTITLES_USERNAME"))
-        buildConfigField("String", "OPENSUBTITLES_PASSWORD", Secrets.quoted(project, "OPENSUBTITLES_PASSWORD"))
     }
 }
 

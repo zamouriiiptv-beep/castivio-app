@@ -1,15 +1,19 @@
 package com.castivio.data.subtitles.di
 
+import com.castivio.core.common.config.PortalConfig
 import com.castivio.data.subtitles.BuildConfig
 import com.castivio.data.subtitles.OpenSubtitlesApi
 import com.castivio.data.subtitles.OpenSubtitlesCredentials
+import com.castivio.data.subtitles.PortalSubtitleFiles
+import com.castivio.data.subtitles.SubtitleAllowance
+import com.castivio.data.subtitles.SubtitleDevice
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import okhttp3.OkHttpClient
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
+import okhttp3.OkHttpClient
 
 /**
  * The one place `BuildConfig` is read, and therefore the one place a credential exists.
@@ -27,8 +31,6 @@ object SubtitlesModule {
     @Singleton
     fun credentials(): OpenSubtitlesCredentials = OpenSubtitlesCredentials(
         apiKey = BuildConfig.OPENSUBTITLES_API_KEY,
-        username = BuildConfig.OPENSUBTITLES_USERNAME,
-        password = BuildConfig.OPENSUBTITLES_PASSWORD,
     )
 
     /**
@@ -56,6 +58,19 @@ object SubtitlesModule {
         @Subtitles client: OkHttpClient,
         credentials: OpenSubtitlesCredentials,
     ): OpenSubtitlesApi = OpenSubtitlesApi(client, credentials)
+
+    /** The files, asked of the portal rather than of OpenSubtitles: see [PortalSubtitleFiles]. */
+    @Provides
+    @Singleton
+    fun portalFiles(
+        @Subtitles client: OkHttpClient,
+        config: PortalConfig,
+        device: SubtitleDevice,
+    ): PortalSubtitleFiles = PortalSubtitleFiles(client, { config.api("device/subtitle") }, device::credentials)
+
+    /** No count on the device: the portal limits each device itself -- see [SubtitleAllowance.Unmetered]. */
+    @Provides
+    fun allowance(): SubtitleAllowance = SubtitleAllowance.Unmetered
 
     private const val TIMEOUT_SECONDS = 10L
 }

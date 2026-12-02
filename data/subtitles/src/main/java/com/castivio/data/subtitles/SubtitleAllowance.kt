@@ -67,6 +67,21 @@ interface SubtitleAllowance {
 
     /** Whether the count has reached [dailyLimit]. False whenever the count is zero. */
     fun spent(): Boolean = dailyLimit > 0 && spentToday() >= dailyLimit
+
+    /**
+     * No count on the device at all: what the app has now that a file is asked of the portal (owner, 2026-12-02).
+     *
+     * The count was of one OpenSubtitles account's five downloads a day, kept here because the account was in the app.
+     * The account is the portal's now, a file the portal already keeps costs nothing, and the portal limits each device
+     * itself and says so when it does. A count here would refuse a sixth file the portal would have given for free, and the
+     * sheet's "downloaded today: 2 of 5" would be about an allowance this device no longer spends.
+     */
+    object Unmetered : SubtitleAllowance {
+        override fun spentToday(): Int = 0
+        override fun recordDownload() = Unit
+        override fun markSpent() = Unit
+        override val dailyLimit: Int = 0
+    }
 }
 
 /**

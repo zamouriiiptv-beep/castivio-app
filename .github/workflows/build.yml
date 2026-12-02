@@ -96,8 +96,6 @@ jobs:
         id: build
         env:
           OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
-          OPENSUBTITLES_USERNAME: ${{ secrets.OPENSUBTITLES_USERNAME }}
-          OPENSUBTITLES_PASSWORD: ${{ secrets.OPENSUBTITLES_PASSWORD }}
         run: |
           attempt=0
           until ./gradlew assembleDebug -Pcastivio.abiSplit=true --no-daemon --console=plain; do
@@ -163,8 +161,6 @@ jobs:
       - name: Run Android unit tests
         env:
           OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
-          OPENSUBTITLES_USERNAME: ${{ secrets.OPENSUBTITLES_USERNAME }}
-          OPENSUBTITLES_PASSWORD: ${{ secrets.OPENSUBTITLES_PASSWORD }}
         run: |
           ./gradlew --no-daemon --console=plain --continue \
             :core:design:testDebugUnitTest \
@@ -216,8 +212,6 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         env:
           OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
-          OPENSUBTITLES_USERNAME: ${{ secrets.OPENSUBTITLES_USERNAME }}
-          OPENSUBTITLES_PASSWORD: ${{ secrets.OPENSUBTITLES_PASSWORD }}
         run: ./gradlew :app:assembleBenchmark -Pcastivio.abiSplit=true --no-daemon --console=plain
 
       - name: Upload exported schema

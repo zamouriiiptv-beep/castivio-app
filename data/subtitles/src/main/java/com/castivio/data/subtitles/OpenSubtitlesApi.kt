@@ -5,13 +5,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
-import java.io.BufferedReader
 
 /**
  * One subtitle somebody has uploaded, as much of it as is worth showing — and, separately,
@@ -115,60 +111,27 @@ sealed interface SubtitleResult<out T> {
 }
 
 /**
- * OpenSubtitles' REST API, in the three calls this product makes.
+ * OpenSubtitles' REST API, for the search: the key alone, no account.
  *
- * ## Why there are three and not one
+ * ## Why the download is not here
  *
- * Searching takes the API key alone. Downloading does not: the API issues a link only to a
- * logged-in session, which is how it counts a person's daily allowance. So a download is
- * login → link → fetch, and the login is deferred until the first download rather than done
- * at startup — a viewer who never opens the subtitle search should never have their
- * password sent anywhere.
+ * OpenSubtitles issues a download only to a logged-in account and counts each one against that account's day, and the
+ * app had one account built into it -- five downloads a day for every viewer together, and a password anyone could take
+ * out of the APK. A file is now asked of the portal, which fetches it from OpenSubtitles once, keeps it, and hands it to
+ * every device after the first: see [PortalSubtitleFiles] (owner, 2026-12-02). The search stays here, where it costs no
+ * download.
  *
  * ## What is not here
  *
- * No JSON library. `org.json` is in the platform, the three responses are read for a
- * handful of fields each, and a parser dependency for that would be a dependency added to
- * read four keys. No caching layer either: a search is a deliberate act a viewer performs
- * once per film, not a feed.
- *
- * ## The token is held, and only in memory
- *
- * A session lasts about a day. Keeping it saves a round trip and a password send on the
- * second download of a sitting; writing it to disk would mean a credential at rest, in a
- * file, for a feature that can perfectly well log in again next time. It goes when the
- * process goes.
+ * No JSON library. `org.json` is in the platform, the responses are read for a handful of fields each, and a parser
+ * dependency for that would be a dependency added to read four keys. No caching layer either: a search is a deliberate act
+ * a viewer performs once per film, not a feed.
  */
 class OpenSubtitlesApi(
     private val client: OkHttpClient,
     private val credentials: OpenSubtitlesCredentials,
     private val base: HttpUrl = DEFAULT_BASE.toHttpUrl(),
 ) {
-
-    private var token: String? = null
-
-    /**
-     * Where this session's downloads are asked for: the server the login named in its `base_url`, or [base] when it named
-     * none (owner, 2026-12-02). OpenSubtitles assigns an account to a server at login and asks that the calls after it go
-     * there; a download asked of another one was refused as a throttle. Kept with [token] and forgotten with it.
-     */
-    private var sessionBase: HttpUrl? = null
-
-    /**
-     * The last step OpenSubtitles refused, as one line -- `login · 429 · retry 10s` -- or null after a step that worked.
-     * For a development build to show under the sentence a viewer reads, so a refusal can be told apart without a cable
-     * to a computer (owner, 2026-12-02). Not shown in a release build; see the player's subtitle sheet.
-     */
-    @Volatile
-    var lastRefusal: String? = null
-        private set
-
-    private fun refusedAt(step: String, status: Int, retryAfter: String?) {
-        lastRefusal = buildString {
-            append(step).append(" · ").append(status)
-            retryAfter?.takeIf { it.isNotBlank() }?.let { append(" · retry ").append(it.trim()).append('s') }
-        }
-    }
 
     /**
      * What is available for [query], and nothing that is available for something else.
@@ -354,162 +317,9 @@ class OpenSubtitlesApi(
     }
 
     /**
-     * A link for one result, which is where the account is actually spent.
-     *
-     * The token is fetched on demand and reused. A 401 on a held token means it has expired,
-     * which is worth exactly one retry: logging in again and asking once more is the normal
-     * course of a session that has been open since yesterday, and a second failure is a
-     * password that is wrong rather than a token that is old.
-     */
-    suspend fun link(fileId: Long): SubtitleResult<String> = call {
-        if (!credentials.configured) return@call SubtitleResult.Refused(SubtitleFailure.NOT_CONFIGURED)
-        lastRefusal = null
-
-        var attempt = requestLink(fileId)
-        if (attempt is SubtitleResult.Refused && attempt.reason == SubtitleFailure.REFUSED) {
-            token = null
-            sessionBase = null
-            attempt = requestLink(fileId)
-        }
-        attempt
-    }
-
-    /**
-     * The file itself, parsed as it arrives.
-     *
-     * Parsed here rather than saved and parsed later, because there is no reason for a
-     * subtitle file to touch the disk: it is 60 KB, it is wanted now, and a file written to
-     * a cache is a file somebody has to remember to delete.
-     *
-     * ## What this does not do
-     *
-     * It does not count. Nothing in this class touches the day's download tally — not the
-     * request, not a `200`, not a parsed file. This returns cues or a reason, and whether
-     * that amounts to a download is decided in one place, once, after the cues are actually
-     * in use. A counter incremented where a byte arrives is a counter that charges people
-     * for failures.
-     *
-     * [fileId] is carried only so the log line can name what was being fetched.
-     */
-    suspend fun fetch(link: String, fileId: Long = 0L): SubtitleResult<SubtitleTrack> = call {
-        val response = client.newCall(Request.Builder().url(link).build()).execute()
-        response.use {
-            val status = it.code
-            if (!it.isSuccessful) {
-                refusedAt("file", status, it.header("Retry-After"))
-                return@call refusedDownload(fileId, status, "HTTP_ERROR", failure(status))
-            }
-            val body = it.body
-                ?: return@call refusedDownload(fileId, status, "EMPTY_RESPONSE", SubtitleFailure.UNREADABLE)
-            val track = body.charStream().buffered().use(SrtParser::parse)
-            if (track.cues.isEmpty()) {
-                return@call refusedDownload(fileId, status, "INVALID_SUBTITLE_FILE", SubtitleFailure.UNREADABLE)
-            }
-            Log.i(
-                TAG,
-                "downloadStarted=true subtitleId=$fileId httpStatus=$status fileValid=true " +
-                    "cues=${track.cues.size} downloadSuccess=true",
-            )
-            SubtitleResult.Found(track)
-        }
-    }
-
-    /**
-     * A download that did not happen, said in the terms the diagnosis needs.
-     *
-     * `quotaIncremented=false` on every one of them, and the reason beside it, because the
-     * question these logs exist to answer is "why does it say the day is used up" — and the
-     * answer is usually that something which was not a download was being counted as one.
-     */
-    private fun refusedDownload(
-        fileId: Long,
-        status: Int,
-        reason: String,
-        failure: SubtitleFailure,
-    ): SubtitleResult<SubtitleTrack> {
-        Log.w(
-            TAG,
-            "downloadStarted=true subtitleId=$fileId httpStatus=$status " +
-                "downloadSuccess=false quotaIncremented=false reason=$reason failure=$failure",
-        )
-        return SubtitleResult.Refused(failure)
-    }
-
-    private fun requestLink(fileId: Long): SubtitleResult<String> {
-        val session = token ?: when (val fresh = login()) {
-            is SubtitleResult.Refused -> return fresh
-            is SubtitleResult.Found -> fresh.value.also { token = it }
-        }
-
-        val body = JSONObject().put("file_id", fileId).toString().toRequestBody(JSON)
-        val server = sessionBase ?: base
-        val request = get(server.newBuilder().addPathSegment("download").build())
-            .post(body)
-            .header("Authorization", "Bearer $session")
-            .build()
-
-        client.newCall(request).execute().use {
-            if (!it.isSuccessful) {
-                // Which of the three steps refused, and how: what "the service is busy" on a screen cannot say.
-                Log.w(TAG, "step=link host=${server.host} subtitleId=$fileId httpStatus=${it.code} retryAfter=${it.header("Retry-After")}")
-                refusedAt("download", it.code, it.header("Retry-After"))
-                return SubtitleResult.Refused(failure(it.code))
-            }
-            val text = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
-            val link = runCatching { JSONObject(text).optString("link") }.getOrNull()
-            return if (link.isNullOrBlank()) {
-                SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
-            } else {
-                SubtitleResult.Found(link)
-            }
-        }
-    }
-
-    private fun login(): SubtitleResult<String> {
-        val body = JSONObject()
-            .put("username", credentials.username)
-            .put("password", credentials.password)
-            .toString()
-            .toRequestBody(JSON)
-
-        val request = get(base.newBuilder().addPathSegment("login").build())
-            .post(body)
-            .build()
-
-        client.newCall(request).execute().use {
-            if (!it.isSuccessful) {
-                Log.w(TAG, "step=login httpStatus=${it.code} retryAfter=${it.header("Retry-After")}")
-                refusedAt("login", it.code, it.header("Retry-After"))
-                return SubtitleResult.Refused(failure(it.code))
-            }
-            val text = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
-            val reply = runCatching { JSONObject(text) }.getOrNull()
-            val session = reply?.optString("token")
-            sessionBase = reply?.optString("base_url")?.let(::serverNamed)
-            Log.i(TAG, "step=login httpStatus=${it.code} server=${sessionBase?.host ?: base.host}")
-            return if (session.isNullOrBlank()) {
-                SubtitleResult.Refused(SubtitleFailure.REFUSED)
-            } else {
-                SubtitleResult.Found(session)
-            }
-        }
-    }
-
-    /**
-     * The server a login's `base_url` names, as the API's address on it -- `vip-api.opensubtitles.com` becomes
-     * `https://vip-api.opensubtitles.com/api/v1/` -- or null for anything that is not a host of OpenSubtitles' own. Only
-     * theirs: the token goes wherever this points, and a reply is not trusted to send it to a server of its choosing.
-     */
-    private fun serverNamed(named: String): HttpUrl? {
-        val host = named.trim().removePrefix("https://").removePrefix("http://").substringBefore('/')
-        if (host != OPENSUBTITLES_HOST && !host.endsWith(".$OPENSUBTITLES_HOST")) return null
-        return "https://$host/api/v1/".toHttpUrlOrNull()
-    }
-
-    /**
      * The headers every call carries.
      *
-     * `Api-Key` on all of them, including the login. A `User-Agent` that names the product
+     * `Api-Key` on all of them. A `User-Agent` that names the product
      * and is not a browser's, because OpenSubtitles asks for one and refuses the default.
      */
     private fun get(url: HttpUrl): Request.Builder = Request.Builder()
@@ -567,8 +377,6 @@ class OpenSubtitlesApi(
         withContext(Dispatchers.IO) {
             runCatching(work).getOrElse { error ->
                 Log.w(TAG, "subtitle request failed", error)
-                // No status to show: what was thrown, for a development build's line -- see [lastRefusal].
-                lastRefusal = "error · ${error.javaClass.simpleName}" + (error.message?.let { ": ${it.take(80)}" } ?: "")
                 SubtitleResult.Refused(SubtitleFailure.NETWORK)
             }
         }
@@ -623,8 +431,6 @@ class OpenSubtitlesApi(
     companion object {
         const val DEFAULT_BASE = "https://api.opensubtitles.com/api/v1/"
 
-        /** The domain a login's `base_url` has to be in -- see [serverNamed]. */
-        private const val OPENSUBTITLES_HOST = "opensubtitles.com"
         const val TAG = "CastivioSubtitles"
 
         /** OpenSubtitles requires a named agent and refuses a generic one. */
@@ -637,6 +443,5 @@ class OpenSubtitlesApi(
         private const val TV_SHOW = "Tvshow"
         private const val EPISODE = "Episode"
 
-        private val JSON = "application/json".toMediaType()
     }
 }

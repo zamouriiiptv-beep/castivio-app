@@ -381,17 +381,6 @@ class OpenSubtitlesApiTest {
         assertEquals(SubtitleResult.Refused(SubtitleFailure.RATE_LIMITED), result)
     }
 
-    /** And a throttle on a download is a throttle too. Nothing has been used up. */
-    @Test
-    fun `a throttled download is not a spent quota either`() = runTest {
-        server.enqueue(MockResponse().setBody("""{"token":"session-abc"}"""))
-        server.enqueue(MockResponse().setResponseCode(429))
-
-        val result = api(WORKING).link(11)
-
-        assertEquals(SubtitleResult.Refused(SubtitleFailure.RATE_LIMITED), result)
-    }
-
     /**
      * No search can report a spent download quota, whatever the server says.
      *
@@ -480,134 +469,6 @@ class OpenSubtitlesApiTest {
         assertTrue(result is SubtitleResult.Refused)
     }
 
-    /* ------------------------------------------------------------------- downloading */
-
-    /**
-     * A download logs in first, and sends the token on the second call.
-     *
-     * Two requests, in order, and the password only on the first. That ordering is the
-     * feature: a viewer who never opens the subtitle search never has their password sent
-     * anywhere, because the login does not happen until a download does.
-     */
-    @Test
-    fun `a download logs in and then asks with the token`() = runTest {
-        server.enqueue(MockResponse().setBody("""{"token":"session-abc"}"""))
-        server.enqueue(MockResponse().setBody("""{"link":"https://example.test/one.srt"}"""))
-
-        val result = api(WORKING).link(fileId = 11)
-
-        val login = server.takeRequest()
-        assertTrue(login.path.orEmpty().endsWith("/login"))
-        assertTrue("the password was not sent to the login", login.body.readUtf8().contains("hunter2"))
-
-        val download = server.takeRequest()
-        assertTrue(download.path.orEmpty().endsWith("/download"))
-        assertEquals("Bearer session-abc", download.getHeader("Authorization"))
-        assertTrue("the file id never reached the download call", download.body.readUtf8().contains("11"))
-
-        assertEquals("https://example.test/one.srt", result.found())
-    }
-
-    /**
-     * A login's `base_url` is followed only to a server of OpenSubtitles' own: the token goes where it points, and a reply
-     * naming another host is not trusted with it. The download stays on the server that was asked.
-     */
-    @Test
-    fun `a login naming a server that is not OpenSubtitles' is not sent the token`() = runTest {
-        server.enqueue(MockResponse().setBody("""{"token":"session-abc","base_url":"evil.example"}"""))
-        server.enqueue(MockResponse().setBody("""{"link":"https://example.test/one.srt"}"""))
-
-        val result = api(WORKING).link(fileId = 11)
-
-        server.takeRequest()
-        assertTrue(server.takeRequest().path.orEmpty().endsWith("/download"))
-        assertEquals("https://example.test/one.srt", result.found())
-    }
-
-    /** The session is kept, so a second download in the same sitting does not log in again. */
-    @Test
-    fun `a second download reuses the session`() = runTest {
-        server.enqueue(MockResponse().setBody("""{"token":"session-abc"}"""))
-        server.enqueue(MockResponse().setBody("""{"link":"https://example.test/one.srt"}"""))
-        server.enqueue(MockResponse().setBody("""{"link":"https://example.test/two.srt"}"""))
-        val api = api(WORKING)
-
-        api.link(11)
-        api.link(12)
-
-        assertEquals("the password was sent twice in one sitting", 3, server.requestCount)
-    }
-
-    /**
-     * A token that has expired is worth exactly one retry.
-     *
-     * A session lasts about a day, so the first download of the morning meeting a 401 is the
-     * ordinary course of events rather than a fault. A second refusal is a password that is
-     * wrong, and retrying that forever would lock the account.
-     */
-    @Test
-    fun `an expired session logs in again, once`() = runTest {
-        server.enqueue(MockResponse().setBody("""{"token":"stale"}"""))
-        server.enqueue(MockResponse().setResponseCode(401))
-        server.enqueue(MockResponse().setBody("""{"token":"fresh"}"""))
-        server.enqueue(MockResponse().setBody("""{"link":"https://example.test/one.srt"}"""))
-
-        val result = api(WORKING).link(11)
-
-        assertEquals("https://example.test/one.srt", result.found())
-        assertEquals(4, server.requestCount)
-    }
-
-    /**
-     * A spent daily allowance is its own reason.
-     *
-     * The only failure here that is neither a mistake nor a broken network, and the only one
-     * whose answer is "tomorrow". Reporting it as a generic error would send a viewer to
-     * check their password over and over.
-     */
-    @Test
-    fun `a spent allowance is reported as its own reason`() = runTest {
-        server.enqueue(MockResponse().setBody("""{"token":"session-abc"}"""))
-        server.enqueue(MockResponse().setResponseCode(406))
-
-        val result = api(WORKING).link(11)
-
-        assertEquals(SubtitleResult.Refused(SubtitleFailure.OUT_OF_DOWNLOADS), result)
-    }
-
-    /* ----------------------------------------------------------------- the file itself */
-
-    @Test
-    fun `a fetched file is parsed into cues`() = runTest {
-        server.enqueue(
-            MockResponse().setBody(
-                "1\n00:00:01,000 --> 00:00:02,000\nمرحبًا\n\n2\n00:00:03,000 --> 00:00:04,000\nوداعًا\n",
-            ),
-        )
-
-        val result = api(WORKING).fetch(server.url("/one.srt").toString())
-
-        val track = result.found()
-        assertEquals(2, track.cues.size)
-        assertNotNull(track.at(1_500))
-    }
-
-    /**
-     * A file with nothing in it is refused rather than applied.
-     *
-     * Applying an empty track would switch the viewer's subtitles to a source that shows
-     * nothing, silently, with the sheet saying it had worked — indistinguishable from a film
-     * with no dialogue.
-     */
-    @Test
-    fun `a file that parses to nothing is refused`() = runTest {
-        server.enqueue(MockResponse().setBody("not a subtitle file at all"))
-
-        val result = api(WORKING).fetch(server.url("/one.srt").toString())
-
-        assertEquals(SubtitleResult.Refused(SubtitleFailure.UNREADABLE), result)
-    }
-
     /** The value, or a failure whose reason is in the message rather than a class cast. */
     private fun <T> SubtitleResult<T>.found(): T = when (this) {
         is SubtitleResult.Found -> value
@@ -685,11 +546,7 @@ class OpenSubtitlesApiTest {
             ]}
         """.trimIndent()
 
-        val WORKING = OpenSubtitlesCredentials(
-            apiKey = "castivio-key",
-            username = "sami",
-            password = "hunter2",
-        )
+        val WORKING = OpenSubtitlesCredentials(apiKey = "castivio-key")
 
         /**
          * One hash match with few downloads, one name match with a great many.

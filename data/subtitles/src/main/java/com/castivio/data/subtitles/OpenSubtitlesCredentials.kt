@@ -1,7 +1,7 @@
 package com.castivio.data.subtitles
 
 /**
- * The three values the subtitle search needs, and whether they are there.
+ * The OpenSubtitles key the subtitle search needs, and whether it is there.
  *
  * ## Not read from `BuildConfig` here
  *
@@ -13,28 +13,26 @@ package com.castivio.data.subtitles
  *
  * ## Missing is a state, not an error
  *
- * A clone with no credentials builds, runs and passes its tests, so [configured] is a
- * question every caller has to be able to ask. The alternative — throwing on construction —
- * would mean the player's Hilt graph failed to build on a developer's machine because they
- * had no OpenSubtitles account, taking down playback to protect a search.
+ * A clone with no key builds, runs and passes its tests, so [configured] is a question every
+ * caller has to be able to ask. The alternative — throwing on construction — would mean the
+ * player's Hilt graph failed to build on a developer's machine because they had no
+ * OpenSubtitles account, taking down playback to protect a search.
  *
- * ## Both halves are needed, and neither alone
+ * ## The key alone
  *
- * The key gets a search. A *download* link is only issued to a session, and a session comes
- * from the username and password: that is how OpenSubtitles counts a person's daily
- * downloads. Two of the three is a search whose every result leads to a refusal, which is
- * worse than no search — so [configured] requires all three.
+ * It held an account's username and password as well, because OpenSubtitles issues a download
+ * only to a logged-in account. The download is the portal's now -- see [PortalSubtitleFiles] --
+ * and the account is in the portal's secrets, not in an app anyone can take apart (owner,
+ * 2026-12-02).
  */
 data class OpenSubtitlesCredentials(
     val apiKey: String,
-    val username: String,
-    val password: String,
 ) {
     val configured: Boolean
-        get() = apiKey.isNotBlank() && username.isNotBlank() && password.isNotBlank()
+        get() = apiKey.isNotBlank()
 
     companion object {
         /** What an unconfigured clone has. Named, so a test can say what it is testing. */
-        val NONE = OpenSubtitlesCredentials(apiKey = "", username = "", password = "")
+        val NONE = OpenSubtitlesCredentials(apiKey = "")
     }
 }
