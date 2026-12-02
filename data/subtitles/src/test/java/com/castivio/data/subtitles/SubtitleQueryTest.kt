@@ -24,6 +24,22 @@ class SubtitleQueryTest {
      * that failed on the commonest kind of file it would ever be pointed at.
      */
     @Test
+    fun `the provider's language tag at the head of the name is not searched for`() {
+        assertEquals("13: The Musical", SubtitleQuery.parse("EN - 13: The Musical (2022) BROADWAY MUSICAL").title)
+        assertEquals(2022, SubtitleQuery.parse("EN - 13: The Musical (2022)").year)
+        assertEquals("Dune", SubtitleQuery.parse("|EN| Dune").title)
+        assertEquals("Dune", SubtitleQuery.parse("[FR] Dune").title)
+        assertEquals("Dune", SubtitleQuery.parse("AR| Dune").title)
+        assertEquals("Dune", SubtitleQuery.parse("FR – Dune").title)
+    }
+
+    @Test
+    fun `a name that starts with capitals is kept`() {
+        assertEquals("IT: Chapter Two", SubtitleQuery.parse("IT: Chapter Two").title)
+        assertEquals("Us", SubtitleQuery.parse("US (2019)").title)
+    }
+
+    @Test
     fun `a release name becomes the name of the film`() {
         val query = SubtitleQuery.parse("The.Matrix.1999.1080p.BluRay.x264-GROUP.mkv")
 

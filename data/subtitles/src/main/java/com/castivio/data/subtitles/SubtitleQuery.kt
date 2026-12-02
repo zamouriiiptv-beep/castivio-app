@@ -158,7 +158,7 @@ data class SubtitleQuery(
          * noise in it.
          */
         fun parse(text: String): SubtitleQuery {
-            val spaced = spaced(text)
+            val spaced = spaced(keeping(text) { withoutTheLanguageTag(it) })
             val marker = episodeIn(spaced)
 
             val withoutMarker = withoutEpisode(spaced)
@@ -289,6 +289,17 @@ data class SubtitleQuery(
          * a great many rows in an Arabic playlist. Leading only: a word in the middle of a
          * title is part of it.
          */
+        /**
+         * The provider's language or country tag at the head of a listing, removed (owner, 2026-12-02): `EN - 13: The
+         * Musical` was searched for as "EN 13: The Musical" and found nothing, while the name alone found two.
+         *
+         * Before [spaced], which turns the dash into a space and leaves `EN` looking like the first word of the name. Two or
+         * three capitals, as panels write them -- `EN - `, `|EN| `, `[FR] `, `AR| ` -- and only with a dash, a bar or a
+         * bracket: not with a colon, because *IT: Chapter Two* is a film and `IT` its name.
+         */
+        private fun withoutTheLanguageTag(text: String): String =
+            text.replace(LANGUAGE_TAG, "").trim()
+
         private fun withoutTheCategory(text: String): String =
             text.replace(LEADING_CATEGORY, "").trim()
 
@@ -357,6 +368,8 @@ data class SubtitleQuery(
 
         private val ARABIC_SEASON = Regex("""الموسم\s*(\d{1,2})""")
         private val ARABIC_EPISODE = Regex("""الحلقة\s*(\d{1,3})""")
+
+        private val LANGUAGE_TAG = Regex("""^\s*(?:[|\[(]\s*[A-Z]{2,3}\s*[|\])]|[A-Z]{2,3}\s*[|]|[A-Z]{2,3}\s+[-–—])\s*""")
 
         private val LEADING_CATEGORY = Regex("""^(فيلم|مسلسل|برنامج|مسرحية|حلقة)\s+""")
 
