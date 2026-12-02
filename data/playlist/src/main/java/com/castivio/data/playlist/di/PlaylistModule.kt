@@ -32,6 +32,8 @@ import com.castivio.data.parsing.ReplySpool
 import com.castivio.data.parsing.XtreamImportEngine
 import com.castivio.data.playlist.AndroidLocalPlaylistReader
 import com.castivio.data.playlist.DefaultCatalogImporter
+import com.castivio.data.playlist.SectionResume
+import com.castivio.data.playlist.SectionResumeStore
 import com.castivio.data.playlist.EarlyCategoryHub
 import com.castivio.data.playlist.LocalPlaylistReader
 import com.castivio.data.playlist.PlaylistCopyStore
@@ -93,6 +95,12 @@ object PlaylistModule {
 
     @Provides
     fun playlistCopies(store: PlaylistCopyStore): PlaylistCopies = store
+
+    /** Where an unfinished section load's committed categories are kept: see [SectionResume]. */
+    @Provides
+    @Singleton
+    fun sectionResume(@ApplicationContext context: Context): SectionResume =
+        SectionResumeStore { context.getSharedPreferences("castivio_section_resume", Context.MODE_PRIVATE) }
 
     /**
      * Where a refresh's one reply is taken to a file before it is read, in the app's cache: derived data the system may
@@ -165,6 +173,7 @@ object PlaylistModule {
         copies: PlaylistCopyStore,
         early: EarlyCategories,
         spool: ReplySpool,
+        resume: SectionResume,
     ): CatalogImporter = DefaultCatalogImporter(
         http = http,
         writerFactory = { writers.get() },
@@ -181,6 +190,7 @@ object PlaylistModule {
         // The posters' host's connection, opened through this same client as a section of films or shows begins: the image
         // loader's client is derived from it and shares its connections.
         pictureHost = PictureHostWarmUp(client),
+        resume = resume,
     )
 
     /**
@@ -208,9 +218,7 @@ object PlaylistModule {
         sources: SourceRepository,
         validator: ProviderValidator,
         statuses: ProviderStatusCatalogue,
-        sections: SectionCatalogue,
-        copies: PlaylistCopies,
-    ): RefreshProvider = RefreshProvider(sources, validator, statuses, sections, copies)
+    ): RefreshProvider = RefreshProvider(sources, validator, statuses)
 
     /**
      * Removing a subscription with everything kept about it: its catalogue, its section

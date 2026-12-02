@@ -435,6 +435,13 @@ class HomeViewModel @Inject constructor(
                 done = outcome is Refreshed.Updated,
             )
             contactOf(outcome)?.let { contact.value = it }
+            // **The sections now, not at their next visit** (owner, 2026-12-02: "the refresh must be immediate"). Every
+            // section on the device is fetched again at once, the channels first, one after another in the queue; each
+            // keeps its rows and its mark until its own new load has succeeded -- see [RefreshProvider.refresh].
+            if (outcome is Refreshed.Updated) {
+                val shown = state.value
+                REFRESH_ORDER.filter(shown::onDevice).forEach { kind -> loads.request(kind, force = true) }
+            }
             // A failure stays until the card is pressed again: one that went on a timer is
             // one a viewer looks up to find already gone. Only an answer goes by itself.
             if (outcome is Refreshed.Updated) {
@@ -810,6 +817,9 @@ class HomeViewModel @Inject constructor(
 
         /** How long the refresh card says the provider answered: as long as a section's card. */
         const val REFRESHED_MS = LOADED_MS
+
+        /** The order a refresh fetches the sections in: the channels first, as what a viewer opens first. */
+        val REFRESH_ORDER = listOf(MediaKind.LIVE, MediaKind.MOVIE, MediaKind.SERIES, MediaKind.RADIO)
 
         /** How long a card pressed on its way says when it will open. */
         const val HINT_MS = 2_000L

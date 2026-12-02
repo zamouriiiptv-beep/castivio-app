@@ -94,25 +94,6 @@ class RefreshProviderTest {
         override suspend fun forget(sourceId: String) = Unit
     }
 
-    /** Records every id whose kept playlist was discarded. */
-    private class Copies : PlaylistCopies {
-        val discarded = mutableListOf<String>()
-        override suspend fun discard(sourceId: String) {
-            discarded += sourceId
-        }
-    }
-
-    /** Records every id whose section marks were cleared. */
-    private class Sections : SectionCatalogue {
-        val forgotten = mutableListOf<String>()
-        override suspend fun loadedAt(sourceId: String, kind: MediaKind): Long? = null
-        override fun loaded(sourceId: String): Flow<Map<MediaKind, Long>> = MutableStateFlow(emptyMap())
-        override suspend fun markLoaded(sourceId: String, kind: MediaKind, atMs: Long) = Unit
-        override suspend fun forget(sourceId: String) {
-            forgotten += sourceId
-        }
-    }
-
     /** A `get.php` link that names a panel account, so it is read, and asked, through the panel. */
     private fun panelPlaylist() = ProviderSource(
         id = "playlist-1",
@@ -204,89 +185,6 @@ class RefreshProviderTest {
         assertEquals(listOf("added"), statuses.recorded.map { it.first })
     }
 
-    // --------------------------------------------------------- the section marks
-
-    /**
-     * A successful refresh clears the active source's section marks, so the next visit
-     * to Movies, Series or Radio fetches instead of drawing what was imported weeks
-     * ago. It clears *only* the active one: another playlist's catalogue is still
-     * perfectly good and re-fetching it would be work nobody asked for.
-     */
-    @Test
-    fun `a successful refresh lets only the active source's sections go stale`() = runBlocking {
-        val first = xtream("first", "http://one.test")
-        val second = xtream("second", "http://two.test")
-        val sources = Sources(first, second)
-        val marks = Sections()
-        val refresher = RefreshProvider(sources, Validator(), Statuses(), marks)
-
-        sources.setActive(second.id)
-        refresher.refresh(now)
-
-        assertEquals(listOf("second"), marks.forgotten)
-    }
-
-    /**
-     * **A failure throws nothing away.** An unreachable provider has told us nothing
-     * about whether its catalogue moved, and discarding a working offline catalogue on
-     * the strength of a request that never arrived is the opposite of useful — the user
-     * would press refresh on a train and lose the library they were about to watch.
-     */
-    @Test
-    fun `a failed refresh records nothing and keeps the sections`() = runBlocking {
-        val sources = Sources(xtream("first", "http://one.test"))
-        val statuses = Statuses()
-        val marks = Sections()
-        val refresher = RefreshProvider(
-            sources,
-            Validator { Outcome.Failure(AppError.TIMEOUT) },
-            statuses,
-            marks,
-        )
-
-        val outcome = refresher.refresh(now)
-
-        assertTrue(outcome is Refreshed.Unreachable)
-        assertEquals(AppError.TIMEOUT, (outcome as Refreshed.Unreachable).error)
-        assertTrue(statuses.recorded.isEmpty())
-        assertTrue(marks.forgotten.isEmpty())
-    }
-
-    /**
-     * A playlist's kept copy goes with the marks: the next section opened has to come from
-     * the provider, and the copy would answer it from the device instead. Only the active
-     * subscription's, and only when the provider answered.
-     */
-    @Test
-    fun `a successful refresh discards only the active playlist's kept copy`() = runBlocking {
-        val first = xtream("first", "http://one.test")
-        val second = xtream("second", "http://two.test")
-        val sources = Sources(first, second)
-        val copies = Copies()
-        val refresher = RefreshProvider(sources, Validator(), Statuses(), Sections(), copies)
-
-        sources.setActive(second.id)
-        refresher.refresh(now)
-
-        assertEquals(listOf("second"), copies.discarded)
-    }
-
-    @Test
-    fun `a failed refresh keeps the kept copy`() = runBlocking {
-        val copies = Copies()
-        val refresher = RefreshProvider(
-            Sources(xtream("first", "http://one.test")),
-            Validator { Outcome.Failure(AppError.TIMEOUT) },
-            Statuses(),
-            Sections(),
-            copies,
-        )
-
-        refresher.refresh(now)
-
-        assertTrue(copies.discarded.isEmpty())
-    }
-
     // ------------------------------- asked by Home itself, each time it shows one
 
     /**
@@ -299,9 +197,7 @@ class RefreshProviderTest {
         val playlist = panelPlaylist()
         val validator = Validator { Outcome.Success(ProviderStatus(usable = true, expiresAtMs = now + 1, statusLabel = "Active")) }
         val statuses = Statuses()
-        val marks = Sections()
-        val copies = Copies()
-        val refresher = RefreshProvider(Sources(playlist), validator, statuses, marks, copies)
+        val refresher = RefreshProvider(Sources(playlist), validator, statuses)
 
         val outcome = refresher.ask(now)
 
@@ -309,8 +205,6 @@ class RefreshProviderTest {
         assertEquals("asked through the panel its link names", "sam", (validator.asked.single() as PlaylistSource.M3u).xtream?.username)
         assertEquals(listOf(playlist.id), statuses.recorded.map { it.first })
         assertEquals(now + 1, statuses.recorded.single().second.expiresAtMs)
-        assertTrue("no section was let go stale", marks.forgotten.isEmpty())
-        assertTrue("no kept playlist was discarded", copies.discarded.isEmpty())
     }
 
     /**
@@ -325,7 +219,7 @@ class RefreshProviderTest {
         val playlist = panelPlaylist().copy(sync = SyncState(contentHash = "read-to-its-end", lastImportAtMs = now - 1))
         val validator = Validator { Outcome.Success(ProviderStatus(usable = true, expiresAtMs = now + 1, statusLabel = "Active")) }
         val statuses = Statuses()
-        val refresher = RefreshProvider(Sources(playlist), validator, statuses, Sections(), Copies())
+        val refresher = RefreshProvider(Sources(playlist), validator, statuses)
 
         val outcome = refresher.refresh(now)
 
@@ -408,7 +302,7 @@ class RefreshProviderTest {
     /** Nothing active is not a failure, and it must not look like one to the screen. */
     @Test
     fun `no active subscription is reported as such rather than as an error`() = runBlocking {
-        val refresher = RefreshProvider(Sources(), Validator(), Statuses(), Sections())
+        val refresher = RefreshProvider(Sources(), Validator(), Statuses())
 
         assertEquals(Refreshed.NoProvider, refresher.refresh(now))
     }

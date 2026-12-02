@@ -118,6 +118,11 @@ class DefaultCatalogImporter(
      * nothing, which is every test of this class that is not about it.
      */
     private val pictureHost: PictureHostWarmUp? = null,
+    /**
+     * Which categories of a section an unfinished load committed, so the next load of it goes on from there: see
+     * [SectionResume]. Keeps nothing by default, which is every test of this class that is not about it.
+     */
+    private val resume: SectionResume = SectionResume.None,
 ) : CatalogImporter {
 
     override fun import(source: PlaylistSource): Flow<ImportProgress> = channelFlow {
@@ -787,6 +792,10 @@ class DefaultCatalogImporter(
         // Whether the one reply's rows are part of the catalogue: they are not when it was
         // refused or broke, and the walk after it wrote every row again.
         var replyUsed = false
+        // What an earlier load of this section committed before it was cut off, gone on from rather than fetched again.
+        // Only for an appending write: a replacing one prunes the rows of the load before it. See [SectionResume].
+        val alreadyDone = if (mode == ImportMode.APPEND) resume.done(sourceId, kind, clock()) else emptySet()
+        if (alreadyDone.isNotEmpty()) log("import $kind: going on from ${alreadyDone.size} categories already in")
         return try {
             val summary = XtreamImportEngine(writer, clock = clock, cpuClock = readerCpuClock).importCatalogue(
                 sourceId = sourceId,
@@ -834,7 +843,12 @@ class DefaultCatalogImporter(
                 isCancelled = cancelled,
                 mode = mode,
                 earlyAsks = asks,
+                resume = alreadyDone,
+                onCommitted = { ids -> resume.add(sourceId, kind, ids, clock()) },
             )
+            // Every category in, and not stopped: the next load of this section starts afresh. A load that was stopped, or
+            // that lost categories, keeps its list, so the next one asks only for what is missing.
+            if (!cancelled() && summary.failedCategories == 0) resume.clear(sourceId, kind)
             val counts = countsOf(passes.filter { replyUsed || !it.oneReply }, summary)
             PerformanceLog.recordCounts(counts)
             log("import $kind: $counts")

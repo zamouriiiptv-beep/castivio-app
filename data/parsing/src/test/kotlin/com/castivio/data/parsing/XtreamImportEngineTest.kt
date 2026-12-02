@@ -119,6 +119,60 @@ class XtreamImportEngineTest {
         assertNull(ratings["Unrated"])
     }
 
+    /**
+     * A load cut off before has its committed categories on the device: the next one goes on from there, asking for and
+     * writing only the rest, and says which categories each commit made durable (owner, 2026-12-02).
+     */
+    @Test
+    fun `an appending load goes on from the categories an earlier one committed`() {
+        val writer = RecordingWriter()
+        val api = FakeApi(
+            vodCategories = listOf("5" to "Action", "6" to "Drama"),
+            vodStreams = mapOf(
+                "5" to listOf(stream("51", "Dune")),
+                "6" to listOf(stream("61", "Cats")),
+            ),
+        )
+        val action = StableIds.group("src", MediaKind.MOVIE, "Action")
+        val drama = StableIds.group("src", MediaKind.MOVIE, "Drama")
+        val committed = mutableListOf<String>()
+
+        XtreamImportEngine(writer).importCatalogue(
+            "src",
+            api,
+            kinds = setOf(MediaKind.MOVIE),
+            mode = ImportMode.APPEND,
+            resume = setOf(action),
+            onCommitted = { committed += it },
+        )
+
+        assertEquals("only the category not done before was written", listOf("Cats"), writer.items.map { it.title })
+        assertEquals(listOf(drama), committed)
+    }
+
+    /** A replacing load prunes what came before it, so it cannot go on from it: it fetches everything. */
+    @Test
+    fun `a replacing load does not go on from an earlier one`() {
+        val writer = RecordingWriter()
+        val api = FakeApi(
+            vodCategories = listOf("5" to "Action", "6" to "Drama"),
+            vodStreams = mapOf(
+                "5" to listOf(stream("51", "Dune")),
+                "6" to listOf(stream("61", "Cats")),
+            ),
+        )
+
+        XtreamImportEngine(writer).importCatalogue(
+            "src",
+            api,
+            kinds = setOf(MediaKind.MOVIE),
+            mode = ImportMode.REPLACE,
+            resume = setOf(StableIds.group("src", MediaKind.MOVIE, "Action")),
+        )
+
+        assertEquals(setOf("Dune", "Cats"), writer.items.map { it.title }.toSet())
+    }
+
     /** "Newest" orders by the date the panel added a film, so that date is written with the row, in milliseconds. */
     @Test
     fun `a film's added date from its list row reaches the writer, and a row without one carries none`() {

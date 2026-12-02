@@ -385,6 +385,13 @@ class XtreamImportEngine(
          * see [FrontQueue] -- and the next free worker takes it. Null serves none.
          */
         earlyAsks: ReceiveChannel<String>? = null,
+        /**
+         * The categories, by group id, that an earlier load of these sections committed before it was cut off. They are
+         * not fetched again -- see "what an earlier load left done" below. Only an appending write uses them.
+         */
+        resume: Set<String> = emptySet(),
+        /** Told the group ids of the categories each commit made durable, for the caller to keep for [resume]. */
+        onCommitted: (List<String>) -> Unit = {},
     ): ImportSummary {
         val started = clock()
         val batch = ArrayList<CatalogItem>(batchSize)
@@ -464,6 +471,8 @@ class XtreamImportEngine(
             pending = 0
             lastCommitAt = now
             for ((id, hasRows) in toCount) if (hasRows) listedIds += id
+            // Durable now: an import cut off after this goes on from here the next time -- see `resume`.
+            onCommitted(toCount.keys.toList())
             toCount.clear()
         }
 
@@ -724,12 +733,33 @@ class XtreamImportEngine(
                 }
                 onPhase(Phase.GROUPS)
 
+                // ------------------------------------------------- what an earlier load left done
+                //
+                // The categories an earlier load of this section committed before it was cut off -- the app closed, a
+                // channel played, the network dropped -- are not fetched again: their rows are on the device, written and
+                // counted, so the load goes on from where that one stopped rather than from nought (owner, 2026-12-02).
+                // Only for an appending write. A replacing one prunes every row of another generation at its end, and the
+                // rows of the earlier load are of another generation.
+                val resumed = if (mode == ImportMode.APPEND && resume.isNotEmpty()) ordered.filter { it.groupId in resume } else emptyList()
+                val fetch = if (resumed.isEmpty()) ordered else ordered.filter { it.groupId !in resume }
+                // Their streams in the one reply are passed over, as another section's are.
+                val passedOver = if (resumed.isEmpty()) elsewhere else elsewhere + resumed.map { it.category.id }
+                if (resumed.isNotEmpty()) {
+                    if (countsOnBar) done += resumed.size
+                    for (plan in resumed) listedIds += plan.groupId
+                    onProgress(ImportProgress.Importing(imported, groups, requested, done, categoriesListed = listedIds.size))
+                }
+
                 // ------------------------------------------------------- the streams
                 //
                 // The whole section in one reply first, where the caller asked for it, and
                 // category by category for whatever that leaves: everything when the reply
                 // was refused or failed, the categories it left empty when it was not.
-                val perCategory: List<CategoryPlan> = if (oneReply && !isCancelled()) {
+                val perCategory: List<CategoryPlan> = if (fetch.isEmpty()) {
+                    // Everything was done before: nothing to ask for, and the reply asked beside the categories let go.
+                    early?.discard()
+                    emptyList()
+                } else if (oneReply && !isCancelled()) {
                     val importedBefore = imported
                     val perKindBefore = perKind.copyOf()
                     var read: WholeSectionRead = WholeSectionRead.NotOffered
@@ -744,10 +774,10 @@ class XtreamImportEngine(
                         coroutineScope {
                             // A viewer's category, fetched beside the reply while it is read: see [serveEarly].
                             val serving = earlyAsks?.let { asks ->
-                                launch(Dispatchers.IO) { serveEarly(sourceId, api, ordered, asks, events, isCancelled) }
+                                launch(Dispatchers.IO) { serveEarly(sourceId, api, fetch, asks, events, isCancelled) }
                             }
                             read = withContext(Dispatchers.IO) {
-                                readWholeSection(sourceId, api, endpointKind, ordered, elsewhere, events, isCancelled, meter, open)
+                                readWholeSection(sourceId, api, endpointKind, fetch, passedOver, events, isCancelled, meter, open)
                             }
                             // The reply has been read to its end, and every category is in it or is asked for by the
                             // walk of the gaps below: what is still being fetched for a viewer is let finish, and
@@ -759,16 +789,16 @@ class XtreamImportEngine(
                     // Reported whatever the reply came to, unless it was never asked: a refusal
                     // costs a request too, and the reading should show it.
                     if (outcome !is WholeSectionRead.NotOffered) {
-                        onPass(meter.report(endpointKind, oneReply = true, parallelReaders = 1, categories = ordered.byKind()))
+                        onPass(meter.report(endpointKind, oneReply = true, parallelReaders = 1, categories = fetch.byKind()))
                     }
                     // Stopped while reading: nothing to fall back to and nothing to report,
                     // because the import is not going on.
                     if (cancelled || isCancelled()) emptyList() else when (outcome) {
                         is WholeSectionRead.Read -> {
-                            val gaps = ordered.filter { !outcome.received[it.index] }
+                            val gaps = fetch.filter { !outcome.received[it.index] }
                             // Every category the reply filled is finished; the bar counts
                             // them now and the ones asked for again as they arrive.
-                            done += ordered.size - gaps.size
+                            done += fetch.size - gaps.size
                             // Said now rather than left to the walk of the gaps: with no
                             // gaps there is no walk, and the bar would sit empty through the
                             // commit and the counts that still follow, reading as stuck.
@@ -809,14 +839,14 @@ class XtreamImportEngine(
                                     afterMs = meter.windowNanos.ms(),
                                 ),
                             )
-                            ordered
+                            fetch
                         }
                     }
                 } else {
                     // Asked for and then not wanted -- the import was stopped meanwhile -- and let go at once.
                     early?.discard()
                     onStreams(StreamsReport(kind = endpointKind, strategy = StreamStrategy.PER_CATEGORY))
-                    ordered
+                    fetch
                 }
 
                 // ------------------------------------------------ bounded concurrency
