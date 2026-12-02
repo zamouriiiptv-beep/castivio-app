@@ -169,37 +169,6 @@ class LicenceViewModelTest {
         assertFalse("the earlier failure was never cleared", model.state.value.failed)
     }
 
-    /**
-     * The screen's own fifteen-second check asks the server and says nothing.
-     *
-     * A failure every fifteen seconds is not news the user asked for: no busy state, no
-     * failure line. And it stands aside while the user's own refresh is in flight.
-     */
-    @Test
-    fun `a poll asks quietly`() = runTest(dispatcher) {
-        var asked = 0
-        refreshResult = Outcome.Failure(com.castivio.core.common.AppError.NOT_CONFIGURED)
-        val counting = model(onRefresh = { asked++; refreshResult })
-        advanceUntilIdle()
-
-        counting.poll()
-        advanceUntilIdle()
-        assertEquals("the poll did not ask the server", 1, asked)
-        assertFalse("a quiet poll reported its failure", counting.state.value.failed)
-        assertNull("a quiet poll looked busy", counting.state.value.opening)
-    }
-
-    @Test
-    fun `a poll stands aside while a handoff is in flight`() = runTest(dispatcher) {
-        var asked = 0
-        val model = model(onRefresh = { asked++; refreshResult })
-        advanceUntilIdle()
-        model.portalFor(PricingDefaults.config.purchasable.first())
-        model.poll()
-        advanceUntilIdle()
-        assertEquals("a poll ran over the user's own handoff", 0, asked)
-    }
-
     /** Support is told which device is asking, so the call does not start with hex. */
     @Test
     fun `the support link carries the device`() = runTest(dispatcher) {

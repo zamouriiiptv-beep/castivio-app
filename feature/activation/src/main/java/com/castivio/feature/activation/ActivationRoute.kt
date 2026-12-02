@@ -273,19 +273,6 @@ fun ActivationRoute(
     // added by the same sequence as one typed on this device, so it leaves by the same door, and
     // it is consumed the same way and for the same reason: `identityModel` outlives this route,
     // and `Found` would otherwise be reported again by every later composition.
-    // **The first screen asks by itself.** While it is up, the portal is asked every fifteen
-    // seconds whether a phone has sent a subscription, so one sent from the phone card turns the
-    // screen without a press (owner, 2026-12-01). A lifecycle-bound effect: a screen nobody can
-    // see asks nothing, and the loop ends the moment the user moves to another step.
-    val onFirstScreen = step == ActivationStep.Mac
-    LaunchedEffect(onFirstScreen) {
-        if (!onFirstScreen) return@LaunchedEffect
-        while (true) {
-            kotlinx.coroutines.delay(ACTIVATION_POLL_MS)
-            identityModel.poll()
-        }
-    }
-
     val arrived = identity.arrived
     LaunchedEffect(arrived) {
         if (arrived) {

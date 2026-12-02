@@ -103,26 +103,6 @@ fun LicenceRoute(
     // What back must never do is nothing at all. On a remote it is the
     // most-pressed key on the device, and a press that appears to be ignored is
     // a press repeated harder.
-    // ## The screen checks by itself
-    //
-    // While the device has no licence in force, the licence server is asked again
-    // every fifteen seconds, so a payment made on a phone -- or a licence given back
-    // from a panel -- turns this screen without anyone pressing anything. Keyed on
-    // that one fact: the loop ends with the composition, or the moment a licence
-    // arrives. A lifecycle-bound effect rather
-    // than a loop in the view model, so a screen nobody can see asks nothing.
-    // Every state without a licence in force, not only the ones that show prices: a revoked
-    // licence given back from the owner's panel must turn the screen by itself too
-    // (owner, 2026-11-26), and so must one a reseller restores.
-    val waiting = state.licence?.let { !isActiveLicence(it) } == true
-    LaunchedEffect(waiting) {
-        if (!waiting) return@LaunchedEffect
-        while (true) {
-            delay(POLL_MS)
-            model.poll()
-        }
-    }
-
     // ## A licence arrives: say so, then go on
     //
     // The device came here without a licence (owner, 2026-11-26: a week's trial is over).

@@ -55,17 +55,6 @@ internal data class LicenceUiState(
 internal const val REFRESHING = "refresh"
 
 /**
- * How often a screen waiting on a purchase asks the licence server again.
- *
- * The user pays on their phone and the television is meant to notice by itself —
- * "the TV activates automatically" is the third step the screen promises. Fifteen
- * seconds is the owner's figure (2026-11-26): a payment lands and the screen turns
- * within the time it takes to look back up at it, and a screen left open all evening
- * asks 240 times an hour, which a licence server answers without noticing.
- */
-internal const val POLL_MS = 15_000L
-
-/**
  * The licence screen's state holder.
  *
  * ## What it does not do
@@ -201,23 +190,7 @@ internal class LicenceViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Ask the licence server again, quietly: the screen's own fifteen-second check.
-     *
-     * Not [refresh]. Nothing turns, nothing is reported and a failure says nothing —
-     * the user did not ask, so an unreachable server every fifteen seconds is not
-     * news to put in front of them. A good answer arrives through
-     * `EntitlementRepository.state`, which this screen already collects, so the
-     * screen turns by itself. It stands aside while the user's own refresh or a
-     * handoff is in flight, and while its own previous question is unanswered.
-     */
-    fun poll() {
-        if (_state.value.opening != null || pollJob?.isActive == true) return
-        pollJob = viewModelScope.launch { entitlement.refresh() }
-    }
-
     private var openTimer: Job? = null
-    private var pollJob: Job? = null
 
     private companion object {
         const val QR_PIXELS = 512
