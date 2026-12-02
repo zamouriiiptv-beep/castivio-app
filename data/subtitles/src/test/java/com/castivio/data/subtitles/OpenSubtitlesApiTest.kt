@@ -508,6 +508,22 @@ class OpenSubtitlesApiTest {
         assertEquals("https://example.test/one.srt", result.found())
     }
 
+    /**
+     * A login's `base_url` is followed only to a server of OpenSubtitles' own: the token goes where it points, and a reply
+     * naming another host is not trusted with it. The download stays on the server that was asked.
+     */
+    @Test
+    fun `a login naming a server that is not OpenSubtitles' is not sent the token`() = runTest {
+        server.enqueue(MockResponse().setBody("""{"token":"session-abc","base_url":"evil.example"}"""))
+        server.enqueue(MockResponse().setBody("""{"link":"https://example.test/one.srt"}"""))
+
+        val result = api(WORKING).link(fileId = 11)
+
+        server.takeRequest()
+        assertTrue(server.takeRequest().path.orEmpty().endsWith("/download"))
+        assertEquals("https://example.test/one.srt", result.found())
+    }
+
     /** The session is kept, so a second download in the same sitting does not log in again. */
     @Test
     fun `a second download reuses the session`() = runTest {

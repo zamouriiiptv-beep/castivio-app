@@ -5,6 +5,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -145,6 +146,13 @@ class OpenSubtitlesApi(
 ) {
 
     private var token: String? = null
+
+    /**
+     * Where this session's downloads are asked for: the server the login named in its `base_url`, or [base] when it named
+     * none (owner, 2026-12-02). OpenSubtitles assigns an account to a server at login and asks that the calls after it go
+     * there; a download asked of another one was refused as a throttle. Kept with [token] and forgotten with it.
+     */
+    private var sessionBase: HttpUrl? = null
 
     /**
      * What is available for [query], and nothing that is available for something else.
@@ -343,6 +351,7 @@ class OpenSubtitlesApi(
         var attempt = requestLink(fileId)
         if (attempt is SubtitleResult.Refused && attempt.reason == SubtitleFailure.REFUSED) {
             token = null
+            sessionBase = null
             attempt = requestLink(fileId)
         }
         attempt
@@ -415,13 +424,18 @@ class OpenSubtitlesApi(
         }
 
         val body = JSONObject().put("file_id", fileId).toString().toRequestBody(JSON)
-        val request = get(base.newBuilder().addPathSegment("download").build())
+        val server = sessionBase ?: base
+        val request = get(server.newBuilder().addPathSegment("download").build())
             .post(body)
             .header("Authorization", "Bearer $session")
             .build()
 
         client.newCall(request).execute().use {
-            if (!it.isSuccessful) return SubtitleResult.Refused(failure(it.code))
+            if (!it.isSuccessful) {
+                // Which of the three steps refused, and how: what "the service is busy" on a screen cannot say.
+                Log.w(TAG, "step=link host=${server.host} subtitleId=$fileId httpStatus=${it.code} retryAfter=${it.header("Retry-After")}")
+                return SubtitleResult.Refused(failure(it.code))
+            }
             val text = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
             val link = runCatching { JSONObject(text).optString("link") }.getOrNull()
             return if (link.isNullOrBlank()) {
@@ -444,15 +458,32 @@ class OpenSubtitlesApi(
             .build()
 
         client.newCall(request).execute().use {
-            if (!it.isSuccessful) return SubtitleResult.Refused(failure(it.code))
+            if (!it.isSuccessful) {
+                Log.w(TAG, "step=login httpStatus=${it.code} retryAfter=${it.header("Retry-After")}")
+                return SubtitleResult.Refused(failure(it.code))
+            }
             val text = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
-            val session = runCatching { JSONObject(text).optString("token") }.getOrNull()
+            val reply = runCatching { JSONObject(text) }.getOrNull()
+            val session = reply?.optString("token")
+            sessionBase = reply?.optString("base_url")?.let(::serverNamed)
+            Log.i(TAG, "step=login httpStatus=${it.code} server=${sessionBase?.host ?: base.host}")
             return if (session.isNullOrBlank()) {
                 SubtitleResult.Refused(SubtitleFailure.REFUSED)
             } else {
                 SubtitleResult.Found(session)
             }
         }
+    }
+
+    /**
+     * The server a login's `base_url` names, as the API's address on it -- `vip-api.opensubtitles.com` becomes
+     * `https://vip-api.opensubtitles.com/api/v1/` -- or null for anything that is not a host of OpenSubtitles' own. Only
+     * theirs: the token goes wherever this points, and a reply is not trusted to send it to a server of its choosing.
+     */
+    private fun serverNamed(named: String): HttpUrl? {
+        val host = named.trim().removePrefix("https://").removePrefix("http://").substringBefore('/')
+        if (host != OPENSUBTITLES_HOST && !host.endsWith(".$OPENSUBTITLES_HOST")) return null
+        return "https://$host/api/v1/".toHttpUrlOrNull()
     }
 
     /**
@@ -569,6 +600,9 @@ class OpenSubtitlesApi(
 
     companion object {
         const val DEFAULT_BASE = "https://api.opensubtitles.com/api/v1/"
+
+        /** The domain a login's `base_url` has to be in -- see [serverNamed]. */
+        private const val OPENSUBTITLES_HOST = "opensubtitles.com"
         const val TAG = "CastivioSubtitles"
 
         /** OpenSubtitles requires a named agent and refuses a generic one. */
