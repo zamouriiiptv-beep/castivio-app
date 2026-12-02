@@ -168,8 +168,14 @@ object SrtParser {
     private val TIMING = Regex("""([\d:,.]+)\s*-->\s*([\d:,.]+)""")
     private val CLOCK = Regex("""(\d{1,3}):(\d{1,2}):(\d{1,2})[,.](\d{1,3})""")
 
-    /** `<i>`, `</b>`, `{\an8}` — markup this player does not honour. */
-    private val TAGS = Regex("""<[^>]*>|\{[^}]*}""")
+    /**
+     * `<i>`, `</b>`, `{\an8}` — markup this player does not honour.
+     *
+     * **Both braces escaped.** Java's regular expressions take a bare `}` as itself, and the tests on the JVM passed; Android's
+     * are ICU's, which refuse it as a syntax error -- and as this is the object's own initialiser, the first subtitle a viewer
+     * downloaded failed with `ExceptionInInitializerError`, reported as the service being unreachable (owner, 2026-12-02).
+     */
+    private val TAGS = Regex("""<[^>]*>|\{[^}]*\}""")
 
     private const val BYTE_ORDER_MARK = "﻿"
     private const val MS_IN_SECOND = 1_000L
