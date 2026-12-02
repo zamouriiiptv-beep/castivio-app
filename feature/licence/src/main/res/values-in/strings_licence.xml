@@ -62,7 +62,7 @@
     <string name="licence_phone_title">Aktifkan dari ponsel</string>
     <string name="licence_step_scan">Pindai kode dengan kamera ponsel</string>
     <string name="licence_step_pay">Pilih lisensi dan bayar</string>
-    <string name="licence_step_auto">TV aktif secara otomatis</string>
+    <string name="licence_step_auto">Tekan Muat ulang di TV</string>
     <string name="licence_or_visit">Atau buka</string>
     <string name="licence_refresh">Muat ulang</string>
     <string name="licence_support_short">Dukungan</string>

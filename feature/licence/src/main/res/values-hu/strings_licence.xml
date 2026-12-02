@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Aktiválás telefonról</string>
     <string name="licence_step_scan">Olvasd be a kódot a telefon kamerájával</string>
     <string name="licence_step_pay">Válassz licencet, és fizess</string>
-    <string name="licence_step_auto">A tévé automatikusan aktiválódik</string>
+    <string name="licence_step_auto">Nyomja meg a Frissítés gombot a tévén</string>
     <string name="licence_or_visit">Vagy látogass el ide:</string>
     <string name="licence_refresh">Frissítés</string>
     <string name="licence_support_short">Támogatás</string>

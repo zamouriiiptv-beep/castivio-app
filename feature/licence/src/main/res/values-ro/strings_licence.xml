@@ -64,7 +64,7 @@
     <string name="licence_phone_title">Activează de pe telefon</string>
     <string name="licence_step_scan">Scanează codul cu camera telefonului</string>
     <string name="licence_step_pay">Alege licența și plătește</string>
-    <string name="licence_step_auto">Televizorul se activează automat</string>
+    <string name="licence_step_auto">Apăsați Reîmprospătează pe televizor</string>
     <string name="licence_or_visit">Sau accesează</string>
     <string name="licence_refresh">Reîmprospătează</string>
     <string name="licence_support_short">Asistență</string>

@@ -62,7 +62,7 @@
     <string name="licence_phone_title">用手机激活</string>
     <string name="licence_step_scan">用手机相机扫描二维码</string>
     <string name="licence_step_pay">选择许可证并付款</string>
-    <string name="licence_step_auto">电视将自动激活</string>
+    <string name="licence_step_auto">在电视上按“刷新”</string>
     <string name="licence_or_visit">或访问</string>
     <string name="licence_refresh">刷新</string>
     <string name="licence_support_short">支持</string>

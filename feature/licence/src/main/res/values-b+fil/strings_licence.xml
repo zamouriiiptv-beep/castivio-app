@@ -63,7 +63,7 @@
     <string name="licence_phone_title">I-activate mula sa phone</string>
     <string name="licence_step_scan">I-scan ang code gamit ang camera ng phone</string>
     <string name="licence_step_pay">Pumili ng lisensya at magbayad</string>
-    <string name="licence_step_auto">Kusang mag-a-activate ang TV</string>
+    <string name="licence_step_auto">Pindutin ang I-refresh sa TV</string>
     <string name="licence_or_visit">O pumunta sa</string>
     <string name="licence_refresh">I-refresh</string>
     <string name="licence_support_short">Suporta</string>

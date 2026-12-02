@@ -62,7 +62,7 @@
     <string name="licence_phone_title">เปิดใช้งานจากโทรศัพท์</string>
     <string name="licence_step_scan">สแกนโค้ดด้วยกล้องโทรศัพท์</string>
     <string name="licence_step_pay">เลือกไลเซนส์แล้วชำระเงิน</string>
-    <string name="licence_step_auto">ทีวีจะเปิดใช้งานโดยอัตโนมัติ</string>
+    <string name="licence_step_auto">กดรีเฟรชบนทีวี</string>
     <string name="licence_or_visit">หรือไปที่</string>
     <string name="licence_refresh">รีเฟรช</string>
     <string name="licence_support_short">ฝ่ายช่วยเหลือ</string>

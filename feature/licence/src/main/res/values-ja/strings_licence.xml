@@ -62,7 +62,7 @@
     <string name="licence_phone_title">スマートフォンで有効化</string>
     <string name="licence_step_scan">スマホのカメラでコードを読み取る</string>
     <string name="licence_step_pay">ライセンスを選んで支払う</string>
-    <string name="licence_step_auto">テレビが自動で有効化されます</string>
+    <string name="licence_step_auto">テレビで「更新」を押してください</string>
     <string name="licence_or_visit">または次へアクセス</string>
     <string name="licence_refresh">更新</string>
     <string name="licence_support_short">サポート</string>

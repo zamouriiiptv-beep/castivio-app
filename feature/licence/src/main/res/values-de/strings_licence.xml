@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Mit dem Handy aktivieren</string>
     <string name="licence_step_scan">Code mit der Handykamera scannen</string>
     <string name="licence_step_pay">Lizenz wählen und bezahlen</string>
-    <string name="licence_step_auto">Der Fernseher wird automatisch aktiviert</string>
+    <string name="licence_step_auto">Auf dem Fernseher „Aktualisieren“ drücken</string>
     <string name="licence_or_visit">Oder besuche</string>
     <string name="licence_refresh">Aktualisieren</string>
     <string name="licence_support_short">Support</string>

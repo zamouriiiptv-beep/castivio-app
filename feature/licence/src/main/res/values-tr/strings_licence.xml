@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Telefonunuzdan etkinleştirin</string>
     <string name="licence_step_scan">Kodu telefon kamerasıyla tarayın</string>
     <string name="licence_step_pay">Lisansı seçin ve ödeyin</string>
-    <string name="licence_step_auto">TV otomatik olarak etkinleşir</string>
+    <string name="licence_step_auto">TV’de Yenile’ye basın</string>
     <string name="licence_or_visit">Ya da şu adrese gidin</string>
     <string name="licence_refresh">Yenile</string>
     <string name="licence_support_short">Destek</string>

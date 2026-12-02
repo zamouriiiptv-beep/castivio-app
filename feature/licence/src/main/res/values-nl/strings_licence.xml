@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Activeer met je telefoon</string>
     <string name="licence_step_scan">Scan de code met je telefooncamera</string>
     <string name="licence_step_pay">Kies de licentie en betaal</string>
-    <string name="licence_step_auto">De tv wordt automatisch geactiveerd</string>
+    <string name="licence_step_auto">Druk op de tv op Vernieuwen</string>
     <string name="licence_or_visit">Of ga naar</string>
     <string name="licence_refresh">Vernieuwen</string>
     <string name="licence_support_short">Support</string>

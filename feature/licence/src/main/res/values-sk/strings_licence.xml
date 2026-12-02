@@ -65,7 +65,7 @@
     <string name="licence_phone_title">Aktivujte z telefónu</string>
     <string name="licence_step_scan">Naskenujte kód fotoaparátom telefónu</string>
     <string name="licence_step_pay">Vyberte licenciu a zaplaťte</string>
-    <string name="licence_step_auto">Televízor sa aktivuje automaticky</string>
+    <string name="licence_step_auto">Na televízore stlačte Obnoviť</string>
     <string name="licence_or_visit">Alebo navštívte</string>
     <string name="licence_refresh">Obnoviť</string>
     <string name="licence_support_short">Podpora</string>

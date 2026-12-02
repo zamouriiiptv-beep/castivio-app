@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Activez depuis votre téléphone</string>
     <string name="licence_step_scan">Scannez le code avec l\'appareil photo</string>
     <string name="licence_step_pay">Choisissez la licence et payez</string>
-    <string name="licence_step_auto">Le téléviseur s\'active automatiquement</string>
+    <string name="licence_step_auto">Appuyez sur Actualiser sur le téléviseur</string>
     <string name="licence_or_visit">Ou rendez-vous sur</string>
     <string name="licence_refresh">Actualiser</string>
     <string name="licence_support_short">Assistance</string>

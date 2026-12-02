@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Aktivér fra din telefon</string>
     <string name="licence_step_scan">Scan koden med telefonens kamera</string>
     <string name="licence_step_pay">Vælg licens, og betal</string>
-    <string name="licence_step_auto">Tv\'et aktiveres automatisk</string>
+    <string name="licence_step_auto">Tryk på Opdater på tv’et</string>
     <string name="licence_or_visit">Eller gå til</string>
     <string name="licence_refresh">Opdater</string>
     <string name="licence_support_short">Support</string>

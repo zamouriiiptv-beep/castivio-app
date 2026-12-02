@@ -63,7 +63,7 @@
     <string name="licence_phone_title">ফোন থেকে সক্রিয় করুন</string>
     <string name="licence_step_scan">ফোনের ক্যামেরায় কোডটি স্ক্যান করুন</string>
     <string name="licence_step_pay">লাইসেন্স বেছে নিয়ে পেমেন্ট করুন</string>
-    <string name="licence_step_auto">টিভি নিজে থেকেই সক্রিয় হবে</string>
+    <string name="licence_step_auto">টিভিতে রিফ্রেশ চাপুন</string>
     <string name="licence_or_visit">অথবা যান</string>
     <string name="licence_refresh">রিফ্রেশ</string>
     <string name="licence_support_short">সহায়তা</string>

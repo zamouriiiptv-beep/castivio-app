@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.castivio.core.platform.LoadTrace
 import com.castivio.core.platform.NetworkState
+import com.castivio.domain.AutoLoads
 import com.castivio.domain.CatalogRepository
 import com.castivio.domain.CatchUpBackfill
 import com.castivio.domain.CatchUpBackfillSchedule
@@ -19,7 +20,6 @@ import com.castivio.domain.RefreshProvider
 import com.castivio.domain.Refreshed
 import com.castivio.domain.SectionCatalogue
 import com.castivio.domain.SectionLoad
-import com.castivio.domain.AutoLoads
 import com.castivio.domain.SectionLoads
 import com.castivio.domain.SectionRun
 import com.castivio.domain.SourceKind
@@ -27,6 +27,8 @@ import com.castivio.domain.SourceRepository
 import com.castivio.domain.entitlement.EntitlementRepository
 import com.castivio.domain.entitlement.EntitlementState
 import com.castivio.domain.identity.DeviceIdentity
+import com.castivio.domain.portal.Reception
+import com.castivio.domain.portal.SentSubscriptionReceiver
 import com.castivio.domain.time.TrustedTime
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -340,6 +342,12 @@ class HomeViewModel @Inject constructor(
     private val playback: PlaybackActivity,
     /** What is on the channel watched last: read from storage, never asked of the provider -- see [programmeOn]. */
     private val epg: EpgRepository,
+    /**
+     * The website's mailbox, asked when Refresh is pressed and at no other time (owner, 2026-12-02): a subscription
+     * sent from the website arrives on a device that already has one by this press. A test that has no portal has
+     * nothing sent.
+     */
+    private val portal: SentSubscriptionReceiver = NothingSent,
 ) : ViewModel() {
 
     private val mac: String = identity.current().macAddress.value
@@ -405,6 +413,15 @@ class HomeViewModel @Inject constructor(
         answered?.cancel()
         viewModelScope.launch {
             _refresh.value = RefreshUi(busy = true)
+            // What was sent from the website first: an arrival becomes the active subscription, and the provider asked
+            // below is then the new one. Never the reason a refresh fails -- the portal's own trouble is not the provider's.
+            try {
+                portal.receive()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Nothing arrived; the provider is asked all the same.
+            }
             // `nowMs` read here, not held: the answer is stamped with the instant it
             // was judged at, which is what the recorded status is compared against.
             val outcome = refresher.refresh(clock.nowMs())
@@ -797,4 +814,10 @@ class HomeViewModel @Inject constructor(
         /** How long a card pressed on its way says when it will open. */
         const val HINT_MS = 2_000L
     }
+}
+
+/** A mailbox with nothing in it, for a holder built without a portal. */
+private object NothingSent : SentSubscriptionReceiver {
+    override suspend fun announce() = Unit
+    override suspend fun receive(): Reception = Reception.NothingSent
 }

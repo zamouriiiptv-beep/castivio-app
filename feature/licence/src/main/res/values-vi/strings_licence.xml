@@ -62,7 +62,7 @@
     <string name="licence_phone_title">Kích hoạt từ điện thoại</string>
     <string name="licence_step_scan">Quét mã bằng camera điện thoại</string>
     <string name="licence_step_pay">Chọn giấy phép và thanh toán</string>
-    <string name="licence_step_auto">TV sẽ tự động kích hoạt</string>
+    <string name="licence_step_auto">Nhấn Làm mới trên TV</string>
     <string name="licence_or_visit">Hoặc truy cập</string>
     <string name="licence_refresh">Làm mới</string>
     <string name="licence_support_short">Hỗ trợ</string>

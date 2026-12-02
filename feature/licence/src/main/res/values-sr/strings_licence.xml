@@ -64,7 +64,7 @@
     <string name="licence_phone_title">Активирајте са телефона</string>
     <string name="licence_step_scan">Скенирајте код камером телефона</string>
     <string name="licence_step_pay">Изаберите лиценцу и платите</string>
-    <string name="licence_step_auto">Телевизор се активира аутоматски</string>
+    <string name="licence_step_auto">Притисните „Освежи“ на телевизору</string>
     <string name="licence_or_visit">Или посетите</string>
     <string name="licence_refresh">Освежи</string>
     <string name="licence_support_short">Подршка</string>

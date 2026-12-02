@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Aktivera från telefonen</string>
     <string name="licence_step_scan">Skanna koden med telefonens kamera</string>
     <string name="licence_step_pay">Välj licens och betala</string>
-    <string name="licence_step_auto">Tv:n aktiveras automatiskt</string>
+    <string name="licence_step_auto">Tryck på Uppdatera på tv:n</string>
     <string name="licence_or_visit">Eller gå till</string>
     <string name="licence_refresh">Uppdatera</string>
     <string name="licence_support_short">Support</string>

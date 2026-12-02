@@ -65,7 +65,7 @@
     <string name="licence_phone_title">Активуйте з телефона</string>
     <string name="licence_step_scan">Відскануйте код камерою телефона</string>
     <string name="licence_step_pay">Виберіть ліцензію та сплатіть</string>
-    <string name="licence_step_auto">Телевізор активується автоматично</string>
+    <string name="licence_step_auto">Натисніть «Оновити» на телевізорі</string>
     <string name="licence_or_visit">Або відкрийте</string>
     <string name="licence_refresh">Оновити</string>
     <string name="licence_support_short">Підтримка</string>

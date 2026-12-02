@@ -63,7 +63,7 @@
     <string name="licence_phone_title">از گوشی فعال کنید</string>
     <string name="licence_step_scan">کد را با دوربین گوشی اسکن کنید</string>
     <string name="licence_step_pay">مجوز را انتخاب و پرداخت کنید</string>
-    <string name="licence_step_auto">تلویزیون خودکار فعال می‌شود</string>
+    <string name="licence_step_auto">روی تلویزیون «به‌روزرسانی» را بزنید</string>
     <string name="licence_or_visit">یا بروید به</string>
     <string name="licence_refresh">به‌روزرسانی</string>
     <string name="licence_support_short">پشتیبانی</string>

@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Ενεργοποίηση από το κινητό</string>
     <string name="licence_step_scan">Σαρώστε τον κωδικό με την κάμερα του κινητού</string>
     <string name="licence_step_pay">Επιλέξτε άδεια και πληρώστε</string>
-    <string name="licence_step_auto">Η τηλεόραση ενεργοποιείται αυτόματα</string>
+    <string name="licence_step_auto">Πατήστε Ανανέωση στην τηλεόραση</string>
     <string name="licence_or_visit">Ή επισκεφθείτε</string>
     <string name="licence_refresh">Ανανέωση</string>
     <string name="licence_support_short">Υποστήριξη</string>

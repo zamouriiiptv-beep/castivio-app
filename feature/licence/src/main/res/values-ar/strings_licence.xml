@@ -67,7 +67,7 @@
     <string name="licence_phone_title">فعّل من هاتفك</string>
     <string name="licence_step_scan">امسح الرمز بكاميرا هاتفك</string>
     <string name="licence_step_pay">اختر الترخيص وادفع</string>
-    <string name="licence_step_auto">يُفعَّل التلفاز تلقائيًا</string>
+    <string name="licence_step_auto">اضغط «تحديث» على التلفاز</string>
     <string name="licence_or_visit">أو ادخل إلى</string>
     <string name="licence_refresh">تحديث</string>
     <string name="licence_support_short">الدعم</string>

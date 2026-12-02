@@ -63,7 +63,7 @@
     <string name="licence_phone_title">फ़ोन से सक्रिय करें</string>
     <string name="licence_step_scan">फ़ोन के कैमरे से कोड स्कैन करें</string>
     <string name="licence_step_pay">लाइसेंस चुनें और भुगतान करें</string>
-    <string name="licence_step_auto">टीवी अपने आप सक्रिय हो जाएगा</string>
+    <string name="licence_step_auto">टीवी पर रीफ़्रेश दबाएँ</string>
     <string name="licence_or_visit">या जाएँ</string>
     <string name="licence_refresh">रीफ़्रेश</string>
     <string name="licence_support_short">सहायता</string>

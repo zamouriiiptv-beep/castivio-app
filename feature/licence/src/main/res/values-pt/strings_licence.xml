@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Ative pelo celular</string>
     <string name="licence_step_scan">Escaneie o código com a câmera do celular</string>
     <string name="licence_step_pay">Escolha a licença e pague</string>
-    <string name="licence_step_auto">A TV é ativada automaticamente</string>
+    <string name="licence_step_auto">Toque em Atualizar na TV</string>
     <string name="licence_or_visit">Ou acesse</string>
     <string name="licence_refresh">Atualizar</string>
     <string name="licence_support_short">Suporte</string>

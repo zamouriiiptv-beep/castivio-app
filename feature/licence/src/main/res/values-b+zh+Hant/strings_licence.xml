@@ -62,7 +62,7 @@
     <string name="licence_phone_title">用手機啟用</string>
     <string name="licence_step_scan">用手機相機掃描條碼</string>
     <string name="licence_step_pay">選擇授權並付款</string>
-    <string name="licence_step_auto">電視將自動啟用</string>
+    <string name="licence_step_auto">在電視上按「重新整理」</string>
     <string name="licence_or_visit">或前往</string>
     <string name="licence_refresh">重新整理</string>
     <string name="licence_support_short">支援</string>

@@ -97,7 +97,7 @@
     <string name="licence_phone_title">Activate from your phone</string>
     <string name="licence_step_scan">Scan the code with your phone camera</string>
     <string name="licence_step_pay">Choose a licence and pay</string>
-    <string name="licence_step_auto">The TV activates automatically</string>
+    <string name="licence_step_auto">Press Refresh on the TV</string>
     <string name="licence_or_visit">Or visit</string>
     <string name="licence_refresh">Refresh</string>
     <string name="licence_support_short">Support</string>

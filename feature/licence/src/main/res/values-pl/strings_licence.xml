@@ -65,7 +65,7 @@
     <string name="licence_phone_title">Aktywuj z telefonu</string>
     <string name="licence_step_scan">Zeskanuj kod aparatem telefonu</string>
     <string name="licence_step_pay">Wybierz licencję i zapłać</string>
-    <string name="licence_step_auto">Telewizor aktywuje się automatycznie</string>
+    <string name="licence_step_auto">Naciśnij Odśwież na telewizorze</string>
     <string name="licence_or_visit">Lub wejdź na</string>
     <string name="licence_refresh">Odśwież</string>
     <string name="licence_support_short">Pomoc</string>

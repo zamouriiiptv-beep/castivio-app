@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Attiva dal telefono</string>
     <string name="licence_step_scan">Inquadra il codice con la fotocamera</string>
     <string name="licence_step_pay">Scegli la licenza e paga</string>
-    <string name="licence_step_auto">La TV si attiva da sola</string>
+    <string name="licence_step_auto">Premi Aggiorna sul televisore</string>
     <string name="licence_or_visit">Oppure vai su</string>
     <string name="licence_refresh">Aggiorna</string>
     <string name="licence_support_short">Assistenza</string>

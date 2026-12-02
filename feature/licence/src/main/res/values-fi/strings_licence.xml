@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Aktivoi puhelimella</string>
     <string name="licence_step_scan">Skannaa koodi puhelimen kameralla</string>
     <string name="licence_step_pay">Valitse lisenssi ja maksa</string>
-    <string name="licence_step_auto">Televisio aktivoituu automaattisesti</string>
+    <string name="licence_step_auto">Paina televisiossa Päivitä</string>
     <string name="licence_or_visit">Tai siirry osoitteeseen</string>
     <string name="licence_refresh">Päivitä</string>
     <string name="licence_support_short">Tuki</string>

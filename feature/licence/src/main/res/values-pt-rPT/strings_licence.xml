@@ -63,7 +63,7 @@
     <string name="licence_phone_title">Ative a partir do telemóvel</string>
     <string name="licence_step_scan">Leia o código com a câmara do telemóvel</string>
     <string name="licence_step_pay">Escolha a licença e pague</string>
-    <string name="licence_step_auto">A TV é ativada automaticamente</string>
+    <string name="licence_step_auto">Prima Atualizar no televisor</string>
     <string name="licence_or_visit">Ou aceda a</string>
     <string name="licence_refresh">Atualizar</string>
     <string name="licence_support_short">Suporte</string>

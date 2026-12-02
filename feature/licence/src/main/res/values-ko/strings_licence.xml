@@ -62,7 +62,7 @@
     <string name="licence_phone_title">휴대폰으로 활성화</string>
     <string name="licence_step_scan">휴대폰 카메라로 코드를 스캔하세요</string>
     <string name="licence_step_pay">라이선스를 선택하고 결제하세요</string>
-    <string name="licence_step_auto">TV가 자동으로 활성화됩니다</string>
+    <string name="licence_step_auto">TV에서 새로고침을 누르세요</string>
     <string name="licence_or_visit">또는 방문</string>
     <string name="licence_refresh">새로고침</string>
     <string name="licence_support_short">지원</string>

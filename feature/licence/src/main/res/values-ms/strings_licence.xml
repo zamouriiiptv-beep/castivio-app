@@ -62,7 +62,7 @@
     <string name="licence_phone_title">Aktifkan dari telefon</string>
     <string name="licence_step_scan">Imbas kod dengan kamera telefon</string>
     <string name="licence_step_pay">Pilih lesen dan bayar</string>
-    <string name="licence_step_auto">TV diaktifkan secara automatik</string>
+    <string name="licence_step_auto">Tekan Muat semula pada TV</string>
     <string name="licence_or_visit">Atau layari</string>
     <string name="licence_refresh">Muat semula</string>
     <string name="licence_support_short">Sokongan</string>
