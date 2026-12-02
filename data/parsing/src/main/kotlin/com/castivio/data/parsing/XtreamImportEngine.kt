@@ -1086,6 +1086,8 @@ class XtreamImportEngine(
         catchUpHours = stream.catchUpHours,
         // A film's rating, which the same row carries: what its poster shows, and its page shows too.
         rating = stream.rating,
+        // When the panel added it: what "newest" orders by.
+        addedAt = stream.addedEpochSeconds?.let { it * MILLIS_PER_SECOND },
     )
 
     /**
@@ -1115,6 +1117,8 @@ class XtreamImportEngine(
         seriesTitle = series.name,
         seasonNumber = null,
         episodeNumber = null,
+        // When the panel last changed the show -- the date panels show as its "added", and what "newest" orders shows by.
+        addedAt = series.lastModifiedEpochSeconds?.let { it * MILLIS_PER_SECOND },
     )
 
     /**
@@ -1834,6 +1838,9 @@ class XtreamImportEngine(
 
         /** [PassReport.orphanCategories]'s key for a stream that named no category. */
         const val NO_CATEGORY = "none"
+
+        /** A panel's dates are epoch seconds; the catalogue's are milliseconds. */
+        private const val MILLIS_PER_SECOND = 1_000L
 
         /** Its key for the ids past [MAX_ORPHAN_IDS], counted together. */
         const val OTHER_IDS = "other ids"

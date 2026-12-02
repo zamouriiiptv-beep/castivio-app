@@ -378,13 +378,14 @@ class RoomCatalogWriter(
         statement.bindNullable(16, item.seasonNumber)
         statement.bindNullable(17, item.episodeNumber)
         statement.bindLong(18, generation)
-        // Bound twice: the statement keeps an existing row's added_at so a
-        // nightly refresh does not make the whole library "recently added".
-        statement.bindString(19, item.id)
-        statement.bindLong(20, now)
-        statement.bindNullable(21, item.catchUpHours)
+        // The provider's own date first, where it sent one. Without it the statement keeps an existing row's added_at, so a
+        // nightly refresh does not make the whole library "recently added", and dates a new row now.
+        item.addedAt?.let { statement.bindLong(19, it) }
+        statement.bindString(20, item.id)
+        statement.bindLong(21, now)
+        statement.bindNullable(22, item.catchUpHours)
         // A film's rating, from the list row. `clearBindings` left the slot null, and a row with none says so.
-        item.rating?.let { statement.bindDouble(22, it) }
+        item.rating?.let { statement.bindDouble(23, it) }
         statement.executeInsert()
         val details = item.details
         val providerRef = item.providerRef
@@ -977,7 +978,7 @@ class RoomCatalogWriter(
                 episode_number, generation, added_at, catch_up_hours, rating
             ) VALUES (
                 ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                COALESCE((SELECT added_at FROM media WHERE id = ?), ?), ?, ?
+                COALESCE(?, (SELECT added_at FROM media WHERE id = ?), ?), ?, ?
             )
         """
 

@@ -93,7 +93,7 @@ internal fun CatalogItem.toEntity(generation: Long, now: Long): MediaEntity = Me
     seasonNumber = seasonNumber,
     episodeNumber = episodeNumber,
     generation = generation,
-    addedAt = now,
+    addedAt = addedAt ?: now,
     catchUpHours = catchUpHours,
     rating = rating,
 )

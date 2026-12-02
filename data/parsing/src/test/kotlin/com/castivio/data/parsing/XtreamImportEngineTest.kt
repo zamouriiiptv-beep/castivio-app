@@ -119,6 +119,29 @@ class XtreamImportEngineTest {
         assertNull(ratings["Unrated"])
     }
 
+    /** "Newest" orders by the date the panel added a film, so that date is written with the row, in milliseconds. */
+    @Test
+    fun `a film's added date from its list row reaches the writer, and a row without one carries none`() {
+        val writer = RecordingWriter()
+        val api = FakeApi(
+            vodCategories = listOf("5" to "Movies"),
+            vodStreams = mapOf(
+                "5" to listOf(
+                    stream("51", "Dune", added = 1_700_000_000),
+                    stream("52", "Cats", added = 0),
+                    stream("53", "Undated"),
+                ),
+            ),
+        )
+
+        XtreamImportEngine(writer).importCatalogue("src", api, kinds = setOf(MediaKind.MOVIE))
+
+        val added = writer.items.associate { it.title to it.addedAt }
+        assertEquals(1_700_000_000_000L, added["Dune"])
+        assertNull("zero is no date", added["Cats"])
+        assertNull(added["Undated"])
+    }
+
     /**
      * Xtream has no radio endpoint — stations arrive in live categories, and the
      * category name is the only signal there is. Asked for together, as a whole
@@ -709,11 +732,12 @@ class XtreamImportEngineTest {
     /** Any instant; only its constancy matters. */
     private val FROZEN_MS = 1_700_000_000_000L
 
-    private fun stream(id: String, name: String, extension: String? = null, rating: String? = null): String =
+    private fun stream(id: String, name: String, extension: String? = null, rating: String? = null, added: Long? = null): String =
         """{"num":0,"name":"$name","stream_id":"$id","stream_icon":"http://cdn/$id.png",""" +
             """"epg_channel_id":"epg.$id","category_id":"1"""" +
             (extension?.let { ""","container_extension":"$it"""" } ?: "") +
-            (rating?.let { ""","rating":"$it"""" } ?: "") + "}"
+            (rating?.let { ""","rating":"$it"""" } ?: "") +
+            (added?.let { ""","added":"$it"""" } ?: "") + "}"
 
     private class TrackedReader(content: String) : Reader() {
         private val delegate = StringReader(content)

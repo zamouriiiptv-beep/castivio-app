@@ -265,6 +265,8 @@ class StalkerImportEngine(
         details = details,
         // A portal's list row is also its details, so the rating its page shows is the one the poster shows.
         rating = details?.rating,
+        // When the portal added it, which its list row says: what "newest" orders by.
+        addedAt = details?.addedEpochSeconds?.let { it * MILLIS_PER_SECOND },
     )
 
     private fun StalkerChannel.asItem(sourceId: String, url: String, order: Int) = CatalogItem(
@@ -286,6 +288,9 @@ class StalkerImportEngine(
     )
 
     companion object {
+        /** A portal's dates are epoch seconds; the catalogue's are milliseconds. */
+        private const val MILLIS_PER_SECOND = 1_000L
+
         const val DEFAULT_BATCH = 500
 
         /**

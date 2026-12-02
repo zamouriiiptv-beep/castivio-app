@@ -195,6 +195,12 @@ data class CatalogItem(
      * without asking the provider for each film -- see [Movie.rating].
      */
     val rating: Double? = null,
+    /**
+     * When the provider says it added this row, in epoch milliseconds, or null when it says nothing -- an M3U playlist never
+     * does. What "newest" orders by (owner, 2026-12-01): a row with none is dated the first time an import saw it, which is
+     * the same instant for a whole first load, so that order was the provider's own until this was kept.
+     */
+    val addedAt: Long? = null,
 )
 
 /** What an import actually did. Reported to the writer and to diagnostics. */
