@@ -440,11 +440,11 @@ class DefaultCatalogImporterTest {
     /**
      * The channels in one reply, for an Xtream account and — through the very same path —
      * for a playlist read through its panel, the conversion the user never sees. The films
-     * are asked for the same way: category by category, a film whose category the panel does
-     * not list is never asked for, and the library came up short of the subscription.
+     * category by category, several at once: their one reply came over one slow connection
+     * (owner, 2026-12-03).
      */
     @Test
-    fun `channels and films are asked for in one reply, whichever way the subscription was added`() = runBlocking {
+    fun `channels are asked for in one reply and films category by category, whichever way the subscription was added`() = runBlocking {
         val panel = OneReplyXtreamApi()
         val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
         val link = server.url(PANEL_LINK).toString()
@@ -453,9 +453,9 @@ class DefaultCatalogImporterTest {
         importer(xtreamApi = panel).importKind(routed(link), MediaKind.LIVE).toList()
         importer(xtreamApi = panel).importKind(account, MediaKind.MOVIE).toList()
 
-        assertEquals(listOf(MediaKind.LIVE, MediaKind.LIVE, MediaKind.MOVIE), panel.wholeSectionAsks)
+        assertEquals(listOf(MediaKind.LIVE, MediaKind.LIVE), panel.wholeSectionAsks)
         assertTrue("a live category was asked for on its own", panel.categoryAsks.none { it.first == MediaKind.LIVE })
-        assertTrue("a film category was asked for on its own", panel.categoryAsks.none { it.first == MediaKind.MOVIE })
+        assertTrue("the film categories were not asked for", panel.categoryAsks.any { it.first == MediaKind.MOVIE })
         assertEquals("two subscriptions, a channel each", 2, writer.items.count { it.kind == MediaKind.LIVE })
         assertEquals("the stations are the radio's own load", 0, writer.items.count { it.kind == MediaKind.RADIO })
         assertTrue(logged.any { it.contains("LIVE: one reply, 1 rows, 0 under no category, 1 left to another section") })

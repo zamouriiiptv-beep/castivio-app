@@ -797,7 +797,11 @@ class DefaultCatalogImporter(
         val alreadyDone = if (mode == ImportMode.APPEND) resume.done(sourceId, kind, clock()) else emptySet()
         if (alreadyDone.isNotEmpty()) log("import $kind: going on from ${alreadyDone.size} categories already in")
         return try {
-            val summary = XtreamImportEngine(writer, clock = clock, cpuClock = readerCpuClock).importCatalogue(
+            // Films category by category, six at a time (owner, 2026-12-03): measured on 4G, the one reply came at
+            // 0.33 MB/s on a 3.6 MB/s line, 79 MB in 238 s -- the panel sent it uncompressed over one connection,
+            // and one connection is what a 4G line and a panel both hold back. Several at once share the line.
+            val concurrency = if (kind == MediaKind.MOVIE) FILM_CONCURRENCY else XtreamImportEngine.DEFAULT_CONCURRENCY
+            val summary = XtreamImportEngine(writer, clock = clock, concurrency = concurrency, cpuClock = readerCpuClock).importCatalogue(
                 sourceId = sourceId,
                 api = xtreamApiFactory(account),
                 kinds = setOf(kind),
@@ -809,7 +813,7 @@ class DefaultCatalogImporter(
                 // per category. The radio is its own few categories, asked for one by one rather
                 // than inside the whole live list. The engine falls back to the walk by itself;
                 // see `wholeSection`.
-                wholeSection = if (kind == MediaKind.RADIO) emptySet() else setOf(kind),
+                wholeSection = if (kind == MediaKind.RADIO || kind == MediaKind.MOVIE) emptySet() else setOf(kind),
                 downloadFirst = if (refresh) setOf(kind) else emptySet(),
                 onStreams = { report ->
                     replyUsed = report.strategy == XtreamImportEngine.StreamStrategy.WHOLE_SECTION
@@ -1085,6 +1089,12 @@ class DefaultCatalogImporter(
  * The line an M3U entry starts with, as the parser reads it — counted on the way past,
  * never parsed here.
  */
+/**
+ * How many film categories are asked for at once. Six, under the engine's ceiling of eight: each request is one
+ * connection to the subscription's panel, and a panel that sees too many from one account starts refusing it.
+ */
+internal const val FILM_CONCURRENCY = 6
+
 private const val M3U_ENTRY = "#EXTINF:"
 
 /** Which way a section's streams came, as the engine reported it. */
