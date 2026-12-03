@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Καμία</string>
     <string name="prefs_clear_pictures">Εκκαθάριση προσωρινής μνήμης εικόνων</string>
     <string name="prefs_about">Σχετικά</string>
+    <string name="prefs_font_licences">Άδειες γραμματοσειρών</string>
     <string name="prefs_help">Βοήθεια</string>
     <string name="prefs_support">Βοήθεια και υποστήριξη</string>
     <string name="prefs_privacy">Πολιτική απορρήτου</string>

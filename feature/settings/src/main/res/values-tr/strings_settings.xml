@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Yok</string>
     <string name="prefs_clear_pictures">Resim önbelleğini temizle</string>
     <string name="prefs_about">Hakkında</string>
+    <string name="prefs_font_licences">Yazı tipi lisansları</string>
     <string name="prefs_help">Yardım</string>
     <string name="prefs_support">Yardım ve destek</string>
     <string name="prefs_privacy">Gizlilik politikası</string>

@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Ingen</string>
     <string name="prefs_clear_pictures">Rensa bildcachen</string>
     <string name="prefs_about">Om</string>
+    <string name="prefs_font_licences">Typsnittslicenser</string>
     <string name="prefs_help">Hjälp</string>
     <string name="prefs_support">Hjälp och support</string>
     <string name="prefs_privacy">Integritetspolicy</string>

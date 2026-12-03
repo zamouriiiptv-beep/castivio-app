@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Nincs</string>
     <string name="prefs_clear_pictures">Képgyorsítótár törlése</string>
     <string name="prefs_about">Névjegy</string>
+    <string name="prefs_font_licences">Betűtípus-licencek</string>
     <string name="prefs_help">Súgó</string>
     <string name="prefs_support">Súgó és támogatás</string>
     <string name="prefs_privacy">Adatvédelmi irányelvek</string>

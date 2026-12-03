@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Без</string>
     <string name="prefs_clear_pictures">Изчисти кеша на изображенията</string>
     <string name="prefs_about">Относно</string>
+    <string name="prefs_font_licences">Лицензи на шрифтовете</string>
     <string name="prefs_help">Помощ</string>
     <string name="prefs_support">Помощ и поддръжка</string>
     <string name="prefs_privacy">Политика за поверителност</string>

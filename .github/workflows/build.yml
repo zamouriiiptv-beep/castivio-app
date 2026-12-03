@@ -18,7 +18,8 @@ jobs:
     # on a runner of ordinary speed, and 30 minutes and 7 seconds on a slow one, which
     # cancelled a run in which every step had passed -- two seconds before it would have
     # finished. A limit that an ordinary run can reach is not a limit on hangs.
-    timeout-minutes: 45
+    # Sixty since the release APK joined the job (2026-12-03): a second full build, a few minutes more.
+    timeout-minutes: 60
 
     steps:
       - name: Checkout
@@ -213,6 +214,40 @@ jobs:
         env:
           OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
         run: ./gradlew :app:assembleBenchmark -Pcastivio.abiSplit=true --no-daemon --console=plain
+
+      # **The viewer's build** (owner, 2026-12-03): the release APK, signed with the release key from the
+      # RELEASE_KEYSTORE_BASE64 and RELEASE_KEYSTORE_PASSWORD secrets. Skipped, not failed, where they are not set,
+      # so a fork or a clone still builds. The key file is written for this step and removed after it.
+      - name: Build the release APK, if a release key is configured
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          OPENSUBTITLES_API_KEY: ${{ secrets.OPENSUBTITLES_API_KEY }}
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE_BASE64" ] || [ -z "$RELEASE_KEYSTORE_PASSWORD" ]; then
+            echo "No release key configured; no release APK."
+            exit 0
+          fi
+          printf '%s' "$RELEASE_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > keystore/release.keystore
+          ./gradlew :app:assembleRelease -Pcastivio.abiSplit=true --no-daemon --console=plain
+          rm -f keystore/release.keystore
+
+      - name: Upload release APK (64-bit)
+        if: always() && hashFiles('app/build/outputs/apk/release/*arm64-v8a*.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: castivio-tv-release-arm64
+          path: app/build/outputs/apk/release/*arm64-v8a*.apk
+          if-no-files-found: ignore
+
+      - name: Upload release APK (32-bit)
+        if: always() && hashFiles('app/build/outputs/apk/release/*armeabi-v7a*.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: castivio-tv-release-armv7
+          path: app/build/outputs/apk/release/*armeabi-v7a*.apk
+          if-no-files-found: ignore
 
       - name: Upload exported schema
         if: always()

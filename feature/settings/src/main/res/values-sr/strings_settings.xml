@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Без</string>
     <string name="prefs_clear_pictures">Обриши кеш слика</string>
     <string name="prefs_about">О апликацији</string>
+    <string name="prefs_font_licences">Лиценце фонтова</string>
     <string name="prefs_help">Помоћ</string>
     <string name="prefs_support">Помоћ и подршка</string>
     <string name="prefs_privacy">Политика приватности</string>

@@ -25,8 +25,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Help
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Apps
@@ -47,6 +47,7 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material.icons.rounded.VideoLibrary
@@ -59,6 +60,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -68,10 +70,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
@@ -85,16 +88,14 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.castivio.core.design.theme.Sizing
-import com.castivio.core.design.components.InteractiveGlassCard
-import com.castivio.core.design.components.CastivioLockup
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.SolidColor
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.castivio.core.design.components.ButtonWeight
 import com.castivio.core.design.components.CastivioButton
 import com.castivio.core.design.components.CastivioIconButton
+import com.castivio.core.design.components.CastivioLockup
+import com.castivio.core.design.components.InteractiveGlassCard
 import com.castivio.core.design.components.QrPlate
 import com.castivio.core.design.components.castivioBodyStyle
 import com.castivio.core.design.components.castivioChipStyle
@@ -103,11 +104,14 @@ import com.castivio.core.design.theme.CastivioMetrics
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.MotionLevel
 import com.castivio.core.design.theme.Radius
+import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
 import com.castivio.core.design.theme.castivioBackdrop
 import com.castivio.core.design.theme.castivioStage
 import com.castivio.core.design.theme.rememberMetrics
 import com.castivio.domain.TrackLanguage
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * A row only a development build draws -- the design board, the device's class -- handed in by the application, which
@@ -160,6 +164,7 @@ fun SettingsScreen(
     var choosing by rememberSaveable { mutableStateOf<LanguageKind?>(null) }
     var reading by rememberSaveable { mutableStateOf<SitePage?>(null) }
     var smoothness by rememberSaveable { mutableStateOf(false) }
+    var fonts by rememberSaveable { mutableStateOf(false) }
     // The section open beside the list: the player's first, as the list is in that order.
     var pane by rememberSaveable { mutableStateOf(SettingsPane.PLAYER) }
     val panes = remember(measuring, developerTitle, developer.isNotEmpty()) {
@@ -181,7 +186,7 @@ fun SettingsScreen(
         // **A side list of the sections and the open one beside it** (owner, 2026-11-26,
         // design/mockups/settings-sidebar-ar.png): the channels' board's own way -- a column to choose from at the start, what
         // was chosen beside it, on Home's cards. No band: this is a place to change something and leave.
-        if (reading == null && !smoothness) Column(
+        if (reading == null && !smoothness && !fonts) Column(
             Modifier
                 .fillMaxSize()
                 .castivioStage(m),
@@ -269,6 +274,7 @@ fun SettingsScreen(
                                 ltrValue = true,
                             )
                             SettingRow(Icons.Rounded.Info, stringResource(R.string.prefs_about), version, m, onClick = onAbout, ltrValue = true)
+                            SettingRow(Icons.Rounded.TextFields, stringResource(R.string.prefs_font_licences), null, m, onClick = { fonts = true })
                         }
                     }
                     SettingsPane.HELP -> {
@@ -294,7 +300,9 @@ fun SettingsScreen(
             }
         }
         // The remote starts on the first row, as every screen of the application starts on its first control.
-        LaunchedEffect(tv, reading, smoothness) { if (tv && reading == null && !smoothness) runCatching { firstRow.requestFocus() } }
+        LaunchedEffect(tv, reading, smoothness, fonts) {
+            if (tv && reading == null && !smoothness && !fonts) runCatching { firstRow.requestFocus() }
+        }
 
         choosing?.let { kind ->
             LanguageSheet(
@@ -310,6 +318,7 @@ fun SettingsScreen(
         }
         reading?.let { page -> SitePageView(page, tv, m, onClose = { reading = null }) }
         if (smoothness) SmoothnessPanel(m, onClose = { smoothness = false })
+        if (fonts) FontLicencesView(tv, m, onClose = { fonts = false })
     }
 }
 
@@ -794,6 +803,74 @@ private fun SitePageView(page: SitePage, tv: Boolean, m: CastivioMetrics, onClos
         }
     }
 }
+
+/**
+ * The licences of the typefaces Castivio carries, in full (`RELEASE_CHECKLIST.md`, owner 2026-12-03).
+ *
+ * IBM Plex Sans, IBM Plex Sans Arabic and Inter are under the SIL Open Font License 1.1, which lets them be bundled in a
+ * commercial application only if the licence text travels with it: these are those texts, unaltered, read from the raw
+ * resources this module carries (copies of `core/design/licenses/`). English, as the licences are written: a translation
+ * would not be the licence. A paragraph at a time, each one a stop for the remote, so a television can scroll through them.
+ */
+@Composable
+private fun FontLicencesView(tv: Boolean, m: CastivioMetrics, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    val colors = CastivioTheme.colors
+    val context = LocalContext.current
+    val families = remember { FONT_LICENCES }
+    // Read off the main thread, once: three files of a few kilobytes.
+    val texts by produceState<List<Pair<String, List<String>>>>(emptyList(), context) {
+        value = withContext(Dispatchers.IO) {
+            families.map { (name, raw) ->
+                val text = context.resources.openRawResource(raw).bufferedReader().use { it.readText() }
+                name to text.split(PARAGRAPH).map(String::trim).filter(String::isNotEmpty)
+            }
+        }
+    }
+    val first = remember { FocusRequester() }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .castivioBackdrop()
+            .pointerInput(Unit) { detectTapAnywhere {} }
+            .castivioStage(m)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+    ) {
+        TitleRow(stringResource(R.string.prefs_font_licences), Icons.Rounded.TextFields, m, onClose)
+        texts.forEachIndexed { index, (name, paragraphs) ->
+            Text(
+                name,
+                style = castivioTitleStyle(m.fsLabel).copy(textDirection = TextDirection.Ltr),
+                color = colors.onBackground,
+                modifier = Modifier.padding(top = if (index == 0) 0.dp else Spacing.lg),
+            )
+            paragraphs.forEachIndexed { at, paragraph ->
+                Text(
+                    paragraph,
+                    style = castivioBodyStyle(m.fsBody).copy(textDirection = TextDirection.Ltr),
+                    color = colors.onBackgroundVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (index == 0 && at == 0) Modifier.focusRequester(first) else Modifier)
+                        // Read, not pressed: a stop for the remote, so the page scrolls under it.
+                        .focusable(),
+                )
+            }
+        }
+    }
+    LaunchedEffect(tv, texts.isNotEmpty()) { if (tv && texts.isNotEmpty()) runCatching { first.requestFocus() } }
+}
+
+/** The typefaces Castivio carries and their licences, in the order the About page lists them. */
+private val FONT_LICENCES = listOf(
+    "IBM Plex Sans" to R.raw.licence_plex_sans,
+    "IBM Plex Sans Arabic" to R.raw.licence_plex_sans_arabic,
+    "Inter" to R.raw.licence_inter,
+)
+
+/** A blank line between two paragraphs of a licence. */
+private val PARAGRAPH = Regex("""\n\s*\n""")
 
 /** An address written out to be typed or read: what a viewer who will not scan has. */
 @Composable

@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">بلا</string>
     <string name="prefs_clear_pictures">مسح ذاكرة الصور</string>
     <string name="prefs_about">حول التطبيق</string>
+    <string name="prefs_font_licences">تراخيص الخطوط</string>
     <string name="prefs_help">المساعدة</string>
     <string name="prefs_support">المساعدة والدعم</string>
     <string name="prefs_privacy">سياسة الخصوصية</string>

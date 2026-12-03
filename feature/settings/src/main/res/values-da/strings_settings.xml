@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Ingen</string>
     <string name="prefs_clear_pictures">Ryd billedcache</string>
     <string name="prefs_about">Om</string>
+    <string name="prefs_font_licences">Skrifttypelicenser</string>
     <string name="prefs_help">Hjælp</string>
     <string name="prefs_support">Hjælp og support</string>
     <string name="prefs_privacy">Privatlivspolitik</string>

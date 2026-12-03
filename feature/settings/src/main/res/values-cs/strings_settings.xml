@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Žádný</string>
     <string name="prefs_clear_pictures">Vymazat mezipaměť obrázků</string>
     <string name="prefs_about">O aplikaci</string>
+    <string name="prefs_font_licences">Licence písem</string>
     <string name="prefs_help">Nápověda</string>
     <string name="prefs_support">Nápověda a podpora</string>
     <string name="prefs_privacy">Zásady ochrany soukromí</string>

@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Tidak ada</string>
     <string name="prefs_clear_pictures">Hapus cache gambar</string>
     <string name="prefs_about">Tentang</string>
+    <string name="prefs_font_licences">Lisensi font</string>
     <string name="prefs_help">Bantuan</string>
     <string name="prefs_support">Bantuan dan dukungan</string>
     <string name="prefs_privacy">Kebijakan privasi</string>

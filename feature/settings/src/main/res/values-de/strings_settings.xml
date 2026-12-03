@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Keine</string>
     <string name="prefs_clear_pictures">Bildercache leeren</string>
     <string name="prefs_about">Info</string>
+    <string name="prefs_font_licences">Schriftlizenzen</string>
     <string name="prefs_help">Hilfe</string>
     <string name="prefs_support">Hilfe und Support</string>
     <string name="prefs_privacy">Datenschutzerklärung</string>

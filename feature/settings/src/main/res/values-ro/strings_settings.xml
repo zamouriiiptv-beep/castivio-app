@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Fără</string>
     <string name="prefs_clear_pictures">Golește memoria cache a imaginilor</string>
     <string name="prefs_about">Despre</string>
+    <string name="prefs_font_licences">Licențele fonturilor</string>
     <string name="prefs_help">Ajutor</string>
     <string name="prefs_support">Ajutor și asistență</string>
     <string name="prefs_privacy">Politica de confidențialitate</string>

@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">कोई नहीं</string>
     <string name="prefs_clear_pictures">इमेज कैश साफ़ करें</string>
     <string name="prefs_about">ऐप के बारे में</string>
+    <string name="prefs_font_licences">फ़ॉन्ट लाइसेंस</string>
     <string name="prefs_help">मदद</string>
     <string name="prefs_support">मदद और सहायता</string>
     <string name="prefs_privacy">निजता नीति</string>

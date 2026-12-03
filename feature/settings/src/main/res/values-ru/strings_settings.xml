@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Нет</string>
     <string name="prefs_clear_pictures">Очистить кэш изображений</string>
     <string name="prefs_about">О приложении</string>
+    <string name="prefs_font_licences">Лицензии шрифтов</string>
     <string name="prefs_help">Помощь</string>
     <string name="prefs_support">Помощь и поддержка</string>
     <string name="prefs_privacy">Политика конфиденциальности</string>

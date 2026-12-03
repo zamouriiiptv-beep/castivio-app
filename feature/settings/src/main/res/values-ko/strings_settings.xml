@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">없음</string>
     <string name="prefs_clear_pictures">이미지 캐시 지우기</string>
     <string name="prefs_about">정보</string>
+    <string name="prefs_font_licences">글꼴 라이선스</string>
     <string name="prefs_help">도움말</string>
     <string name="prefs_support">도움말 및 지원</string>
     <string name="prefs_privacy">개인정보처리방침</string>

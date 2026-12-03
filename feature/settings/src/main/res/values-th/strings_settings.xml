@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">ไม่มี</string>
     <string name="prefs_clear_pictures">ล้างแคชรูปภาพ</string>
     <string name="prefs_about">เกี่ยวกับ</string>
+    <string name="prefs_font_licences">สัญญาอนุญาตแบบอักษร</string>
     <string name="prefs_help">ความช่วยเหลือ</string>
     <string name="prefs_support">ความช่วยเหลือและการสนับสนุน</string>
     <string name="prefs_privacy">นโยบายความเป็นส่วนตัว</string>

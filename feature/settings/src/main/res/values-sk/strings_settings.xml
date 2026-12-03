@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Žiadny</string>
     <string name="prefs_clear_pictures">Vymazať vyrovnávaciu pamäť obrázkov</string>
     <string name="prefs_about">O aplikácii</string>
+    <string name="prefs_font_licences">Licencie písiem</string>
     <string name="prefs_help">Pomoc</string>
     <string name="prefs_support">Pomoc a podpora</string>
     <string name="prefs_privacy">Zásady ochrany súkromia</string>

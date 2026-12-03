@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Geen</string>
     <string name="prefs_clear_pictures">Afbeeldingscache wissen</string>
     <string name="prefs_about">Over</string>
+    <string name="prefs_font_licences">Lettertypelicenties</string>
     <string name="prefs_help">Hulp</string>
     <string name="prefs_support">Hulp en ondersteuning</string>
     <string name="prefs_privacy">Privacybeleid</string>

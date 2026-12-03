@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Không</string>
     <string name="prefs_clear_pictures">Xóa bộ nhớ đệm hình ảnh</string>
     <string name="prefs_about">Giới thiệu</string>
+    <string name="prefs_font_licences">Giấy phép phông chữ</string>
     <string name="prefs_help">Trợ giúp</string>
     <string name="prefs_support">Trợ giúp và hỗ trợ</string>
     <string name="prefs_privacy">Chính sách quyền riêng tư</string>

@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Немає</string>
     <string name="prefs_clear_pictures">Очистити кеш зображень</string>
     <string name="prefs_about">Про застосунок</string>
+    <string name="prefs_font_licences">Ліцензії шрифтів</string>
     <string name="prefs_help">Довідка</string>
     <string name="prefs_support">Довідка й підтримка</string>
     <string name="prefs_privacy">Політика конфіденційності</string>

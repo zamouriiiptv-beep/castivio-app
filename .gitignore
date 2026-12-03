@@ -18,3 +18,7 @@ art/logo_*.png
 art/mark_tight.png
 art/icon_compare.png
 art/*_compare.png
+
+# The release signing key: written by CI from a secret, never committed (app/build.gradle.kts).
+keystore/release.keystore
+*.jks

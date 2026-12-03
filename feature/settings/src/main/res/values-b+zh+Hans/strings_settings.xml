@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">无</string>
     <string name="prefs_clear_pictures">清除图片缓存</string>
     <string name="prefs_about">关于</string>
+    <string name="prefs_font_licences">字体许可</string>
     <string name="prefs_help">帮助</string>
     <string name="prefs_support">帮助与支持</string>
     <string name="prefs_privacy">隐私政策</string>

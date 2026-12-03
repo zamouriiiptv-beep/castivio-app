@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">なし</string>
     <string name="prefs_clear_pictures">画像のキャッシュを消去</string>
     <string name="prefs_about">アプリについて</string>
+    <string name="prefs_font_licences">フォントのライセンス</string>
     <string name="prefs_help">ヘルプ</string>
     <string name="prefs_support">ヘルプとサポート</string>
     <string name="prefs_privacy">プライバシーポリシー</string>

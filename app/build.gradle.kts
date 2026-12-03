@@ -26,6 +26,17 @@ val debugKeystorePassword = "android"
 
 val debugKeystoreAlias = "androiddebugkey"
 
+/* ----------------------------------------------------------------- release signing
+ *
+ * The key every release APK is signed with, written by CI from the `RELEASE_KEYSTORE_BASE64` secret and its password from
+ * `RELEASE_KEYSTORE_PASSWORD` (owner, 2026-12-03). **Never committed**: `.gitignore` excludes it, and the copy that matters
+ * is the owner's own, kept somewhere safe -- an update can only ever be installed over an APK signed with this same key,
+ * so a key that is lost is every installed copy left without updates. A build with no key makes an unsigned release APK,
+ * which installs nowhere, rather than one signed with something else.
+ */
+val releaseKeystore = "keystore/release.keystore"
+val releaseKeyAlias = "castivio"
+
 /* ----------------------------------------------------------- where subscriptions are fetched
  *
  * Where the Refresh button asks for the subscriptions its owner sent from the website. Declared
@@ -104,6 +115,15 @@ android {
      * goes back to a per-machine key, which is the behaviour this replaced.
      */
     signingConfigs {
+        create("release") {
+            val key = rootProject.file(releaseKeystore)
+            if (key.exists()) {
+                storeFile = key
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS") ?: releaseKeyAlias
+                keyPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            }
+        }
         getByName("debug") {
             val supplied = rootProject.file(debugKeystoreFromCi)
             val pinned = rootProject.file(debugKeystorePinned)
@@ -141,6 +161,7 @@ android {
         release {
             isMinifyEnabled = false
             buildConfigField("String", "PORTAL_BASE_URL", "\"${portalBaseUrlOverride ?: ""}\"")
+            if (rootProject.file(releaseKeystore).exists()) signingConfig = signingConfigs.getByName("release")
         }
 
         /**

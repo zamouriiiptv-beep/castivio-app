@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Ei mitään</string>
     <string name="prefs_clear_pictures">Tyhjennä kuvavälimuisti</string>
     <string name="prefs_about">Tietoja</string>
+    <string name="prefs_font_licences">Kirjasinten lisenssit</string>
     <string name="prefs_help">Ohje</string>
     <string name="prefs_support">Ohje ja tuki</string>
     <string name="prefs_privacy">Tietosuojakäytäntö</string>

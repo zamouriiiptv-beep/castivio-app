@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Wala</string>
     <string name="prefs_clear_pictures">I-clear ang cache ng larawan</string>
     <string name="prefs_about">Tungkol dito</string>
+    <string name="prefs_font_licences">Mga lisensya ng font</string>
     <string name="prefs_help">Tulong</string>
     <string name="prefs_support">Tulong at suporta</string>
     <string name="prefs_privacy">Patakaran sa privacy</string>

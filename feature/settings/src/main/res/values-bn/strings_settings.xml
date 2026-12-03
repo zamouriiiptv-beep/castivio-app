@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">নেই</string>
     <string name="prefs_clear_pictures">ছবির ক্যাশ মুছুন</string>
     <string name="prefs_about">অ্যাপ সম্পর্কে</string>
+    <string name="prefs_font_licences">ফন্টের লাইসেন্স</string>
     <string name="prefs_help">সাহায্য</string>
     <string name="prefs_support">সাহায্য ও সহায়তা</string>
     <string name="prefs_privacy">গোপনীয়তা নীতি</string>

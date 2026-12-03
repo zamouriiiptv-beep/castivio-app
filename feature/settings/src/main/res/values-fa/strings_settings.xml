@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">هیچ</string>
     <string name="prefs_clear_pictures">پاک کردن حافظهٔ موقت تصاویر</string>
     <string name="prefs_about">دربارهٔ برنامه</string>
+    <string name="prefs_font_licences">مجوزهای قلم</string>
     <string name="prefs_help">راهنما</string>
     <string name="prefs_support">راهنما و پشتیبانی</string>
     <string name="prefs_privacy">سیاست حریم خصوصی</string>

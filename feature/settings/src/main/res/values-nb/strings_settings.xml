@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Ingen</string>
     <string name="prefs_clear_pictures">Tøm bildebufferen</string>
     <string name="prefs_about">Om</string>
+    <string name="prefs_font_licences">Skriftlisenser</string>
     <string name="prefs_help">Hjelp</string>
     <string name="prefs_support">Hjelp og støtte</string>
     <string name="prefs_privacy">Personvernerklæring</string>

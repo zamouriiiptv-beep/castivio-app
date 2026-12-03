@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Bez</string>
     <string name="prefs_clear_pictures">Očisti predmemoriju slika</string>
     <string name="prefs_about">O aplikaciji</string>
+    <string name="prefs_font_licences">Licence fontova</string>
     <string name="prefs_help">Pomoć</string>
     <string name="prefs_support">Pomoć i podrška</string>
     <string name="prefs_privacy">Pravila o privatnosti</string>

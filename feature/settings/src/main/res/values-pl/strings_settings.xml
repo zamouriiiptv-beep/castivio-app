@@ -23,6 +23,7 @@
     <string name="prefs_motion_none">Brak</string>
     <string name="prefs_clear_pictures">Wyczyść pamięć podręczną obrazów</string>
     <string name="prefs_about">Informacje</string>
+    <string name="prefs_font_licences">Licencje czcionek</string>
     <string name="prefs_help">Pomoc</string>
     <string name="prefs_support">Pomoc i wsparcie</string>
     <string name="prefs_privacy">Polityka prywatności</string>
