@@ -44,6 +44,7 @@ class PlaybackTuningTest {
             PlaybackTuning.LIVE_FAST,
             PlaybackTuning.LIVE_LEAN,
             PlaybackTuning.VOD,
+            PlaybackTuning.VOD_LEAN,
             PlaybackTuning.RESILIENT,
         )) {
             assertTrue(tuning.bufferForPlaybackMs <= tuning.minBufferMs)
@@ -55,5 +56,18 @@ class PlaybackTuningTest {
     @Test
     fun `films keep the room to buffer ahead`() {
         assertTrue(PlaybackTuning.VOD.minBufferMs < PlaybackTuning.VOD.maxBufferMs)
+    }
+
+    @Test
+    fun `films read three minutes ahead, in at most 64 MB, and less on a low-memory box`() {
+        assertEquals(180_000, PlaybackTuning.VOD.maxBufferMs)
+        assertEquals(64 * 1024 * 1024, PlaybackTuning.VOD.targetBufferBytes)
+        assertTrue(PlaybackTuning.VOD_LEAN.maxBufferMs < PlaybackTuning.VOD.maxBufferMs)
+    }
+
+    @Test
+    fun `a live channel holds three seconds before playing again after a stop`() {
+        assertEquals(3_000, PlaybackTuning.LIVE_FAST.bufferForPlaybackAfterRebufferMs)
+        assertEquals(3_000, PlaybackTuning.LIVE_LEAN.bufferForPlaybackAfterRebufferMs)
     }
 }

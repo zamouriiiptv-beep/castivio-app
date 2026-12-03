@@ -24,6 +24,8 @@ data class PlaybackTuning(
     val prioritizeTimeOverSizeThresholds: Boolean,
     /** Keep a second player prepared on the neighbouring channel. */
     val prewarmNeighbours: Boolean,
+    /** The most memory the buffer may take, in bytes; zero is the player's own figure. */
+    val targetBufferBytes: Int = 0,
 ) {
     companion object {
         /**
@@ -40,7 +42,8 @@ data class PlaybackTuning(
          */
         val LIVE_FAST = PlaybackTuning(
             bufferForPlaybackMs = 300,
-            bufferForPlaybackAfterRebufferMs = 1_000,
+            // Three seconds held before playing again after a stop (owner, 2026-12-03): one stop, not a run of short ones.
+            bufferForPlaybackAfterRebufferMs = 3_000,
             minBufferMs = 20_000,
             maxBufferMs = 20_000,
             prioritizeTimeOverSizeThresholds = true,
@@ -60,15 +63,23 @@ data class PlaybackTuning(
         /**
          * On-demand content. Startup latency matters less than uninterrupted
          * playback, and seeking benefits from a deeper buffer.
+         *
+         * Three minutes ahead while the line allows (owner, 2026-12-03): a film is all on the server, so what is read
+         * ahead is seconds the network can fail for without the film stopping. At most 64 MB of memory, which is three
+         * minutes of a film at less than 3 Mb/s and a minute and a half at 6.
          */
         val VOD = PlaybackTuning(
             bufferForPlaybackMs = 1_000,
             bufferForPlaybackAfterRebufferMs = 2_000,
-            minBufferMs = 15_000,
-            maxBufferMs = 50_000,
+            minBufferMs = 60_000,
+            maxBufferMs = 180_000,
             prioritizeTimeOverSizeThresholds = false,
             prewarmNeighbours = false,
+            targetBufferBytes = 64 * 1024 * 1024,
         )
+
+        /** Films on a low-memory box: the fifty seconds of before, in the player's own memory figure. */
+        val VOD_LEAN = VOD.copy(minBufferMs = 15_000, maxBufferMs = 50_000, targetBufferBytes = 0)
 
         /** Unstable connections: absorb jitter, accept a slower start. */
         val RESILIENT = VOD.copy(

@@ -101,7 +101,8 @@ class Media3EngineFactory @Inject constructor(
             } else {
                 PlaybackTuning.LIVE_FAST
             }
-        MediaKind.VOD, MediaKind.SERIES_EPISODE -> PlaybackTuning.VOD
+        MediaKind.VOD, MediaKind.SERIES_EPISODE ->
+            if (capabilities.memoryClass == MemoryClass.LOW) PlaybackTuning.VOD_LEAN else PlaybackTuning.VOD
     }
 
     private companion object {

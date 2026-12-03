@@ -46,6 +46,7 @@ import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
 import com.castivio.playback.api.LiveCatchUp
+import com.castivio.playback.api.LiveCushion
 import com.castivio.playback.api.MeasuredRate
 import com.castivio.playback.api.NalStart
 import com.castivio.playback.api.bytesPerMsToBps
@@ -215,6 +216,9 @@ class Media3Engine(
 
     /** Whether the source open now is a live one: the live window can be fallen behind. */
     private var liveRequest = false
+
+    /** The live channel's cushion, or null for anything else: see [LiveCushion]. */
+    private var cushion: LiveCushion? = null
 
     /** The address of the live channel opened nearer the broadcast, or null: see [BurstSkippingDataSource]. */
     @Volatile
@@ -445,6 +449,7 @@ class Media3Engine(
                 tuning.bufferForPlaybackAfterRebufferMs,
             )
             .setPrioritizeTimeOverSizeThresholds(tuning.prioritizeTimeOverSizeThresholds)
+            .apply { if (tuning.targetBufferBytes > 0) setTargetBufferBytes(tuning.targetBufferBytes) }
             .build()
 
         val extractors = DefaultExtractorsFactory().apply {
@@ -584,6 +589,8 @@ class Media3Engine(
         displayHeight = null
         _state.value = PlaybackState.Opening
         liveRequest = media.kind == MediaKind.LIVE
+        // The seconds this channel holds against the network, starting where this kind of network last needed: see [LiveCushion].
+        cushion = if (liveRequest) LiveCushion(networkKind(), SystemClock.elapsedRealtime()) else null
         // A playlist of segments (HLS) has no held seconds to skip: its own live offset already places it.
         nearLiveTarget = media.url.takeIf { media.nearLive && liveRequest && !it.contains(".m3u8", ignoreCase = true) }
 
@@ -794,9 +801,23 @@ class Media3Engine(
      */
     override fun keepUpWithLive() {
         if (!liveRequest || !current || _firstFrameAtMs.value == null) return
+        val keeping = cushion ?: return
+        keeping.tick(SystemClock.elapsedRealtime())
         val now = player.playbackParameters.speed
-        val speed = LiveCatchUp.speedFor(liveLatency(), now, stalls)
+        val speed = LiveCatchUp.speedFor(liveLatency(), now, keeping.cushionMs)
         if (speed != now) player.setPlaybackSpeed(speed)
+    }
+
+    /** The kind of network the device is on now, which is what a cushion is remembered by: see [CushionMemory]. */
+    private fun networkKind(): String {
+        val connectivity = appContext.getSystemService(android.net.ConnectivityManager::class.java) ?: return NETWORK_OTHER
+        val caps = runCatching { connectivity.getNetworkCapabilities(connectivity.activeNetwork) }.getOrNull() ?: return NETWORK_OTHER
+        return when {
+            caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET) -> "ethernet"
+            caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+            caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) -> "mobile"
+            else -> NETWORK_OTHER
+        }
     }
 
     /** Behind the newest a live stream has sent: the stated live offset, or what is held ahead. */
@@ -1020,6 +1041,8 @@ class Media3Engine(
                         if (stallStartedAt == 0L) {
                             stalls++
                             stallStartedAt = SystemClock.elapsedRealtime()
+                            // The network needs a bigger cushion: see [LiveCushion].
+                            cushion?.stalled(stallStartedAt)
                         }
                         PlaybackState.Buffering(
                             bufferedMs = (player.bufferedPosition - player.currentPosition)
@@ -1798,6 +1821,7 @@ class Media3Engine(
     // even from the same module. Everything here stays inside :playback:engine-media3.
     internal companion object {
         const val TAG = "CastivioEngine"
+        const val NETWORK_OTHER = "other"
 
         /**
          * How strongly an edge is pushed from its neighbours' average. 0.6 drew lines on a compressed pitch (owner,
