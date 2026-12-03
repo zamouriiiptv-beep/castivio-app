@@ -681,6 +681,7 @@ private fun SectionBoard(
         R.string.home_section_no_live, state.sections[MediaKind.LIVE],
         state.loads[MediaKind.LIVE] ?: CardLoad.Idle,
         R.drawable.home_art_live,
+        cause = state.cause,
     )
     val rest = listOf(
         Section(
@@ -772,6 +773,8 @@ private data class Section(
     val load: CardLoad,
     /** The owner's picture for the section (2026-11-24), behind the card's words. */
     val art: Int,
+    /** Why a first load failed, where Home knows: said by the live card alone, the one with room for it. */
+    val cause: LoadCause? = null,
 )
 
 /**
@@ -1007,6 +1010,42 @@ private fun HeroLoad(section: Section, frame: CastivioMetrics) {
             HeroSentence(section, frame)
             LoadLine(stringResource(R.string.home_load_refresh_failed), colors.danger, frame, Icons.Rounded.ErrorOutline)
         } else {
+            FailedCause(section.cause, frame)
+        }
+    }
+}
+
+/**
+ * A first load that failed, and why where Home knows (`design/mockups/provider-down-ar.png`): a server that does not answer
+ * a subscription still paid for is said in the warning's amber with the date it runs to -- the viewer's subscription is fine
+ * and the provider is the one to call -- and a subscription that ran out in the danger red with the day it did.
+ */
+@Composable
+private fun FailedCause(cause: LoadCause?, frame: CastivioMetrics) {
+    val colors = CastivioTheme.colors
+    when (cause) {
+        is LoadCause.ServerDown -> {
+            LoadLine(stringResource(R.string.home_load_server_down), colors.warning, frame, Icons.Rounded.ErrorOutline)
+            val until = cause.paidUntilMs
+            LoadCaption(
+                if (until != null) stringResource(R.string.home_load_paid_until, rememberDate(until)) else stringResource(R.string.home_load_provider_fault),
+                frame,
+                colors.onBackgroundStrong,
+            )
+            LoadCaption(stringResource(R.string.home_load_retry), frame, colors.onBackgroundVariant)
+        }
+        is LoadCause.RanOut -> {
+            val on = cause.onMs
+            LoadLine(
+                if (on != null) stringResource(R.string.home_load_ran_out, rememberDate(on)) else stringResource(R.string.home_trouble_expired),
+                colors.danger,
+                frame,
+                Icons.Rounded.ErrorOutline,
+            )
+            LoadCaption(stringResource(R.string.home_load_renew), frame, colors.onBackgroundStrong)
+            LoadCaption(stringResource(R.string.home_load_retry_after_renew), frame, colors.onBackgroundVariant)
+        }
+        null -> {
             LoadLine(stringResource(R.string.home_load_failed_live), colors.danger, frame, Icons.Rounded.ErrorOutline)
             LoadCaption(stringResource(R.string.home_load_retry), frame, colors.onBackgroundVariant)
         }

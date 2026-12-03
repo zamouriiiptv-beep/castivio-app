@@ -245,4 +245,10 @@
     <string name="home_continue_none_radio">Још нисте слушали станицу</string>
     <string name="home_licence_ends">Истиче</string>
     <string name="home_subscription_ends">Истиче</string>
+    <string name="home_load_server_down">Сервер ваше претплате не одговара</string>
+    <string name="home_load_paid_until">Претплата важи до %1$s · проблем је код добављача</string>
+    <string name="home_load_provider_fault">Проблем је код добављача</string>
+    <string name="home_load_ran_out">Ваша претплата је истекла %1$s</string>
+    <string name="home_load_renew">Обновите је код свог добављача</string>
+    <string name="home_load_retry_after_renew">Притисните за поновни покушај након обнове</string>
 </resources>

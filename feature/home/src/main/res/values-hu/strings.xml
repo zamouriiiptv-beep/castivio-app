@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Még nem hallgatott állomást</string>
     <string name="home_licence_ends">Lejár:</string>
     <string name="home_subscription_ends">Lejár:</string>
+    <string name="home_load_server_down">Az előfizetésed szervere nem válaszol</string>
+    <string name="home_load_paid_until">Az előfizetés %1$s-ig érvényes · a hiba a szolgáltatónál van</string>
+    <string name="home_load_provider_fault">A hiba a szolgáltatónál van</string>
+    <string name="home_load_ran_out">Az előfizetésed lejárt: %1$s</string>
+    <string name="home_load_renew">Hosszabbítsd meg a szolgáltatódnál</string>
+    <string name="home_load_retry_after_renew">Megújítás után nyomd meg az újrapróbáláshoz</string>
 </resources>

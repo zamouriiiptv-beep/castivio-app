@@ -174,6 +174,8 @@ data class HomeState(
      * paid for until next year and a server that does not answer are both true at once.
      */
     val trouble: SubscriptionTrouble? = null,
+    /** What the live card says in place of "could not load" when its first load fails, or null for that alone. See [LoadCause]. */
+    val cause: LoadCause? = null,
     /**
      * What the live card offers to resume -- the channel watched last, what is on it, and the few before it -- or null when
      * nothing was watched on this subscription. See [Resume]; a card that is loading or has failed ignores it, see [heroFace].
@@ -784,6 +786,7 @@ class HomeViewModel @Inject constructor(
             // A refresh of the sections runs behind their rows: the header's Refresh says so, and nothing else does.
             refreshed = refresh.done,
             trouble = subscriptionTrouble(asked, status),
+            cause = loadCause(subscriptionTrouble(asked, status), status, clock.nowMs()),
             loading = false,
         )
         // **The refresh behind the rows is the header's to say** (owner, 2026-12-03). A section on the device fetched again

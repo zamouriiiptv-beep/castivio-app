@@ -247,4 +247,10 @@
     <string name="home_continue_none_radio">Nie słuchano jeszcze stacji</string>
     <string name="home_licence_ends">Wygasa</string>
     <string name="home_subscription_ends">Wygasa</string>
+    <string name="home_load_server_down">Serwer Twojej subskrypcji nie odpowiada</string>
+    <string name="home_load_paid_until">Subskrypcja ważna do %1$s · problem leży po stronie dostawcy</string>
+    <string name="home_load_provider_fault">Problem leży po stronie dostawcy</string>
+    <string name="home_load_ran_out">Twoja subskrypcja wygasła %1$s</string>
+    <string name="home_load_renew">Odnów ją u swojego dostawcy</string>
+    <string name="home_load_retry_after_renew">Po odnowieniu naciśnij, aby spróbować ponownie</string>
 </resources>

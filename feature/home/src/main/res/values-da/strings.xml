@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Ingen station hørt endnu</string>
     <string name="home_licence_ends">Udløber</string>
     <string name="home_subscription_ends">Udløber</string>
+    <string name="home_load_server_down">Dit abonnements server svarer ikke</string>
+    <string name="home_load_paid_until">Abonnementet gælder til %1$s · problemet ligger hos udbyderen</string>
+    <string name="home_load_provider_fault">Problemet ligger hos udbyderen</string>
+    <string name="home_load_ran_out">Dit abonnement udløb den %1$s</string>
+    <string name="home_load_renew">Forny det hos din udbyder</string>
+    <string name="home_load_retry_after_renew">Tryk for at prøve igen efter fornyelse</string>
 </resources>

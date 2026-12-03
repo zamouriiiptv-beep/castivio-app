@@ -247,4 +247,10 @@
     <string name="home_continue_none_radio">Вы ещё не слушали станции</string>
     <string name="home_licence_ends">Истекает</string>
     <string name="home_subscription_ends">Истекает</string>
+    <string name="home_load_server_down">Сервер вашей подписки не отвечает</string>
+    <string name="home_load_paid_until">Подписка действует до %1$s · проблема у провайдера</string>
+    <string name="home_load_provider_fault">Проблема у провайдера</string>
+    <string name="home_load_ran_out">Ваша подписка закончилась %1$s</string>
+    <string name="home_load_renew">Продлите её у провайдера</string>
+    <string name="home_load_retry_after_renew">Нажмите, чтобы повторить после продления</string>
 </resources>

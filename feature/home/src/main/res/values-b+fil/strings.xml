@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Wala pang napakinggang istasyon</string>
     <string name="home_licence_ends">Matatapos sa</string>
     <string name="home_subscription_ends">Matatapos sa</string>
+    <string name="home_load_server_down">Hindi tumutugon ang server ng iyong subscription</string>
+    <string name="home_load_paid_until">May bisa ang subscription hanggang %1$s · nasa provider ang problema</string>
+    <string name="home_load_provider_fault">Nasa provider ang problema</string>
+    <string name="home_load_ran_out">Nag-expire ang iyong subscription noong %1$s</string>
+    <string name="home_load_renew">I-renew ito sa iyong provider</string>
+    <string name="home_load_retry_after_renew">Pindutin para subukan muli pagkatapos mag-renew</string>
 </resources>

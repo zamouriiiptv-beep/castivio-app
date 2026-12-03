@@ -79,7 +79,11 @@ object HttpClientProvider {
      */
     const val DEFAULT_CACHE_BYTES = 16L * 1024 * 1024
 
-    const val CONNECT_TIMEOUT_SECONDS = 12L
+    /**
+     * Five seconds to open a connection (owner, 2026-12-03): it takes 0.43 s on the owner's 4G in a weak-signal area, so five
+     * is more than ten times that, and a viewer whose server is down learns it in five seconds rather than in twelve.
+     */
+    const val CONNECT_TIMEOUT_SECONDS = 5L
 
     /** Between packets, not for the whole transfer. */
     const val READ_TIMEOUT_SECONDS = 20L

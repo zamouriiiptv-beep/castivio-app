@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Henüz istasyon dinlenmedi</string>
     <string name="home_licence_ends">Bitiş:</string>
     <string name="home_subscription_ends">Bitiş:</string>
+    <string name="home_load_server_down">Aboneliğinin sunucusu yanıt vermiyor</string>
+    <string name="home_load_paid_until">Abonelik %1$s tarihine kadar geçerli · sorun sağlayıcıda</string>
+    <string name="home_load_provider_fault">Sorun sağlayıcıda</string>
+    <string name="home_load_ran_out">Aboneliğin %1$s tarihinde sona erdi</string>
+    <string name="home_load_renew">Sağlayıcından yenile</string>
+    <string name="home_load_retry_after_renew">Yeniledikten sonra tekrar denemek için bas</string>
 </resources>

@@ -68,6 +68,37 @@ internal fun subscriptionTrouble(contact: Contact?, recorded: Recorded?): Subscr
     else -> SubscriptionTrouble.Refused
 }
 
+/**
+ * Why the live card's first load failed, where Home knows: what the card says in place of "could not load the channels"
+ * (owner, 2026-12-03, `design/mockups/provider-down-ar.png`). A viewer told only that the load failed cannot tell a
+ * subscription that ran out from a server that is down, and the two are put right by different people.
+ */
+internal sealed interface LoadCause {
+
+    /** The server did not answer, and the subscription has not run out: paid for until [paidUntilMs], where it is known. */
+    data class ServerDown(val paidUntilMs: Long?) : LoadCause
+
+    /** The subscription ran out, on [onMs] where it is known. */
+    data class RanOut(val onMs: Long?) : LoadCause
+}
+
+/**
+ * The cause to say on a failed card, or null to say only that it failed.
+ *
+ * A subscription whose date has gone by ran out, whatever else is true: a server that does not answer an account it no
+ * longer serves is not the provider's fault. The date is the one recorded from the provider's last answer, read against
+ * [nowMs] rather than against the moment it was asked, because a subscription runs out between two askings.
+ */
+internal fun loadCause(trouble: SubscriptionTrouble?, recorded: Recorded?, nowMs: Long): LoadCause? {
+    val until = recorded?.expiresAtMs
+    return when {
+        trouble == SubscriptionTrouble.Expired -> LoadCause.RanOut(until)
+        until != null && until < nowMs -> LoadCause.RanOut(until)
+        trouble == SubscriptionTrouble.Unreachable -> LoadCause.ServerDown(until)
+        else -> null
+    }
+}
+
 /** The sentence each trouble is said in: what happened, and what to do about it. */
 internal fun troubleSentence(trouble: SubscriptionTrouble): Int = when (trouble) {
     SubscriptionTrouble.Unreachable -> R.string.home_trouble_unreachable

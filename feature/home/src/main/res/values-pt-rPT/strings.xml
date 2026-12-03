@@ -245,4 +245,10 @@
     <string name="home_continue_none_radio">Ainda não ouviu nenhuma estação</string>
     <string name="home_licence_ends">Termina a</string>
     <string name="home_subscription_ends">Termina a</string>
+    <string name="home_load_server_down">O servidor da sua subscrição não está a responder</string>
+    <string name="home_load_paid_until">Subscrição válida até %1$s · o problema é do fornecedor</string>
+    <string name="home_load_provider_fault">O problema é do fornecedor</string>
+    <string name="home_load_ran_out">A sua subscrição expirou a %1$s</string>
+    <string name="home_load_renew">Renove-a junto do seu fornecedor</string>
+    <string name="home_load_retry_after_renew">Prima para tentar de novo após renovar</string>
 </resources>

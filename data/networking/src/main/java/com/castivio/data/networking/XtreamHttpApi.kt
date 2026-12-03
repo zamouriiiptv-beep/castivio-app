@@ -402,27 +402,7 @@ class XtreamHttpApi(
         }
     }
 
-    /**
-     * Whether asking again could plausibly get a different answer.
-     *
-     * The distinction is "about the moment" versus "about the request". A timeout, a
-     * connection reset and a 503 are the first; a 401 and a 404 are the second, and
-     * repeating those costs the user two extra round trips to be told the same thing.
-     */
-    private fun isTransient(e: IOException): Boolean = when (e) {
-        // Checked before the timeout cases: this is an IOException of our own, and its
-        // status already says whether repeating is worth anything.
-        is HttpStatusException -> e.statusCode == 408 || e.statusCode == 429 || e.statusCode in 500..599
-        // A host that does not resolve will not resolve 500ms later, and a retry here
-        // only makes a wrong address take three times as long to report. One that has
-        // resolved before never gets here: the client's `RememberingDns` answers with the
-        // address that worked, so what reaches this is a name that never resolved at all.
-        is UnknownHostException -> false
-        // SocketTimeoutException is an InterruptedIOException, so this covers both.
-        is InterruptedIOException -> true
-        // Connection reset, broken pipe, an early EOF mid-body: all about the moment.
-        else -> true
-    }
+    private fun isTransient(e: IOException): Boolean = isWorthAskingAgain(e)
 
     private fun openNow(url: String, noCache: Boolean = false): Reader {
         val (call, body) = send(url, noCache)
@@ -614,3 +594,36 @@ class HttpStatusException(val statusCode: Int) : IOException("HTTP $statusCode")
         else -> AppError.UNKNOWN
     }
 }
+
+/**
+ * Whether asking again could plausibly get a different answer.
+ *
+ * The distinction is "about the moment" versus "about the request". A timeout, a
+ * connection reset and a 503 are the first; a 401 and a 404 are the second, and
+ * repeating those costs the user two extra round trips to be told the same thing.
+ *
+ * **A server that did not take the connection at all is not asked again** (owner, 2026-12-03). The connection is opened
+ * in 0.43 s on the owner's 4G and the client waits [HttpClientProvider.CONNECT_TIMEOUT_SECONDS] for it; a server that has
+ * not answered in that time is down, or refuses this network, and two more waits only made the viewer wait 37 s to be
+ * told so -- three of twelve seconds and the backoff between them. A category of a walk that failed this way is still
+ * asked once more by the engine, after the others.
+ */
+internal fun isWorthAskingAgain(e: IOException): Boolean = when (e) {
+    // Checked before the timeout cases: this is an IOException of our own, and its
+    // status already says whether repeating is worth anything.
+    is HttpStatusException -> e.statusCode == 408 || e.statusCode == 429 || e.statusCode in 500..599
+    // A host that does not resolve will not resolve 500ms later, and a retry here
+    // only makes a wrong address take three times as long to report. One that has
+    // resolved before never gets here: the client's `RememberingDns` answers with the
+    // address that worked, so what reaches this is a name that never resolved at all.
+    is UnknownHostException -> false
+    // The connection itself was never made in the time allowed: see above.
+    is SocketTimeoutException -> e.message?.contains(CONNECT_WORD, ignoreCase = true) != true
+    // SocketTimeoutException is an InterruptedIOException, so this covers the rest of the timeouts.
+    is InterruptedIOException -> true
+    // Connection reset, broken pipe, an early EOF mid-body: all about the moment.
+    else -> true
+}
+
+/** What a connect timeout's message says, in the platform's ("connect timed out") and in OkHttp's ("failed to connect"). */
+private const val CONNECT_WORD = "connect"

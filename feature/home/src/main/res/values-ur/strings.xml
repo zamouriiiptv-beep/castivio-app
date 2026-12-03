@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">ابھی تک کوئی اسٹیشن نہیں سنا</string>
     <string name="home_licence_ends">ختم ہوگا</string>
     <string name="home_subscription_ends">ختم ہوگا</string>
+    <string name="home_load_server_down">آپ کی سبسکرپشن کا سرور جواب نہیں دے رہا</string>
+    <string name="home_load_paid_until">سبسکرپشن %1$s تک درست ہے · مسئلہ فراہم کنندہ کی طرف سے ہے</string>
+    <string name="home_load_provider_fault">مسئلہ فراہم کنندہ کی طرف سے ہے</string>
+    <string name="home_load_ran_out">آپ کی سبسکرپشن %1$s کو ختم ہو گئی</string>
+    <string name="home_load_renew">اپنے فراہم کنندہ سے اس کی تجدید کریں</string>
+    <string name="home_load_retry_after_renew">تجدید کے بعد دوبارہ کوشش کے لیے دبائیں</string>
 </resources>

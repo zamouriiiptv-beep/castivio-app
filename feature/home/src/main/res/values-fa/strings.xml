@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">هنوز ایستگاهی گوش نداده‌اید</string>
     <string name="home_licence_ends">پایان در</string>
     <string name="home_subscription_ends">پایان در</string>
+    <string name="home_load_server_down">سرور اشتراک شما پاسخ نمی‌دهد</string>
+    <string name="home_load_paid_until">اشتراک تا %1$s معتبر است · مشکل از ارائه‌دهنده است</string>
+    <string name="home_load_provider_fault">مشکل از ارائه‌دهنده است</string>
+    <string name="home_load_ran_out">اشتراک شما در %1$s تمام شد</string>
+    <string name="home_load_renew">آن را نزد ارائه‌دهنده تمدید کنید</string>
+    <string name="home_load_retry_after_renew">پس از تمدید برای تلاش دوباره فشار دهید</string>
 </resources>

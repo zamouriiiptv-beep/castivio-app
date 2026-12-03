@@ -245,4 +245,10 @@
     <string name="home_continue_none_radio">Nessuna stazione ascoltata</string>
     <string name="home_licence_ends">Scade il</string>
     <string name="home_subscription_ends">Scade il</string>
+    <string name="home_load_server_down">Il server del tuo abbonamento non risponde</string>
+    <string name="home_load_paid_until">Abbonamento valido fino al %1$s · il problema è del fornitore</string>
+    <string name="home_load_provider_fault">Il problema è del fornitore</string>
+    <string name="home_load_ran_out">Il tuo abbonamento è scaduto il %1$s</string>
+    <string name="home_load_renew">Rinnovalo presso il tuo fornitore</string>
+    <string name="home_load_retry_after_renew">Premi per riprovare dopo il rinnovo</string>
 </resources>

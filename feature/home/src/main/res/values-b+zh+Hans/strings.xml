@@ -241,4 +241,10 @@
     <string name="home_continue_none_radio">尚未收听电台</string>
     <string name="home_licence_ends">到期日</string>
     <string name="home_subscription_ends">到期日</string>
+    <string name="home_load_server_down">你的订阅服务器没有响应</string>
+    <string name="home_load_paid_until">订阅有效期至 %1$s · 问题出在服务商</string>
+    <string name="home_load_provider_fault">问题出在服务商</string>
+    <string name="home_load_ran_out">你的订阅已于 %1$s 到期</string>
+    <string name="home_load_renew">请向服务商续订</string>
+    <string name="home_load_retry_after_renew">续订后按此重试</string>
 </resources>

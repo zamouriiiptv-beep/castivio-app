@@ -241,4 +241,10 @@
     <string name="home_continue_none_radio">Belum ada stesen didengar</string>
     <string name="home_licence_ends">Tamat pada</string>
     <string name="home_subscription_ends">Tamat pada</string>
+    <string name="home_load_server_down">Pelayan langganan anda tidak bertindak balas</string>
+    <string name="home_load_paid_until">Langganan sah hingga %1$s · masalah pada pembekal</string>
+    <string name="home_load_provider_fault">Masalah pada pembekal</string>
+    <string name="home_load_ran_out">Langganan anda tamat pada %1$s</string>
+    <string name="home_load_renew">Perbaharuinya dengan pembekal anda</string>
+    <string name="home_load_retry_after_renew">Tekan untuk cuba lagi selepas memperbaharui</string>
 </resources>

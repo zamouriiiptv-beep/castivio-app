@@ -245,4 +245,10 @@
     <string name="home_continue_none_radio">Aucune station écoutée</string>
     <string name="home_licence_ends">Expire le</string>
     <string name="home_subscription_ends">Expire le</string>
+    <string name="home_load_server_down">Le serveur de votre abonnement ne répond pas</string>
+    <string name="home_load_paid_until">Abonnement valable jusqu’au %1$s · le problème vient du fournisseur</string>
+    <string name="home_load_provider_fault">Le problème vient du fournisseur</string>
+    <string name="home_load_ran_out">Votre abonnement a expiré le %1$s</string>
+    <string name="home_load_renew">Renouvelez-le auprès de votre fournisseur</string>
+    <string name="home_load_retry_after_renew">Appuyez pour réessayer après le renouvellement</string>
 </resources>

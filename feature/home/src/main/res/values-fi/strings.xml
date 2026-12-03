@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Et ole vielä kuunnellut asemaa</string>
     <string name="home_licence_ends">Päättyy</string>
     <string name="home_subscription_ends">Päättyy</string>
+    <string name="home_load_server_down">Tilauksesi palvelin ei vastaa</string>
+    <string name="home_load_paid_until">Tilaus voimassa %1$s asti · vika on palveluntarjoajassa</string>
+    <string name="home_load_provider_fault">Vika on palveluntarjoajassa</string>
+    <string name="home_load_ran_out">Tilauksesi päättyi %1$s</string>
+    <string name="home_load_renew">Uusi se palveluntarjoajaltasi</string>
+    <string name="home_load_retry_after_renew">Paina yrittääksesi uudelleen uusimisen jälkeen</string>
 </resources>

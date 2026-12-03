@@ -98,6 +98,37 @@ class SubscriptionTroubleTest {
         assertEquals(R.string.home_trouble_refused, troubleSentence(SubscriptionTrouble.Refused))
     }
 
+    // ------------------------------------------------------------- what the live card says when its load failed
+
+    @Test
+    fun `a server that does not answer a paid subscription is the provider's, with the date it runs to`() {
+        val cause = loadCause(SubscriptionTrouble.Unreachable, paid, nowMs = asked)
+        assertEquals(LoadCause.ServerDown(asked + 100 * DAY), cause)
+    }
+
+    @Test
+    fun `a subscription whose date has gone by ran out, though the server did not answer`() {
+        val lapsed = paid.copy(expiresAtMs = asked + DAY)
+        assertEquals(LoadCause.RanOut(asked + DAY), loadCause(SubscriptionTrouble.Unreachable, lapsed, nowMs = asked + 2 * DAY))
+    }
+
+    @Test
+    fun `a subscription the provider said ran out is said with its day`() {
+        val ran = Recorded(usable = false, expiresAtMs = asked - DAY, label = "Expired", atMs = asked)
+        assertEquals(LoadCause.RanOut(asked - DAY), loadCause(SubscriptionTrouble.Expired, ran, nowMs = asked))
+    }
+
+    @Test
+    fun `a server down with no date recorded is still the provider's`() {
+        assertEquals(LoadCause.ServerDown(null), loadCause(SubscriptionTrouble.Unreachable, null, nowMs = asked))
+    }
+
+    @Test
+    fun `nothing known says only that the load failed`() {
+        assertNull(loadCause(null, paid, nowMs = asked))
+        assertNull(loadCause(SubscriptionTrouble.Offline, paid, nowMs = asked))
+    }
+
     private companion object {
         const val DAY = 86_400_000L
     }

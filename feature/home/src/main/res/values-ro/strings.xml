@@ -245,4 +245,10 @@
     <string name="home_continue_none_radio">Niciun post ascultat încă</string>
     <string name="home_licence_ends">Expiră pe</string>
     <string name="home_subscription_ends">Expiră pe</string>
+    <string name="home_load_server_down">Serverul abonamentului tău nu răspunde</string>
+    <string name="home_load_paid_until">Abonament valabil până la %1$s · problema este la furnizor</string>
+    <string name="home_load_provider_fault">Problema este la furnizor</string>
+    <string name="home_load_ran_out">Abonamentul tău a expirat pe %1$s</string>
+    <string name="home_load_renew">Reînnoiește-l la furnizorul tău</string>
+    <string name="home_load_retry_after_renew">Apasă pentru a reîncerca după reînnoire</string>
 </resources>

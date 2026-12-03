@@ -343,4 +343,10 @@
     <string name="home_load_tile_button">تحميل</string>
     <string name="home_licence_ends">تنتهي في</string>
     <string name="home_subscription_ends">ينتهي في</string>
+    <string name="home_load_server_down">خادم اشتراكك لا يستجيب الآن</string>
+    <string name="home_load_paid_until">اشتراكك صالح حتى %1$s · المشكلة عند المزوّد</string>
+    <string name="home_load_provider_fault">المشكلة عند المزوّد</string>
+    <string name="home_load_ran_out">انتهى اشتراكك في %1$s</string>
+    <string name="home_load_renew">جدّده عند مزوّدك</string>
+    <string name="home_load_retry_after_renew">اضغط لإعادة المحاولة بعد التجديد</string>
 </resources>

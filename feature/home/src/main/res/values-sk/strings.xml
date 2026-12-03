@@ -247,4 +247,10 @@
     <string name="home_continue_none_radio">Zatiaľ žiadna počúvaná stanica</string>
     <string name="home_licence_ends">Končí</string>
     <string name="home_subscription_ends">Končí</string>
+    <string name="home_load_server_down">Server vášho predplatného neodpovedá</string>
+    <string name="home_load_paid_until">Predplatné platí do %1$s · problém je u poskytovateľa</string>
+    <string name="home_load_provider_fault">Problém je u poskytovateľa</string>
+    <string name="home_load_ran_out">Vaše predplatné vypršalo %1$s</string>
+    <string name="home_load_renew">Obnovte ho u svojho poskytovateľa</string>
+    <string name="home_load_retry_after_renew">Po obnovení stlačte pre nový pokus</string>
 </resources>

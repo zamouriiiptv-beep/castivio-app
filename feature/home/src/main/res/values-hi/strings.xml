@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">अभी तक कोई स्टेशन नहीं सुना</string>
     <string name="home_licence_ends">समाप्ति</string>
     <string name="home_subscription_ends">समाप्ति</string>
+    <string name="home_load_server_down">आपकी सदस्यता का सर्वर जवाब नहीं दे रहा</string>
+    <string name="home_load_paid_until">सदस्यता %1$s तक मान्य · समस्या प्रदाता की ओर से है</string>
+    <string name="home_load_provider_fault">समस्या प्रदाता की ओर से है</string>
+    <string name="home_load_ran_out">आपकी सदस्यता %1$s को समाप्त हो गई</string>
+    <string name="home_load_renew">इसे अपने प्रदाता से नवीनीकृत करें</string>
+    <string name="home_load_retry_after_renew">नवीनीकरण के बाद फिर से कोशिश करने के लिए दबाएँ</string>
 </resources>

@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">এখনও কোনো স্টেশন শোনা হয়নি</string>
     <string name="home_licence_ends">শেষ হবে</string>
     <string name="home_subscription_ends">শেষ হবে</string>
+    <string name="home_load_server_down">আপনার সাবস্ক্রিপশনের সার্ভার সাড়া দিচ্ছে না</string>
+    <string name="home_load_paid_until">সাবস্ক্রিপশন %1$s পর্যন্ত বৈধ · সমস্যাটি প্রদানকারীর</string>
+    <string name="home_load_provider_fault">সমস্যাটি প্রদানকারীর</string>
+    <string name="home_load_ran_out">আপনার সাবস্ক্রিপশন %1$s তারিখে শেষ হয়েছে</string>
+    <string name="home_load_renew">প্রদানকারীর কাছ থেকে নবায়ন করুন</string>
+    <string name="home_load_retry_after_renew">নবায়নের পর আবার চেষ্টা করতে চাপুন</string>
 </resources>

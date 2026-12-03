@@ -241,4 +241,10 @@
     <string name="home_continue_none_radio">まだ局を聴いていません</string>
     <string name="home_licence_ends">終了日</string>
     <string name="home_subscription_ends">終了日</string>
+    <string name="home_load_server_down">サブスクリプションのサーバーが応答しません</string>
+    <string name="home_load_paid_until">%1$s まで有効 · 問題はプロバイダー側です</string>
+    <string name="home_load_provider_fault">問題はプロバイダー側です</string>
+    <string name="home_load_ran_out">サブスクリプションは %1$s に期限切れになりました</string>
+    <string name="home_load_renew">プロバイダーで更新してください</string>
+    <string name="home_load_retry_after_renew">更新後に押して再試行</string>
 </resources>

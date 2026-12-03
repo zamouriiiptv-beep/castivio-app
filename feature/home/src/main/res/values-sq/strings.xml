@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Ende nuk keni dëgjuar asnjë stacion</string>
     <string name="home_licence_ends">Mbaron më</string>
     <string name="home_subscription_ends">Mbaron më</string>
+    <string name="home_load_server_down">Serveri i abonimit tuaj nuk përgjigjet</string>
+    <string name="home_load_paid_until">Abonimi i vlefshëm deri më %1$s · problemi është te ofruesi</string>
+    <string name="home_load_provider_fault">Problemi është te ofruesi</string>
+    <string name="home_load_ran_out">Abonimi juaj skadoi më %1$s</string>
+    <string name="home_load_renew">Rinovojeni te ofruesi juaj</string>
+    <string name="home_load_retry_after_renew">Shtypni për të provuar sërish pas rinovimit</string>
 </resources>

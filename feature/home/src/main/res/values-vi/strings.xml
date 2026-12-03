@@ -241,4 +241,10 @@
     <string name="home_continue_none_radio">Chưa nghe đài nào</string>
     <string name="home_licence_ends">Hết hạn</string>
     <string name="home_subscription_ends">Hết hạn</string>
+    <string name="home_load_server_down">Máy chủ gói đăng ký của bạn không phản hồi</string>
+    <string name="home_load_paid_until">Gói đăng ký còn hạn đến %1$s · lỗi do nhà cung cấp</string>
+    <string name="home_load_provider_fault">Lỗi do nhà cung cấp</string>
+    <string name="home_load_ran_out">Gói đăng ký của bạn đã hết hạn vào %1$s</string>
+    <string name="home_load_renew">Gia hạn với nhà cung cấp của bạn</string>
+    <string name="home_load_retry_after_renew">Nhấn để thử lại sau khi gia hạn</string>
 </resources>

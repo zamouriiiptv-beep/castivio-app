@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Nog geen zender beluisterd</string>
     <string name="home_licence_ends">Verloopt op</string>
     <string name="home_subscription_ends">Verloopt op</string>
+    <string name="home_load_server_down">De server van je abonnement reageert niet</string>
+    <string name="home_load_paid_until">Abonnement geldig tot %1$s · het probleem ligt bij de aanbieder</string>
+    <string name="home_load_provider_fault">Het probleem ligt bij de aanbieder</string>
+    <string name="home_load_ran_out">Je abonnement is verlopen op %1$s</string>
+    <string name="home_load_renew">Verleng het bij je aanbieder</string>
+    <string name="home_load_retry_after_renew">Druk na verlengen om het opnieuw te proberen</string>
 </resources>

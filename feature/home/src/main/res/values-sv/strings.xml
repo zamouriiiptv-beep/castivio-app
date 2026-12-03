@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Ingen station lyssnad på ännu</string>
     <string name="home_licence_ends">Upphör</string>
     <string name="home_subscription_ends">Upphör</string>
+    <string name="home_load_server_down">Ditt abonnemangs server svarar inte</string>
+    <string name="home_load_paid_until">Abonnemanget gäller till %1$s · problemet ligger hos leverantören</string>
+    <string name="home_load_provider_fault">Problemet ligger hos leverantören</string>
+    <string name="home_load_ran_out">Ditt abonnemang gick ut %1$s</string>
+    <string name="home_load_renew">Förnya det hos din leverantör</string>
+    <string name="home_load_retry_after_renew">Tryck för att försöka igen efter förnyelse</string>
 </resources>

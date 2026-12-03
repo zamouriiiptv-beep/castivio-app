@@ -245,4 +245,10 @@
     <string name="home_continue_none_radio">Još niste slušali postaju</string>
     <string name="home_licence_ends">Istječe</string>
     <string name="home_subscription_ends">Istječe</string>
+    <string name="home_load_server_down">Poslužitelj vaše pretplate ne odgovara</string>
+    <string name="home_load_paid_until">Pretplata vrijedi do %1$s · problem je kod pružatelja</string>
+    <string name="home_load_provider_fault">Problem je kod pružatelja</string>
+    <string name="home_load_ran_out">Vaša pretplata istekla je %1$s</string>
+    <string name="home_load_renew">Obnovite je kod svog pružatelja</string>
+    <string name="home_load_retry_after_renew">Nakon obnove pritisnite za ponovni pokušaj</string>
 </resources>

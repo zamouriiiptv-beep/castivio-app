@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Δεν έχετε ακούσει σταθμό ακόμη</string>
     <string name="home_licence_ends">Λήγει στις</string>
     <string name="home_subscription_ends">Λήγει στις</string>
+    <string name="home_load_server_down">Ο διακομιστής της συνδρομής σας δεν αποκρίνεται</string>
+    <string name="home_load_paid_until">Η συνδρομή ισχύει έως %1$s · το πρόβλημα είναι στον πάροχο</string>
+    <string name="home_load_provider_fault">Το πρόβλημα είναι στον πάροχο</string>
+    <string name="home_load_ran_out">Η συνδρομή σας έληξε στις %1$s</string>
+    <string name="home_load_renew">Ανανεώστε τη στον πάροχό σας</string>
+    <string name="home_load_retry_after_renew">Πατήστε για νέα δοκιμή μετά την ανανέωση</string>
 </resources>

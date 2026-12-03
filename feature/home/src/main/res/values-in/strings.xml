@@ -241,4 +241,10 @@
     <string name="home_continue_none_radio">Belum ada stasiun yang didengar</string>
     <string name="home_licence_ends">Berakhir pada</string>
     <string name="home_subscription_ends">Berakhir pada</string>
+    <string name="home_load_server_down">Server langganan Anda tidak merespons</string>
+    <string name="home_load_paid_until">Langganan berlaku hingga %1$s · masalah ada di penyedia</string>
+    <string name="home_load_provider_fault">Masalah ada di penyedia</string>
+    <string name="home_load_ran_out">Langganan Anda berakhir pada %1$s</string>
+    <string name="home_load_renew">Perpanjang di penyedia Anda</string>
+    <string name="home_load_retry_after_renew">Tekan untuk mencoba lagi setelah memperpanjang</string>
 </resources>

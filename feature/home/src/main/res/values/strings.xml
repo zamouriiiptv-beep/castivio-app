@@ -452,4 +452,10 @@
     <string name="home_load_tile_button">Load</string>
     <string name="home_licence_ends">Ends on</string>
     <string name="home_subscription_ends">Ends on</string>
+    <string name="home_load_server_down">Your subscription’s server is not responding</string>
+    <string name="home_load_paid_until">Subscription valid until %1$s · the problem is with your provider</string>
+    <string name="home_load_provider_fault">The problem is with your provider</string>
+    <string name="home_load_ran_out">Your subscription expired on %1$s</string>
+    <string name="home_load_renew">Renew it with your provider</string>
+    <string name="home_load_retry_after_renew">Press to try again after renewing</string>
 </resources>

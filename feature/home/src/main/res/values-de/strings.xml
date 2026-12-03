@@ -243,4 +243,10 @@
     <string name="home_continue_none_radio">Noch kein Radiosender gehört</string>
     <string name="home_licence_ends">Endet am</string>
     <string name="home_subscription_ends">Endet am</string>
+    <string name="home_load_server_down">Der Server deines Abos antwortet nicht</string>
+    <string name="home_load_paid_until">Abo gültig bis %1$s · das Problem liegt beim Anbieter</string>
+    <string name="home_load_provider_fault">Das Problem liegt beim Anbieter</string>
+    <string name="home_load_ran_out">Dein Abo ist am %1$s abgelaufen</string>
+    <string name="home_load_renew">Verlängere es bei deinem Anbieter</string>
+    <string name="home_load_retry_after_renew">Nach der Verlängerung drücken, um es erneut zu versuchen</string>
 </resources>

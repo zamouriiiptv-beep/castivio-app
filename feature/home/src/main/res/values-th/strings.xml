@@ -241,4 +241,10 @@
     <string name="home_continue_none_radio">ยังไม่ได้ฟังสถานีใด</string>
     <string name="home_licence_ends">สิ้นสุด</string>
     <string name="home_subscription_ends">สิ้นสุด</string>
+    <string name="home_load_server_down">เซิร์ฟเวอร์ของการสมัครสมาชิกไม่ตอบสนอง</string>
+    <string name="home_load_paid_until">ใช้ได้ถึง %1$s · ปัญหาอยู่ที่ผู้ให้บริการ</string>
+    <string name="home_load_provider_fault">ปัญหาอยู่ที่ผู้ให้บริการ</string>
+    <string name="home_load_ran_out">การสมัครสมาชิกหมดอายุเมื่อ %1$s</string>
+    <string name="home_load_renew">ต่ออายุกับผู้ให้บริการของคุณ</string>
+    <string name="home_load_retry_after_renew">กดเพื่อลองอีกครั้งหลังต่ออายุ</string>
 </resources>
