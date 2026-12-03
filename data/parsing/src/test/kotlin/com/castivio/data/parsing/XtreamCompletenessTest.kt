@@ -117,6 +117,65 @@ class XtreamCompletenessTest {
         assertEquals(listOf("Heat", "Ronin"), writer.items.map { it.title }.sorted())
     }
 
+    // ------------------------------------------------------- the rows of no listed category, after the walk
+
+    /** A walked section misses the films of no listed category; asked for afterwards, only those are written. */
+    @Test
+    fun `the films of no listed category are fetched after the walk, and only those`() {
+        val panel = Panel(
+            categories = listOf("5" to "Action"),
+            streams = mapOf("5" to listOf(film("1", "Heat", "5"))),
+            whole = listOf(film("1", "Heat", "5"), film("4", "Loose Film", "999"), film("5", "No Category At All", null)),
+        )
+        val writer = RecordingWriter()
+
+        val written = XtreamImportEngine(writer, retryDelayMs = 0).importStrays("src", panel, MediaKind.MOVIE)
+
+        assertEquals(2, written)
+        assertEquals(setOf("Loose Film", "No Category At All"), writer.items.map { it.title }.toSet())
+        assertTrue("written under no group", writer.items.all { it.groupId == null && it.kind == MediaKind.MOVIE })
+        assertEquals("added to the section, never replacing it", listOf(ImportMode.APPEND), writer.modes)
+        assertEquals(1, writer.finished)
+        assertEquals("no category asked for", emptyList<String>(), panel.categoryRequests.keys.toList())
+    }
+
+    /** Every film filed under a listed category: nothing to write, and the catalogue is not opened. */
+    @Test
+    fun `a panel that lists every film's category opens nothing`() {
+        val panel = Panel(
+            categories = listOf("5" to "Action"),
+            streams = mapOf("5" to listOf(film("1", "Heat", "5"))),
+            whole = listOf(film("1", "Heat", "5")),
+        )
+        val writer = RecordingWriter()
+
+        assertEquals(0, XtreamImportEngine(writer, retryDelayMs = 0).importStrays("src", panel, MediaKind.MOVIE))
+        assertEquals(emptyList<ImportMode>(), writer.modes)
+    }
+
+    /** A panel that cannot give the one reply leaves the section as the walk made it. */
+    @Test
+    fun `a panel without the one reply leaves the walk's section as it is`() {
+        val panel = Panel(categories = listOf("5" to "Action"), streams = mapOf("5" to listOf(film("1", "Heat", "5"))))
+        val writer = RecordingWriter()
+
+        assertEquals(0, XtreamImportEngine(writer, retryDelayMs = 0).importStrays("src", panel, MediaKind.MOVIE))
+        assertEquals(emptyList<ImportMode>(), writer.modes)
+    }
+
+    /** More strays than a batch: written a batch at a time, every one of them, still under no group. */
+    @Test
+    fun `strays beyond a batch are written a batch at a time`() {
+        val strays = (1..7).map { film("$it", "Loose $it", "999") }
+        val panel = Panel(categories = listOf("5" to "Action"), streams = mapOf("5" to emptyList()), whole = strays)
+        val writer = RecordingWriter()
+
+        assertEquals(7, XtreamImportEngine(writer, batchSize = 3, retryDelayMs = 0).importStrays("src", panel, MediaKind.MOVIE))
+        assertEquals(7, writer.items.map { it.id }.toSet().size)
+        assertEquals("opened once", listOf(ImportMode.APPEND), writer.modes)
+        assertEquals("each in a place of its own", 7, writer.items.map { it.providerOrder }.toSet().size)
+    }
+
     // --------------------------------------------------------- the categories that failed
 
     /** A category that failed once is asked for again, and arrives. */
@@ -324,15 +383,21 @@ class XtreamCompletenessTest {
 
     private class RecordingWriter : CatalogWriter {
         val items = mutableListOf<CatalogItem>()
+        val modes = mutableListOf<ImportMode>()
+        var finished = 0
 
-        override fun begin(sourceId: String, mode: ImportMode, sections: Set<MediaKind>) = Unit
+        override fun begin(sourceId: String, mode: ImportMode, sections: Set<MediaKind>) {
+            modes += mode
+        }
         override fun writeGroups(groups: List<MediaGroup>) = Unit
         override fun writeItems(items: List<CatalogItem>) {
             this.items += items
         }
 
         override fun commit() = Unit
-        override fun finish(summary: ImportSummary) = Unit
+        override fun finish(summary: ImportSummary) {
+            finished++
+        }
         override fun abort(cause: Throwable?) = Unit
     }
 }

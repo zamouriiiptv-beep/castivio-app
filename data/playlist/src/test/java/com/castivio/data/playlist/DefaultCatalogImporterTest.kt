@@ -25,7 +25,10 @@ import com.castivio.domain.SourceRepository
 import com.castivio.domain.SyncState
 import com.castivio.domain.asPlaylistSource
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -552,6 +555,25 @@ class DefaultCatalogImporterTest {
      * The shows category by category, six at once, for an account and for a playlist read through its panel
      * alike, and written as shells: their one reply came over one slow connection (owner, 2026-12-03).
      */
+    /**
+     * The walk asks only for the categories the panel lists; the film it files under none is fetched once the section is
+     * in, by itself, and written beside the walk's under no group.
+     */
+    @Test
+    fun `the films of no listed category are added after the walk`() = runBlocking {
+        val panel = StrayFilmsApi()
+        val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
+        val later = CoroutineScope(SupervisorJob())
+
+        importer(xtreamApi = panel, strays = later).importKind(account, MediaKind.MOVIE).toList()
+        later.coroutineContext.job.children.forEach { it.join() }
+
+        assertEquals("asked for once, after the walk", listOf(MediaKind.MOVIE), panel.wholeSectionAsks)
+        assertEquals(listOf("Heat", "Loose Film"), writer.items.map { it.title }.sorted())
+        assertEquals(null, writer.items.single { it.title == "Loose Film" }.groupId)
+        assertTrue(logged.any { it.contains("MOVIE: 1 rows under no listed category") })
+    }
+
     @Test
     fun `shows are walked category by category, whichever way the subscription was added`() = runBlocking {
         val panel = OneReplyShowsApi()
@@ -1025,6 +1047,7 @@ class DefaultCatalogImporterTest {
         xtreamApi: XtreamImportEngine.Api = FakeXtreamApi(),
         writer: CatalogWriter = this.writer,
         copies: KeptPlaylists? = null,
+        strays: CoroutineScope? = null,
     ) = DefaultCatalogImporter(
         http = HttpStreamSource(
             OkHttpClient.Builder()
@@ -1048,6 +1071,7 @@ class DefaultCatalogImporterTest {
         // Watched rather than handed to the stopwatch, for the same reason: its clock is
         // Android's.
         importStarted = { started += it },
+        strays = strays,
     )
 
     /** The importer's one-line outcome. Exactly one per playlist import. */
@@ -1229,6 +1253,26 @@ class DefaultCatalogImporterTest {
         override fun seriesInfo(seriesId: String): Reader = panel.seriesInfo(seriesId)
         override fun streamUrl(kind: MediaKind, streamId: String, extension: String?): String =
             panel.streamUrl(kind, streamId, extension)
+    }
+
+    /** One film category holding one film, and a one reply that holds a film of no listed category beside it. */
+    private class StrayFilmsApi : XtreamImportEngine.Api {
+        val wholeSectionAsks: MutableList<MediaKind> = java.util.Collections.synchronizedList(mutableListOf())
+
+        override fun categories(kind: MediaKind): Reader =
+            StringReader(if (kind == MediaKind.MOVIE) """[{"category_id":"1","category_name":"Action"}]""" else "[]")
+
+        override fun streams(kind: MediaKind, categoryId: String): Reader =
+            StringReader("""[{"stream_id":"1","name":"Heat","category_id":"1"}]""")
+
+        override fun allStreams(kind: MediaKind): Reader? {
+            wholeSectionAsks += kind
+            return StringReader("""[{"stream_id":"1","name":"Heat","category_id":"1"},{"stream_id":"2","name":"Loose Film","category_id":"9"}]""")
+        }
+
+        override fun series(categoryId: String): Reader = StringReader("[]")
+        override fun seriesInfo(seriesId: String): Reader = StringReader("{}")
+        override fun streamUrl(kind: MediaKind, streamId: String, extension: String?): String = "http://panel/movie/$streamId"
     }
 
     /** One show category holding one show, asked for whole or -- when [refuse] -- only by category. */

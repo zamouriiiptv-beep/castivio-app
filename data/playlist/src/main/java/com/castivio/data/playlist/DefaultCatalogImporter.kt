@@ -48,7 +48,11 @@ import com.castivio.domain.SourceRepository
 import com.castivio.domain.SyncState
 import com.castivio.domain.panelFailureAllowsPlaylist
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.launch
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.channelFlow
@@ -123,7 +127,16 @@ class DefaultCatalogImporter(
      * [SectionResume]. Keeps nothing by default, which is every test of this class that is not about it.
      */
     private val resume: SectionResume = SectionResume.None,
+    /**
+     * Where the films and the shows of no listed category are fetched once their section is in: see
+     * [XtreamImportEngine.importStrays]. A scope of the process's, because nobody waits for it and the load that asks for
+     * it has ended. Null fetches none, which is every test of this class that is not about it.
+     */
+    private val strays: CoroutineScope? = null,
 ) : CatalogImporter {
+
+    /** The fetch of each section's strays that is running, so a load of the section again replaces it rather than doubling it. */
+    private val strayFetches = ConcurrentHashMap<Pair<String, MediaKind>, Job>()
 
     override fun import(source: PlaylistSource): Flow<ImportProgress> = channelFlow {
         val sourceId = SourceIds.of(source)
@@ -731,6 +744,35 @@ class DefaultCatalogImporter(
      * @return null when the section arrived or was cancelled; otherwise the failure, with
      *   its diagnosis, for the caller to report or to fall back from.
      */
+    /**
+     * The films, or the shows, that the panel files under no category it lists, fetched after their section is in and
+     * written beside it (owner, 2026-12-03: "هناك منافسة بين التطبيقات" -- a library short of the subscription's count reads
+     * as the app's fault). By itself: the section is on the screen and the next can load. One fetch per section at a time.
+     */
+    private fun fetchStrays(account: PlaylistSource.Xtream, sourceId: String, kind: MediaKind) {
+        val scope = strays ?: return
+        val key = sourceId to kind
+        strayFetches.remove(key)?.cancel()
+        val job = scope.launch(dispatchers.io) {
+            val writer = writerFactory()
+            // Nobody is waiting for these rows: the screens keep the processor, and are told once, at the end.
+            writer.yieldToScreens()
+            val startedAt = clock()
+            try {
+                val written = XtreamImportEngine(writer, clock = clock)
+                    .importStrays(sourceId, xtreamApiFactory(account), kind, isCancelled = { !isActive })
+                log("import $kind: $written rows under no listed category, added in ${clock() - startedAt} ms")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The section stays as the walk made it, which is all of what its categories list.
+                log("import $kind: the rows under no listed category could not be fetched (${e.javaClass.simpleName})")
+            }
+        }
+        strayFetches[key] = job
+        job.invokeOnCompletion { strayFetches.remove(key, job) }
+    }
+
     private suspend fun importXtreamKind(
         account: PlaylistSource.Xtream,
         sourceId: String,
@@ -865,6 +907,8 @@ class DefaultCatalogImporter(
             // row and writes back what this pass learned.
             record(sourceId, summary, etag = null, lastModified = null, contentHash = null)
             PerformanceLog.phase(PerfPhase.RECORDED)
+            // The walk asked only for the categories the panel lists: the rows it files under none come after, by themselves.
+            if (kind in WALKED_SIX_AT_ONCE && !cancelled()) fetchStrays(account, sourceId, kind)
             null
         } catch (e: CancellationException) {
             throw e

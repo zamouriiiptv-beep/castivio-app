@@ -1091,6 +1091,77 @@ class XtreamImportEngine(
         }
     }
 
+    /**
+     * The films, or the shows, that no category the panel lists holds: what a walk of the categories cannot reach.
+     *
+     * A section walked category by category asks only for the categories it was given, and a panel files some of its
+     * rows under a category it does not list -- 230 of 201,610 films on the owner's subscription. They arrive only in
+     * the section's one reply, so that reply is read once more, after the walk, and every row a listed category holds
+     * is passed over. What is left is written under no group, as the one reply always wrote it: in the section's "all"
+     * and in search, and in no category's count.
+     *
+     * Asked after the section is in, and by itself (owner, 2026-12-03): the walk is what the viewer waits for, and
+     * this is a reply of the whole section's size that nobody is looking at.
+     *
+     * The catalogue is opened only when there is something to write, so the minutes the reply takes on a slow line
+     * hold no transaction: the rows wait in memory, a batch at most, and a batch that fills is written and committed.
+     * [ImportMode.APPEND], so nothing else of the section is touched.
+     *
+     * @return the rows written; zero when the panel cannot give the one reply.
+     */
+    fun importStrays(sourceId: String, api: Api, kind: MediaKind, isCancelled: () -> Boolean = { false }): Int {
+        require(kind == MediaKind.MOVIE || kind == MediaKind.SERIES) { "only the films and the shows are walked" }
+        val started = clock()
+        val listed = HashSet<String>()
+        api.categories(kind).use { reader -> XtreamParser.parseCategories(reader, kind) { listed += it.id } }
+        val reply = api.allStreams(kind) ?: return 0
+        // After every listed category's rows, in the order the reply gives them, as the one reply placed them.
+        val first = listed.size * CATEGORY_STRIDE
+        val batch = ArrayList<CatalogItem>(batchSize)
+        var written = 0
+        var seen = 0
+        var began = false
+
+        fun take(categoryId: String?, build: (Int) -> CatalogItem) {
+            if (++seen % CANCEL_CHECK_ROWS == 0 && isCancelled()) throw kotlinx.coroutines.CancellationException("stopped")
+            if (categoryId != null && categoryId in listed) return
+            batch.add(build(first + written + batch.size))
+            if (batch.size >= batchSize) {
+                if (!began) writer.begin(sourceId, ImportMode.APPEND, setOf(kind)).also { began = true }
+                written += flush(batch)
+                writer.commit()
+            }
+        }
+
+        try {
+            reply.use { reader ->
+                if (kind == MediaKind.SERIES) {
+                    XtreamParser.parseSeries(reader) { show -> take(show.categoryId) { order -> seriesShell(sourceId, show, null, order) } }
+                } else {
+                    XtreamParser.parseStreams(reader) { stream -> take(stream.categoryId) { order -> item(sourceId, api, kind, stream, null, order) } }
+                }
+            }
+            if (batch.isEmpty() && !began) return 0
+            if (!began) writer.begin(sourceId, ImportMode.APPEND, setOf(kind)).also { began = true }
+            written += flush(batch)
+            writer.finish(
+                ImportSummary(
+                    sourceId = sourceId,
+                    items = written,
+                    groups = 0,
+                    skipped = 0,
+                    byKind = mapOf(kind to written),
+                    durationMs = clock() - started,
+                ),
+            )
+            return written
+        } catch (t: Throwable) {
+            // What was committed stays: those rows are as right as the rest.
+            if (began) writer.abort(t)
+            throw t
+        }
+    }
+
     private fun item(
         sourceId: String,
         api: Api,
@@ -1909,6 +1980,9 @@ class XtreamImportEngine(
          * anything observed and still leaves room for 21,000 categories inside an Int.
          */
         const val CATEGORY_STRIDE = 100_000
+
+        /** How many rows of [importStrays]'s reply are read between two looks at whether it was stopped. */
+        private const val CANCEL_CHECK_ROWS = 1_000
 
         /**
          * Rows written since the last commit that force the next one.

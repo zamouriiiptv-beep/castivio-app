@@ -191,6 +191,8 @@ object PlaylistModule {
         // loader's client is derived from it and shares its connections.
         pictureHost = PictureHostWarmUp(client),
         resume = resume,
+        // The films and shows of no listed category, fetched after their section by themselves: for as long as the process runs.
+        strays = CoroutineScope(SupervisorJob() + dispatchers.io),
     )
 
     /**
