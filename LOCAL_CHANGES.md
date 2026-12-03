@@ -3402,3 +3402,4 @@
 | 2026-12-03 | إصلاح بناء فاشل (`DefaultCatalogImporterTest`، «channels and films are asked for in one reply…»): شرط الاستئناف `fetch.isEmpty()` كان يتخطّى الرد الواحد لقسم لا يذكر المزوّد له أي تصنيف، فلا تصل أفلامه. صار `resumed.isNotEmpty() && fetch.isEmpty()`. اختبارات data/parsing الـ366 تمر محلياً. |
 | 2026-12-03 | اختبار الإقلاع (`StartupTest`، Robolectric) كان يبني التطبيق كاملاً فيتصل بالبوابة الحقيقية ويسجّل «جهازاً» طرازه robolectric مع كل بناء على GitHub (49 في لوحة المالك). صار اختبار JVM يوجَّه إلى عنوان لا يجيب (`castivio.unitTestPortal` في `app/build.gradle.kts`، يقرؤه `PortalConfigModule`). |
 | 2026-12-03 | تصحيح إملائي: «نصف ثانية أمتأخر» ← «نصف ثانية متأخر» (`player_subtitle_later`، العربية). |
+| 2026-12-03 | ملف نسخة المستخدم اسمه `Castivio.apk` (بدل `app-arm64-v8a-release.apk`)، لكل من arm64 وarmv7 في حزمته المستقلة؛ يُسمّى في `build.yml` بعد البناء. |
