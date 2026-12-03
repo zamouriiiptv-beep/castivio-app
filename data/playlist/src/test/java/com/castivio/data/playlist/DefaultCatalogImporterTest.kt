@@ -549,12 +549,11 @@ class DefaultCatalogImporterTest {
     }
 
     /**
-     * The shows are the longest walk of the three -- a request per category -- so a section opened for
-     * the first time asks for the list of them whole, for an account and for a playlist read through its
-     * panel alike, and writes shells.
+     * The shows category by category, six at once, for an account and for a playlist read through its panel
+     * alike, and written as shells: their one reply came over one slow connection (owner, 2026-12-03).
      */
     @Test
-    fun `shows are asked for in one reply, whichever way the subscription was added`() = runBlocking {
+    fun `shows are walked category by category, whichever way the subscription was added`() = runBlocking {
         val panel = OneReplyShowsApi()
         val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
         val link = server.url(PANEL_LINK).toString()
@@ -562,23 +561,10 @@ class DefaultCatalogImporterTest {
         importer(xtreamApi = panel).importKind(account, MediaKind.SERIES).toList()
         importer(xtreamApi = panel).importKind(routed(link), MediaKind.SERIES).toList()
 
-        assertEquals(listOf(MediaKind.SERIES, MediaKind.SERIES), panel.wholeSectionAsks)
-        assertEquals("a show category was asked for on its own", emptyList<String>(), panel.categoryAsks)
+        assertEquals("the list of shows was asked for whole", emptyList<MediaKind>(), panel.wholeSectionAsks)
+        assertEquals(listOf("1", "1"), panel.categoryAsks)
         assertEquals(listOf("Dark Harbor", "Dark Harbor"), writer.items.filter { it.kind == MediaKind.SERIES }.map { it.title })
-        assertTrue(logged.toString(), logged.any { it.contains("SERIES: one reply, 1 rows, 0 under no category, 0 categories asked again") })
         assertNothingFrom(link)
-    }
-
-    @Test
-    fun `a panel that refuses the list of shows is walked by category`() = runBlocking {
-        val panel = OneReplyShowsApi(refuse = true)
-        val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
-
-        importer(xtreamApi = panel).importKind(account, MediaKind.SERIES).toList()
-
-        assertEquals(listOf(MediaKind.SERIES), panel.wholeSectionAsks)
-        assertEquals(listOf("1"), panel.categoryAsks)
-        assertEquals(listOf("Dark Harbor"), writer.items.filter { it.kind == MediaKind.SERIES }.map { it.title })
     }
 
     @Test
