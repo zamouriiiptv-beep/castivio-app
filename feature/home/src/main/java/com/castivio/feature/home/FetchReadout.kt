@@ -62,19 +62,6 @@ internal fun fetchSummary(diagnosis: FetchDiagnosis): String = listOf(
     route(diagnosis),
 ).joinToString(separator = " · ")
 
-/**
- * A refresh that is still running, as one line: `41,203 rows · 12/57 categories · 33.1 MB`.
- *
- * A debuggable build prints it beside the word the notice says, because "refreshing" does not say whether anything is
- * arriving: a refresh that is moving and a refresh that is stuck read the same until the figures are on the screen. A
- * category count of `?` is a provider asked for the whole section in one reply, which has no categories to count until it
- * has ended.
- */
-internal fun refreshFigures(loading: SectionLoad.Loading): String = listOf(
-    "${count(loading.items.toLong())} rows",
-    "${loading.groupsDone ?: "?"}/${loading.groups} categories",
-    if (loading.bytes > 0) String.format(Locale.ROOT, "%.1f MB", loading.bytes / BYTES_PER_MB) else NONE,
-).joinToString(separator = " · ")
 
 /** `XTREAM`, `M3U`, or `M3U after XTREAM ANSWER · HTTP 403 · HttpStatusException`. */
 private fun route(diagnosis: FetchDiagnosis): String {
@@ -102,5 +89,3 @@ private val FetchStage.meaning: String
 private fun count(value: Long): String = String.format(Locale.ROOT, "%,d", value)
 
 private const val NONE = "-"
-
-private const val BYTES_PER_MB = 1_048_576.0

@@ -78,6 +78,11 @@ internal fun cardLoad(
     // the rest arrives without a word, a bar or a "loaded" after it. Its rows are no
     // refresh's either, so a failure says the section could not be loaded.
     val quiet = opensWithFirst && run?.first == true
+    // **A refresh is behind the rows, and says nothing here** (owner, 2026-12-03: "the viewer will not know he can go in,
+    // and will wait"). A section with rows on the device keeps its count on its card while it is fetched again -- no
+    // "waiting", no bar, no "loaded" -- and opens as always; that a refresh is running is said once, by the header's
+    // Refresh, and so is a refresh that failed (see `HomeViewModel`). A first load is said as it always was.
+    if (onDevice && run?.first != true) return CardLoad.Idle
     return when (val load = run?.load) {
         is SectionLoad.Queued -> CardLoad.Waiting(hinted = hinted && !onDevice)
         is SectionLoad.Loading -> when {

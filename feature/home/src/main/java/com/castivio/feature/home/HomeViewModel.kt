@@ -781,11 +781,20 @@ class HomeViewModel @Inject constructor(
             activePlaylistId = source?.id,
             refreshing = refresh.busy,
             refreshFault = refresh.fault,
+            // A refresh of the sections runs behind their rows: the header's Refresh says so, and nothing else does.
             refreshed = refresh.done,
             trouble = subscriptionTrouble(asked, status),
             loading = false,
         )
+        // **The refresh behind the rows is the header's to say** (owner, 2026-12-03). A section on the device fetched again
+        // keeps its card as it was -- see `cardLoad` -- so Refresh turns while any of them is on its way, and a refresh of
+        // one that failed is said there, where the press that started it was.
+        val behind = cards.runs.filter { (kind, run) -> !run.first && base.onDevice(kind) }.values
+        val refreshingBehind = behind.any { it.load is SectionLoad.Queued || it.load is SectionLoad.Loading }
+        val failedBehind = behind.any { it.load is SectionLoad.Failed }
         base.copy(
+            refreshing = base.refreshing || refreshingBehind,
+            refreshFault = base.refreshFault ?: if (failedBehind && !refreshingBehind) RefreshFault.Unreachable else null,
             loads = MediaKind.entries.associateWith { kind ->
                 cardLoad(
                     run = cards.runs[kind],

@@ -170,18 +170,4 @@ class FetchReadoutTest {
 
         assertEquals("CONNECT · HTTP - · - · - · 0 read / 0 saved · -", summary)
     }
-
-    @Test
-    fun `a refresh that is running says what has arrived`() {
-        val figures = refreshFigures(SectionLoad.Loading(items = 41_203, groups = 57, groupsDone = 12, bytes = 34_707_456))
-
-        assertEquals("41,203 rows · 12/57 categories · 33.1 MB", figures)
-    }
-
-    @Test
-    fun `a refresh in one reply has no categories to count yet, and nothing arrived is a dash`() {
-        val figures = refreshFigures(SectionLoad.Loading(items = 0, groups = 57, groupsDone = null, bytes = 0))
-
-        assertEquals("0 rows · ?/57 categories · -", figures)
-    }
 }

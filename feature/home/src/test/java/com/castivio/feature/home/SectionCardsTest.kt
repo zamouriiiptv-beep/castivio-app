@@ -41,7 +41,8 @@ class SectionCardsTest {
             cardLoad(started, onDevice = false, justArrived = false, hinted = false),
         )
         assertEquals(
-            CardLoad.Arriving(items = 0, percent = null, refresh = true),
+            "a refresh behind rows on the device keeps the card as it was",
+            CardLoad.Idle,
             cardLoad(started, onDevice = true, justArrived = false, hinted = false),
         )
         assertEquals(
@@ -92,21 +93,26 @@ class SectionCardsTest {
         )
     }
 
-    /** Frame 7: a section with rows opens during its refresh, so it has nothing to hint. */
+    /**
+     * A section with rows is fetched again behind them, and its card says nothing of it: waiting, arriving, ended or
+     * failed, it keeps its count and opens (owner, 2026-12-03). Home's Refresh says the refresh is running.
+     */
     @Test
-    fun `a refresh keeps the rows on the card and never hints, because the section opens`() {
-        val arriving = run(SectionLoad.Loading(items = 900, groups = 835, groupsDone = null))
-
-        assertEquals(
-            CardLoad.Arriving(items = 900, percent = null, refresh = true, hinted = false),
-            cardLoad(arriving, onDevice = true, justArrived = false, hinted = true),
-        )
+    fun `a refresh behind the rows keeps the card as it was, whatever the load is doing`() {
+        for (load in listOf(
+            SectionLoad.Queued,
+            SectionLoad.Loading(items = 900, groups = 835, groupsDone = null),
+            SectionLoad.Done(54_130),
+            SectionLoad.Failed(AppError.NETWORK_UNAVAILABLE, retryable = true),
+        )) {
+            assertEquals(load.toString(), CardLoad.Idle, cardLoad(run(load), onDevice = true, justArrived = true, hinted = true))
+        }
     }
 
     /** Frame 3: the beat after a load ends, with how long it took for the builds that print it. */
     @Test
     fun `a load that ended moments ago says it arrived, in whole seconds`() {
-        val done = run(SectionLoad.Done(54_130), elapsedMs = 33_600)
+        val done = SectionRun(SectionLoad.Done(54_130), forced = false, elapsedMs = 33_600, first = true)
 
         assertEquals(CardLoad.Arrived(54_130, seconds = 34), cardLoad(done, onDevice = true, justArrived = true, hinted = false))
         assertEquals("and then the card goes back to its count", CardLoad.Idle, cardLoad(done, onDevice = true, justArrived = false, hinted = false))
@@ -118,7 +124,11 @@ class SectionCardsTest {
         val failed = run(SectionLoad.Failed(AppError.NETWORK_UNAVAILABLE, retryable = true))
 
         assertEquals(CardLoad.Failed(refresh = false), cardLoad(failed, onDevice = false, justArrived = false, hinted = false))
-        assertEquals(CardLoad.Failed(refresh = true), cardLoad(failed, onDevice = true, justArrived = false, hinted = false))
+        assertEquals(
+            "a first load that stopped with rows already written says so, as the section's load",
+            CardLoad.Failed(refresh = true),
+            cardLoad(first(SectionLoad.Failed(AppError.NETWORK_UNAVAILABLE, retryable = true)), onDevice = true, justArrived = false, hinted = false),
+        )
     }
 
     @Test

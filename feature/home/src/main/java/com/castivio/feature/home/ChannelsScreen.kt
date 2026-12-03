@@ -1203,35 +1203,12 @@ internal fun FetchNotice(
     onRetry: () -> Unit,
 ) {
     when (fetch) {
-        is SectionLoad.Queued, is SectionLoad.Loading -> if (!firstLoad) RefreshingNotice(m, fetch as? SectionLoad.Loading)
+        // A refresh behind the rows says nothing here (owner, 2026-12-03): the rows are the screen, and that they are being
+        // fetched again is said by Home's Refresh. A first load is not said either -- see above.
+        is SectionLoad.Queued, is SectionLoad.Loading -> Unit
         is SectionLoad.Failed -> FailedNotice(fetch, m, onRetry)
         else -> Unit
     }
-}
-
-/** The refresh behind the rows: one word in the working amber, and nothing to press. */
-@Composable
-private fun RefreshingNotice(m: ChannelsMetrics, loading: SectionLoad.Loading?) {
-    val colors = CastivioTheme.colors
-    val shape = RoundedCornerShape(m.previewRadius)
-    // A debuggable APK says what has arrived beside the word -- see `refreshFigures`.
-    val context = LocalContext.current
-    val instrumented = remember(context) { PerformanceLog.isVisibleIn(context) }
-    val word = stringResource(R.string.home_load_refreshing)
-    Text(
-        text = loading?.takeIf { instrumented }?.let { "$word  ${refreshFigures(it)}" } ?: word,
-        style = castivioBodyStyle(m.frame.fsBody),
-        color = colors.warning,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = m.headerGap)
-            .clip(shape)
-            .background(colors.glassFill)
-            .border(1.dp, colors.glassBorderSoft, shape)
-            .padding(horizontal = m.controlPadH, vertical = m.badgePadV * 2),
-    )
 }
 
 /** A refresh that failed over a board that has rows; pressing it asks again. */
