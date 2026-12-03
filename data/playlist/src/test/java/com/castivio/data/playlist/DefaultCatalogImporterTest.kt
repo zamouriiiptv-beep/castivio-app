@@ -455,7 +455,7 @@ class DefaultCatalogImporterTest {
 
         assertEquals(listOf(MediaKind.LIVE, MediaKind.LIVE), panel.wholeSectionAsks)
         assertTrue("a live category was asked for on its own", panel.categoryAsks.none { it.first == MediaKind.LIVE })
-        assertTrue("the film categories were not asked for", panel.categoryAsks.any { it.first == MediaKind.MOVIE })
+        assertTrue("the films were asked for in one reply", MediaKind.MOVIE !in panel.wholeSectionAsks)
         assertEquals("two subscriptions, a channel each", 2, writer.items.count { it.kind == MediaKind.LIVE })
         assertEquals("the stations are the radio's own load", 0, writer.items.count { it.kind == MediaKind.RADIO })
         assertTrue(logged.any { it.contains("LIVE: one reply, 1 rows, 0 under no category, 1 left to another section") })
