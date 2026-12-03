@@ -755,8 +755,10 @@ class XtreamImportEngine(
                 // The whole section in one reply first, where the caller asked for it, and
                 // category by category for whatever that leaves: everything when the reply
                 // was refused or failed, the categories it left empty when it was not.
-                val perCategory: List<CategoryPlan> = if (fetch.isEmpty()) {
+                val perCategory: List<CategoryPlan> = if (resumed.isNotEmpty() && fetch.isEmpty()) {
                     // Everything was done before: nothing to ask for, and the reply asked beside the categories let go.
+                    // Only then: a section whose panel lists no category at all is still asked for in one reply, which
+                    // is the only way its streams arrive.
                     early?.discard()
                     emptyList()
                 } else if (oneReply && !isCancelled()) {
