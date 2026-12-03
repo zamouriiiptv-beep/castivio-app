@@ -18,8 +18,10 @@ package com.castivio.playback.api
 object LiveCatchUp {
     const val NORMAL = 1f
     const val FAST = 1.06f
-    const val TARGET_MS = 4_000L
-    const val START_MS = 7_000L
+    // A second and a half held, catching up past three (owner, 2026-12-03): measured beside two other players on the same
+    // subscription, the four-to-seven of before kept this one three seconds behind them.
+    const val TARGET_MS = 1_500L
+    const val START_MS = 3_000L
     const val STALLS_TO_STOP = 2
 
     fun speedFor(behindMs: Long, current: Float, stalls: Int): Float = when {

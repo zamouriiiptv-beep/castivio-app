@@ -56,6 +56,9 @@
     <string name="player_sharpen">تحسين الصورة</string>
     <string name="player_sharpen_auto">تلقائي</string>
     <string name="player_sharpen_off">بدون</string>
+    <string name="player_near_live">البث المباشر</string>
+    <string name="player_near_live_off">عادي</string>
+    <string name="player_near_live_on">أقرب للحظة</string>
     <string name="player_colours">الألوان</string>
     <string name="player_colours_natural">طبيعية</string>
     <string name="player_colours_vivid">حيوية</string>

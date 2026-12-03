@@ -61,6 +61,8 @@ data class PlayerState(
     val engineChoice: EngineId? = null,
     /** The viewer's sharpening switch: automatic (true) or off -- see [com.castivio.domain.PictureSharpening]. */
     val sharpeningOn: Boolean = false,
+    /** This channel is open as near the broadcast as it can be: the settings' Live row, see `MediaRequest.nearLive`. */
+    val nearLive: Boolean = false,
     /** The viewer's colours: vivid (true) or the provider's own -- see [com.castivio.domain.PictureColours]. */
     val vividOn: Boolean = false,
     val controls: Boolean = true,

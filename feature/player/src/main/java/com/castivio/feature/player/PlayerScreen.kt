@@ -529,6 +529,8 @@ data class PlayerActions(
     val onSharpening: () -> Unit = {},
     /** The settings' Colours row: the provider's own or vivid, and the channel again. */
     val onColours: () -> Unit = {},
+    /** The settings' Live row: as it comes, or nearer the broadcast, for this channel, and the channel again. */
+    val onNearLive: () -> Unit = {},
     val onSubtitleStyle: (SubtitleStyle) -> Unit = {},
     val onFindSubtitles: (SubtitleLanguage) -> Unit = {},
     /** What the viewer typed in the search box. Held; not searched with until they ask. */

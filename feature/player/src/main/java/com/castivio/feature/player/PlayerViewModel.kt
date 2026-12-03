@@ -357,6 +357,7 @@ class PlayerViewModel @Inject constructor(
     fun open(request: PlayerRequest, force: Boolean = false) {
         // [force] is the retry button's: the same request, asked for again on purpose. Nothing else passes it.
         if (!force && _state.value?.request == request && engine != null) return
+        if (request.url != nearLiveUrl) nearLiveUrl = null
         val openedAt = System.nanoTime()
         val next = FallbackPolicy.first(FallbackPolicy.sourceKey(request.url), memory)
         val kept = engine?.takeIf { keeps(it, next, request) }
@@ -414,6 +415,7 @@ class PlayerViewModel @Inject constructor(
             engineChoice = memory.chosen(FallbackPolicy.sourceKey(request.url)),
             sharpeningOn = sharpening.on(),
             vividOn = colours.vivid(),
+            nearLive = request.kind == MediaKind.LIVE && request.url == nearLiveUrl,
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
             subtitleSearch = subtitleSearch,
@@ -579,7 +581,14 @@ class PlayerViewModel @Inject constructor(
         tunneling = tunneling.allowed(),
         sharpen = wantsSharpening(),
         vivid = colours.vivid(),
+        nearLive = kind == MediaKind.LIVE && url == nearLiveUrl,
     )
+
+    /**
+     * The channel the viewer asked to see nearer the broadcast, by its address: that one and no other (owner, 2026-12-03).
+     * Another channel opened is back to as it comes.
+     */
+    private var nearLiveUrl: String? = null
 
     /** Whether openings ask for sharpening now: the viewer's switch and the device's verdict. */
     private fun wantsSharpening(): Boolean = sharpening.on() && sharpening.allowed()
@@ -1025,6 +1034,16 @@ class PlayerViewModel @Inject constructor(
         _state.value = current.copy(vividOn = colours.vivid())
         stopEngine()
         releaseParked()
+        open(current.request, force = true)
+    }
+
+    /**
+     * The settings' Live row (owner, 2026-12-03): this channel as it comes, or nearer the broadcast, and the channel opened
+     * again at once on it. For this channel only: another one opened is back to as it comes.
+     */
+    fun toggleNearLive() {
+        val current = _state.value ?: return
+        nearLiveUrl = if (current.nearLive) null else current.request.url
         open(current.request, force = true)
     }
 

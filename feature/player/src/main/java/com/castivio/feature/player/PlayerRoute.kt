@@ -397,6 +397,7 @@ fun PlayerRoute(
                 onEngine = model::cycleEngine,
                 onSharpening = model::toggleSharpening,
                 onColours = model::toggleColours,
+                onNearLive = model::toggleNearLive,
                 onSubtitleStyle = model::setSubtitleStyle,
                 onFindSubtitles = model::findSubtitles,
                 onSubtitleQuery = model::setSubtitleQuery,

@@ -216,6 +216,10 @@ class Media3Engine(
     /** Whether the source open now is a live one: the live window can be fallen behind. */
     private var liveRequest = false
 
+    /** The address of the live channel opened nearer the broadcast, or null: see [BurstSkippingDataSource]. */
+    @Volatile
+    private var nearLiveTarget: String? = null
+
     private var videoFormat: Format? = null
     private var audioFormat: Format? = null
 
@@ -392,7 +396,13 @@ class Media3Engine(
      * source other than the one open, reads nothing. Declared here, before the player, because the player is built from it.
      */
     private val probedHttp = DataSource.Factory {
-        val source = http.createDataSource()
+        val plain = http.createDataSource()
+        // The channel asked for nearer the broadcast: its held seconds are read and not shown. See [BurstSkip].
+        val source = nearLiveTarget?.let { target ->
+            BurstSkippingDataSource(plain, target, onSkipped = { skipped, took ->
+                Log.i(TAG, "near live: skipped ${skipped} ms of the stream in ${took} ms")
+            })
+        } ?: plain
         val marks = transferMarks
         val scanner = marks?.scanner
         if (marks == null || scanner == null) source else TeeDataSource(source, TsProbeSink(marks, scanner))
@@ -574,6 +584,8 @@ class Media3Engine(
         displayHeight = null
         _state.value = PlaybackState.Opening
         liveRequest = media.kind == MediaKind.LIVE
+        // A playlist of segments (HLS) has no held seconds to skip: its own live offset already places it.
+        nearLiveTarget = media.url.takeIf { media.nearLive && liveRequest && !it.contains(".m3u8", ignoreCase = true) }
 
         // The request's headers and user agent, which the backup engine was always given and
         // this one was not, so that both honour the same request. Nothing in the catalogue

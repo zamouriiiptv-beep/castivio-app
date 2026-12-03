@@ -66,6 +66,9 @@
     <string name="player_sharpen">Sharpening</string>
     <string name="player_sharpen_auto">Smart</string>
     <string name="player_sharpen_off">None</string>
+    <string name="player_near_live">Live</string>
+    <string name="player_near_live_off">As it comes</string>
+    <string name="player_near_live_on">Nearer the moment</string>
     <string name="player_colours">Colours</string>
     <string name="player_colours_natural">Natural</string>
     <string name="player_colours_vivid">Vivid</string>

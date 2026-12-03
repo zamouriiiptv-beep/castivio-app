@@ -275,6 +275,19 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 onPick = actions.onColours,
             ),
         )
+        // **Nearer the broadcast** (owner, 2026-12-03, `design/mockups/live-edge-ar.png`): as it comes, or nearer the moment,
+        // for this channel alone. A live channel only, and not while it plays from its archive.
+        if (live && !state.timeShift.shifted) {
+            add(
+                SettingRow(
+                    key = "nearLive",
+                    icon = CastivioIcons.Live,
+                    name = stringResource(R.string.player_near_live),
+                    value = stringResource(if (state.nearLive) R.string.player_near_live_on else R.string.player_near_live_off),
+                    onPick = actions.onNearLive,
+                ),
+            )
+        }
         // **Which engine plays this channel** (owner, 2026-12-01): automatic, the main one or the second, one press
         // to the next, and the channel opened again on it. Kept for the channel.
         add(

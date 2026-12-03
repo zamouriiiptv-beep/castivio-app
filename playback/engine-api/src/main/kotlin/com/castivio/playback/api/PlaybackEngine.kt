@@ -358,6 +358,12 @@ data class MediaRequest(
     val sharpen: Boolean = false,
     /** The colours made vivid -- saturation and contrast up a little -- when the viewer chose it. Off: the provider's own. */
     val vivid: Boolean = false,
+    /**
+     * A live channel opened as near the broadcast as it can be (owner, 2026-12-03): the seconds a provider's server sends
+     * first, from before the moment of asking, are read and not shown, for at most [BurstSkip.BUDGET_MS] -- see
+     * [BurstSkip]. The viewer's choice, for the channel it was made on.
+     */
+    val nearLive: Boolean = false,
 )
 
 enum class MediaKind { LIVE, VOD, SERIES_EPISODE }
