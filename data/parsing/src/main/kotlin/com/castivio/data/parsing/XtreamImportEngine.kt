@@ -667,7 +667,9 @@ class XtreamImportEngine(
         // The one replies asked for before their categories were back, kept so that whichever way the import ends
         // none is left holding a connection: see [EarlyReply].
         val askedEarly = ArrayList<EarlyReply>(1)
-        writer.begin(sourceId, mode)
+        // The sections asked for are the ones a replacing write replaces: a section refreshed by itself prunes what the
+        // provider took out of it, and leaves the others' rows where they are.
+        writer.begin(sourceId, mode, kinds)
         try {
             for (requested in kinds) {
                 if (cancelled) break

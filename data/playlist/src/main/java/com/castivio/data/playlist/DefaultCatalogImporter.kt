@@ -844,6 +844,13 @@ class DefaultCatalogImporter(
         // Only for an appending write: a replacing one prunes the rows of the load before it. See [SectionResume].
         val alreadyDone = if (mode == ImportMode.APPEND) resume.done(sourceId, kind, clock()) else emptySet()
         if (alreadyDone.isNotEmpty()) log("import $kind: going on from ${alreadyDone.size} categories already in")
+        // **A refresh is quiet** (owner, 2026-12-03): the section is here, and a refresh is for what the provider added or
+        // took out since, so it is one request -- the section's one reply -- and not the walk of a first load, hundreds of
+        // requests a panel can answer by refusing the network. Its rows replace this section's and only this section's, so
+        // what the provider took out goes, at the end and only when every row came in; until then the rows stay as they
+        // were. A first load cut off is not a refresh: it goes on with its walk from the categories it has.
+        val quiet = refresh && alreadyDone.isEmpty()
+        val writeMode = if (quiet) ImportMode.REPLACE else mode
         return try {
             // Films and shows category by category, six at a time (owner, 2026-12-03): measured on 4G, the one reply came at
             // 0.33 MB/s on a 3.6 MB/s line, 79 MB in 238 s -- the panel sent it uncompressed over one connection,
@@ -861,7 +868,7 @@ class DefaultCatalogImporter(
                 // per category. The radio is its own few categories, asked for one by one rather
                 // than inside the whole live list. The engine falls back to the walk by itself;
                 // see `wholeSection`.
-                wholeSection = if (kind == MediaKind.RADIO || kind in WALKED_BY_CATEGORY) emptySet() else setOf(kind),
+                wholeSection = if (kind == MediaKind.RADIO || (kind in WALKED_BY_CATEGORY && !quiet)) emptySet() else setOf(kind),
                 downloadFirst = if (refresh) setOf(kind) else emptySet(),
                 onStreams = { report ->
                     replyUsed = report.strategy == XtreamImportEngine.StreamStrategy.WHOLE_SECTION
@@ -893,10 +900,11 @@ class DefaultCatalogImporter(
                     }
                 },
                 isCancelled = cancelled,
-                mode = mode,
+                mode = writeMode,
                 earlyAsks = asks,
                 resume = alreadyDone,
-                onCommitted = { ids -> resume.add(sourceId, kind, ids, clock()) },
+                // A refresh keeps no list: cut off, it is asked again whole, which is its one request.
+                onCommitted = { ids -> if (!quiet) resume.add(sourceId, kind, ids, clock()) },
             )
             // Every category in, and not stopped: the next load of this section starts afresh. A load that was stopped, or
             // that lost categories, keeps its list, so the next one asks only for what is missing.
@@ -915,7 +923,8 @@ class DefaultCatalogImporter(
             PerformanceLog.phase(PerfPhase.RECORDED)
             // The walk asked only for the categories the panel lists: the rows it files under none come after, by themselves, a
             // minute later -- see [STRAYS_AFTER_MS].
-            if (kind in WALKED_BY_CATEGORY && !cancelled()) fetchStrays(account, sourceId, kind)
+            // A refresh read from the one reply has them: the reply carries every row, filed or not.
+            if (kind in WALKED_BY_CATEGORY && !cancelled() && !replyUsed) fetchStrays(account, sourceId, kind)
             null
         } catch (e: CancellationException) {
             throw e

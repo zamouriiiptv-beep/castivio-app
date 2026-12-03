@@ -290,6 +290,24 @@ class RoomCatalogWriterTest {
         assertEquals(listOf("only-film"), repository().search("Only Film", limit = 10).map { it.id })
     }
 
+    /**
+     * A refresh that lost a category prunes nothing: a film missing because its category could not be read is not a film
+     * the provider took out, and stays until a refresh that read it says otherwise.
+     */
+    @Test
+    fun `a replacement that lost a category prunes nothing`() = runBlocking {
+        Fixtures.import(database, Fixtures.mixedPlaylist())
+        val media = database.mediaDao()
+        val films = media.countNow("MOVIE")
+        val writer = RoomCatalogWriter(database) { 2_000L }
+        writer.begin("src", ImportMode.REPLACE, setOf(MediaKind.MOVIE))
+        writer.writeItems(listOf(liveItem("only-film", "Only Film").copy(kind = MediaKind.MOVIE)))
+        writer.finish(summaryOf(1).copy(failedCategories = 1))
+
+        assertEquals(films + 1, media.countNow("MOVIE"))
+        assertEquals(listOf("only-film"), repository().search("Only Film", limit = 10).map { it.id })
+    }
+
     // ------------------------------------------------------------ the counts
 
     /**

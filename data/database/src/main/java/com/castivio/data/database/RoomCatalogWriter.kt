@@ -538,7 +538,9 @@ class RoomCatalogWriter(
         db.endTransactionQuietly()
 
         db.transaction {
-            if (mode == ImportMode.REPLACE) {
+            // Only after a load that brought every category in: a row missing because its category could not be read
+            // is not a row the provider took out, and is kept until a load that read it says otherwise.
+            if (mode == ImportMode.REPLACE && !summary.cancelled && summary.failedCategories == 0) {
                 // The generation swap. Everything the provider no longer lists
                 // disappears here, in one statement, after the new catalogue is
                 // already visible -- in the sections this import replaces, and only

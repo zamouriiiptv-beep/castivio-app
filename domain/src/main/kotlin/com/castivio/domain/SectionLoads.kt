@@ -62,6 +62,8 @@ class SectionLoads(
     private val monotonicMs: () -> Long,
     private val onRunStarted: (MediaKind) -> Unit = {},
     private val onAnswer: (MediaKind, SectionLoad) -> Unit = { _, _ -> },
+    /** The refreshes not finished yet, gone on with when the subscription is known: see [PendingRefreshes]. */
+    private val pending: PendingRefreshes = PendingRefreshes.None,
 ) {
 
     private val lock = Any()
@@ -109,6 +111,8 @@ class SectionLoads(
                 return
             }
             waiting.addLast(Ask(kind, force, first, background))
+            // A refresh is kept until it ends with everything in, so one cut off is gone on with: see [PendingRefreshes].
+            if (force) source?.let { pending.add(it, kind) }
             _runs.update { it + (kind to SectionRun(SectionLoad.Queued, force, elapsedMs = null, first = first)) }
             if (running == null) startNext()
         }
@@ -171,6 +175,7 @@ class SectionLoads(
                     }
                 }
                 if (current) onAnswer(ask.kind, answer)
+                if (current && ask.force && answer is SectionLoad.Done) source?.let { pending.remove(it, ask.kind) }
             }
     }
 
@@ -185,14 +190,18 @@ class SectionLoads(
             val first = !known
             known = true
             source = id
-            if (first) return
-            generation += 1
-            waiting.clear()
-            val previous = running
-            running = null
-            previous?.cancel()
-            _runs.value = emptyMap()
+            if (!first) {
+                generation += 1
+                waiting.clear()
+                val previous = running
+                running = null
+                previous?.cancel()
+                _runs.value = emptyMap()
+            }
         }
+        // A refresh this subscription did not finish, the last time the app ran or before the menu switched away from
+        // it, goes on from the section it stopped in -- in the order a refresh asks for them, the channels first.
+        if (id != null) pending.of(id).sorted().forEach { kind -> request(kind, force = true) }
     }
 
     /**

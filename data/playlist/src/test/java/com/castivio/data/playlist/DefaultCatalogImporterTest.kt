@@ -574,6 +574,46 @@ class DefaultCatalogImporterTest {
         assertTrue(logged.any { it.contains("MOVIE: 1 rows under no listed category") })
     }
 
+    /**
+     * A refresh of the films is one request, not the walk of a first load (owner, 2026-12-03): it replaces the films and
+     * only the films, so what the provider took out goes and the other sections stay; and the one reply carries the films
+     * under no listed category, so none is asked for after it.
+     */
+    @Test
+    fun `a refresh of the films is one request that replaces the films only`() = runBlocking {
+        val panel = StrayFilmsApi()
+        val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
+        val later = CoroutineScope(SupervisorJob())
+        writer.rowsHere = true
+
+        importer(xtreamApi = panel, strays = later).importKind(account, MediaKind.MOVIE).toList()
+        later.coroutineContext.job.children.forEach { it.join() }
+
+        assertEquals("one request, and nothing after it", listOf(MediaKind.MOVIE), panel.wholeSectionAsks)
+        assertEquals("no category asked", 0, panel.categoryAsks.size)
+        assertEquals(listOf(ImportMode.REPLACE), writer.began.map { it.second })
+        assertEquals(listOf(setOf(MediaKind.MOVIE)), writer.scopes)
+        assertEquals(listOf("Heat", "Loose Film"), writer.items.map { it.title }.sorted())
+    }
+
+    /** A first load cut off is not a refresh, though its rows are here: it goes on with its walk and prunes nothing. */
+    @Test
+    fun `a first load cut off goes on with its walk, though rows are here`() = runBlocking {
+        val panel = StrayFilmsApi()
+        val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
+        writer.rowsHere = true
+        val resume = object : SectionResume {
+            override fun done(sourceId: String, kind: MediaKind, nowMs: Long) = setOf("an earlier category")
+            override fun add(sourceId: String, kind: MediaKind, groupIds: Collection<String>, nowMs: Long) = Unit
+            override fun clear(sourceId: String, kind: MediaKind) = Unit
+        }
+
+        importer(xtreamApi = panel, resume = resume).importKind(account, MediaKind.MOVIE).toList()
+
+        assertEquals("the walk, not the one reply", listOf("1"), panel.categoryAsks)
+        assertEquals(listOf(ImportMode.APPEND), writer.began.map { it.second })
+    }
+
     @Test
     fun `shows are walked category by category, whichever way the subscription was added`() = runBlocking {
         val panel = OneReplyShowsApi()
@@ -1048,6 +1088,7 @@ class DefaultCatalogImporterTest {
         writer: CatalogWriter = this.writer,
         copies: KeptPlaylists? = null,
         strays: CoroutineScope? = null,
+        resume: SectionResume = SectionResume.None,
     ) = DefaultCatalogImporter(
         http = HttpStreamSource(
             OkHttpClient.Builder()
@@ -1073,6 +1114,7 @@ class DefaultCatalogImporterTest {
         importStarted = { started += it },
         strays = strays,
         straysAfterMs = 0,
+        resume = resume,
     )
 
     /** The importer's one-line outcome. Exactly one per playlist import. */
@@ -1263,8 +1305,12 @@ class DefaultCatalogImporterTest {
         override fun categories(kind: MediaKind): Reader =
             StringReader(if (kind == MediaKind.MOVIE) """[{"category_id":"1","category_name":"Action"}]""" else "[]")
 
-        override fun streams(kind: MediaKind, categoryId: String): Reader =
-            StringReader("""[{"stream_id":"1","name":"Heat","category_id":"1"}]""")
+        val categoryAsks: MutableList<String> = java.util.Collections.synchronizedList(mutableListOf())
+
+        override fun streams(kind: MediaKind, categoryId: String): Reader {
+            categoryAsks += categoryId
+            return StringReader("""[{"stream_id":"1","name":"Heat","category_id":"1"}]""")
+        }
 
         override fun allStreams(kind: MediaKind): Reader? {
             wholeSectionAsks += kind

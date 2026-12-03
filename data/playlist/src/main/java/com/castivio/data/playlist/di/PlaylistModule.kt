@@ -34,10 +34,12 @@ import com.castivio.data.playlist.AndroidLocalPlaylistReader
 import com.castivio.data.playlist.DefaultCatalogImporter
 import com.castivio.data.playlist.SectionResume
 import com.castivio.data.playlist.SectionResumeStore
+import com.castivio.data.playlist.PendingRefreshStore
 import com.castivio.data.playlist.EarlyCategoryHub
 import com.castivio.data.playlist.LocalPlaylistReader
 import com.castivio.data.playlist.PlaylistCopyStore
 import com.castivio.domain.CatalogImporter
+import com.castivio.domain.PendingRefreshes
 import com.castivio.domain.CatalogPager
 import com.castivio.domain.CatalogWriter
 import com.castivio.domain.EarlyCategories
@@ -101,6 +103,12 @@ object PlaylistModule {
     @Singleton
     fun sectionResume(@ApplicationContext context: Context): SectionResume =
         SectionResumeStore { context.getSharedPreferences("castivio_section_resume", Context.MODE_PRIVATE) }
+
+    /** The sections a refresh asked for and has not finished, gone on with on the next launch: see [PendingRefreshes]. */
+    @Provides
+    @Singleton
+    fun pendingRefreshes(@ApplicationContext context: Context): PendingRefreshes =
+        PendingRefreshStore { context.getSharedPreferences("castivio_pending_refresh", Context.MODE_PRIVATE) }
 
     /**
      * Where a refresh's one reply is taken to a file before it is read, in the app's cache: derived data the system may
@@ -262,6 +270,7 @@ object PlaylistModule {
         sources: SourceRepository,
         clock: TrustedTime,
         dispatchers: AppDispatchers,
+        pending: PendingRefreshes,
     ): SectionLoads = SectionLoads(
         scope = CoroutineScope(SupervisorJob() + dispatchers.main),
         activeSource = sources.active().map { it?.id },
@@ -279,6 +288,7 @@ object PlaylistModule {
             // After the log has settled the run: a report that has just ended is what the session keeps.
             LoadTrace.answered(kind.perfSection, load.asAnswer())
         },
+        pending = pending,
     )
 
     /**

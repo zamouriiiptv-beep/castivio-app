@@ -468,8 +468,96 @@ class SectionLoadsTest {
         assertNull(loads.runs.value[MediaKind.SERIES])
     }
 
-    private fun TestScope.loads(loader: Loader, active: MutableStateFlow<String?> = MutableStateFlow("xtream")) =
-        SectionLoads(backgroundScope, active, loader::invoke, monotonicMs = { 0L })
+    // ------------------------------------------------------------------ a refresh cut off
+
+    @Test
+    fun `a refresh is kept until its section ends with everything in`() = runTest {
+        val gate = CompletableDeferred<Unit>()
+        val loader = Loader { _, _ -> flow { emit(SectionLoad.Loading(0, 0)); gate.await(); emit(SectionLoad.Done(3)) } }
+        val pending = Pending()
+        val loads = loads(loader, pending = pending)
+        runCurrent()
+
+        loads.request(MediaKind.MOVIE, force = true)
+        runCurrent()
+        assertEquals(setOf(MediaKind.MOVIE), pending.of("xtream"))
+
+        gate.complete(Unit)
+        runCurrent()
+        assertEquals(emptySet<MediaKind>(), pending.of("xtream"))
+    }
+
+    @Test
+    fun `a refresh that failed is still owed`() = runTest {
+        val loader = Loader { _, _ -> flowOf(SectionLoad.Loading(0, 0), failed) }
+        val pending = Pending()
+        val loads = loads(loader, pending = pending)
+        runCurrent()
+
+        loads.request(MediaKind.SERIES, force = true)
+        runCurrent()
+
+        assertEquals(setOf(MediaKind.SERIES), pending.of("xtream"))
+    }
+
+    @Test
+    fun `a section opened, not refreshed, owes nothing`() = runTest {
+        val loader = Loader { _, _ -> flow { awaitCancellation() } }
+        val pending = Pending()
+        val loads = loads(loader, pending = pending)
+        runCurrent()
+
+        loads.request(MediaKind.LIVE)
+        runCurrent()
+
+        assertEquals(emptySet<MediaKind>(), pending.of("xtream"))
+    }
+
+    @Test
+    fun `the refreshes a closed app left are gone on with, in the order of the sections`() = runTest {
+        val loader = Loader { _, _ -> flowOf(SectionLoad.Done(1)) }
+        val pending = Pending().apply {
+            add("xtream", MediaKind.SERIES)
+            add("xtream", MediaKind.MOVIE)
+            add("other", MediaKind.LIVE)
+        }
+        loads(loader, pending = pending)
+        runCurrent()
+
+        assertEquals(listOf(MediaKind.MOVIE, MediaKind.SERIES), loader.kinds)
+        assertEquals(listOf(true, true), loader.forced)
+        assertEquals(emptySet<MediaKind>(), pending.of("xtream"))
+        assertEquals("another subscription's refresh is its own", setOf(MediaKind.LIVE), pending.of("other"))
+    }
+
+    @Test
+    fun `switching to a subscription goes on with its refresh`() = runTest {
+        val loader = Loader { _, _ -> flowOf(SectionLoad.Done(1)) }
+        val pending = Pending().apply { add("other", MediaKind.MOVIE) }
+        val active = MutableStateFlow<String?>("xtream")
+        loads(loader, active, pending)
+        runCurrent()
+        assertEquals(emptyList<MediaKind>(), loader.kinds)
+
+        active.value = "other"
+        runCurrent()
+
+        assertEquals(listOf(MediaKind.MOVIE), loader.kinds)
+        assertEquals(emptySet<MediaKind>(), pending.of("other"))
+    }
+
+    private class Pending : PendingRefreshes {
+        private val kept = HashMap<String, MutableSet<MediaKind>>()
+        override fun of(sourceId: String): Set<MediaKind> = kept[sourceId].orEmpty().toSet()
+        override fun add(sourceId: String, kind: MediaKind) { kept.getOrPut(sourceId) { mutableSetOf() } += kind }
+        override fun remove(sourceId: String, kind: MediaKind) { kept[sourceId]?.remove(kind) }
+    }
+
+    private fun TestScope.loads(
+        loader: Loader,
+        active: MutableStateFlow<String?> = MutableStateFlow("xtream"),
+        pending: PendingRefreshes = PendingRefreshes.None,
+    ) = SectionLoads(backgroundScope, active, loader::invoke, monotonicMs = { 0L }, pending = pending)
 
     private class Loader(private val answer: (MediaKind, Boolean) -> Flow<SectionLoad>) {
         val kinds = mutableListOf<MediaKind>()
