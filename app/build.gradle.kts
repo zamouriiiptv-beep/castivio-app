@@ -55,6 +55,9 @@ val releaseKeyAlias = "castivio"
  */
 val portalTestBaseUrl = "https://castivio.app"
 
+/** Read by `PortalConfigModule` in a JVM unit test only: no device sets a JVM property. */
+val UNIT_TEST_PORTAL = "castivio.unitTestPortal"
+
 val portalBaseUrlOverride: String? = providers.gradleProperty("castivio.portalBaseUrl").orNull
 
 android {
@@ -65,6 +68,10 @@ android {
         // the real Hilt graph, so it needs the compiled resources on the JVM.
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
+            // The startup gate builds the real graph, which registers the device with the portal it
+            // names. A test must never do that to the real one: every CI run became a "device" in
+            // the owner's list, a model called robolectric (owner, 2026-12-03). Nothing listens here.
+            it.systemProperty(UNIT_TEST_PORTAL, "http://127.0.0.1:9")
             // A stack trace in an HTML report nobody on a CI runner can open is
             // a stack trace nobody reads. This one matters more than most.
             it.testLogging {

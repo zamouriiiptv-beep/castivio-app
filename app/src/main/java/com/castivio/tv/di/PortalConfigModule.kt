@@ -23,7 +23,14 @@ object PortalConfigModule {
 
     @Provides
     @Singleton
-    fun portalConfig(): PortalConfig = PortalConfig.of(BuildConfig.PORTAL_BASE_URL)
+    fun portalConfig(): PortalConfig =
+        PortalConfig.of(System.getProperty(UNIT_TEST_PORTAL) ?: BuildConfig.PORTAL_BASE_URL)
+
+    /**
+     * Set by the build for JVM unit tests only, so that a test that starts the whole application never
+     * registers with the real portal. A device has no way to set it: no one passes this process a property.
+     */
+    private const val UNIT_TEST_PORTAL = "castivio.unitTestPortal"
 
     /**
      * The licence server's public key. One for every build, because every build asks the same server:
