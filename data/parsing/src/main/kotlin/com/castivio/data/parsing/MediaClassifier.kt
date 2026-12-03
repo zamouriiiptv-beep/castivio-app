@@ -127,8 +127,12 @@ object MediaClassifier {
      * catalogues. It is wrong for radio, because "Radiohead" is a music group
      * and its concert films are not radio stations. A plural `s` is still
      * allowed, so "Radios" matches.
+     *
+     * The scripts written without spaces between words -- Chinese, Japanese, Thai -- have no edge to find a word by, so
+     * theirs are matched anywhere in the label.
      */
     private fun String.mentionsRadio(): Boolean {
+        if (containsAnyOf(RADIO_WORDS_UNSPACED)) return true
         for (word in RADIO_WORDS) {
             var from = 0
             while (true) {
@@ -161,7 +165,27 @@ object MediaClassifier {
     // a live channel.
     private val SERIES_WORDS = arrayOf("series", "serie", "tv show", "shows", "مسلسل")
     private val MOVIE_WORDS = arrayOf("movie", "movies", "film", "vod", "cinema", "فيلم", "افلام", "أفلام")
-    private val RADIO_WORDS = arrayOf("radio", "راديو", "اذاعة", "إذاعة")
+    // "Radio" in the languages providers label in (owner, 2026-12-03: the stations of a panel's Moroccan category were
+    // among its television channels), and "FM", which a station's name carries in every one of them.
+    private val RADIO_WORDS = arrayOf(
+        "radio", "fm",
+        "راديو", "اذاعة", "إذاعة", "اذاعه", "إذاعه", // Arabic
+        "رادیو", // Persian
+        "ریڈیو", // Urdu
+        "rádio", // Portuguese, Czech, Slovak
+        "rádió", // Hungarian
+        "radyo", // Turkish
+        "радио", // Russian, Bulgarian, Serbian
+        "радіо", // Ukrainian
+        "ραδιόφωνο", "ράδιο", // Greek
+        "רדיו", // Hebrew
+        "रेडियो", // Hindi
+        "raadio", // Estonian
+        "radijas", // Lithuanian
+    )
+
+    /** Japanese, Korean, Chinese and Thai: matched anywhere, see [mentionsRadio]. */
+    private val RADIO_WORDS_UNSPACED = arrayOf("ラジオ", "라디오", "电台", "電台", "广播", "廣播", "วิทยุ")
 }
 
 /** What the classifier concluded. Series fields are null for every other kind. */

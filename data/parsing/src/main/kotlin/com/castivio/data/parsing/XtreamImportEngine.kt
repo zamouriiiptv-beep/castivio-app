@@ -54,7 +54,7 @@ import kotlinx.coroutines.withContext
  * Blocking, like the writer it feeds. Call it on an IO dispatcher.
  */
 class XtreamImportEngine(
-    private val writer: CatalogWriter,
+    writer: CatalogWriter,
     private val batchSize: Int = CatalogImportEngine.DEFAULT_BATCH,
     private val clock: () -> Long = System::currentTimeMillis,
     /**
@@ -84,6 +84,10 @@ class XtreamImportEngine(
      */
     private val cpuClock: () -> Long = { 0L },
 ) {
+
+    /** What the rows are written to: the stations among the channels go to the radio too, see [StationsAmongChannels]. */
+    private val writer: CatalogWriter = StationsAmongChannels(writer)
+
     init {
         require(batchSize in 1..CatalogImportEngine.MAX_BATCH) { "batchSize $batchSize out of range" }
         require(concurrency in 1..MAX_CONCURRENCY) { "concurrency $concurrency out of range" }
