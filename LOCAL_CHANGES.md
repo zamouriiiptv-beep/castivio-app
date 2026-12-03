@@ -3401,3 +3401,4 @@
 | 2026-12-03 | **بناء** أول نسخة مستخدم: أضاف المالك سرّي `RELEASE_KEYSTORE_BASE64` و`RELEASE_KEYSTORE_PASSWORD` في GitHub، ويحتفظ بملفات المفتاح الثلاثة. |
 | 2026-12-03 | إصلاح بناء فاشل (`DefaultCatalogImporterTest`، «channels and films are asked for in one reply…»): شرط الاستئناف `fetch.isEmpty()` كان يتخطّى الرد الواحد لقسم لا يذكر المزوّد له أي تصنيف، فلا تصل أفلامه. صار `resumed.isNotEmpty() && fetch.isEmpty()`. اختبارات data/parsing الـ366 تمر محلياً. |
 | 2026-12-03 | اختبار الإقلاع (`StartupTest`، Robolectric) كان يبني التطبيق كاملاً فيتصل بالبوابة الحقيقية ويسجّل «جهازاً» طرازه robolectric مع كل بناء على GitHub (49 في لوحة المالك). صار اختبار JVM يوجَّه إلى عنوان لا يجيب (`castivio.unitTestPortal` في `app/build.gradle.kts`، يقرؤه `PortalConfigModule`). |
+| 2026-12-03 | تصحيح إملائي: «نصف ثانية أمتأخر» ← «نصف ثانية متأخر» (`player_subtitle_later`، العربية). |

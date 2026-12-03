@@ -115,7 +115,7 @@
     <string name="player_subtitle_unreadable">تعذّرت قراءة هذه الترجمة.</string>
     <string name="player_subtitle_sync">التزامن</string>
     <string name="player_subtitle_earlier">نصف ثانية أبكر</string>
-    <string name="player_subtitle_later">نصف ثانية أمتأخر</string>
+    <string name="player_subtitle_later">نصف ثانية متأخر</string>
     <string name="player_subtitle_shift">%1$+.1f ث</string>
     <string name="player_subtitle_size">الحجم</string>
     <string name="player_subtitle_size_small">صغير</string>
