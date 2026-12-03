@@ -790,14 +790,14 @@ class HomeViewModel @Inject constructor(
             loading = false,
         )
         // **The refresh behind the rows is the header's to say** (owner, 2026-12-03). A section on the device fetched again
-        // keeps its card as it was -- see `cardLoad` -- so Refresh turns while any of them is on its way, and a refresh of
-        // one that failed is said there, where the press that started it was.
+        // keeps its card as it was -- see `cardLoad` -- and a refresh of one that failed is said on Refresh, where the press
+        // that started it was. Refresh does not turn for them (owner, the same day: "green in two or three seconds, and the
+        // refresh goes on behind"): it turns while the provider is asked, is green for [REFRESHED_MS] once it answered, and
+        // the sections' new rows arrive behind it.
         val behind = cards.runs.filter { (kind, run) -> !run.first && base.onDevice(kind) }.values
-        val refreshingBehind = behind.any { it.load is SectionLoad.Queued || it.load is SectionLoad.Loading }
-        val failedBehind = behind.any { it.load is SectionLoad.Failed }
         base.copy(
-            refreshing = base.refreshing || refreshingBehind,
-            refreshFault = base.refreshFault ?: if (failedBehind && !refreshingBehind) RefreshFault.Unreachable else null,
+            refreshing = base.refreshing,
+            refreshFault = refreshFaultWith(base.refreshFault, behind.map { it.load }),
             loads = MediaKind.entries.associateWith { kind ->
                 cardLoad(
                     run = cards.runs[kind],
@@ -842,4 +842,16 @@ class HomeViewModel @Inject constructor(
 private object NothingSent : SentSubscriptionReceiver {
     override suspend fun announce() = Unit
     override suspend fun receive(): Reception = Reception.NothingSent
+}
+
+
+/**
+ * What Refresh says has gone wrong, with the sections fetched again behind their rows: the provider's own answer first, and
+ * otherwise a section whose new load failed once none of them is still on its way. A load still running says nothing here --
+ * Refresh no longer turns for it (owner, 2026-12-03).
+ */
+internal fun refreshFaultWith(asked: RefreshFault?, behind: List<SectionLoad>): RefreshFault? {
+    if (asked != null) return asked
+    val running = behind.any { it is SectionLoad.Queued || it is SectionLoad.Loading }
+    return if (!running && behind.any { it is SectionLoad.Failed }) RefreshFault.Unreachable else null
 }
