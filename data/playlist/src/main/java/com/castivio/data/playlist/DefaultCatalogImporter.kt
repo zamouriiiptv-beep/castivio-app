@@ -51,6 +51,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.isActive
@@ -133,6 +134,8 @@ class DefaultCatalogImporter(
      * it has ended. Null fetches none, which is every test of this class that is not about it.
      */
     private val strays: CoroutineScope? = null,
+    /** How long after its section the strays are asked for: [STRAYS_AFTER_MS], and nothing in a test that waits for them. */
+    private val straysAfterMs: Long = STRAYS_AFTER_MS,
 ) : CatalogImporter {
 
     /** The fetch of each section's strays that is running, so a load of the section again replaces it rather than doubling it. */
@@ -754,6 +757,9 @@ class DefaultCatalogImporter(
         val key = sourceId to kind
         strayFetches.remove(key)?.cancel()
         val job = scope.launch(dispatchers.io) {
+            // Not on the heels of the walk, nor of the next section's load that follows it: a panel that blocks a network
+            // for asking too much at once is asked the most right then. See [FILM_CONCURRENCY].
+            delay(straysAfterMs)
             val writer = writerFactory()
             // Nobody is waiting for these rows: the screens keep the processor, and are told once, at the end.
             writer.yieldToScreens()
@@ -839,7 +845,7 @@ class DefaultCatalogImporter(
         val alreadyDone = if (mode == ImportMode.APPEND) resume.done(sourceId, kind, clock()) else emptySet()
         if (alreadyDone.isNotEmpty()) log("import $kind: going on from ${alreadyDone.size} categories already in")
         return try {
-            // Films and shows category by category, eight at a time (owner, 2026-12-03): measured on 4G, the one reply came at
+            // Films and shows category by category, six at a time (owner, 2026-12-03): measured on 4G, the one reply came at
             // 0.33 MB/s on a 3.6 MB/s line, 79 MB in 238 s -- the panel sent it uncompressed over one connection,
             // and one connection is what a 4G line and a panel both hold back. Several at once share the line.
             val concurrency = if (kind in WALKED_BY_CATEGORY) FILM_CONCURRENCY else XtreamImportEngine.DEFAULT_CONCURRENCY
@@ -907,7 +913,8 @@ class DefaultCatalogImporter(
             // row and writes back what this pass learned.
             record(sourceId, summary, etag = null, lastModified = null, contentHash = null)
             PerformanceLog.phase(PerfPhase.RECORDED)
-            // The walk asked only for the categories the panel lists: the rows it files under none come after, by themselves.
+            // The walk asked only for the categories the panel lists: the rows it files under none come after, by themselves, a
+            // minute later -- see [STRAYS_AFTER_MS].
             if (kind in WALKED_BY_CATEGORY && !cancelled()) fetchStrays(account, sourceId, kind)
             null
         } catch (e: CancellationException) {
@@ -1134,11 +1141,15 @@ class DefaultCatalogImporter(
  * never parsed here.
  */
 /**
- * How many film or show categories are asked for at once: eight, the engine's ceiling (owner, 2026-12-03). Six brought the
- * shows in 64 s on 4G, nearly all of it the panel's 1.2 s before each category's first byte, waited out six at a time; the
- * line was not full. Each request is one connection to the panel, which is why the ceiling stays where it is.
+ * How many film or show categories are asked for at once: six (owner, 2026-12-03). Six brought the shows in 64 s and the
+ * films in 78 s on 4G. Eight was tried, and two panels then stopped taking connections from the owner's network until it
+ * changed address -- after dozens of loads in a short time, which a viewer does not do, but a first install loads every
+ * section in a row and nobody knows where a panel's limit is. Six is what was measured without a block.
  */
-internal const val FILM_CONCURRENCY = 8
+internal const val FILM_CONCURRENCY = 6
+
+/** How long after a section is in its rows of no listed category are asked for: a minute, the owner's choice (2026-12-03). */
+internal const val STRAYS_AFTER_MS = 60_000L
 
 /** The sections walked category by category, [FILM_CONCURRENCY] at once, rather than asked for in one reply. */
 private val WALKED_BY_CATEGORY = setOf(MediaKind.MOVIE, MediaKind.SERIES)

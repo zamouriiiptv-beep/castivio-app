@@ -117,6 +117,38 @@ class XtreamCompletenessTest {
         assertEquals(listOf("Heat", "Ronin"), writer.items.map { it.title }.sorted())
     }
 
+    // ------------------------------------------------------- a panel that stops taking connections
+
+    /** A panel that blocks the network partway is asked for nothing more, and the import ends saying so, rows kept. */
+    @Test
+    fun `a refused connection ends the walk at once`() {
+        val ids = (1..6).map { "$it" }
+        val panel = Panel(
+            categories = ids.map { it to "Cat $it" },
+            streams = ids.associateWith { listOf(film("1$it", "Film $it", it)) },
+            refusesFrom = "3",
+        )
+        val writer = RecordingWriter()
+
+        assertThrows(java.net.ConnectException::class.java) {
+            XtreamImportEngine(writer, concurrency = 1, retryDelayMs = 0).importCatalogue("src", panel, kinds = setOf(MediaKind.MOVIE))
+        }
+
+        assertEquals("nothing asked after the refusal, and nothing asked again", listOf("1", "2", "3"), panel.categoryRequests.keys.sorted())
+        assertTrue(panel.categoryRequests.values.all { it.get() == 1 })
+        assertEquals("what came before is kept", listOf("Film 1", "Film 2"), writer.items.map { it.title }.sorted())
+    }
+
+    /** A reply that broke after it began is not a refusal: the walk goes on and asks it again. */
+    @Test
+    fun `a broken reply is not a refusal`() {
+        assertTrue(java.net.ConnectException("refused").isRefusedConnection())
+        assertTrue(java.net.SocketTimeoutException("connect timed out").isRefusedConnection())
+        assertTrue(IOException("wrapped", java.net.NoRouteToHostException("no route")).isRefusedConnection())
+        assertTrue(!java.net.SocketTimeoutException("timeout").isRefusedConnection())
+        assertTrue(!IOException("unexpected end of stream").isRefusedConnection())
+    }
+
     // ------------------------------------------------------- the rows of no listed category, after the walk
 
     /** A walked section misses the films of no listed category; asked for afterwards, only those are written. */
@@ -338,7 +370,10 @@ class XtreamCompletenessTest {
         private val wholeRefused: Boolean = false,
         private val failsFirst: Map<String, Int> = emptyMap(),
         private val breaksFirst: Map<String, Int> = emptyMap(),
+        /** Categories asked for after which the panel takes no connection: the network is blocked. */
+        private val refusesFrom: String? = null,
     ) : XtreamImportEngine.Api {
+        @Volatile private var blocked = false
         val wholeRequests = AtomicInteger()
         val categoryRequests = ConcurrentHashMap<String, AtomicInteger>()
 
@@ -348,6 +383,8 @@ class XtreamCompletenessTest {
 
         override fun streams(kind: MediaKind, categoryId: String): Reader {
             val asked = categoryRequests.getOrPut(categoryId) { AtomicInteger() }.incrementAndGet()
+            if (categoryId == refusesFrom) blocked = true
+            if (blocked) throw java.net.ConnectException("Failed to connect to panel/10.0.0.1:8080")
             if (asked <= (failsFirst[categoryId] ?: 0)) throw IOException("the panel did not answer")
             val body = streams.getValue(categoryId).joinToString(",", "[", "]")
             if (asked <= (breaksFirst[categoryId] ?: 0)) return BreakingReader(body, breakAfter = body.length / 2)

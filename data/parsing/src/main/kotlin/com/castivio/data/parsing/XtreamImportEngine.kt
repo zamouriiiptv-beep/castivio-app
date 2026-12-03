@@ -394,6 +394,7 @@ class XtreamImportEngine(
         onCommitted: (List<String>) -> Unit = {},
     ): ImportSummary {
         val started = clock()
+        refusal = null
         val batch = ArrayList<CatalogItem>(batchSize)
         val perKind = IntArray(MediaKind.entries.size)
         var imported = 0
@@ -873,7 +874,8 @@ class XtreamImportEngine(
                             }
                             val workers = List(minOf(concurrency, perCategory.size)) {
                                 launch(Dispatchers.IO) {
-                                    while (!isCancelled()) {
+                                    // Not one more once the panel has refused a connection: see [refusal].
+                                    while (!isCancelled() && refusal == null) {
                                         val plan = queue.next() ?: break
                                         fetchCategory(sourceId, api, plan, events, meter)
                                     }
@@ -906,7 +908,7 @@ class XtreamImportEngine(
                 // requests: that is a panel that is down or refusing, and asking hundreds of
                 // categories again would only spend minutes confirming it. Those failures stand
                 // and are counted below, where the import's end can say how many.
-                if (failedPlans.isNotEmpty() && imported > 0 && failedPlans.size <= MAX_RETRIED_CATEGORIES &&
+                if (failedPlans.isNotEmpty() && imported > 0 && failedPlans.size <= MAX_RETRIED_CATEGORIES && refusal == null &&
                     !cancelled && !isCancelled()
                 ) {
                     val again = failedPlans.toList()
@@ -955,6 +957,8 @@ class XtreamImportEngine(
             // the caller still shows "timed out" or "unreachable" rather than the
             // "your provider carries nothing" that an empty success would produce.
             if (imported == 0 && failures.isNotEmpty() && !cancelled) throw failures.first().second
+            // A panel that refused a connection partway is said as what it is, the rows it gave kept: see [refusal].
+            refusal?.let { if (!cancelled) throw it }
 
             val summary = ImportSummary(
                 sourceId = sourceId,
@@ -1162,6 +1166,18 @@ class XtreamImportEngine(
         }
     }
 
+    /**
+     * The first connection the panel refused in this import's walk, or null while none has been.
+     *
+     * A panel that will not take a connection mid-walk has, as often as not, put this network on its block list for asking
+     * too much at once (owner, 2026-12-03: two panels stopped answering during his tests, and both answered again from a new
+     * address). Every request after that is one more against a door already shut, and it is how a block is made to last:
+     * the walk takes no further category, the failed ones are not asked again, and the import ends with this failure, so
+     * the screen says the server does not answer in seconds rather than after the whole list. An engine runs one import.
+     */
+    @Volatile
+    private var refusal: Throwable? = null
+
     private fun item(
         sourceId: String,
         api: Api,
@@ -1314,6 +1330,7 @@ class XtreamImportEngine(
             // Rethrown only for cancellation, which is not a failure of the category:
             // swallowing it would leave a worker running after the import was stopped.
             if (t is kotlinx.coroutines.CancellationException) throw t
+            if (refusal == null && t.isRefusedConnection()) refusal = t
             events.send(CategoryEvent.Failed(kind, category.name, t, plan))
         }
     }
@@ -2062,3 +2079,14 @@ private const val MS_PER_SECOND = 1_000.0
 /** A section's one reply, asked for the way the import was told to: taken to a file first, or read as it arrives. */
 private fun XtreamImportEngine.Api.oneReply(kind: MediaKind, downloaded: Boolean, isCancelled: () -> Boolean): Reader? =
     if (downloaded) allStreamsDownloaded(kind, isCancelled) else allStreams(kind)
+
+/**
+ * Whether this failure is the panel not taking the connection at all -- refused, unreachable, or not answering the
+ * handshake in the time allowed -- rather than a reply that went wrong once it had begun. Looked for one cause deep too,
+ * where a client wraps it.
+ */
+internal fun Throwable.isRefusedConnection(): Boolean {
+    fun one(t: Throwable): Boolean = t is java.net.ConnectException || t is java.net.NoRouteToHostException ||
+        (t is java.net.SocketTimeoutException && t.message?.contains("connect", ignoreCase = true) == true)
+    return one(this) || cause?.let(::one) == true
+}
