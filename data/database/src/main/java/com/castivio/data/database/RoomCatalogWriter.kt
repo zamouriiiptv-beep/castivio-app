@@ -1063,9 +1063,18 @@ class RoomCatalogWriter(
         """
 
         /** `docid` is FTS4's name for an entry's rowid: here, always its row's. */
+        /**
+         * The rows written since the load began, each indexed once.
+         *
+         * **Not the ones another writer has indexed meanwhile** (owner's test, 2026-12-03: the shows failed at their end with
+         * a constraint error). Two writers run at once -- a section's load beside the rows of no listed category fetched after
+         * the films, or a show's episodes -- and the rows above this load's mark include the other's. The other indexed its own
+         * at its end, and the same docid twice is refused, which failed a whole section that had arrived.
+         */
         const val INDEX_WRITTEN = """
             INSERT INTO media_fts (docid, media_id, search_text)
-            SELECT rowid, id, search_text FROM media WHERE rowid > ?
+            SELECT rowid, id, search_text FROM media
+            WHERE rowid > ?1 AND rowid NOT IN (SELECT docid FROM media_fts WHERE docid > ?1)
         """
     }
 }

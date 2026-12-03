@@ -411,6 +411,30 @@ class RoomCatalogWriterTest {
         assertTrue(DatabaseStep.SEARCH in appended.databaseSteps)
     }
 
+    /**
+     * Two loads at once -- a section, and the films of no listed category fetched beside it -- each index what they wrote and
+     * neither fails on what the other indexed first (owner's test, 2026-12-03: the shows failed at their end).
+     */
+    @Test
+    fun `two writers at once each index their rows once`() {
+        Fixtures.register(database, "src")
+        val section = RoomCatalogWriter(database) { 2_000L }
+        section.begin("src", ImportMode.APPEND)
+        section.writeItems((0 until 3).map { liveItem("section-$it", "Section $it") })
+        section.commit()
+
+        val strays = RoomCatalogWriter(database) { 2_000L }
+        strays.begin("src", ImportMode.APPEND)
+        strays.writeItems((0 until 2).map { liveItem("stray-$it", "Stray $it") })
+        strays.finish(summaryOf(2))
+
+        section.writeItems(listOf(liveItem("section-3", "Section 3")))
+        section.finish(summaryOf(4))
+
+        assertEquals("every row indexed, none twice", 6, entries())
+        assertEquals(6, entriesOnTheirRow())
+    }
+
     /** Rows written straight through the writer, appending, as a section import does. */
     private fun appendLive(count: Int) {
         Fixtures.register(database, "src")
