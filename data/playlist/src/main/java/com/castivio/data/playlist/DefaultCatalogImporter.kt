@@ -839,10 +839,10 @@ class DefaultCatalogImporter(
         val alreadyDone = if (mode == ImportMode.APPEND) resume.done(sourceId, kind, clock()) else emptySet()
         if (alreadyDone.isNotEmpty()) log("import $kind: going on from ${alreadyDone.size} categories already in")
         return try {
-            // Films and shows category by category, six at a time (owner, 2026-12-03): measured on 4G, the one reply came at
+            // Films and shows category by category, eight at a time (owner, 2026-12-03): measured on 4G, the one reply came at
             // 0.33 MB/s on a 3.6 MB/s line, 79 MB in 238 s -- the panel sent it uncompressed over one connection,
             // and one connection is what a 4G line and a panel both hold back. Several at once share the line.
-            val concurrency = if (kind in WALKED_SIX_AT_ONCE) FILM_CONCURRENCY else XtreamImportEngine.DEFAULT_CONCURRENCY
+            val concurrency = if (kind in WALKED_BY_CATEGORY) FILM_CONCURRENCY else XtreamImportEngine.DEFAULT_CONCURRENCY
             val summary = XtreamImportEngine(writer, clock = clock, concurrency = concurrency, cpuClock = readerCpuClock).importCatalogue(
                 sourceId = sourceId,
                 api = xtreamApiFactory(account),
@@ -855,7 +855,7 @@ class DefaultCatalogImporter(
                 // per category. The radio is its own few categories, asked for one by one rather
                 // than inside the whole live list. The engine falls back to the walk by itself;
                 // see `wholeSection`.
-                wholeSection = if (kind == MediaKind.RADIO || kind in WALKED_SIX_AT_ONCE) emptySet() else setOf(kind),
+                wholeSection = if (kind == MediaKind.RADIO || kind in WALKED_BY_CATEGORY) emptySet() else setOf(kind),
                 downloadFirst = if (refresh) setOf(kind) else emptySet(),
                 onStreams = { report ->
                     replyUsed = report.strategy == XtreamImportEngine.StreamStrategy.WHOLE_SECTION
@@ -908,7 +908,7 @@ class DefaultCatalogImporter(
             record(sourceId, summary, etag = null, lastModified = null, contentHash = null)
             PerformanceLog.phase(PerfPhase.RECORDED)
             // The walk asked only for the categories the panel lists: the rows it files under none come after, by themselves.
-            if (kind in WALKED_SIX_AT_ONCE && !cancelled()) fetchStrays(account, sourceId, kind)
+            if (kind in WALKED_BY_CATEGORY && !cancelled()) fetchStrays(account, sourceId, kind)
             null
         } catch (e: CancellationException) {
             throw e
@@ -1134,13 +1134,14 @@ class DefaultCatalogImporter(
  * never parsed here.
  */
 /**
- * How many film or show categories are asked for at once. Six, under the engine's ceiling of eight: each request is one
- * connection to the subscription's panel, and a panel that sees too many from one account starts refusing it.
+ * How many film or show categories are asked for at once: eight, the engine's ceiling (owner, 2026-12-03). Six brought the
+ * shows in 64 s on 4G, nearly all of it the panel's 1.2 s before each category's first byte, waited out six at a time; the
+ * line was not full. Each request is one connection to the panel, which is why the ceiling stays where it is.
  */
-internal const val FILM_CONCURRENCY = 6
+internal const val FILM_CONCURRENCY = 8
 
 /** The sections walked category by category, [FILM_CONCURRENCY] at once, rather than asked for in one reply. */
-private val WALKED_SIX_AT_ONCE = setOf(MediaKind.MOVIE, MediaKind.SERIES)
+private val WALKED_BY_CATEGORY = setOf(MediaKind.MOVIE, MediaKind.SERIES)
 
 private const val M3U_ENTRY = "#EXTINF:"
 

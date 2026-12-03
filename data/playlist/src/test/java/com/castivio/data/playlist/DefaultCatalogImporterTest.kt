@@ -552,7 +552,7 @@ class DefaultCatalogImporterTest {
     }
 
     /**
-     * The shows category by category, six at once, for an account and for a playlist read through its panel
+     * The shows category by category, eight at once, for an account and for a playlist read through its panel
      * alike, and written as shells: their one reply came over one slow connection (owner, 2026-12-03).
      */
     /**
