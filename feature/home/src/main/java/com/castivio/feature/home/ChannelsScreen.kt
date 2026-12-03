@@ -79,6 +79,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
@@ -2175,6 +2176,8 @@ internal fun ChannelRow(
     favoriteIcon: ImageVector = Icons.Rounded.Star,
     /** Hide a repeated country/group prefix when this row belongs to a selected bouquet. */
     hideCountryPrefix: Boolean = false,
+    /** What a row with no logo draws in its place: the radio's headphones, see `ProviderArtwork`. Null is the tile. */
+    noLogo: Painter? = null,
 ) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(m.previewRadius)
@@ -2274,6 +2277,7 @@ internal fun ChannelRow(
                 modifier = Modifier.width(m.logoWidth).height(m.rowMin * LOGO_OF_ROW),
                 imageScale = LOGO_SCALE,
                 seed = channel.title,
+                noLogo = noLogo,
             )
         }
 

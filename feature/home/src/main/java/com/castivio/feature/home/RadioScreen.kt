@@ -33,6 +33,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
@@ -359,6 +360,8 @@ private fun StationList(
     favoriteIds: Set<String>,
     onPress: (Channel) -> Unit,
 ) {
+    // A station with no logo of its own shows the radio's headphones (owner, 2026-12-03, `design/mockups/radio-no-logo-ar.png`).
+    val noLogo = painterResource(R.drawable.radio_picture)
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize().padding(m.wellPad / 2),
@@ -379,6 +382,7 @@ private fun StationList(
                 pressed = playing,
                 // A line is kept only where the list says something with it: the category the station is filed under.
                 caption = categories?.let { station.categoryIn(it) },
+                noLogo = noLogo,
             )
         }
     }

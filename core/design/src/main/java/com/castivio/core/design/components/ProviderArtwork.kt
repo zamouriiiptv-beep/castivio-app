@@ -3,6 +3,7 @@ package com.castivio.core.design.components
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import android.util.LruCache
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
@@ -110,6 +113,8 @@ import kotlin.math.roundToInt
  *   scale: the slot, and so everything laid out around it, keeps its size. The "no picture" mark
  *   is not scaled by it, **and neither is a picture that is on a plate**, which is drawn whole inside it.
  *   1 is the picture as fitted.
+ * @param noLogo what is drawn, in the tile's place, for a logo there is none of or that did not come: the radio's headphones
+ *   (owner, 2026-12-03, `design/mockups/radio-no-logo-ar.png`). Null is the tile.
  */
 @Composable
 fun ProviderArtwork(
@@ -118,6 +123,7 @@ fun ProviderArtwork(
     modifier: Modifier = Modifier,
     imageScale: Float = 1f,
     seed: String? = null,
+    noLogo: Painter? = null,
 ) {
     val address = ArtworkSlot.address(url)
 
@@ -196,10 +202,22 @@ fun ProviderArtwork(
         if (ArtworkSlot.showsTile(address, failed, arrived, waitedOut)) {
             // Decorative: the name beside it is already the row's label, and announcing "no image" on every second row would make
             // a screen reader unusable on this list.
-            NoLogoTile(seed, Modifier.tileSized())
+            if (noLogo != null) {
+                Image(
+                    painter = noLogo,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.tileSized().clip(RoundedCornerShape(NO_LOGO_RADIUS)),
+                )
+            } else {
+                NoLogoTile(seed, Modifier.tileSized())
+            }
         }
     }
 }
+
+/** The corners of the picture drawn for no logo: those of the tile it stands in for. */
+private val NO_LOGO_RADIUS = 8.dp
 
 /** The plate's corners: small, so that a rectangular logo's own corners are not outside them. It was the 8dp of a pill. */
 private val PLATE_RADIUS = 3.dp
