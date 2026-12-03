@@ -73,7 +73,7 @@ internal fun subscriptionTrouble(contact: Contact?, recorded: Recorded?): Subscr
  * (owner, 2026-12-03, `design/mockups/provider-down-ar.png`). A viewer told only that the load failed cannot tell a
  * subscription that ran out from a server that is down, and the two are put right by different people.
  */
-internal sealed interface LoadCause {
+sealed interface LoadCause {
 
     /** The server did not answer, and the subscription has not run out: paid for until [paidUntilMs], where it is known. */
     data class ServerDown(val paidUntilMs: Long?) : LoadCause
