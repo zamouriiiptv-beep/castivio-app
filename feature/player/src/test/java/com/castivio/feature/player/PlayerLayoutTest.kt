@@ -40,6 +40,8 @@ import com.castivio.core.common.FrameSize
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.DeviceClass
 import com.castivio.core.design.theme.LocalDeviceClass
+import com.castivio.core.design.theme.Sizing
+import com.castivio.core.design.theme.Spacing
 import com.castivio.domain.TimeShiftChoice
 import com.castivio.domain.TimeShiftSource
 import com.castivio.playback.api.AspectMode
@@ -832,6 +834,26 @@ class PlayerLayoutTest {
 
         assertEquals(Sheet.Settings, opened)
         assertEquals(null, asked)
+    }
+
+    /**
+     * The Picture panel is taller than a handset has room for between the plates: it stops above the bottom plate and
+     * scrolls inside itself, rather than covering the transport (owner, 2026-12-04, design/mockups/player-picture-fit-ar.png).
+     */
+    @Test
+    fun `the picture panel stops above the bottom plate`() {
+        compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Picture, pictureAdjustable = true))
+
+        val panel = compose.bounds(PlayerTags.PICTURE)
+        val transport = compose.bounds(PlayerTags.TRANSPORT)
+        val bar = compose.bounds(PlayerTags.BOTTOM)
+
+        assertTrue("the panel reaches ${panel.bottom}, over the transport from ${transport.top}", panel.bottom <= transport.top)
+        // The plate is drawn from a little under the top of the bar's touch target: see `bottomPlateHeight`.
+        val track = playerMetricsFor(false, HANDSET.width, HANDSET.height).track
+        val plateTop = bar.top + ((Sizing.minTarget(false) - track) / 2 - Spacing.sm).coerceAtLeast(0.dp)
+        assertTrue("the panel reaches ${panel.bottom}, over the bottom plate from $plateTop", panel.bottom <= plateTop + TOLERANCE)
+        compose.onNodeWithTag(PlayerTags.TRANSPORT).assertIsDisplayed()
     }
 
     /** The way a channel already plays, chosen again, does not open it again. */

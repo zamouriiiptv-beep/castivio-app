@@ -174,11 +174,32 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
 internal fun panelPlace(): PaddingValues {
     val m = LocalPlayerMetrics.current
     val tv = CastivioTheme.device.isTv
+    val edge = chromeEdge(tv, m.inset)
     return PaddingValues(
-        top = chromeEdge(tv, m.inset) + Sizing.minTarget(tv) + Spacing.sm,
+        top = edge + Sizing.minTarget(tv) + Spacing.sm,
         end = if (tv) m.inset else m.inset - PLATE_REACH,
+        // Above the bottom plate, by the gap it keeps from the top one: a panel taller than the room scrolls inside itself
+        // rather than covering the transport (owner, 2026-12-04, design/mockups/player-picture-fit-ar.png).
+        bottom = edge + bottomPlateHeight() + Spacing.sm,
     )
 }
+
+/**
+ * How tall the bottom plate is drawn: the bar's row -- a touch target -- and the transport -- the play control, the
+ * tallest thing in it -- less the air [BottomBar] leaves above the drawn bar.
+ */
+@Composable
+@ReadOnlyComposable
+internal fun bottomPlateHeight(): Dp {
+    val target = Sizing.minTarget(CastivioTheme.device.isTv)
+    return target + maxOf(LocalPlayerMetrics.current.play, target) - bottomPlateTrim()
+}
+
+/** The air at the top of the bar's touch target that the bottom plate is not drawn over. */
+@Composable
+@ReadOnlyComposable
+private fun bottomPlateTrim(): Dp =
+    ((Sizing.minTarget(CastivioTheme.device.isTv) - trackHeight()) / 2 - Spacing.sm).coerceAtLeast(0.dp)
 
 /**
  * The plate a group of the player's controls sits on (owner, 2026-12-04, `design/mockups/player-no-scrim-ar.png`): a
@@ -392,7 +413,7 @@ internal fun BottomBar(state: PlayerState, actions: PlayerActions) {
     // touch target tall around what is drawn, and that is all the air the drawing has between them.
     // One plate round the bar and the transport (owner, 2026-12-04, design/mockups/player-no-scrim-ar.png), its top just
     // above the drawn bar rather than at the top of the bar's touch target.
-    val trim = ((Sizing.minTarget(CastivioTheme.device.isTv) - trackHeight()) / 2 - Spacing.sm).coerceAtLeast(0.dp)
+    val trim = bottomPlateTrim()
     Column(
         Modifier
             .fillMaxWidth()
