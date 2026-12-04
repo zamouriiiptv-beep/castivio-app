@@ -134,6 +134,7 @@
     <string name="home_load_source">來自你的供應商</string>
     <string name="home_load_done">已載入</string>
     <string name="home_load_failed">無法載入</string>
+    <string name="home_load_failed_short">失敗</string>
     <string name="home_load_failed_live">無法載入頻道</string>
     <string name="home_load_refresh_failed">無法重新整理</string>
     <string name="home_load_retry">按下即可再試一次</string>

@@ -136,6 +136,7 @@
     <string name="home_load_source">Nga ofruesi juaj</string>
     <string name="home_load_done">U ngarkua</string>
     <string name="home_load_failed">Nuk u ngarkua dot</string>
+    <string name="home_load_failed_short">Dështoi</string>
     <string name="home_load_failed_live">Kanalet nuk u ngarkuan dot</string>
     <string name="home_load_refresh_failed">Nuk u rifreskua dot</string>
     <string name="home_load_retry">Shtypni për të provuar sërish</string>

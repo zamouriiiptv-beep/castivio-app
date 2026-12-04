@@ -140,6 +140,7 @@
     <string name="home_load_source">Od Twojego dostawcy</string>
     <string name="home_load_done">Wczytano</string>
     <string name="home_load_failed">Nie udało się wczytać</string>
+    <string name="home_load_failed_short">Błąd</string>
     <string name="home_load_failed_live">Nie udało się wczytać kanałów</string>
     <string name="home_load_refresh_failed">Nie udało się odświeżyć</string>
     <string name="home_load_retry">Naciśnij, aby spróbować ponownie</string>

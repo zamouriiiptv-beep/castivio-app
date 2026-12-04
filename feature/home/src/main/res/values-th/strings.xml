@@ -134,6 +134,7 @@
     <string name="home_load_source">จากผู้ให้บริการของคุณ</string>
     <string name="home_load_done">โหลดเสร็จแล้ว</string>
     <string name="home_load_failed">โหลดไม่สำเร็จ</string>
+    <string name="home_load_failed_short">ล้มเหลว</string>
     <string name="home_load_failed_live">โหลดช่องไม่สำเร็จ</string>
     <string name="home_load_refresh_failed">รีเฟรชไม่สำเร็จ</string>
     <string name="home_load_retry">กดเพื่อลองอีกครั้ง</string>

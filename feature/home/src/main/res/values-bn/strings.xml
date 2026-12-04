@@ -136,6 +136,7 @@
     <string name="home_load_source">আপনার সরবরাহকারীর কাছ থেকে</string>
     <string name="home_load_done">লোড হয়েছে</string>
     <string name="home_load_failed">লোড করা যায়নি</string>
+    <string name="home_load_failed_short">ব্যর্থ</string>
     <string name="home_load_failed_live">চ্যানেল লোড করা যায়নি</string>
     <string name="home_load_refresh_failed">রিফ্রেশ করা যায়নি</string>
     <string name="home_load_retry">আবার চেষ্টা করতে চাপুন</string>

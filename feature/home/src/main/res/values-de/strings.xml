@@ -136,6 +136,7 @@
     <string name="home_load_source">Von deinem Anbieter</string>
     <string name="home_load_done">Geladen</string>
     <string name="home_load_failed">Konnte nicht geladen werden</string>
+    <string name="home_load_failed_short">Fehler</string>
     <string name="home_load_failed_live">Sender konnten nicht geladen werden</string>
     <string name="home_load_refresh_failed">Konnte nicht aktualisiert werden</string>
     <string name="home_load_retry">Drücke, um es erneut zu versuchen</string>

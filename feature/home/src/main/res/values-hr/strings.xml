@@ -138,6 +138,7 @@
     <string name="home_load_source">Od vašeg davatelja</string>
     <string name="home_load_done">Učitano</string>
     <string name="home_load_failed">Učitavanje nije uspjelo</string>
+    <string name="home_load_failed_short">Neuspjeh</string>
     <string name="home_load_failed_live">Kanali se nisu mogli učitati</string>
     <string name="home_load_refresh_failed">Osvježavanje nije uspjelo</string>
     <string name="home_load_retry">Pritisnite za ponovni pokušaj</string>

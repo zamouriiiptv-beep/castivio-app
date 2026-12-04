@@ -138,6 +138,7 @@
     <string name="home_load_source">De la furnizorul dvs.</string>
     <string name="home_load_done">Încărcat</string>
     <string name="home_load_failed">Nu s-a putut încărca</string>
+    <string name="home_load_failed_short">Eșec</string>
     <string name="home_load_failed_live">Canalele nu au putut fi încărcate</string>
     <string name="home_load_refresh_failed">Nu s-a putut reîncărca</string>
     <string name="home_load_retry">Apăsați pentru a încerca din nou</string>

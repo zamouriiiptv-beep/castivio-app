@@ -140,6 +140,7 @@
     <string name="home_load_source">Od vašeho poskytovatele</string>
     <string name="home_load_done">Načteno</string>
     <string name="home_load_failed">Nepodařilo se načíst</string>
+    <string name="home_load_failed_short">Selhalo</string>
     <string name="home_load_failed_live">Kanály se nepodařilo načíst</string>
     <string name="home_load_refresh_failed">Nepodařilo se obnovit</string>
     <string name="home_load_retry">Stisknutím to zkusíte znovu</string>

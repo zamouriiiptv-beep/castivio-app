@@ -1178,7 +1178,7 @@ private fun UprightFace(section: Section, frame: CastivioMetrics, offer: Section
                 textAlign = TextAlign.Center,
             )
         } else {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) { LineLoad(section, frame) }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) { LineLoad(section, frame, narrow = true) }
             if (face == HeroFace.NotLoaded) TileLoadPill(frame)
         }
     }
@@ -1262,9 +1262,10 @@ private fun TileResumeBody(section: Section, offer: SectionResume, frame: Castiv
 /**
  * Under a line's name: its sentence, or what its load says, in the one line there is room
  * for -- with the bar under it while the load runs. Frames 2 to 6 of the approved drawing.
+ * [narrow] is the radio's column, where a failure is said in its one short word, whole and not cut (owner, 2026-12-04).
  */
 @Composable
-private fun LineLoad(section: Section, frame: CastivioMetrics) {
+private fun LineLoad(section: Section, frame: CastivioMetrics, narrow: Boolean = false) {
     val colors = CastivioTheme.colors
     when (val load = section.load) {
         CardLoad.Idle -> Text(
@@ -1296,7 +1297,7 @@ private fun LineLoad(section: Section, frame: CastivioMetrics) {
             LoadLine(stringResource(R.string.home_load_refresh_failed), colors.warning, frame, Icons.Rounded.ErrorOutline)
         } else {
             LoadLine(
-                word = stringResource(R.string.home_load_failed),
+                word = stringResource(if (narrow) R.string.home_load_failed_short else R.string.home_load_failed),
                 tone = colors.warning,
                 frame = frame,
                 icon = Icons.Rounded.ErrorOutline,

@@ -136,6 +136,7 @@
     <string name="home_load_source">Palveluntarjoajaltasi</string>
     <string name="home_load_done">Ladattu</string>
     <string name="home_load_failed">Lataus epäonnistui</string>
+    <string name="home_load_failed_short">Epäonnistui</string>
     <string name="home_load_failed_live">Kanavien lataus epäonnistui</string>
     <string name="home_load_refresh_failed">Päivitys epäonnistui</string>
     <string name="home_load_retry">Yritä uudelleen painamalla</string>

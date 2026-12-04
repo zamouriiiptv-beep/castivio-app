@@ -136,6 +136,7 @@
     <string name="home_load_source">Från din leverantör</string>
     <string name="home_load_done">Inläst</string>
     <string name="home_load_failed">Kunde inte läsa in</string>
+    <string name="home_load_failed_short">Misslyckades</string>
     <string name="home_load_failed_live">Kunde inte läsa in kanalerna</string>
     <string name="home_load_refresh_failed">Kunde inte uppdatera</string>
     <string name="home_load_retry">Tryck för att försöka igen</string>

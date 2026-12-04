@@ -136,6 +136,7 @@
     <string name="home_load_source">A szolgáltatójától</string>
     <string name="home_load_done">Betöltve</string>
     <string name="home_load_failed">Nem sikerült betölteni</string>
+    <string name="home_load_failed_short">Sikertelen</string>
     <string name="home_load_failed_live">A csatornákat nem sikerült betölteni</string>
     <string name="home_load_refresh_failed">Nem sikerült frissíteni</string>
     <string name="home_load_retry">Nyomja meg az újrapróbáláshoz</string>

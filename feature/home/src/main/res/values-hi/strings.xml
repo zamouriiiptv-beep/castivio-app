@@ -136,6 +136,7 @@
     <string name="home_load_source">आपके प्रदाता से</string>
     <string name="home_load_done">लोड हो गया</string>
     <string name="home_load_failed">लोड नहीं हो सका</string>
+    <string name="home_load_failed_short">विफल</string>
     <string name="home_load_failed_live">चैनल लोड नहीं हो सके</string>
     <string name="home_load_refresh_failed">रीफ़्रेश नहीं हो सका</string>
     <string name="home_load_retry">फिर कोशिश करने के लिए दबाएँ</string>

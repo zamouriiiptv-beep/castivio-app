@@ -136,6 +136,7 @@
     <string name="home_load_source">От вашия доставчик</string>
     <string name="home_load_done">Заредено</string>
     <string name="home_load_failed">Не можа да се зареди</string>
+    <string name="home_load_failed_short">Грешка</string>
     <string name="home_load_failed_live">Каналите не можаха да се заредят</string>
     <string name="home_load_refresh_failed">Не можа да се обнови</string>
     <string name="home_load_retry">Натиснете, за да опитате пак</string>

@@ -234,6 +234,7 @@
     <string name="home_load_source">From your provider</string>
     <string name="home_load_done">Loaded</string>
     <string name="home_load_failed">Could not load</string>
+    <string name="home_load_failed_short">Failed</string>
     <string name="home_load_failed_live">Could not load the channels</string>
     <string name="home_load_refresh_failed">Could not refresh</string>
     <string name="home_load_retry">Press to try again</string>

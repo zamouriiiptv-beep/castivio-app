@@ -136,6 +136,7 @@
     <string name="home_load_source">Van je provider</string>
     <string name="home_load_done">Geladen</string>
     <string name="home_load_failed">Kon niet laden</string>
+    <string name="home_load_failed_short">Mislukt</string>
     <string name="home_load_failed_live">Kon de zenders niet laden</string>
     <string name="home_load_refresh_failed">Kon niet verversen</string>
     <string name="home_load_retry">Druk om het opnieuw te proberen</string>

@@ -136,6 +136,7 @@
     <string name="home_load_source">Mula sa provider mo</string>
     <string name="home_load_done">Na-load na</string>
     <string name="home_load_failed">Hindi ma-load</string>
+    <string name="home_load_failed_short">Nabigo</string>
     <string name="home_load_failed_live">Hindi ma-load ang mga channel</string>
     <string name="home_load_refresh_failed">Hindi ma-refresh</string>
     <string name="home_load_retry">Pindutin para subukan ulit</string>

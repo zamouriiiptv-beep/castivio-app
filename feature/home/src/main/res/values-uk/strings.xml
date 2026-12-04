@@ -140,6 +140,7 @@
     <string name="home_load_source">Від вашого провайдера</string>
     <string name="home_load_done">Завантажено</string>
     <string name="home_load_failed">Не вдалося завантажити</string>
+    <string name="home_load_failed_short">Помилка</string>
     <string name="home_load_failed_live">Не вдалося завантажити канали</string>
     <string name="home_load_refresh_failed">Не вдалося оновити</string>
     <string name="home_load_retry">Натисніть, щоб спробувати ще раз</string>

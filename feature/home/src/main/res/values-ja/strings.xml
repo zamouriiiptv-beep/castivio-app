@@ -134,6 +134,7 @@
     <string name="home_load_source">プロバイダーから</string>
     <string name="home_load_done">読み込み完了</string>
     <string name="home_load_failed">読み込めませんでした</string>
+    <string name="home_load_failed_short">失敗</string>
     <string name="home_load_failed_live">チャンネルを読み込めませんでした</string>
     <string name="home_load_refresh_failed">更新できませんでした</string>
     <string name="home_load_retry">押すと再試行します</string>

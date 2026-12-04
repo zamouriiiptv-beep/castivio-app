@@ -138,6 +138,7 @@
     <string name="home_load_source">Do seu fornecedor</string>
     <string name="home_load_done">Carregado</string>
     <string name="home_load_failed">Não foi possível carregar</string>
+    <string name="home_load_failed_short">Falhou</string>
     <string name="home_load_failed_live">Não foi possível carregar os canais</string>
     <string name="home_load_refresh_failed">Não foi possível atualizar</string>
     <string name="home_load_retry">Prima para tentar de novo</string>

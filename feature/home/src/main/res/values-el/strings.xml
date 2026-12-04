@@ -136,6 +136,7 @@
     <string name="home_load_source">Από τον πάροχό σας</string>
     <string name="home_load_done">Φορτώθηκε</string>
     <string name="home_load_failed">Αδυναμία φόρτωσης</string>
+    <string name="home_load_failed_short">Απέτυχε</string>
     <string name="home_load_failed_live">Αδυναμία φόρτωσης των καναλιών</string>
     <string name="home_load_refresh_failed">Αδυναμία ανανέωσης</string>
     <string name="home_load_retry">Πατήστε για να δοκιμάσετε ξανά</string>

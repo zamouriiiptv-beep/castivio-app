@@ -134,6 +134,7 @@
     <string name="home_load_source">Từ nhà cung cấp của bạn</string>
     <string name="home_load_done">Đã tải xong</string>
     <string name="home_load_failed">Không tải được</string>
+    <string name="home_load_failed_short">Thất bại</string>
     <string name="home_load_failed_live">Không tải được kênh</string>
     <string name="home_load_refresh_failed">Không làm mới được</string>
     <string name="home_load_retry">Nhấn để thử lại</string>

@@ -136,6 +136,7 @@
     <string name="home_load_source">از ارائه‌دهندهٔ شما</string>
     <string name="home_load_done">بارگیری شد</string>
     <string name="home_load_failed">بارگیری نشد</string>
+    <string name="home_load_failed_short">ناموفق</string>
     <string name="home_load_failed_live">کانال‌ها بارگیری نشدند</string>
     <string name="home_load_refresh_failed">تازه‌سازی نشد</string>
     <string name="home_load_retry">برای تلاش دوباره فشار دهید</string>

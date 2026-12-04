@@ -108,6 +108,7 @@
     <string name="home_load_source">من خادم الاشتراك</string>
     <string name="home_load_done">اكتمل التحميل</string>
     <string name="home_load_failed">تعذّر التحميل</string>
+    <string name="home_load_failed_short">تعذّر</string>
     <string name="home_load_failed_live">تعذّر تحميل القنوات</string>
     <string name="home_load_refresh_failed">تعذّر التحديث</string>
     <string name="home_load_retry">اضغط لإعادة المحاولة</string>

@@ -136,6 +136,7 @@
     <string name="home_load_source">آپ کے فراہم کنندہ سے</string>
     <string name="home_load_done">لوڈ ہو گیا</string>
     <string name="home_load_failed">لوڈ نہ ہو سکا</string>
+    <string name="home_load_failed_short">ناکام</string>
     <string name="home_load_failed_live">چینلز لوڈ نہ ہو سکے</string>
     <string name="home_load_refresh_failed">تازہ نہ ہو سکا</string>
     <string name="home_load_retry">دوبارہ کوشش کے لیے دبائیں</string>

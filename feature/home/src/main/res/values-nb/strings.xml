@@ -136,6 +136,7 @@
     <string name="home_load_source">Fra leverandøren din</string>
     <string name="home_load_done">Lastet</string>
     <string name="home_load_failed">Kunne ikke laste</string>
+    <string name="home_load_failed_short">Feilet</string>
     <string name="home_load_failed_live">Kunne ikke laste kanalene</string>
     <string name="home_load_refresh_failed">Kunne ikke oppdatere</string>
     <string name="home_load_retry">Trykk for å prøve igjen</string>

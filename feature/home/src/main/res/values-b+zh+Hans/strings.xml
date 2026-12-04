@@ -134,6 +134,7 @@
     <string name="home_load_source">来自你的服务商</string>
     <string name="home_load_done">已加载</string>
     <string name="home_load_failed">无法加载</string>
+    <string name="home_load_failed_short">失败</string>
     <string name="home_load_failed_live">无法加载频道</string>
     <string name="home_load_refresh_failed">无法刷新</string>
     <string name="home_load_retry">按下即可重试</string>

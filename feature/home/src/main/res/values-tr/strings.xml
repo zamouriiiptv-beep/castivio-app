@@ -136,6 +136,7 @@
     <string name="home_load_source">Sağlayıcınızdan</string>
     <string name="home_load_done">Yüklendi</string>
     <string name="home_load_failed">Yüklenemedi</string>
+    <string name="home_load_failed_short">Başarısız</string>
     <string name="home_load_failed_live">Kanallar yüklenemedi</string>
     <string name="home_load_refresh_failed">Yenilenemedi</string>
     <string name="home_load_retry">Yeniden denemek için basın</string>

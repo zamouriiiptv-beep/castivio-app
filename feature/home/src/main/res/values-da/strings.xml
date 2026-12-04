@@ -136,6 +136,7 @@
     <string name="home_load_source">Fra din udbyder</string>
     <string name="home_load_done">Indlæst</string>
     <string name="home_load_failed">Kunne ikke indlæses</string>
+    <string name="home_load_failed_short">Fejlede</string>
     <string name="home_load_failed_live">Kanalerne kunne ikke indlæses</string>
     <string name="home_load_refresh_failed">Kunne ikke opdateres</string>
     <string name="home_load_retry">Tryk for at prøve igen</string>

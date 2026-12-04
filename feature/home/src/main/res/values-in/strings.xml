@@ -134,6 +134,7 @@
     <string name="home_load_source">Dari penyedia Anda</string>
     <string name="home_load_done">Selesai dimuat</string>
     <string name="home_load_failed">Tidak dapat memuat</string>
+    <string name="home_load_failed_short">Gagal</string>
     <string name="home_load_failed_live">Tidak dapat memuat saluran</string>
     <string name="home_load_refresh_failed">Tidak dapat menyegarkan</string>
     <string name="home_load_retry">Tekan untuk mencoba lagi</string>
