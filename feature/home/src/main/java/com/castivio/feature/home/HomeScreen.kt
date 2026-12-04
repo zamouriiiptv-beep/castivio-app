@@ -1017,8 +1017,9 @@ private fun HeroLoad(section: Section, frame: CastivioMetrics) {
 
 /**
  * A first load that failed, and why where Home knows (`design/mockups/provider-down-ar.png`): a server that does not answer
- * a subscription still paid for is said in the warning's amber with the date it runs to -- the viewer's subscription is fine
- * and the provider is the one to call -- and a subscription that ran out in the danger red with the day it did.
+ * a subscription still paid for is said with the date it runs to -- the viewer's subscription is fine and the provider is
+ * the one to call -- and a subscription that ran out with the day it did. Both in the warning's amber, as every card's
+ * trouble is: the red is the footer's alone (owner, 2026-12-04).
  */
 @Composable
 private fun FailedCause(cause: LoadCause?, frame: CastivioMetrics) {
@@ -1038,7 +1039,7 @@ private fun FailedCause(cause: LoadCause?, frame: CastivioMetrics) {
             val on = cause.onMs
             LoadLine(
                 if (on != null) stringResource(R.string.home_load_ran_out, rememberDate(on)) else stringResource(R.string.home_trouble_expired),
-                colors.danger,
+                colors.warning,
                 frame,
                 Icons.Rounded.ErrorOutline,
             )
