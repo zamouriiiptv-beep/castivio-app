@@ -260,6 +260,8 @@ private fun PlayerStage(
                         Sheet.Picture -> Box(Modifier.size(picture)) { PicturePanel(state, actions) }
                         // In the settings' place, as the Picture panel is (owner, 2026-12-04, player-engine-pick-ar.png).
                         Sheet.Engine -> Box(Modifier.size(picture)) { EnginePanel(state, actions) }
+                        Sheet.Aspect -> Box(Modifier.size(picture)) { AspectPanel(state, actions) }
+                        Sheet.Live -> Box(Modifier.size(picture)) { LivePanel(state, actions) }
                         // The shell's rows in the player's column. Nothing without them: a list nobody gave rows to
                         // is not a sheet to draw empty.
                         Sheet.Playlist -> channelList?.let { PlaylistPanel(it, actions) }

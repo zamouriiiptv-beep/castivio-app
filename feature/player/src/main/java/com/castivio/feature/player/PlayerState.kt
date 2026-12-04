@@ -336,4 +336,4 @@ sealed interface Picture {
  * [Settings] is the popover that hangs from the gear -- see `SettingsPopover` -- and every other value is
  * a sheet at the end edge. [More] is what the three dots hold: the statistics and the share.
  */
-enum class Sheet { Subtitles, Audio, Settings, Picture, Engine, Quality, SubtitleLook, SubtitleSearch, More, Playlist }
+enum class Sheet { Subtitles, Audio, Settings, Picture, Engine, Aspect, Live, Quality, SubtitleLook, SubtitleSearch, More, Playlist }

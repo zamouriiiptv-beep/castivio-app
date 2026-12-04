@@ -116,12 +116,8 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
             .testTag(PlayerTags.PICTURE),
         verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        Text(
-            text = stringResource(R.string.player_picture),
-            style = CastivioType.titleMedium,
-            color = colors.onBackground,
-            modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs),
-        )
+        // Back to the settings, a control as well as the remote's key (owner, 2026-12-04).
+        PanelHead(stringResource(R.string.player_picture), actions)
         if (!state.pictureAdjustable) {
             // Where no pass can reach the picture, the panel says so and offers nothing to move.
             Text(

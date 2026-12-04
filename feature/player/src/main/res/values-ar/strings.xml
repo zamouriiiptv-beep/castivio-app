@@ -71,6 +71,8 @@
     <string name="player_near_live">البث المباشر</string>
     <string name="player_near_live_off">عادي</string>
     <string name="player_near_live_on">أقرب للحظة</string>
+    <string name="player_near_live_off_detail">كما يرسله المزوّد · بلا تقطيع</string>
+    <string name="player_near_live_on_detail">أقرب إلى البث · قد يتقطّع على شبكة ضعيفة</string>
 
     <string name="player_error_title">تعذّر التشغيل</string>
     <string name="player_error_detail">المشغّل الأساسي لا يدعم هذا الترميز. يمكن للمشغّل الاحتياطي تجربته.</string>

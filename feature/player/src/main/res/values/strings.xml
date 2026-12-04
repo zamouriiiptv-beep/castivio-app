@@ -81,6 +81,8 @@
     <string name="player_near_live">Live</string>
     <string name="player_near_live_off">As it comes</string>
     <string name="player_near_live_on">Nearer the moment</string>
+    <string name="player_near_live_off_detail">As the provider sends it · no stops</string>
+    <string name="player_near_live_on_detail">Nearer the broadcast · may stop on a weak network</string>
 
     <!-- The three failures -->
     <string name="player_error_title">This would not play</string>

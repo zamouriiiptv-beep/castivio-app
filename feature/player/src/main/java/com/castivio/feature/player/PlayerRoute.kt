@@ -367,8 +367,8 @@ fun PlayerRoute(
             current.locked -> Unit
             current.statistics -> model.setStatistics(false)
             // The Picture panel was opened from the settings, and goes back to them.
-            current.sheet == Sheet.Picture -> model.openSheet(Sheet.Settings)
-            current.sheet == Sheet.Engine -> model.openSheet(Sheet.Settings)
+            // The panels opened from the settings go back to them.
+            current.sheet in FROM_SETTINGS -> model.openSheet(Sheet.Settings)
             current.sheet != null -> model.openSheet(null)
             // The strip of places is the bar's own row: it goes before the bars do.
             current.timeShift.open -> model.openTimeShift(false)
@@ -509,3 +509,6 @@ private const val KEEP_SCREEN_ON = 128
 
 /** Long enough to find a control, short enough not to sit over the film. */
 private const val CONTROLS_LINGER_MS = 4_000L
+
+/** The panels the settings open in their own place, which back returns to the settings. */
+private val FROM_SETTINGS = setOf(Sheet.Picture, Sheet.Engine, Sheet.Aspect, Sheet.Live)

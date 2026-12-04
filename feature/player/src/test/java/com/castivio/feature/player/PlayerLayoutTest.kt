@@ -771,20 +771,78 @@ class PlayerLayoutTest {
         )
     }
 
+    /** The aspect row opens its panel in the settings' place rather than stepping (owner, 2026-12-04). */
     @Test
-    fun `the aspect row steps to the next shape`() {
-        var asked: AspectMode? = null
+    fun `the aspect row opens its panel`() {
+        var opened: Sheet? = null
         compose.show(
             HANDSET,
             DeviceClass.Expanded,
             playingFilm().copy(sheet = Sheet.Settings, aspect = AspectMode.FIT),
             LayoutDirection.Ltr,
-            PlayerActions(onAspect = { asked = it }),
+            PlayerActions(onSheet = { opened = it }),
         )
 
         compose.onNodeWithTag(PlayerTags.popoverRow("aspect")).performClick()
 
-        assertEquals(nextAspect(AspectMode.FIT), asked)
+        assertEquals(Sheet.Aspect, opened)
+    }
+
+    /** A shape chosen on the panel is set in one press, and the settings come back. */
+    @Test
+    fun `a shape chosen on its panel is set and the settings come back`() {
+        var asked: AspectMode? = null
+        var opened: Sheet? = null
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingFilm().copy(sheet = Sheet.Aspect, aspect = AspectMode.FIT),
+            LayoutDirection.Ltr,
+            PlayerActions(onAspect = { asked = it }, onSheet = { opened = it }),
+        )
+
+        compose.onNodeWithTag(PlayerTags.choice(AspectMode.RATIO_4_3.name.lowercase())).performClick()
+
+        assertEquals(AspectMode.RATIO_4_3, asked)
+        assertEquals(Sheet.Settings, opened)
+    }
+
+    /** Every panel the settings open has a back control at its top, and it goes to the settings without a change. */
+    @Test
+    fun `the back control on a panel goes to the settings`() {
+        var asked: AspectMode? = null
+        var opened: Sheet? = null
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingFilm().copy(sheet = Sheet.Picture),
+            LayoutDirection.Ltr,
+            PlayerActions(onAspect = { asked = it }, onSheet = { opened = it }),
+        )
+
+        compose.onNodeWithTag(PlayerTags.PANEL_BACK).performClick()
+
+        assertEquals(Sheet.Settings, opened)
+        assertEquals(null, asked)
+    }
+
+    /** The way a channel already plays, chosen again, does not open it again. */
+    @Test
+    fun `the live way already in force changes nothing`() {
+        var toggled = 0
+        var opened: Sheet? = null
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingLive().copy(sheet = Sheet.Live, nearLive = false),
+            LayoutDirection.Ltr,
+            PlayerActions(onNearLive = { toggled++ }, onSheet = { opened = it }),
+        )
+
+        compose.onNodeWithTag(PlayerTags.choice("asItComes")).performClick()
+
+        assertEquals(0, toggled)
+        assertEquals(Sheet.Settings, opened)
     }
 
     @Test

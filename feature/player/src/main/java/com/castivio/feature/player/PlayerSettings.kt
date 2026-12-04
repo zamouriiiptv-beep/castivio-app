@@ -240,8 +240,8 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 icon = CastivioIcons.Aspect,
                 name = stringResource(R.string.player_aspect),
                 value = aspectValue,
-                // Reads the mode and sets the next one, exactly as the speed row does.
-                onPick = { actions.onAspect(nextAspect(state.aspect)) },
+                // Every shape on a panel of its own, chosen in one press (owner, 2026-12-04).
+                onPick = { actions.onSheet(Sheet.Aspect) },
             ),
         )
         if (!live) {
@@ -279,7 +279,8 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                     icon = CastivioIcons.Live,
                     name = stringResource(R.string.player_near_live),
                     value = stringResource(if (state.nearLive) R.string.player_near_live_on else R.string.player_near_live_off),
-                    onPick = actions.onNearLive,
+                    // The two ways on a panel of their own, with what each costs (owner, 2026-12-04).
+                    onPick = { actions.onSheet(Sheet.Live) },
                 ),
             )
         }
