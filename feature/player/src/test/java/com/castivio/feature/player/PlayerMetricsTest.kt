@@ -61,8 +61,8 @@ class PlayerMetricsTest {
         // and the steps at the touch target, which is their floor.
         assertEquals("play", 60f, m.play.value, 0.5f)
         assertEquals("step", 56f, m.step.value, 0.5f)
-        // 46 of inset, 16 of the footer's padding, 56 of bar, 16 of gap, 60 of play control and 22 of air.
-        assertEquals("caption clearance", 216f, m.captionClearance.value, 0.5f)
+        // 46 of inset, 56 of bar, 16 of gap, 60 of play control and 22 of air.
+        assertEquals("caption clearance", 200f, m.captionClearance.value, 0.5f)
     }
 
     /**
@@ -160,7 +160,7 @@ class PlayerMetricsTest {
     /**
      * What the bottom of the chrome actually occupies, from the parts that build it.
      *
-     * The inset the safe-area column keeps, the floating footer's padding, the gap, the bar -- which is a touch
+     * The inset the safe-area column keeps, the gap, the bar -- which is a touch
      * target tall -- the gap under it, and the transport, whose tallest control is the play
      * control. Written from the layout rather than
      * from a remembered number, because this is the model that caught the defect: a
@@ -168,7 +168,7 @@ class PlayerMetricsTest {
      * handset, and a caption would have sat on the timeline.
      */
     private fun bottomChrome(surface: Surface, m: PlayerMetrics): Dp =
-        m.inset + BAR_PAD * 2 + m.barGap + Sizing.minTarget(surface.tv) + m.play
+        m.inset + m.barGap + Sizing.minTarget(surface.tv) + m.play
 
     /**
      * The sheet never swallows the film, and never becomes a strip.

@@ -8,7 +8,6 @@ import androidx.compose.ui.unit.dp
 import com.castivio.core.design.theme.CastivioMetrics
 import com.castivio.core.design.theme.CastivioReference
 import com.castivio.core.design.theme.Sizing
-import com.castivio.core.design.theme.Spacing
 import com.castivio.core.design.theme.boundedFraction
 import com.castivio.core.design.theme.castivioMetrics
 
@@ -145,8 +144,8 @@ internal fun playerMetricsFor(tv: Boolean, width: Dp, height: Dp): PlayerMetrics
         // Derived from the chrome it has to clear rather than declared beside it —
         // see [CAPTION_AIR] for why that stopped being a detail. The chrome is the inset, the bar
         // -- a touch target tall -- and the transport under it, whose tallest control is the
-        // play control, each with its gap -- and the floating footer's own padding round them.
-        captionClearance = inset + BAR_PAD * 2 + target + barGap + play +
+        // play control, each with its gap.
+        captionClearance = inset + target + barGap + play +
             height.boundedFraction(CAPTION_AIR, 12.dp, 30.dp),
         captionRaise = height.boundedFraction(CAPTION_RAISE, 56.dp, 110.dp),
         sheetFraction = (sheet / width).coerceIn(0f, 1f),
@@ -281,6 +280,3 @@ private val PLAYLIST_MAX = 400.dp
  * the smaller part of its own screen. See [PlayerMetrics.playlistBeside].
  */
 private const val FILM_MIN = 0.5f
-
-/** The padding inside the floating header and footer, between their glass edge and the controls on it. */
-internal val BAR_PAD: Dp = Spacing.sm

@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -109,7 +110,6 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
     Row(
         Modifier
             .fillMaxWidth()
-            .floatingBar(CastivioTheme.colors.background, CastivioTheme.colors.glassBorder)
             .testTag(PlayerTags.TOP),
         horizontalArrangement = Arrangement.spacedBy(barGap()),
         verticalAlignment = Alignment.CenterVertically,
@@ -319,33 +319,17 @@ private fun ActionCluster(state: PlayerState, actions: PlayerActions) {
 }
 
 /**
- * The header and the footer float: a rounded glass plate held off the edge by the screen's inset, so the
- * middle of the picture is left empty (owner, 2026-12-04, design/mockups/player-footer-ar.png).
- */
-private fun Modifier.floatingBar(ground: Color, edge: Color): Modifier {
-    val shape = RoundedCornerShape(Radius.lg)
-    return this
-        .clip(shape)
-        .background(ground.copy(alpha = BAR_ALPHA))
-        .border(HAIRLINE, edge, shape)
-        .padding(BAR_PAD)
-}
-
-/** How much of the picture shows through a floating bar: enough to read it as glass, not enough to read the picture under a label. */
-private const val BAR_ALPHA = 0.72f
-
-/**
  * The bottom: the bar, then the transport. Nothing above the bar -- the reference leaves the picture
  * its whole middle, and a channel's programme strip, which sat there, was removed at the owner's request.
  */
 @Composable
 internal fun BottomBar(state: PlayerState, actions: PlayerActions) {
+    // No gap between the bar's row and the transport (owner, 2026-12-04, design/mockups/player-footer-ar.png): both are a
+    // touch target tall around what is drawn, and that is all the air the drawing has between them.
     Column(
         Modifier
             .fillMaxWidth()
-            .floatingBar(CastivioTheme.colors.background, CastivioTheme.colors.glassBorder)
             .testTag(PlayerTags.BOTTOM),
-        verticalArrangement = Arrangement.spacedBy(barGap()),
     ) {
         // The bar's row, whatever is in it: the bar, or -- while the rewind is open -- the places it can go to. The same row at the same
         // height, so the picture and the transport under it do not move.
@@ -581,24 +565,29 @@ private fun PlayControl(state: PlayerState, actions: PlayerActions) {
     // The ring is the brand's ramp, azure into violet, and it is what makes this the one control
     // the eye lands on: the reference draws it round the play control alone.
     val ring = Brush.horizontalGradient(listOf(colors.hueAzure, colors.hueViolet))
+    val face = playSize() * FACE
     Box(
         Modifier
             .size(playSize())
-            .clip(CircleShape)
-            .background(colors.glassFillStrong)
-            .border(if (focused.value) FOCUS_RING else PLAY_RING, ring, CircleShape)
             .then(focusModifier)
-            .clickable(role = Role.Button, onClick = actions.onPlayPause)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = actions.onPlayPause)
             .testTag(PlayerTags.PLAY),
         contentAlignment = Alignment.Center,
     ) {
+        Box(
+            Modifier
+                .size(face)
+                .clip(CircleShape)
+                .background(colors.glassFillStrong)
+                .border(if (focused.value) FOCUS_RING else PLAY_RING, ring, CircleShape),
+        )
         Icon(
             imageVector = if (playing) CastivioIcons.PauseSolid else CastivioIcons.PlaySolid,
             contentDescription = stringResource(
                 if (playing) R.string.player_pause else R.string.player_play,
             ),
             tint = colors.onBackground,
-            modifier = Modifier.size(maxOf(Sizing.iconXl, playSize() * PLAY_GLYPH)),
+            modifier = Modifier.size(maxOf(Sizing.iconMd, face * PLAY_GLYPH)),
         )
     }
 }
@@ -948,53 +937,68 @@ internal fun RowScope.PlayerButton(
     val lit = focused.value || active
     val ink = tint ?: colors.onBackground
 
-    Row(
+    // What is drawn is smaller than what answers a touch (owner, 2026-12-04, design/mockups/player-footer-ar.png): the
+    // target keeps the floor the gate measures, and the face inside it is drawn [FACE] of it, so the controls read smaller
+    // without being any harder to hit or to find with a remote.
+    val box = if (size != null) maxOf(size, target) else target
+    val face = box * FACE
+    Box(
         modifier = Modifier
             .then(if (shrinkable) Modifier.weight(1f, fill = false) else Modifier)
             .defaultMinSize(minWidth = target, minHeight = target)
-            .then(if (size != null) Modifier.size(maxOf(size, target)) else Modifier.height(target))
-            .clip(outline)
-            .background(colors.glassFillStrong)
-            .border(if (lit) FOCUS_RING else HAIRLINE, if (lit) colors.focusRing else colors.glassBorder, outline)
+            .then(if (size != null) Modifier.size(box) else Modifier.height(target))
             .then(focusModifier)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = if (text == null) Spacing.xs else Spacing.sm)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick)
             .testTag(tag),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
+        contentAlignment = Alignment.Center,
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = ink,
-                modifier = Modifier.size(
-                    iconSize ?: when {
-                        inside != null -> Sizing.iconXl
-                        // A remote is read from across a room: the glyph of an icon-only control grows with it.
-                        tv && text == null -> Sizing.iconLg
-                        else -> Sizing.iconMd
-                    },
-                ),
-            )
-            if (inside != null) {
+        Row(
+            modifier = Modifier
+                .then(if (text == null) Modifier.size(face) else Modifier.height(face))
+                .clip(outline)
+                .background(colors.glassFillStrong)
+                .border(if (lit) FOCUS_RING else HAIRLINE, if (lit) colors.focusRing else colors.glassBorder, outline)
+                .padding(horizontal = if (text == null) 0.dp else Spacing.sm),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = label,
+                    tint = ink,
+                    modifier = Modifier.size(
+                        minOf(
+                            iconSize ?: when {
+                                inside != null -> Sizing.iconXl
+                                // A remote is read from across a room: the glyph of an icon-only control grows with it.
+                                tv && text == null -> Sizing.iconLg
+                                else -> Sizing.iconMd
+                            },
+                            // Never wider than the face it is drawn on leaves room for.
+                            face * GLYPH_IN_FACE,
+                        ),
+                    ),
+                )
+                if (inside != null) {
+                    Text(
+                        text = inside,
+                        style = (if (tv) CastivioType.labelMedium else CastivioType.labelSmall).ltr()
+                            .copy(fontWeight = FontWeight.Bold),
+                        color = ink,
+                        maxLines = 1,
+                    )
+                }
+            }
+            if (text != null) {
                 Text(
-                    text = inside,
-                    style = (if (tv) CastivioType.labelMedium else CastivioType.labelSmall).ltr()
-                        .copy(fontWeight = FontWeight.Bold),
+                    text = text,
+                    style = (if (tv) CastivioType.bodyMedium else CastivioType.labelMedium).ltr(),
                     color = ink,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-        }
-        if (text != null) {
-            Text(
-                text = text,
-                style = (if (tv) CastivioType.bodyMedium else CastivioType.labelMedium).ltr(),
-                color = ink,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
     }
 }
@@ -1042,6 +1046,15 @@ private val TRANSPORT_GAP_MIN = 4.dp
 
 /** The play glyph's share of the control it is in: the reference's solid bars fill a little over a third of the ring. */
 private const val PLAY_GLYPH = 0.38f
+
+/**
+ * How much of its target a player control is drawn (owner, 2026-12-04, design/mockups/player-footer-ar.png): the drawing
+ * asks for controls about a third smaller, and the target -- the floor the gate measures -- does not move.
+ */
+private const val FACE = 0.72f
+
+/** The largest glyph a face takes, as a share of it: the rest is the air round the glyph inside the circle. */
+private const val GLYPH_IN_FACE = 0.62f
 
 /** The transport's circles are drawn with the larger glyph from this size up. */
 private val BIG_CIRCLE = 64.dp
