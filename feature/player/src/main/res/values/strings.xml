@@ -28,7 +28,7 @@
     <string name="player_forward_10">Forward ten seconds</string>
     <string name="player_favorite_add">Add to favourites</string>
     <string name="player_favorite_remove">Remove from favourites</string>
-    <string name="player_playlist">Playlist</string>
+    <string name="player_playlist">Channel list</string>
     <string name="player_playlist_count">%1$s channels</string>
     <string name="player_playlist_alone">There are no other channels in this list.</string>
     <string name="player_previous">Previous channel</string>

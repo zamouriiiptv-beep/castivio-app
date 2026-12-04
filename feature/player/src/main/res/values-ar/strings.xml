@@ -22,7 +22,7 @@
     <string name="player_forward_10">عشر ثوانٍ للأمام</string>
     <string name="player_favorite_add">إضافة إلى المفضلة</string>
     <string name="player_favorite_remove">إزالة من المفضلة</string>
-    <string name="player_playlist">قائمة التشغيل</string>
+    <string name="player_playlist">قائمة القنوات</string>
     <string name="player_playlist_count">%1$s قناة</string>
     <string name="player_playlist_alone">لا قنوات أخرى في هذه القائمة.</string>
     <string name="player_previous">القناة السابقة</string>
