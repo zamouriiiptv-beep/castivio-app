@@ -3,6 +3,7 @@ package com.castivio.feature.player
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -34,10 +35,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -183,6 +186,15 @@ internal fun panelPlace(): PaddingValues {
         bottom = edge + bottomPlateHeight() + Spacing.sm,
     )
 }
+
+/**
+ * A panel open over the player keeps the remote inside it (owner, 2026-12-04): a press past its first or last row stays
+ * there rather than landing on a control of the bars behind it, where an OK meant for the panel would fill the screen
+ * or lock it. Back is the way out, as it always was.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+internal fun Modifier.keepsFocus(): Modifier =
+    focusProperties { exit = { FocusRequester.Cancel } }.focusGroup()
 
 /**
  * How tall the bottom plate is drawn: the bar's row -- a touch target -- and the transport -- the play control, the

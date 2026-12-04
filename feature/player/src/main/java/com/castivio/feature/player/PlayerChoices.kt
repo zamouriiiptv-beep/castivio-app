@@ -71,6 +71,7 @@ internal fun BoxScope.ChoicePanel(
             .clip(shape)
             .background(colors.chromePlate)
             .border(HAIRLINE, colors.chromePlateEdge, shape)
+            .keepsFocus()
             .verticalScroll(rememberScrollState())
             .padding(Spacing.sm)
             .testTag(tag),

@@ -111,6 +111,7 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
             .clip(shape)
             .background(colors.chromePlate)
             .border(HAIRLINE, colors.chromePlateEdge, shape)
+            .keepsFocus()
             .verticalScroll(rememberScrollState())
             .padding(Spacing.sm)
             .testTag(PlayerTags.PICTURE),

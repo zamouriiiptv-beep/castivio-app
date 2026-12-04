@@ -1,20 +1,25 @@
 package com.castivio.feature.player
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.foundation.clickable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
@@ -24,12 +29,14 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.LayoutDirection
@@ -854,6 +861,23 @@ class PlayerLayoutTest {
         val plateTop = bar.top + ((Sizing.minTarget(false) - track) / 2 - Spacing.sm).coerceAtLeast(0.dp)
         assertTrue("the panel reaches ${panel.bottom}, over the bottom plate from $plateTop", panel.bottom <= plateTop + TOLERANCE)
         compose.onNodeWithTag(PlayerTags.TRANSPORT).assertIsDisplayed()
+    }
+
+    /**
+     * The remote stays in an open panel (owner, 2026-12-04): Down on its last row does not land on a control of the bar
+     * behind it, where OK would fill the screen or lock it.
+     */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun `down on a panel's last row keeps the remote in the panel`() {
+        compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Picture, pictureAdjustable = true))
+        val last = compose.onNodeWithTag(PlayerTags.pictureLevel("sharpness"))
+
+        last.performSemanticsAction(SemanticsActions.RequestFocus)
+        last.assertIsFocused()
+        last.performKeyInput { pressKey(Key.DirectionDown) }
+
+        last.assertIsFocused()
     }
 
     /** The way a channel already plays, chosen again, does not open it again. */

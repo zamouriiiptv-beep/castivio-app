@@ -96,6 +96,7 @@ internal fun BoxScope.SettingsPopover(state: PlayerState, actions: PlayerActions
             // Over a ground of its own: the film and the controls under it must not show through the rows.
             .background(colors.chromePlate)
             .border(HAIRLINE, colors.chromePlateEdge, shape)
+            .keepsFocus()
             // Seven rows for a film: on the shortest phone they scroll rather than run off the screen.
             .verticalScroll(rememberScrollState())
             .padding(Spacing.xs)
