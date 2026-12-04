@@ -461,7 +461,7 @@ class PlayerViewModel @Inject constructor(
         return running.reusable &&
             // Its picture pass is set up before its first source: an engine kept for a channel that asks for the
             // provider's picture would still be drawing one.
-            !(running.pictureAdjusted && !wantedPicture().adjusted) &&
+            !(running.pictureAdjusted && !wantsPass()) &&
             next == engineId &&
             request.isLive && now.request.isLive &&
             running.state.value !is PlaybackState.Failed &&
@@ -581,6 +581,7 @@ class PlayerViewModel @Inject constructor(
         highestQuality = true,
         tunneling = tunneling.allowed(),
         picture = wantedPicture(),
+        picturePass = wantsPass(),
         nearLive = kind == MediaKind.LIVE && url == nearLiveUrl,
     )
 
@@ -597,6 +598,12 @@ class PlayerViewModel @Inject constructor(
 
     /** What openings ask for now: the viewer's levels where the device keeps up, and otherwise the provider's picture. */
     private fun wantedPicture(): PictureLevels = if (sharpening.allowed()) levels() else PictureLevels.PROVIDER
+
+    /**
+     * Whether openings set up the picture pass: for an adjusted picture, and -- once the viewer has chosen one -- for the
+     * provider's as well, so that a change is never another opening (owner, 2026-12-04). See [PictureAdjustments.passKept].
+     */
+    private fun wantsPass(): Boolean = sharpening.allowed() && (levels().adjusted || adjustments.passKept())
 
     /**
      * Whether the Picture panel can act here: the device keeps up, and the engine playing draws its picture where a pass
@@ -1037,8 +1044,9 @@ class PlayerViewModel @Inject constructor(
     /**
      * A level moved on the Picture panel (owner, 2026-12-04, `design/mockups/picture-adjust-ar.png`): kept for every
      * channel and film, and on the screen at once where a pass is already drawing the picture. Where none is -- the first
-     * level moved away from the provider's picture -- or where every level is back to it, the pass is to be set up or
-     * taken away, which an engine does before its first source: the channel is opened again on a fresh engine, once.
+     * level ever moved away from the provider's picture -- the pass is to be set up, which an engine does before its first
+     * source: the channel is opened again on a fresh engine, once in the life of the app. From then on the pass stays, the
+     * provider's picture included, and every change is made on it at once (owner, 2026-12-04).
      */
     fun adjustPicture(asked: PictureLevels) {
         noteInteraction()
@@ -1047,9 +1055,11 @@ class PlayerViewModel @Inject constructor(
         val levels = asked.clamped()
         if (levels == current.pictureLevels) return
         adjustments.save(PictureChoice(levels.brightness, levels.contrast, levels.saturation, levels.sharpness))
+        // Chosen once, the pass stays: every later change -- back to the provider's picture included -- is made on it.
+        if (levels.adjusted) adjustments.keepPass()
         _state.value = current.copy(pictureLevels = levels)
         if (engine?.adjustPicture(levels) == true) return
-        if ((engine?.pictureAdjusted ?: false) == levels.adjusted) return
+        if ((engine?.pictureAdjusted ?: false) == wantsPass()) return
         stopEngine()
         releaseParked()
         open(current.request, force = true)
@@ -1906,6 +1916,7 @@ class PlayerViewModel @Inject constructor(
                 highestQuality = true,
                 tunneling = tunneling.allowed(),
                 picture = wantedPicture(),
+                picturePass = wantsPass(),
             ),
         )
         _state.value = _state.value?.let {
@@ -2532,7 +2543,7 @@ class PlayerViewModel @Inject constructor(
         val idle = parked ?: return null
         if (next != EngineId.PRIMARY || !request.isLive) return null
         if (idle.state.value is PlaybackState.Failed || idle.diagnosis.value != null) return null
-        if (idle.pictureAdjusted && !wantedPicture().adjusted) return null
+        if (idle.pictureAdjusted && !wantsPass()) return null
         parkedFor?.cancel(); parkedFor = null
         parked = null
         return idle

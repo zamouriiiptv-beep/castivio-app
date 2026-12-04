@@ -37,6 +37,14 @@ class PictureAdjustmentsStoreTest {
         assertEquals(levels, PictureAdjustmentsStore(context).load())
     }
 
+    /** The pass is kept once a viewer chose a picture of their own, and stays kept after the app is started again. */
+    @Test
+    fun `the picture pass is kept once chosen, across launches`() {
+        assertFalse(PictureAdjustmentsStore(context).passKept())
+        PictureAdjustmentsStore(context).keepPass()
+        assertTrue(PictureAdjustmentsStore(context).passKept())
+    }
+
     @Test
     fun `a verdict the automatic sharpening reached is not one on the viewer's levels`() {
         context.getSharedPreferences("castivio_sharpening", Context.MODE_PRIVATE).edit().putBoolean("refused", true).commit()

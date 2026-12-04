@@ -32,11 +32,18 @@ class PictureAdjustmentsStore @Inject constructor(
             .apply()
     }
 
+    override fun passKept(): Boolean = prefs.getBoolean(PASS_KEPT, false)
+
+    override fun keepPass() {
+        if (!passKept()) prefs.edit().putBoolean(PASS_KEPT, true).apply()
+    }
+
     private companion object {
         const val FILE = "castivio_picture"
         const val BRIGHTNESS = "brightness"
         const val CONTRAST = "contrast"
         const val SATURATION = "saturation"
         const val SHARPNESS = "sharpness"
+        const val PASS_KEPT = "pass_kept"
     }
 }

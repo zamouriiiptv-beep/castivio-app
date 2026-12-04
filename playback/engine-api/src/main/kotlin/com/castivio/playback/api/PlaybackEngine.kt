@@ -371,6 +371,12 @@ data class MediaRequest(
      */
     val picture: PictureLevels = PictureLevels.PROVIDER,
     /**
+     * The picture pass is set up even for the provider's picture, so that a later change of [picture] is made on it
+     * through [PlaybackEngine.adjustPicture] rather than by opening again (owner, 2026-12-04). Its cost is the same as
+     * an adjusted picture's: no tunneling.
+     */
+    val picturePass: Boolean = false,
+    /**
      * A live channel opened as near the broadcast as it can be (owner, 2026-12-03): the seconds a provider's server sends
      * first, from before the moment of asking, are read and not shown, for at most [BurstSkip.BUDGET_MS] -- see
      * [BurstSkip]. Where the channel's server serves it as a playlist of segments it is opened that way instead, which has

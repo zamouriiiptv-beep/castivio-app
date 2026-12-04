@@ -597,7 +597,7 @@ class Media3Engine(
         marginTotalRead = 0
         marginCountRead = 0
         lastMargin = null
-        tunnelAsked = media.tunneling && !(media.picture.adjusted && !media.audioOnly && canAffordSharpening)
+        tunnelAsked = media.tunneling && !((media.picture.adjusted || media.picturePass) && !media.audioOnly && canAffordSharpening)
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -659,7 +659,7 @@ class Media3Engine(
         // **The picture adjusted on the graphics chip**, where the viewer asked and the device can afford it -- see
         // [PictureEffect]. The pass is set up before the source, and only when it is to come or go: an engine kept for the
         // next channel keeps it, and the levels it draws with are the knobs', which follow the request.
-        adjustAsked = media.picture.adjusted && !media.audioOnly
+        adjustAsked = (media.picture.adjusted || media.picturePass) && !media.audioOnly
         val adjustOn = adjustAsked && canAffordSharpening
         knobs.levels = media.picture
         if (adjustOn != effectsOn) {
@@ -1021,9 +1021,12 @@ class Media3Engine(
 
     override val canAdjustPicture: Boolean get() = canAffordSharpening
 
-    /** On the pass already drawing, and only there: setting a pass up or taking it away is the player's, by opening again. */
+    /**
+     * On the pass already drawing, and only there -- the provider's picture included, which the pass then draws as it
+     * comes: setting a pass up or taking it away is the player's, by opening again.
+     */
     override fun adjustPicture(levels: PictureLevels): Boolean {
-        if (!effectsOn || !levels.adjusted) return false
+        if (!effectsOn) return false
         knobs.levels = levels
         return true
     }
