@@ -9,16 +9,25 @@ package com.castivio.playback.api
  * newest segment and starts there. An Xtream server serves every live channel both ways, at the same address with
  * `.m3u8` in place of `.ts`, unless its operator turned that off.
  *
- * So the player tries the playlist first, for [TRIAL_MS] at most, and goes back to the transport stream when the server
- * refuses it or is slow to give a picture. Each server's answer is remembered in [HlsVerdicts], so a refusal is paid once
- * and an acceptance opens the next channel straight on its playlist. Nothing to set: the player decides.
+ * So the player tries the playlist first and goes back to the transport stream when the server refuses it, does not
+ * answer in [ANSWER_MS], or gives no picture in [TRIAL_MS] after answering. Each server's answer is remembered in
+ * [HlsVerdicts] -- a refusal for good, on the device, and a slow answer for as long as the app runs -- so it is paid
+ * once and an acceptance opens the next channel straight on its playlist. Nothing to set: the player decides.
  *
  * Pure: the engine asks for the twin and reports how the trial went.
  */
 object NearLiveHls {
 
-    /** How long a playlist is given to show its first picture before the transport stream is opened in its place. */
+    /**
+     * How long a playlist is given to show its first picture, **counted from its server's answer**, before the transport
+     * stream is opened in its place (owner, 2026-12-04). Counted from the press it was spent on a server slow to answer --
+     * three seconds and more on the owner's subscription, for the transport stream as well -- and the playlist was
+     * called slow for what was the server's wait.
+     */
     const val TRIAL_MS = 2_500L
+
+    /** How long the playlist's server is given to answer at all, from the open, before the transport stream is opened. */
+    const val ANSWER_MS = 5_000L
 
     /**
      * The playlist address of a live channel's transport stream, or null where there is none to guess: an address outside
@@ -48,18 +57,62 @@ object NearLiveHls {
     }
 }
 
-/** What each server answered when its channels were asked for as playlists, for as long as the app runs. */
+/**
+ * What each server answered when its channels were asked for as playlists.
+ *
+ * A server that **refused** one -- an error for the playlist, not a slow answer -- is kept in [Keeper], on the device, so
+ * the trial is not paid again with every start of the app (owner, 2026-12-04). One that was only slow is kept for as
+ * long as the app runs: on a better network it may well answer in time, and a slow moment must not cost a server its
+ * playlists for good.
+ */
 open class HlsVerdicts {
     private val refused = HashSet<String>()
+    private var keeper: Keeper? = null
+
+    /** Where the lasting refusals are kept: the platform's own storage, given once by the engine. */
+    interface Keeper {
+        fun load(): Set<String>
+        fun save(servers: Set<String>)
+    }
+
+    private var loaded = false
+
+    /**
+     * Keeps every new lasting refusal in [keeper], and reads the ones it holds when they are first asked about -- not
+     * here, so the platform's storage has had the time to read its file. The first keeper given is the one kept.
+     */
+    @Synchronized
+    open fun keepIn(keeper: Keeper) {
+        if (this.keeper != null) return
+        this.keeper = keeper
+    }
+
+    private fun load() {
+        if (loaded) return
+        val kept = keeper ?: return
+        refused += kept.load()
+        loaded = true
+    }
 
     /** Whether to try [server]'s playlists: yes, unless it refused one. */
     @Synchronized
-    open fun worthTrying(server: String): Boolean = server !in refused
+    open fun worthTrying(server: String): Boolean {
+        load()
+        return server !in refused
+    }
 
-    /** [server] gave no picture from a playlist in time, or refused it: its transport streams are opened from now on. */
+    /**
+     * [server] gave no playlist picture in time, or refused it: its transport streams are opened from now on -- for good,
+     * on the device, when [lasting], and otherwise for as long as the app runs.
+     */
     @Synchronized
-    open fun refuse(server: String) {
+    open fun refuse(server: String, lasting: Boolean = false) {
+        load()
         refused += server
+        if (lasting) {
+            val kept = keeper ?: return
+            kept.save(kept.load() + server)
+        }
     }
 
     companion object Shared : HlsVerdicts()

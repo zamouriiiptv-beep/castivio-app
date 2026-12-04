@@ -44,4 +44,35 @@ class NearLiveHlsTest {
         assertFalse(verdicts.worthTrying("http://a"))
         assertTrue(verdicts.worthTrying("http://b"))
     }
+
+    private class MemoryKeeper(var servers: Set<String> = emptySet()) : HlsVerdicts.Keeper {
+        override fun load(): Set<String> = servers
+        override fun save(servers: Set<String>) {
+            this.servers = servers
+        }
+    }
+
+    @Test
+    fun `a refusal is kept on the device, and a slow answer only while the app runs`() {
+        val device = MemoryKeeper()
+        val verdicts = HlsVerdicts().apply { keepIn(device) }
+        verdicts.refuse("http://refused", lasting = true)
+        verdicts.refuse("http://slow")
+
+        assertEquals(setOf("http://refused"), device.servers)
+
+        val nextStart = HlsVerdicts().apply { keepIn(device) }
+        assertFalse(nextStart.worthTrying("http://refused"))
+        assertTrue(nextStart.worthTrying("http://slow"))
+    }
+
+    @Test
+    fun `the first keeper given is the one kept`() {
+        val first = MemoryKeeper(setOf("http://a"))
+        val second = MemoryKeeper(setOf("http://b"))
+        val verdicts = HlsVerdicts().apply { keepIn(first); keepIn(second) }
+
+        assertFalse(verdicts.worthTrying("http://a"))
+        assertTrue(verdicts.worthTrying("http://b"))
+    }
 }

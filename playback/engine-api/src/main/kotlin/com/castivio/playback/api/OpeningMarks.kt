@@ -20,6 +20,12 @@ data class OpeningMarks(
      * bytes that stopped -- see `FallbackPolicy.primaryVerdict`. Zero for an engine that does not count them.
      */
     val bytesReceived: Long = 0,
+    /**
+     * The engine is reading the stream's first bytes and not showing them -- the seconds a server holds, dropped for a
+     * channel asked for nearer the broadcast (`BurstSkip`). Bytes read this way have not reached the player's reader, so
+     * nothing is to be concluded from its not knowing the tracks yet.
+     */
+    val holdingBytes: Boolean = false,
     /** DNS lookup duration(s) observed on the actual HTTP call, summed over every hop; null when no lookup occurred. */
     val dnsMs: Long? = null,
     /** TCP connection establishment duration(s) observed on the actual HTTP call: the sum over every hop of a redirect chain. */

@@ -84,6 +84,7 @@ import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import okhttp3.Call
 import okhttp3.Connection
@@ -233,6 +234,7 @@ class Media3Engine(
      * The channel asked for nearer the broadcast and opened as its playlist twin, until its first picture says the server
      * serves one -- see [NearLiveHls]. Null once the picture is up, and for every other open.
      */
+    @Volatile
     private var playlistTrial: MediaRequest? = null
 
     /** The source open now is a live channel's playlist twin: its distance from the broadcast is the player's own to keep. */
@@ -240,6 +242,12 @@ class Media3Engine(
 
     /** Where the trial's deadline is posted: the player's own thread, where everything else about an open happens. */
     private val trialClock = Handler(Looper.getMainLooper())
+
+    init {
+        // The servers that refused a playlist, kept on the device: see [HlsVerdicts]. Read when first asked about, by
+        // which time the storage has read its file off the main thread.
+        HlsVerdicts.keepIn(PreferencesHlsKeeper(appContext))
+    }
 
     private var videoFormat: Format? = null
     private var audioFormat: Format? = null
@@ -418,13 +426,16 @@ class Media3Engine(
      */
     private val probedHttp = DataSource.Factory {
         val plain = http.createDataSource()
+        val marks = transferMarks
         // The channel asked for nearer the broadcast: its held seconds are read and not shown. See [BurstSkip].
         val source = nearLiveTarget?.let { target ->
-            BurstSkippingDataSource(plain, target, onSkipped = { skipped, took ->
-                Log.i(TAG, "near live: skipped ${skipped} ms of the stream in ${took} ms")
-            })
+            BurstSkippingDataSource(
+                plain,
+                target,
+                onSkipped = { skipped, took -> Log.i(TAG, "near live: skipped ${skipped} ms of the stream in ${took} ms") },
+                onHolding = { holding -> marks?.holding?.set(holding) },
+            )
         } ?: plain
-        val marks = transferMarks
         val scanner = marks?.scanner
         if (marks == null || scanner == null) source else TeeDataSource(source, TsProbeSink(marks, scanner))
     }
@@ -570,11 +581,12 @@ class Media3Engine(
         playingTwin = twin != null
         trialClock.removeCallbacksAndMessages(null)
         if (twin != null) {
+            // The server is given [NearLiveHls.ANSWER_MS] to answer; its answer starts the trial's own time: [trialAnswered].
             trialClock.postDelayed({
                 if (generation == mine && playlistTrial != null && _firstFrameAtMs.value == null) {
-                    backToTransportStream("no picture in ${NearLiveHls.TRIAL_MS} ms")
+                    backToTransportStream("no answer in ${NearLiveHls.ANSWER_MS} ms")
                 }
-            }, NearLiveHls.TRIAL_MS)
+            }, NearLiveHls.ANSWER_MS)
         }
         frameMeter.reset()
         bitMeter.reset()
@@ -723,10 +735,27 @@ class Media3Engine(
      * The playlist twin gave no picture -- refused, or slow -- so the server is remembered as one whose transport streams are
      * opened, and this channel's is, as it would have been without the trial: see [NearLiveHls].
      */
-    private fun backToTransportStream(why: String) {
+    /**
+     * The playlist's server answered, on the loader's thread: from now the trial is the playlist's own -- [NearLiveHls.TRIAL_MS]
+     * for a picture -- and not the server's wait, which is what it was measured on before.
+     */
+    private fun trialAnswered(of: Int) {
+        trialClock.post {
+            if (generation != of || playlistTrial == null || _firstFrameAtMs.value != null) return@post
+            trialClock.removeCallbacksAndMessages(null)
+            trialClock.postDelayed({
+                if (generation == of && playlistTrial != null && _firstFrameAtMs.value == null) {
+                    backToTransportStream("no picture ${NearLiveHls.TRIAL_MS} ms after the answer")
+                }
+            }, NearLiveHls.TRIAL_MS)
+        }
+    }
+
+    /** [lasting]: the server refused the playlist, which is kept on the device; a slow one is kept while the app runs. */
+    private fun backToTransportStream(why: String, lasting: Boolean = false) {
         val media = playlistTrial ?: return
         playlistTrial = null
-        HlsVerdicts.refuse(NearLiveHls.serverOf(media.url))
+        HlsVerdicts.refuse(NearLiveHls.serverOf(media.url), lasting)
         Log.i(TAG, "near live: no playlist ($why) -- the transport stream instead")
         openGuarded(media, tryPlaylist = false)
     }
@@ -918,6 +947,7 @@ class Media3Engine(
             serverAnsweredMs = transfer?.let { since(it.answeredAt.get()) },
             firstBytesMs = transfer?.let { since(it.firstBytesAt.get()) },
             bytesReceived = transfer?.received?.get() ?: 0L,
+            holdingBytes = transfer?.holding?.get() ?: false,
             dnsMs = transfer?.let { it.dnsMs.get().takeIf { value -> value >= 0L } },
             tcpMs = transfer?.let { it.tcpMs.get().takeIf { value -> value >= 0L } },
             tlsMs = transfer?.let { it.tlsMs.get().takeIf { value -> value >= 0L } },
@@ -1282,7 +1312,7 @@ class Media3Engine(
             if (!current) return
             // A playlist twin the server refused is not a failure of the channel: its transport stream is opened instead.
             if (playlistTrial != null && _firstFrameAtMs.value == null) {
-                backToTransportStream(error.errorCodeName)
+                backToTransportStream(error.errorCodeName, lasting = true)
                 return
             }
             // **Behind the live window is a position, not a failure.**
@@ -1372,16 +1402,13 @@ class Media3Engine(
 
         override fun onTransferStart(source: DataSource, dataSpec: DataSpec, isNetwork: Boolean) {
             val marks = transferMarks ?: return
-            val attempts = marks.attempts
-            if (attempts == null) {
-                if (marks.answeredAt.get() == 0L && marks.isFor(dataSpec)) {
-                    marks.answeredAt.compareAndSet(0, SystemClock.elapsedRealtime())
-                }
-                return
-            }
+            val first = marks.answeredAt.get() == 0L && marks.isFor(dataSpec) &&
+                marks.answeredAt.compareAndSet(0, SystemClock.elapsedRealtime())
+            // The first answer starts a playlist trial's own time: see [trialAnswered]. It does nothing for any other open.
+            if (first) trialAnswered(marks.generation)
+            val attempts = marks.attempts ?: return
             // Every try that is answered is kept, not only the first: the mark above is the last try's.
             if (!marks.isFor(dataSpec)) return
-            marks.answeredAt.compareAndSet(0, SystemClock.elapsedRealtime())
             attempts.answered()
             lookUpHostOnce(marks)
         }
@@ -1522,6 +1549,9 @@ class Media3Engine(
 
         /** Bytes received off the network since this open, and loads that failed without being cancelled: the quality reading's. */
         val received = AtomicLong(0)
+
+        /** The first bytes are being read and not shown: see [OpeningMarks.holdingBytes]. */
+        val holding = AtomicBoolean(false)
         val loadErrors = AtomicLong(0)
 
         fun isFor(dataSpec: DataSpec): Boolean = dataSpec.uri.toString() == url

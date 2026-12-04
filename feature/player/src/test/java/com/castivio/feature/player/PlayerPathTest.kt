@@ -645,6 +645,33 @@ class PlayerPathTest {
         assertEquals("never handed over", listOf(EngineId.PRIMARY, EngineId.BACKUP), engines.built)
     }
 
+    /**
+     * Bytes the primary is reading and not showing -- the held seconds of a channel opened nearer the broadcast -- are not
+     * a stream it cannot read. AR| BEIN SPORTS 1 LQ, in the owner's hands (2026-12-04): handed to the backup three seconds
+     * after its first bytes, while those bytes were still being dropped on purpose.
+     */
+    @Test
+    fun `bytes the primary is still dropping do not start the open deadline`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        runCurrent()
+        val primary = engines.last
+        primary.marks = OpeningMarks(serverAnsweredMs = 50, firstBytesMs = 50, holdingBytes = true)
+
+        advanceTimeBy(FallbackPolicy.OPEN_DEADLINE_MS * 2)
+        runCurrent()
+        assertEquals("handed over while its first bytes were being dropped", listOf(EngineId.PRIMARY), engines.built)
+
+        primary.marks = primary.marks.copy(holdingBytes = false)
+        advanceTimeBy(FallbackPolicy.OPEN_DEADLINE_MS - 300)
+        runCurrent()
+        assertEquals("the deadline ran from the first bytes, not from their being passed on", listOf(EngineId.PRIMARY), engines.built)
+
+        advanceTimeBy(600)
+        runCurrent()
+        assertEquals(listOf(EngineId.PRIMARY, EngineId.BACKUP), engines.built)
+    }
+
     /* --------------------------------------------- the failures found on a device */
 
     /**

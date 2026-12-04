@@ -21,6 +21,8 @@ internal class BurstSkippingDataSource(
     private val target: String,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
     private val onSkipped: (skippedMs: Long, tookMs: Long) -> Unit = { _, _ -> },
+    /** True while the first bytes are being read and not passed on, false once they are -- or once the skip failed. */
+    private val onHolding: (Boolean) -> Unit = {},
 ) : DataSource by upstream {
 
     override fun open(dataSpec: DataSpec): Long {
@@ -29,17 +31,22 @@ internal class BurstSkippingDataSource(
         val started = clock()
         val rule = BurstSkip(started)
         val scratch = ByteArray(SCRATCH)
-        while (true) {
-            val read = upstream.read(scratch, 0, scratch.size)
-            if (read == C.RESULT_END_OF_INPUT) return length
-            if (!rule.read(scratch, 0, read, clock())) break
-        }
-        // The rest of the packet in hand, so the extractor's first byte begins one.
-        var left = if (rule.partial == 0) 0 else BurstSkip.PACKET - rule.partial
-        while (left > 0) {
-            val read = upstream.read(scratch, 0, left)
-            if (read == C.RESULT_END_OF_INPUT) return length
-            left -= read
+        onHolding(true)
+        try {
+            while (true) {
+                val read = upstream.read(scratch, 0, scratch.size)
+                if (read == C.RESULT_END_OF_INPUT) return length
+                if (!rule.read(scratch, 0, read, clock())) break
+            }
+            // The rest of the packet in hand, so the extractor's first byte begins one.
+            var left = if (rule.partial == 0) 0 else BurstSkip.PACKET - rule.partial
+            while (left > 0) {
+                val read = upstream.read(scratch, 0, left)
+                if (read == C.RESULT_END_OF_INPUT) return length
+                left -= read
+            }
+        } finally {
+            onHolding(false)
         }
         onSkipped(rule.skippedMs, clock() - started)
         return length

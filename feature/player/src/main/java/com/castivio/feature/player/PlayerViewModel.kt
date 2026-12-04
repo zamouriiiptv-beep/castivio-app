@@ -674,7 +674,9 @@ class PlayerViewModel @Inject constructor(
             }
             if (marks.bytesReceived > received) flowAt = elapsed
             received = marks.bytesReceived
-            if (bytesAt == null && marks.firstBytesMs != null) bytesAt = elapsed
+            // Bytes the engine is reading and not showing -- the held seconds of a channel opened nearer the broadcast --
+            // have not reached its reader, and its not knowing the tracks says nothing yet: counted once it passes them on.
+            if (bytesAt == null && marks.firstBytesMs != null && !marks.holdingBytes) bytesAt = elapsed
             if (tracksAt == null && marks.tracksKnownMs != null) tracksAt = elapsed
             when (FallbackPolicy.primaryVerdict(elapsed, bytesAt, tracksAt, flowAt, live)) {
                 PrimaryVerdict.WAIT -> Unit
