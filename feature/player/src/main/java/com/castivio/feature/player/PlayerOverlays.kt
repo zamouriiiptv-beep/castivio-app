@@ -647,7 +647,7 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
             val stream = sample.bitrateBps?.takeIf { it > 0 }
             if (stream == null) speed else "$speed · ×%.1f".format(net.toFloat() / stream)
         } ?: unknown),
-        stringResource(R.string.stat_buffer) to (sample?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown),
+        stringResource(R.string.stat_buffer) to (sample?.takeIf { it.bufferKnown }?.let { "%.1f s".format(it.bufferedMs / 1000f) } ?: unknown),
         stringResource(R.string.stat_latency) to (sample?.liveLatencyMs?.let { "%.1f s".format(it / 1000f) } ?: unknown),
         stringResource(R.string.stat_stalls) to (sample?.let { "${it.stalls} · %.1f s".format(it.stalledMs / 1000f) } ?: unknown),
         stringResource(R.string.stat_reconnects) to (sample?.reconnects?.toString() ?: unknown),

@@ -37,6 +37,12 @@ class StatWarningsTest {
         assertEquals(emptyList<StatWarning>(), statWarnings(good.copy(bufferedMs = 400, startupMs = null)))
     }
 
+    /** The backup engine reports no buffer, and its 0 is unknown: no "slower than the stream" over a channel that plays. */
+    @Test
+    fun `a buffer the engine did not measure is not warned about`() {
+        assertEquals(emptyList<StatWarning>(), statWarnings(good.copy(bufferedMs = 0, bufferKnown = false)))
+    }
+
     @Test
     fun `one stop is not warned about, two are`() {
         assertEquals(emptyList<StatWarning>(), statWarnings(good.copy(stalls = 1)))

@@ -12,6 +12,7 @@ import com.castivio.playback.api.PlaybackSample
  *  - [Dropped]: frames have been dropped since the channel opened.
  *  - [Stalled]: the picture stopped to load more [STALLS_WARNED] times or more since it appeared.
  *  - [Starved]: less than [LOW_BUFFER_MS] is held ahead, once the picture has started: the connection is barely keeping up.
+ *    Only where the engine measured what it holds -- see `PlaybackSample.bufferKnown`.
  */
 internal sealed interface StatWarning {
     data class Low(val height: Int) : StatWarning
@@ -28,7 +29,8 @@ internal fun statWarnings(sample: PlaybackSample?): List<StatWarning> {
         if (sample.interlaced == true) add(StatWarning.Interlaced)
         if (sample.droppedFrames > 0) add(StatWarning.Dropped(sample.droppedFrames))
         if (sample.stalls >= STALLS_WARNED) add(StatWarning.Stalled(sample.stalls))
-        if (sample.startupMs != null && sample.bufferedMs < LOW_BUFFER_MS) add(StatWarning.Starved)
+        // Only from a buffer that was measured: the backup engine reports none, and its 0 is not a starved connection.
+        if (sample.startupMs != null && sample.bufferKnown && sample.bufferedMs < LOW_BUFFER_MS) add(StatWarning.Starved)
     }
 }
 

@@ -615,6 +615,8 @@ class VlcPlaybackEngine(
         val started = _firstFrameAtMs.value
         return PlaybackSample(
             bufferedMs = 0L,
+            // LibVLC does not report its cache as a duration: see [qualityReading].
+            bufferKnown = false,
             droppedFrames = 0,
             startupMs = started?.let { it - openedAtMs },
             engine = EngineId.BACKUP,

@@ -290,6 +290,11 @@ data class PlaybackSample(
     val audioCodec: String? = null,
     val bitrateBps: Long? = null,
     val bufferedMs: Long = 0,
+    /**
+     * Whether [bufferedMs] was measured. An engine that cannot say how much it holds -- LibVLC does not report its cache
+     * as a duration -- says so here, and its 0 is unknown rather than empty: never warned about, never shown as a figure.
+     */
+    val bufferKnown: Boolean = true,
     val droppedFrames: Int = 0,
     val startupMs: Long? = null,
     val engine: EngineId = EngineId.PRIMARY,
