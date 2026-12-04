@@ -30,6 +30,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.castivio.domain.TimeShiftChoice
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.playback.api.AspectMode
+import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.VideoOutput
 
 /**
@@ -254,6 +255,8 @@ private fun PlayerStage(
                     // the top bar is in -- rather than the window's; everything else is a panel at the end edge.
                     when (sheet) {
                         Sheet.Settings -> Box(Modifier.size(picture)) { SettingsPopover(state, actions) }
+                        // Beside the film rather than over it, so the picture being adjusted is the one being watched.
+                        Sheet.Picture -> Box(Modifier.size(picture)) { PicturePanel(state, actions) }
                         // The shell's rows in the player's column. Nothing without them: a list nobody gave rows to
                         // is not a sheet to draw empty.
                         Sheet.Playlist -> channelList?.let { PlaylistPanel(it, actions) }
@@ -525,10 +528,8 @@ data class PlayerActions(
     val onAspect: (AspectMode) -> Unit = {},
     /** The settings' Player row: the next of automatic, the main engine and the second, and the channel again on it. */
     val onEngine: () -> Unit = {},
-    /** The settings' Picture row: sharpening automatic or off, and the channel again. */
-    val onSharpening: () -> Unit = {},
-    /** The settings' Colours row: the provider's own or vivid, and the channel again. */
-    val onColours: () -> Unit = {},
+    /** A level moved on the Picture panel: kept for every channel and film, and on the screen at once. */
+    val onPicture: (PictureLevels) -> Unit = {},
     /** The settings' Live row: as it comes, or nearer the broadcast, for this channel, and the channel again. */
     val onNearLive: () -> Unit = {},
     val onSubtitleStyle: (SubtitleStyle) -> Unit = {},

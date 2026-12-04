@@ -7,19 +7,17 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The viewer's sharpening switch, and whether this device was found unable to keep up with it. */
+/**
+ * Whether this device was found unable to keep up with an adjusted picture. Its own key since the levels became the
+ * viewer's (2026-12-04): a verdict reached on the automatic sharpening every device once had is not one on a pass the
+ * viewer now asks for, so no device starts refused.
+ */
 @Singleton
 class PictureSharpeningStore @Inject constructor(
     @param:ApplicationContext private val context: Context,
 ) : PictureSharpening {
 
     private val prefs: SharedPreferences by lazy { context.getSharedPreferences(FILE, Context.MODE_PRIVATE) }
-
-    override fun on(): Boolean = prefs.getBoolean(ON, true)
-
-    override fun setOn(on: Boolean) {
-        prefs.edit().putBoolean(ON, on).apply()
-    }
 
     override fun allowed(): Boolean = !prefs.getBoolean(REFUSED, false)
 
@@ -29,7 +27,6 @@ class PictureSharpeningStore @Inject constructor(
 
     private companion object {
         const val FILE = "castivio_sharpening"
-        const val ON = "on"
-        const val REFUSED = "refused"
+        const val REFUSED = "refused_adjusted"
     }
 }

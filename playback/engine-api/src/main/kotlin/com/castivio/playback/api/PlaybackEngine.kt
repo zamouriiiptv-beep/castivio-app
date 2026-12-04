@@ -251,15 +251,25 @@ interface PlaybackEngine {
     /** Whether the source in hand is being played tunneled: asked for, and a decoder on this device that can. */
     val tunneled: Boolean get() = false
 
-    /** Whether the picture is being sharpened -- see [MediaRequest.sharpen]. */
-    val sharpening: Boolean get() = false
-
-    /** Whether the colours are being made vivid -- see [MediaRequest.vivid]. */
-    val vivid: Boolean get() = false
+    /** Whether the picture is being adjusted on the graphics chip -- see [MediaRequest.picture]. */
+    val pictureAdjusted: Boolean get() = false
 
     /**
-     * Whether the device is failing to keep up while it sharpens: frames dropped since the source was opened. The player
-     * then stops asking for sharpening on this device -- a sharper picture is not worth a jerky one.
+     * Whether this engine, on this device, can adjust the picture at all: false where the graphics chip cannot be spared
+     * the pass, and for an engine that draws its picture where no pass can reach it.
+     */
+    val canAdjustPicture: Boolean get() = false
+
+    /**
+     * The viewer moved a level while this source plays. True when the picture follows at once, on the pass already drawing
+     * it; false when it cannot -- no pass is drawing, or the levels are back to the provider's picture, which needs none --
+     * and the player opens the source again with [MediaRequest.picture] to have the pass set up or taken away.
+     */
+    fun adjustPicture(levels: PictureLevels): Boolean = false
+
+    /**
+     * Whether the device is failing to keep up while it adjusts the picture: frames dropped since the source was opened.
+     * The player then stops asking for adjustments on this device -- a finer picture is not worth a jerky one.
      */
     val struggling: Boolean get() = false
 }
@@ -305,7 +315,7 @@ data class PlaybackSample(
     val frameMarginUs: Long? = null,
     /** The direct path to the device's chip: null when it was not asked for, true where the device can, false where not. */
     val tunneling: Boolean? = null,
-    /** The picture sharpened on the graphics chip: null when it was not asked for, true when it is, false where the device cannot afford it. */
+    /** The picture adjusted on the graphics chip: null when it was not asked for, true when it is, false where the device cannot afford it. */
     val sharpening: Boolean? = null,
     /**
      * How far behind the newest the server has sent a live picture is, in ms: the live offset where the stream states the
@@ -350,14 +360,11 @@ data class MediaRequest(
      */
     val tunneling: Boolean = false,
     /**
-     * The picture sharpened on the device's graphics chip before it is shown (owner, 2026-12-01): edges, text and
-     * faces read crisper on a channel sent below Full HD. Adds nothing the provider did not send; costs one pass of the
-     * graphics chip a frame, so the engine applies it only where the device can afford it, and never with [tunneling],
-     * which hands the picture past the chip.
+     * The viewer's adjustment of the picture -- see [PictureLevels]. The provider's picture by default, which costs
+     * nothing; anything else is one pass of the graphics chip a frame, which the engine sets up only where the device can
+     * afford it, and never with [tunneling], which hands the picture past the chip.
      */
-    val sharpen: Boolean = false,
-    /** The colours made vivid -- saturation and contrast up a little -- when the viewer chose it. Off: the provider's own. */
-    val vivid: Boolean = false,
+    val picture: PictureLevels = PictureLevels.PROVIDER,
     /**
      * A live channel opened as near the broadcast as it can be (owner, 2026-12-03): the seconds a provider's server sends
      * first, from before the moment of asking, are read and not shown, for at most [BurstSkip.BUDGET_MS] -- see

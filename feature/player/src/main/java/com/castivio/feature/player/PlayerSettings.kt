@@ -254,25 +254,22 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 ),
             )
         }
-        // The two rows the player added (owner, 2026-12-01) come after the reference's five, so those keep their places.
-        // **The picture sharpened** (owner, 2026-12-01): automatic or off, so the viewer can compare.
+        // The rows the player added come after the reference's five, so those keep their places.
+        // **The picture** (owner, 2026-12-04, `design/mockups/picture-adjust-ar.png`): the provider's own, or adjusted by
+        // the viewer on the panel this row opens.
         add(
             SettingRow(
-                key = "sharpen",
+                key = "picture",
                 icon = CastivioIcons.Quality,
-                name = stringResource(R.string.player_sharpen),
-                value = stringResource(if (state.sharpeningOn) R.string.player_sharpen_auto else R.string.player_sharpen_off),
-                onPick = actions.onSharpening,
-            ),
-        )
-        // **The colours** (owner, 2026-12-01): the provider's own by default, or vivid.
-        add(
-            SettingRow(
-                key = "colours",
-                icon = CastivioIcons.Aspect,
-                name = stringResource(R.string.player_colours),
-                value = stringResource(if (state.vividOn) R.string.player_colours_vivid else R.string.player_colours_natural),
-                onPick = actions.onColours,
+                name = stringResource(R.string.player_picture),
+                value = stringResource(
+                    if (state.pictureAdjustable && state.pictureLevels.adjusted) {
+                        R.string.player_picture_adjusted
+                    } else {
+                        R.string.player_picture_provider
+                    },
+                ),
+                onPick = { actions.onSheet(Sheet.Picture) },
             ),
         )
         // **Nearer the broadcast** (owner, 2026-12-03, `design/mockups/live-edge-ar.png`): as it comes, or nearer the moment,

@@ -91,6 +91,11 @@ internal object PlayerTags {
     /** One row of the popover: `quality`, `audio`, `subtitles`, `aspect` or `speed`. */
     fun popoverRow(key: String): String = "$POPOVER_ROW.$key"
 
+    /** The Picture panel, and one of its levels -- or its reset row, by `reset`. */
+    const val PICTURE = "player.picture"
+    const val PICTURE_LEVEL = "player.pictureLevel"
+    fun pictureLevel(key: String): String = "$PICTURE_LEVEL.$key"
+
     const val TIMELINE = "player.timeline"
     const val THUMB = "player.timeline.thumb"
     const val POSITION = "player.position"

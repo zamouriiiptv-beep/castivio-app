@@ -62,6 +62,7 @@ import com.castivio.playback.api.OpenAttemptLog
 import com.castivio.playback.api.OpenAttempts
 import com.castivio.playback.api.OpeningMarks
 import com.castivio.playback.api.PlaybackDiagnosis
+import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.PlaybackEngine
 import com.castivio.playback.api.PlaybackError
 import com.castivio.playback.api.PlaybackSample
@@ -560,7 +561,7 @@ class Media3Engine(
         marginTotalRead = 0
         marginCountRead = 0
         lastMargin = null
-        tunnelAsked = media.tunneling && !((media.sharpen || media.vivid) && !media.audioOnly && canAffordSharpening)
+        tunnelAsked = media.tunneling && !(media.picture.adjusted && !media.audioOnly && canAffordSharpening)
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -618,22 +619,15 @@ class Media3Engine(
             }
             .build()
 
-        // **Sharpened on the graphics chip**, where it was asked for and the device can afford it -- see [PictureEffect].
-        // Set before the source, and only when it changes: an engine kept for the next channel keeps its effects, and
-        // the player never hands one a source that asks otherwise.
-        sharpenAsked = media.sharpen && !media.audioOnly
-        val sharpenOn = sharpenAsked && canAffordSharpening
-        val vividOn = media.vivid && !media.audioOnly && canAffordSharpening
-        if (sharpenOn != effectsOn || vividOn != vividApplied) {
-            player.setVideoEffects(
-                if (sharpenOn || vividOn) {
-                    listOf(PictureEffect(sharpenOn, vividOn, SHARPEN_AMOUNT, sharpenHeight))
-                } else {
-                    emptyList()
-                },
-            )
-            effectsOn = sharpenOn
-            vividApplied = vividOn
+        // **The picture adjusted on the graphics chip**, where the viewer asked and the device can afford it -- see
+        // [PictureEffect]. The pass is set up before the source, and only when it is to come or go: an engine kept for the
+        // next channel keeps it, and the levels it draws with are the knobs', which follow the request.
+        adjustAsked = media.picture.adjusted && !media.audioOnly
+        val adjustOn = adjustAsked && canAffordSharpening
+        knobs.levels = media.picture
+        if (adjustOn != effectsOn) {
+            player.setVideoEffects(if (adjustOn) listOf(PictureEffect(knobs, sharpenHeight)) else emptyList())
+            effectsOn = adjustOn
         }
         player.setMediaItem(item)
         // A track chosen on the last channel was a choice about that channel. A fresh engine
@@ -655,8 +649,8 @@ class Media3Engine(
         val highestWas = choices.forceHighestSupportedBitrate
         // **Tunneled**, when the viewer asked for it (Settings → Player): the picture and the sound handed to the device's
         // own chip. The track selector turns it on only where the device's decoders can tunnel this source.
-        // Not with sharpening: tunneling hands the picture past the graphics chip that would sharpen it.
-        val tunnel = media.tunneling && !effectsOn && !vividApplied
+        // Not with an adjusted picture: tunneling hands the picture past the graphics chip that would adjust it.
+        val tunnel = media.tunneling && !effectsOn
         val tunnelWas = (choices as? DefaultTrackSelector.Parameters)?.tunnelingEnabled ?: false
         if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff ||
             highestWas != highest || tunnelWas != tunnel
@@ -781,7 +775,7 @@ class Media3Engine(
             networkBps = receiveRate(),
             frameMarginUs = frameMargin(),
             tunneling = if (tunnelAsked) canTunnel(video?.sampleMimeType) else null,
-            sharpening = if (sharpenAsked) effectsOn else null,
+            sharpening = if (adjustAsked) effectsOn else null,
             liveLatencyMs = if (liveRequest) liveLatency() else null,
             reconnects = transferMarks?.loadErrors?.get()?.toInt() ?: 0,
             audioChannels = audio?.channelCount?.takeIf { it > 0 },
@@ -948,11 +942,11 @@ class Media3Engine(
     private var marginCountRead: Int = 0
     private var lastMargin: Long? = null
     private var tunnelAsked = false
-    private var sharpenAsked = false
+    private var adjustAsked = false
     private var effectsOn = false
-    private var vividApplied = false
 
-    override val vivid: Boolean get() = vividApplied
+    /** The levels the picture pass draws with: one set for the engine's life, so a kept engine's pass follows the next. */
+    private val knobs = PictureKnobs()
 
     /**
      * Whether this device has the room to run a pass of its graphics chip on every frame: not a device Android itself
@@ -970,7 +964,16 @@ class Media3Engine(
         minOf(metrics.widthPixels, metrics.heightPixels, SHARPEN_MAX_HEIGHT).coerceAtLeast(1)
     }
 
-    override val sharpening: Boolean get() = effectsOn
+    override val pictureAdjusted: Boolean get() = effectsOn
+
+    override val canAdjustPicture: Boolean get() = canAffordSharpening
+
+    /** On the pass already drawing, and only there: setting a pass up or taking it away is the player's, by opening again. */
+    override fun adjustPicture(levels: PictureLevels): Boolean {
+        if (!effectsOn || !levels.adjusted) return false
+        knobs.levels = levels
+        return true
+    }
 
     override val struggling: Boolean get() = effectsOn && droppedFrames >= STRUGGLE_DROPS
 
@@ -1822,12 +1825,6 @@ class Media3Engine(
     internal companion object {
         const val TAG = "CastivioEngine"
         const val NETWORK_OTHER = "other"
-
-        /**
-         * How strongly an edge is pushed from its neighbours' average. 0.6 drew lines on a compressed pitch (owner,
-         * 2026-12-01); with the edge threshold in `PictureEffect` this is firm on text and lines and leaves the grass.
-         */
-        const val SHARPEN_AMOUNT = 0.8f
 
         /** The tallest the sharpening pass draws: a 4K set's own processor enlarges the rest of the way. */
         const val SHARPEN_MAX_HEIGHT = 1080

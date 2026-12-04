@@ -10,6 +10,7 @@ import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PlaybackError
 import com.castivio.playback.api.PlaybackDiagnosis
+import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.PlaybackSample
 import com.castivio.playback.api.Track
 
@@ -59,12 +60,12 @@ data class PlayerState(
     val engine: EngineId = EngineId.PRIMARY,
     /** The engine the viewer chose for this channel by hand, or null for automatic -- see [EngineMemory.chosen]. */
     val engineChoice: EngineId? = null,
-    /** The viewer's sharpening switch: automatic (true) or off -- see [com.castivio.domain.PictureSharpening]. */
-    val sharpeningOn: Boolean = false,
+    /** The viewer's picture levels, for every channel and film: all 0 is the provider's picture -- see `PictureLevels`. */
+    val pictureLevels: PictureLevels = PictureLevels.PROVIDER,
+    /** Whether the Picture panel can adjust the picture on this device and this engine; otherwise it says it cannot. */
+    val pictureAdjustable: Boolean = false,
     /** This channel is open as near the broadcast as it can be: the settings' Live row, see `MediaRequest.nearLive`. */
     val nearLive: Boolean = false,
-    /** The viewer's colours: vivid (true) or the provider's own -- see [com.castivio.domain.PictureColours]. */
-    val vividOn: Boolean = false,
     val controls: Boolean = true,
     val locked: Boolean = false,
     /**
@@ -335,4 +336,4 @@ sealed interface Picture {
  * [Settings] is the popover that hangs from the gear -- see `SettingsPopover` -- and every other value is
  * a sheet at the end edge. [More] is what the three dots hold: the statistics and the share.
  */
-enum class Sheet { Subtitles, Audio, Settings, Quality, SubtitleLook, SubtitleSearch, More, Playlist }
+enum class Sheet { Subtitles, Audio, Settings, Picture, Quality, SubtitleLook, SubtitleSearch, More, Playlist }

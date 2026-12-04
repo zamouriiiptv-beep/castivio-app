@@ -12,7 +12,8 @@ import com.castivio.domain.TimeShiftChoice
 import com.castivio.domain.TimeShiftSource
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
-import com.castivio.domain.PictureColours
+import com.castivio.domain.PictureAdjustments
+import com.castivio.domain.PictureChoice
 import com.castivio.domain.PictureSharpening
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.playback.api.AspectMode
@@ -21,6 +22,7 @@ import com.castivio.playback.api.EngineMemory
 import com.castivio.playback.api.FallbackPolicy
 import com.castivio.playback.api.MediaRequest
 import com.castivio.playback.api.OpeningMarks
+import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.PlaybackEngine
 import com.castivio.playback.api.PlaybackDiagnosis
 import com.castivio.playback.api.PlaybackError
@@ -119,10 +121,10 @@ class PlayerViewModel @Inject constructor(
      * highest quality, always. Defaulted to never tunneling, which is what a player with nowhere to keep it has.
      */
     private val tunneling: TunnelingVerdict = TunnelingVerdict.Never,
-    /** The picture sharpened on the graphics chip -- see [PictureSharpening]. Defaulted to never, as in a test. */
+    /** Whether this device keeps up with an adjusted picture -- see [PictureSharpening]. Defaulted to never, as in a test. */
     private val sharpening: PictureSharpening = PictureSharpening.Never,
-    /** The viewer's colours -- see [PictureColours]. Defaulted to the provider's own. */
-    private val colours: PictureColours = PictureColours.Natural,
+    /** The viewer's picture levels -- see [PictureAdjustments]. Defaulted to the provider's picture. */
+    private val adjustments: PictureAdjustments = PictureAdjustments.Provider,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<PlayerState?>(null)
@@ -413,8 +415,8 @@ class PlayerViewModel @Inject constructor(
             request = request,
             engine = engineId,
             engineChoice = memory.chosen(FallbackPolicy.sourceKey(request.url)),
-            sharpeningOn = sharpening.on(),
-            vividOn = colours.vivid(),
+            pictureLevels = levels(),
+            pictureAdjustable = adjustable(),
             nearLive = request.kind == MediaKind.LIVE && request.url == nearLiveUrl,
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
@@ -457,10 +459,9 @@ class PlayerViewModel @Inject constructor(
     private fun keeps(running: PlaybackEngine, next: EngineId, request: PlayerRequest): Boolean {
         val now = _state.value ?: return false
         return running.reusable &&
-            // Its effects are set once, before its first source: an engine kept for a channel that asks otherwise
-            // would sharpen, or not, against what was asked.
-            !(running.sharpening && !wantsSharpening()) &&
-            !(running.vivid && !colours.vivid()) &&
+            // Its picture pass is set up before its first source: an engine kept for a channel that asks for the
+            // provider's picture would still be drawing one.
+            !(running.pictureAdjusted && !wantedPicture().adjusted) &&
             next == engineId &&
             request.isLive && now.request.isLive &&
             running.state.value !is PlaybackState.Failed &&
@@ -579,8 +580,7 @@ class PlayerViewModel @Inject constructor(
         audioOnly = audioOnly,
         highestQuality = true,
         tunneling = tunneling.allowed(),
-        sharpen = wantsSharpening(),
-        vivid = colours.vivid(),
+        picture = wantedPicture(),
         nearLive = kind == MediaKind.LIVE && url == nearLiveUrl,
     )
 
@@ -590,8 +590,20 @@ class PlayerViewModel @Inject constructor(
      */
     private var nearLiveUrl: String? = null
 
-    /** Whether openings ask for sharpening now: the viewer's switch and the device's verdict. */
-    private fun wantsSharpening(): Boolean = sharpening.on() && sharpening.allowed()
+    /** The viewer's levels as kept, inside their ranges. */
+    private fun levels(): PictureLevels = adjustments.load().let {
+        PictureLevels(it.brightness, it.contrast, it.saturation, it.sharpness).clamped()
+    }
+
+    /** What openings ask for now: the viewer's levels where the device keeps up, and otherwise the provider's picture. */
+    private fun wantedPicture(): PictureLevels = if (sharpening.allowed()) levels() else PictureLevels.PROVIDER
+
+    /**
+     * Whether the Picture panel can act here: the device keeps up, and the engine playing draws its picture where a pass
+     * reaches it -- the backup does not -- and has the graphics chip to spare. No engine yet: the device's verdict alone.
+     */
+    private fun adjustable(): Boolean =
+        sharpening.allowed() && engineId == EngineId.PRIMARY && (engine?.canAdjustPicture ?: true)
 
     /**
      * This attempt's budget, on [running]. Every open has its own, a kept engine's included.
@@ -1012,26 +1024,21 @@ class PlayerViewModel @Inject constructor(
     }
 
     /**
-     * The settings' Picture row (owner, 2026-12-01): sharpening automatic or off, for the viewer to compare with their
-     * own eyes. Effects are set before an engine's first source, so the channel is opened again on a fresh engine.
+     * A level moved on the Picture panel (owner, 2026-12-04, `design/mockups/picture-adjust-ar.png`): kept for every
+     * channel and film, and on the screen at once where a pass is already drawing the picture. Where none is -- the first
+     * level moved away from the provider's picture -- or where every level is back to it, the pass is to be set up or
+     * taken away, which an engine does before its first source: the channel is opened again on a fresh engine, once.
      */
-    fun toggleSharpening() {
+    fun adjustPicture(asked: PictureLevels) {
+        noteInteraction()
         val current = _state.value ?: return
-        sharpening.setOn(!sharpening.on())
-        _state.value = current.copy(sharpeningOn = sharpening.on())
-        stopEngine()
-        releaseParked()
-        open(current.request, force = true)
-    }
-
-    /**
-     * The settings' Colours row (owner, 2026-12-01): the provider's own or vivid. Effects are set before an engine's
-     * first source, so the channel is opened again on a fresh engine.
-     */
-    fun toggleColours() {
-        val current = _state.value ?: return
-        colours.setVivid(!colours.vivid())
-        _state.value = current.copy(vividOn = colours.vivid())
+        if (!adjustable()) return
+        val levels = asked.clamped()
+        if (levels == current.pictureLevels) return
+        adjustments.save(PictureChoice(levels.brightness, levels.contrast, levels.saturation, levels.sharpness))
+        _state.value = current.copy(pictureLevels = levels)
+        if (engine?.adjustPicture(levels) == true) return
+        if ((engine?.pictureAdjusted ?: false) == levels.adjusted) return
         stopEngine()
         releaseParked()
         open(current.request, force = true)
@@ -1749,7 +1756,8 @@ class PlayerViewModel @Inject constructor(
     fun openSheet(sheet: Sheet?) {
         noteInteraction()
         val current = _state.value ?: return
-        _state.value = current.copy(sheet = sheet)
+        // The Picture panel and the row that opens it say whether this engine, now, can adjust the picture.
+        _state.value = current.copy(sheet = sheet, pictureAdjustable = adjustable())
 
         if (sheet == Sheet.SubtitleSearch &&
             current.subtitleSearch.askable &&
@@ -1886,8 +1894,7 @@ class PlayerViewModel @Inject constructor(
                 userAgent = current.request.userAgent,
                 highestQuality = true,
                 tunneling = tunneling.allowed(),
-                sharpen = wantsSharpening(),
-                vivid = colours.vivid(),
+                picture = wantedPicture(),
             ),
         )
         _state.value = _state.value?.let {
@@ -2358,8 +2365,8 @@ class PlayerViewModel @Inject constructor(
                         behindLiveMs = behindNow(current, duration, position),
                     )
                     keepUpWithLive(e, current)
-                    // A device dropping frames while it sharpens is told so once, and every later opening plays the
-                    // picture as it comes -- see [PictureSharpening].
+                    // A device dropping frames while it adjusts the picture is told so once, and every later opening
+                    // plays the provider's picture -- see [PictureSharpening].
                     if (e.struggling && sharpening.allowed()) sharpening.refuse()
                 }
                 delay(TICK_MS)
@@ -2514,8 +2521,7 @@ class PlayerViewModel @Inject constructor(
         val idle = parked ?: return null
         if (next != EngineId.PRIMARY || !request.isLive) return null
         if (idle.state.value is PlaybackState.Failed || idle.diagnosis.value != null) return null
-        if (idle.sharpening && !wantsSharpening()) return null
-        if (idle.vivid && !colours.vivid()) return null
+        if (idle.pictureAdjusted && !wantedPicture().adjusted) return null
         parkedFor?.cancel(); parkedFor = null
         parked = null
         return idle

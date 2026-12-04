@@ -627,7 +627,7 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
                 false -> R.string.stat_tunnel_unsupported
             },
         ),
-        stringResource(R.string.player_sharpen) to stringResource(
+        stringResource(R.string.player_picture) to stringResource(
             when (sample?.sharpening) {
                 null -> R.string.stat_tunnel_off
                 true -> R.string.stat_tunnel_on
@@ -1087,6 +1087,7 @@ private fun sheetTitle(sheet: Sheet): Int = when (sheet) {
     Sheet.Subtitles -> R.string.player_sheet_subtitles
     Sheet.Audio -> R.string.player_sheet_audio
     Sheet.Settings -> R.string.player_sheet_settings
+    Sheet.Picture -> R.string.player_picture
     Sheet.More -> R.string.player_more
     Sheet.Playlist -> R.string.player_playlist
     Sheet.Quality -> R.string.player_sheet_quality
@@ -1309,6 +1310,9 @@ private fun sheetRows(sheet: Sheet, state: PlayerState): List<SheetRow> = when (
     // The settings are the popover that hangs from the gear -- see `SettingsPopover` -- and are never
     // listed as a sheet. The value is here because `Sheet` is one enum and a `when` over it is exhaustive.
     Sheet.Settings -> emptyList()
+
+    // The Picture panel is its own -- see `PicturePanel` -- with levels, not choices.
+    Sheet.Picture -> emptyList()
 
     // The list of channels is the shell's to fill -- see `ChannelListContent` -- and is a panel of its own.
     Sheet.Playlist -> emptyList()

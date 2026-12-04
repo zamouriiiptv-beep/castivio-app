@@ -63,15 +63,18 @@
     <string name="player_attempt">Attempt %1$d of %2$d</string>
     <string name="player_engine_backup">Player 2</string>
     <string name="player_engine_auto">Default</string>
-    <string name="player_sharpen">Sharpening</string>
-    <string name="player_sharpen_auto">Smart</string>
-    <string name="player_sharpen_off">None</string>
+    <string name="player_picture">Picture</string>
+    <string name="player_picture_provider">Provider\'s picture</string>
+    <string name="player_picture_adjusted">Adjusted</string>
+    <string name="player_picture_reset">All back to 0</string>
+    <string name="player_picture_unavailable">The picture cannot be adjusted on this device</string>
+    <string name="player_brightness">Brightness</string>
+    <string name="player_contrast">Contrast</string>
+    <string name="player_saturation">Colour saturation</string>
+    <string name="player_sharpness">Sharpness</string>
     <string name="player_near_live">Live</string>
     <string name="player_near_live_off">As it comes</string>
     <string name="player_near_live_on">Nearer the moment</string>
-    <string name="player_colours">Colours</string>
-    <string name="player_colours_natural">Natural</string>
-    <string name="player_colours_vivid">Vivid</string>
 
     <!-- The three failures -->
     <string name="player_error_title">This would not play</string>

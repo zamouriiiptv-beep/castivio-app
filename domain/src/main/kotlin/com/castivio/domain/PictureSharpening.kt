@@ -1,23 +1,20 @@
 package com.castivio.domain
 
 /**
- * Whether the picture is sharpened on the device's graphics chip (owner, 2026-12-01).
+ * Whether this device keeps up with the picture adjusted on its graphics chip (owner, 2026-12-01; the levels are the
+ * viewer's since 2026-12-04, see [PictureAdjustments]).
  *
- * [on] is the viewer's: automatic until they turn it off in the player's settings, to compare with their own eyes.
- * [allowed] is the device's: true until a sharpened picture was found dropping frames on it, after which every opening
- * plays the picture as it comes -- a sharper picture is not worth a jerky one. The two are kept apart so that a viewer
- * who turns it back on is not turning back on a device that could not keep up.
+ * [allowed] is true until an adjusted picture was found dropping frames on the device, after which every opening plays
+ * the provider's picture and the player's Picture panel says the device cannot adjust it -- a finer picture is not worth a
+ * jerky one. Kept apart from the levels, so that a viewer who moves them again is not turning back on a device that could
+ * not keep up.
  */
 interface PictureSharpening {
-    fun on(): Boolean
-    fun setOn(on: Boolean)
     fun allowed(): Boolean
     fun refuse()
 
-    /** Never sharpens: what a player with nowhere to keep it -- a test -- has. */
+    /** Never adjusts: what a player with nowhere to keep the verdict -- a test -- has. */
     object Never : PictureSharpening {
-        override fun on(): Boolean = false
-        override fun setOn(on: Boolean) = Unit
         override fun allowed(): Boolean = false
         override fun refuse() = Unit
     }
