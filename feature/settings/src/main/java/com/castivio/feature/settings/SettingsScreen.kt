@@ -23,7 +23,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
@@ -88,8 +87,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.castivio.core.design.components.ButtonWeight
+import com.castivio.core.design.components.CastivioBackButton
 import com.castivio.core.design.components.CastivioButton
-import com.castivio.core.design.components.CastivioIconButton
 import com.castivio.core.design.components.CastivioLockup
 import com.castivio.core.design.components.InteractiveGlassCard
 import com.castivio.core.design.components.QrPlate
@@ -403,8 +402,7 @@ internal enum class LanguageKind { AUDIO, SUBTITLE }
 @Composable
 private fun TitleRow(title: String, icon: ImageVector, m: CastivioMetrics, onBack: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-        CastivioIconButton(
-            icon = Icons.AutoMirrored.Rounded.ArrowBack,
+        CastivioBackButton(
             contentDescription = stringResource(R.string.prefs_back),
             onClick = onBack,
         )

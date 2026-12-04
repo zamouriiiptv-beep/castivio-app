@@ -47,7 +47,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.EventBusy
@@ -127,7 +126,7 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.castivio.core.common.format.CastivioDates
-import com.castivio.core.design.components.CastivioIconButton
+import com.castivio.core.design.components.CastivioBackButton
 import com.castivio.core.design.components.CastivioLockup
 import com.castivio.core.design.components.CastivioMiddleEllipsisText
 import com.castivio.core.design.components.DelayedSpinner
@@ -782,11 +781,11 @@ private fun BandTail(
 @Composable
 private fun BoardBack(m: ChannelsMetrics) {
     val back = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-    CastivioIconButton(
-        icon = Icons.AutoMirrored.Rounded.ArrowForward,
+    CastivioBackButton(
         contentDescription = stringResource(R.string.show_back),
         onClick = { back?.onBackPressed() },
         modifier = Modifier.size(m.header * BACK_OF_HEADER),
+        atEnd = true,
     )
 }
 

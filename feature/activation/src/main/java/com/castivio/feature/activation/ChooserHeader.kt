@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,9 +27,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
+import com.castivio.core.design.components.CastivioBackButton
 import com.castivio.core.design.components.CastivioClock
 import com.castivio.core.design.components.CastivioHeader
-import com.castivio.core.design.components.CastivioHeaderAction
 import com.castivio.core.design.components.CastivioHeaderRule
 import com.castivio.core.design.components.CastivioHeaderTitle
 import com.castivio.core.design.components.CastivioLockup
@@ -172,11 +170,8 @@ internal fun ChooserHeader(
             // translation on the shortest frame loses a step of type, and no control
             // loses any of its hit area.
             // **Home's band** (owner, 2026-12-01, design/mockups/sources-unified-*.png): the way
-            // back is a header action -- its mark over its word, no frame -- then the rule and
-            // the clock at the far end, as the first screen and Home draw them. The row is
-            // pinned left to right so the clock keeps its edge; the action is handed the
-            // reader's direction back, so its arrow points the way a reader goes back.
-            val reading = LocalLayoutDirection.current
+            // back, then the rule and the clock at the far end, as the first screen and Home draw
+            // them. The row is pinned left to right so the clock keeps its edge.
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Row(
                     // Never under the touch target: Back's box is a control's, and the band on a television (54dp)
@@ -185,16 +180,13 @@ internal fun ChooserHeader(
                     horizontalArrangement = Arrangement.spacedBy(m.chipsGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                        CastivioHeaderAction(
-                            icon = Icons.AutoMirrored.Rounded.ArrowBack,
-                            label = stringResource(R.string.action_back),
-                            labelled = true,
-                            frame = m.frame,
-                            onClick = onBack,
-                            modifier = Modifier.testTag(backTag),
-                        )
-                    }
+                    // The application's one way back (owner, 2026-12-04, design/mockups/back-unified-ar.png), at the start
+                    // of a row pinned left to right, so its arrow points left in every language.
+                    CastivioBackButton(
+                        contentDescription = stringResource(R.string.action_back),
+                        onClick = onBack,
+                        modifier = Modifier.testTag(backTag),
+                    )
                     CastivioHeaderRule(m.frame)
                     CastivioClock(
                         fsTime = m.fsTitle,

@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
@@ -53,21 +52,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.castivio.core.common.StreamQuality
 import com.castivio.core.design.components.ButtonWeight
+import com.castivio.core.design.components.CastivioBackButton
 import com.castivio.core.design.components.CastivioButton
 import com.castivio.core.design.components.CastivioIconButton
 import com.castivio.core.design.components.Equaliser
 import com.castivio.core.design.components.ProviderArtwork
+import com.castivio.core.design.components.StreamQualityIcon
 import com.castivio.core.design.components.castivioBodyStyle
 import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.components.castivioFocusScale
-import com.castivio.core.design.components.StreamQualityIcon
 import com.castivio.core.design.components.castivioTitleStyle
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.Motion
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
-import com.castivio.core.common.StreamQuality
 import com.castivio.domain.RadioPhase
 
 /**
@@ -591,10 +591,10 @@ private fun RadioNowPlayingInfo(
     Column(modifier) {
         if (onBack != null) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                CastivioIconButton(
-                    icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                CastivioBackButton(
                     contentDescription = stringResource(R.string.radio_close),
                     onClick = onBack,
+                    atEnd = true,
                 )
             }
         }
