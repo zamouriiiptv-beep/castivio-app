@@ -109,8 +109,8 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
             .padding(panelPlace())
             .width(m.popover)
             .clip(shape)
-            .background(colors.background.copy(alpha = PANEL_ALPHA))
-            .border(HAIRLINE, colors.glassBorder, shape)
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, shape)
             .verticalScroll(rememberScrollState())
             .padding(Spacing.sm)
             .testTag(PlayerTags.PICTURE),
@@ -350,9 +350,6 @@ private val LIT_RING = 2.dp
 
 /** The share of the focused level's fill that is the brand's ramp, as the settings' rows. */
 private const val LIT_ALPHA = 0.85f
-
-/** How much of the film shows through the panel: a little, as through the settings. */
-private const val PANEL_ALPHA = 0.94f
 
 private val TRACK: Dp = 6.dp
 private val KNOB: Dp = 20.dp

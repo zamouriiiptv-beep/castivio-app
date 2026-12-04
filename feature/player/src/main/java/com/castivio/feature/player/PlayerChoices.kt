@@ -69,8 +69,8 @@ internal fun BoxScope.ChoicePanel(
             .padding(panelPlace())
             .width(m.popover)
             .clip(shape)
-            .background(colors.background.copy(alpha = ENGINE_PANEL_ALPHA))
-            .border(HAIRLINE, colors.glassBorder, shape)
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, shape)
             .verticalScroll(rememberScrollState())
             .padding(Spacing.sm)
             .testTag(tag),
@@ -236,9 +236,6 @@ private fun EngineRow(name: String, detail: String?, on: Boolean, onPick: () -> 
         }
     }
 }
-
-/** As the Picture panel's ground: the film reads through it, a word on it does not. */
-private const val ENGINE_PANEL_ALPHA = 0.94f
 
 /** The chosen row's ramp, as the Picture panel's chosen chip. */
 private const val ENGINE_LIT_ALPHA = 0.85f

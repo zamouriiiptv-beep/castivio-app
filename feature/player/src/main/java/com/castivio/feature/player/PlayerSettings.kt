@@ -94,8 +94,8 @@ internal fun BoxScope.SettingsPopover(state: PlayerState, actions: PlayerActions
             .width(m.popover)
             .clip(shape)
             // Over a ground of its own: the film and the controls under it must not show through the rows.
-            .background(colors.background.copy(alpha = POPOVER_ALPHA))
-            .border(HAIRLINE, colors.glassBorder, shape)
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, shape)
             // Seven rows for a film: on the shortest phone they scroll rather than run off the screen.
             .verticalScroll(rememberScrollState())
             .padding(Spacing.xs)
@@ -339,9 +339,6 @@ private val LIT_RING = 2.dp
 
 /** The share of the focused row's fill that is the brand's ramp; the rest is the panel behind it. */
 private const val LIT_ALPHA = 0.85f
-
-/** How much of the film shows through the panel: a little, so it reads as glass and not as a hole. */
-private const val POPOVER_ALPHA = 0.94f
 
 /** The most of the panel's width a value may take: it is ellipsised before it pushes the name or the arrow out. */
 private const val VALUE_SHARE = 0.4f

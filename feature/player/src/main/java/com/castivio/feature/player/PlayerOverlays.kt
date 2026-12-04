@@ -321,7 +321,7 @@ private fun BoxScope.JumpMark(state: PlayerState) {
         modifier = Modifier
             .align(Alignment.Center)
             .clip(RoundedCornerShape(Radius.pill))
-            .background(colors.overVideo)
+            .background(colors.chromePlate)
             .padding(horizontal = Spacing.lg, vertical = Spacing.sm)
             .testTag(PlayerTags.JUMP_MARK),
     )
@@ -402,8 +402,8 @@ private fun BoxScope.FailureCard(
             .align(Alignment.Center)
             .fillMaxWidth(CARD_WIDTH)
             .clip(RoundedCornerShape(Radius.xl))
-            .background(colors.overVideo)
-            .border(HAIRLINE, colors.glassBorder, RoundedCornerShape(Radius.xl))
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, RoundedCornerShape(Radius.xl))
             .padding(horizontal = Spacing.xl, vertical = Spacing.lg)
             .testTag(PlayerTags.ERROR_CARD),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -561,8 +561,8 @@ internal fun BoxScope.LockPill(state: PlayerState, actions: PlayerActions, inset
             .padding(inset)
             .defaultMinSize(minHeight = Sizing.minTarget(CastivioTheme.device.isTv))
             .clip(RoundedCornerShape(Radius.pill))
-            .background(colors.overVideoSoft)
-            .border(HAIRLINE, colors.glassBorder, RoundedCornerShape(Radius.pill))
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, RoundedCornerShape(Radius.pill))
             .clickable(role = Role.Button) { actions.onLock(false) }
             .padding(horizontal = Spacing.lg)
             .testTag(PlayerTags.LOCK_PILL),
@@ -683,8 +683,8 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
             .padding(inset)
             .fillMaxWidth(STATS_WIDTH)
             .clip(RoundedCornerShape(Radius.lg))
-            .background(colors.overVideo)
-            .border(HAIRLINE, colors.glassBorder, RoundedCornerShape(Radius.lg))
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, RoundedCornerShape(Radius.lg))
             .verticalScroll(rememberScrollState())
             .padding(Spacing.md)
             .testTag(PlayerTags.STATISTICS),
@@ -890,7 +890,12 @@ internal fun BoxScope.PlayerSheet(sheet: Sheet, state: PlayerState, actions: Pla
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
             .fillMaxWidth(m.sheetFraction)
-            .background(colors.overVideo)
+            // On a plate clear of the screen's edges, in the colour of every panel in the player (owner, 2026-12-04,
+            // `design/mockups/player-playlist-floating-ar.png`).
+            .padding(chromeEdge(CastivioTheme.device.isTv, inset))
+            .clip(RoundedCornerShape(Radius.lg))
+            .background(colors.chromePlate)
+            .border(HAIRLINE, colors.chromePlateEdge, RoundedCornerShape(Radius.lg))
             .testTag(PlayerTags.SHEET),
     ) {
         Row(

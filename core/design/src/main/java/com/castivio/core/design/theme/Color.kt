@@ -852,7 +852,8 @@ class CastivioColors(
      * void behind each group of controls, and nothing at all on the rest of the picture.
      */
 
-    /** The plate a group of controls sits on over the picture: the void at 70% (owner, 2026-12-04: 65% in design/mockups/player-plate-darker-ar.png, then a step darker on the device). */
+    /** The plate a group of controls sits on over the picture, and every panel in the player -- the list, the settings, the
+     * statistics, an error -- so the player has one colour (owner, 2026-12-04): the void at 70% (owner, 2026-12-04: 65% in design/mockups/player-plate-darker-ar.png, then a step darker on the device). */
     val chromePlate: Color get() = Palette.Void.copy(alpha = CHROME_PLATE_ALPHA)
 
     /** The plate's hairline edge. */
@@ -860,16 +861,6 @@ class CastivioColors(
 
     /** The soft shadow under a title drawn over the picture. */
     val titleShadow: Color get() = Palette.Void.copy(alpha = TITLE_SHADOW_ALPHA)
-
-    /**
-     * A panel that has to be read *over* moving video: an error card, the statistics,
-     * a sheet. Nearly opaque, because a bitrate that flickers with the frame behind it
-     * is not a figure anybody can read.
-     */
-    val overVideo: Color get() = Palette.Void.copy(alpha = 0.86f)
-
-    /** The same surface at the weight a transient chip takes. */
-    val overVideoSoft: Color get() = Palette.Void.copy(alpha = 0.72f)
 
     /* ------------------------------------------------------------- subtitles */
 

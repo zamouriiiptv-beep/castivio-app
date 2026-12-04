@@ -120,10 +120,9 @@ internal fun OpeningPanel(
             Box(
                 Modifier
                     .clip(shape)
-                    // Twice: one scrim dims a picture, and this has to be read over a bright one.
-                    .background(colors.scrim)
-                    .background(colors.scrim)
-                    .border(1.dp, colors.glassBorder, shape)
+                    // The player's one panel colour (owner, 2026-12-04): the plate the controls sit on.
+                    .background(colors.chromePlate)
+                    .border(HAIRLINE, colors.chromePlateEdge, shape)
                     .testTag(OPENING_CARD_TAG)
                     .tapOnly { open = !open },
             ) {

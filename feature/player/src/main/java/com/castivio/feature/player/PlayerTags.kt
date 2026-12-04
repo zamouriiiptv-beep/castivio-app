@@ -78,6 +78,9 @@ internal object PlayerTags {
      */
     const val PLAYLIST = "player.playlist"
     const val PLAYLIST_PANEL = "player.playlist.panel"
+
+    /** The plate the list is drawn on, inside [PLAYLIST_PANEL] and clear of its edges. */
+    const val PLAYLIST_PLATE = "player.playlist.plate"
     const val PLAYLIST_COUNT = "player.playlist.count"
     const val PLAYLIST_CLOSE = "player.playlist.close"
     const val PLAYLIST_ALONE = "player.playlist.alone"

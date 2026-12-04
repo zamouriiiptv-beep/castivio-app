@@ -1178,6 +1178,25 @@ class PlayerLayoutTest {
         assertEquals("together they are the whole width", root.width.value, (film.width + panel.width).value, 0.5f)
     }
 
+    /**
+     * The list is drawn on a plate clear of the screen's edges and of the film by the plates' own edge
+     * (owner, 2026-12-04, design/mockups/player-playlist-floating-ar.png).
+     */
+    @Test
+    fun `the list's plate keeps clear of the screen's edges and of the film`() {
+        compose.showBeside(HANDSET, DeviceClass.Expanded)
+
+        val root = compose.bounds(PlayerTags.ROOT)
+        val film = compose.bounds(PlayerTags.VIDEO)
+        val plate = compose.bounds(PlayerTags.PLAYLIST_PLATE)
+        val edge = chromeEdge(false, playerMetricsFor(false, HANDSET.width, HANDSET.height).inset).value
+
+        assertEquals("clear of the top", root.top.value + edge, plate.top.value, 1.5f)
+        assertEquals("clear of the bottom", root.bottom.value - edge, plate.bottom.value, 1.5f)
+        assertEquals("clear of the end edge", root.right.value - edge, plate.right.value, 1.5f)
+        assertEquals("clear of the film", film.right.value + edge, plate.left.value, 1.5f)
+    }
+
     /** 35% of a handset, and the film the rest. */
     @Test
     fun `on a handset the list is 35 percent and the film the rest`() {
