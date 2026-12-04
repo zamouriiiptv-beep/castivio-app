@@ -880,6 +880,20 @@ class PlayerLayoutTest {
         last.assertIsFocused()
     }
 
+    /** Up from the top of the list of channels stays in it, rather than landing on a control of the top bar (owner, 2026-12-04). */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun `up from the top of the list keeps the remote in the list`() {
+        compose.showBeside(HANDSET, DeviceClass.Expanded)
+        val close = compose.onNodeWithTag(PlayerTags.PLAYLIST_CLOSE)
+
+        close.performSemanticsAction(SemanticsActions.RequestFocus)
+        close.assertIsFocused()
+        close.performKeyInput { pressKey(Key.DirectionUp) }
+
+        close.assertIsFocused()
+    }
+
     /** The way a channel already plays, chosen again, does not open it again. */
     @Test
     fun `the live way already in force changes nothing`() {

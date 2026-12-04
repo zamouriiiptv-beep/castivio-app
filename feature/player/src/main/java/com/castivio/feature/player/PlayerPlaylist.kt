@@ -105,6 +105,7 @@ internal fun BoxScope.PlaylistPanel(content: ChannelListContent, actions: Player
                 .clip(shape)
                 .background(colors.chromePlate)
                 .border(HAIRLINE, colors.chromePlateEdge, shape)
+                .keepsFocusUpAndDown()
                 .testTag(PlayerTags.PLAYLIST_PLATE),
         ) {
             Row(

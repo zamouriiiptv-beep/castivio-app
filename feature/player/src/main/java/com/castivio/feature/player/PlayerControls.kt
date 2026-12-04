@@ -39,6 +39,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -195,6 +196,19 @@ internal fun panelPlace(): PaddingValues {
 @OptIn(ExperimentalComposeUiApi::class)
 internal fun Modifier.keepsFocus(): Modifier =
     focusProperties { exit = { FocusRequester.Cancel } }.focusGroup()
+
+/**
+ * The list of channels keeps the remote from its ends (owner, 2026-12-04): Up past its top and Down past its last row stay
+ * in it, where they would land on a control of the bars. Sideways is the film's way -- the list is beside it, and the
+ * controls there are a press away -- and Back closes the list.
+ */
+@OptIn(ExperimentalComposeUiApi::class)
+internal fun Modifier.keepsFocusUpAndDown(): Modifier =
+    focusProperties {
+        exit = { direction ->
+            if (direction == FocusDirection.Up || direction == FocusDirection.Down) FocusRequester.Cancel else FocusRequester.Default
+        }
+    }.focusGroup()
 
 /**
  * How tall the bottom plate is drawn: the bar's row -- a touch target -- and the transport -- the play control, the
