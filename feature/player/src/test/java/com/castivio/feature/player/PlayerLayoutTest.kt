@@ -47,8 +47,6 @@ import com.castivio.core.common.FrameSize
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.DeviceClass
 import com.castivio.core.design.theme.LocalDeviceClass
-import com.castivio.core.design.theme.Sizing
-import com.castivio.core.design.theme.Spacing
 import com.castivio.domain.TimeShiftChoice
 import com.castivio.domain.TimeShiftSource
 import com.castivio.playback.api.AspectMode
@@ -844,23 +842,28 @@ class PlayerLayoutTest {
     }
 
     /**
-     * The Picture panel is taller than a handset has room for between the plates: it stops above the bottom plate and
-     * scrolls inside itself, rather than covering the transport (owner, 2026-12-04, design/mockups/player-picture-fit-ar.png).
+     * While a panel is open the bottom plate is not drawn, and the panel reaches down to the plates' edge, scrolling inside
+     * itself where it is still taller than the room (owner, 2026-12-04, design/mockups/player-panel-full-ar.png).
      */
     @Test
-    fun `the picture panel stops above the bottom plate`() {
+    fun `an open panel hides the bottom plate and takes its height`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Picture, pictureAdjustable = true))
 
         val panel = compose.bounds(PlayerTags.PICTURE)
-        val transport = compose.bounds(PlayerTags.TRANSPORT)
-        val bar = compose.bounds(PlayerTags.BOTTOM)
+        val safe = compose.bounds(PlayerTags.SAFE)
 
-        assertTrue("the panel reaches ${panel.bottom}, over the transport from ${transport.top}", panel.bottom <= transport.top)
-        // The plate is drawn from a little under the top of the bar's touch target: see `bottomPlateHeight`.
-        val track = playerMetricsFor(false, HANDSET.width, HANDSET.height).track
-        val plateTop = bar.top + ((Sizing.minTarget(false) - track) / 2 - Spacing.sm).coerceAtLeast(0.dp)
-        assertTrue("the panel reaches ${panel.bottom}, over the bottom plate from $plateTop", panel.bottom <= plateTop + TOLERANCE)
-        compose.onNodeWithTag(PlayerTags.TRANSPORT).assertIsDisplayed()
+        compose.onAllNodesWithTag(PlayerTags.BOTTOM).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.TRANSPORT).assertCountEquals(0)
+        compose.onNodeWithTag(PlayerTags.TOP).assertIsDisplayed()
+        assertEquals("the panel does not reach the plates' edge", safe.bottom.value, panel.bottom.value, 1.5f)
+    }
+
+    /** Closed, the bottom plate is back. */
+    @Test
+    fun `the bottom plate is drawn when no panel is open`() {
+        compose.show(HANDSET, DeviceClass.Expanded, playingFilm())
+
+        compose.onNodeWithTag(PlayerTags.BOTTOM).assertIsDisplayed()
     }
 
     /**

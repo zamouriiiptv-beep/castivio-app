@@ -229,7 +229,8 @@ private fun PlayerStage(
                                     verticalArrangement = Arrangement.SpaceBetween,
                                 ) {
                                     TopBar(state, actions)
-                                    BottomBar(state, actions)
+                                    // Not drawn under a panel: see `Sheet.isPanel`.
+                                    if (state.sheet?.isPanel != true) BottomBar(state, actions)
                                 }
                             }
                         }

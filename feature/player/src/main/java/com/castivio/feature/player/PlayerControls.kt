@@ -182,11 +182,19 @@ internal fun panelPlace(): PaddingValues {
     return PaddingValues(
         top = edge + Sizing.minTarget(tv) + Spacing.sm,
         end = if (tv) m.inset else m.inset - PLATE_REACH,
-        // Above the bottom plate, by the gap it keeps from the top one: a panel taller than the room scrolls inside itself
-        // rather than covering the transport (owner, 2026-12-04, design/mockups/player-picture-fit-ar.png).
-        bottom = edge + bottomPlateHeight() + Spacing.sm,
+        // Down to the plates' edge: the bottom plate is not drawn while a panel is open ([Sheet.isPanel]), and what does not
+        // fit scrolls inside the panel (owner, 2026-12-04, design/mockups/player-panel-full-ar.png).
+        bottom = edge,
     )
 }
+
+/**
+ * The sheets drawn as a panel in the settings' place. While one is open the bottom plate is not drawn (owner, 2026-12-04,
+ * `design/mockups/player-panel-full-ar.png`): the remote is kept in the panel ([keepsFocus]), so the transport is nothing
+ * anybody can reach, and the panel has the height it would have covered. The top plate stays, its gear lit.
+ */
+internal val Sheet.isPanel: Boolean
+    get() = this == Sheet.Settings || this == Sheet.Picture || this == Sheet.Engine || this == Sheet.Aspect || this == Sheet.Live
 
 /**
  * A panel open over the player keeps the remote inside it (owner, 2026-12-04): a press past its first or last row stays
@@ -209,17 +217,6 @@ internal fun Modifier.keepsFocusUpAndDown(): Modifier =
             if (direction == FocusDirection.Up || direction == FocusDirection.Down) FocusRequester.Cancel else FocusRequester.Default
         }
     }.focusGroup()
-
-/**
- * How tall the bottom plate is drawn: the bar's row -- a touch target -- and the transport -- the play control, the
- * tallest thing in it -- less the air [BottomBar] leaves above the drawn bar.
- */
-@Composable
-@ReadOnlyComposable
-internal fun bottomPlateHeight(): Dp {
-    val target = Sizing.minTarget(CastivioTheme.device.isTv)
-    return target + maxOf(LocalPlayerMetrics.current.play, target) - bottomPlateTrim()
-}
 
 /** The air at the top of the bar's touch target that the bottom plate is not drawn over. */
 @Composable
