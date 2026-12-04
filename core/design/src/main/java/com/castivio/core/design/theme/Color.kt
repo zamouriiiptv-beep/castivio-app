@@ -368,7 +368,7 @@ private const val CARD_EDGE_ALPHA = 0.5f
 
 /** How much of the logo plate is white: drawn at this in `design/mockups/channels-dark-logos-ar.html`. */
 private const val ARTWORK_PLATE_ALPHA = 0.94f
-private const val CHROME_PLATE_ALPHA = 0.42f
+private const val CHROME_PLATE_ALPHA = 0.65f
 private const val CHROME_PLATE_EDGE_ALPHA = 0.12f
 private const val TITLE_SHADOW_ALPHA = 0.55f
 
@@ -852,7 +852,7 @@ class CastivioColors(
      * void behind each group of controls, and nothing at all on the rest of the picture.
      */
 
-    /** The plate a group of controls sits on over the picture: the void at 42%. */
+    /** The plate a group of controls sits on over the picture: the void at 65% (owner, 2026-12-04, design/mockups/player-plate-darker-ar.png). */
     val chromePlate: Color get() = Palette.Void.copy(alpha = CHROME_PLATE_ALPHA)
 
     /** The plate's hairline edge. */
