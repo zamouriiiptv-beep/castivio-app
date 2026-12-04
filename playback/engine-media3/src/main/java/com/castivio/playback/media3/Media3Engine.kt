@@ -1252,8 +1252,10 @@ class Media3Engine(
                 displayHeight = videoSize.height
                 // The size as it is drawn -- rotation applied -- which is what a quality is a
                 // class of. Null again on the next open, so a kept engine never reports the
-                // last channel's picture as the next one's.
-                _videoSize.value = FrameSize.of(videoSize.width, videoSize.height)
+                // last channel's picture as the next one's. Through the picture pass the size
+                // drawn is the pass's output, enlarged to the screen: the quality is the source's.
+                _videoSize.value = if (effectsOn) sourceSize() ?: FrameSize.of(videoSize.width, videoSize.height)
+                else FrameSize.of(videoSize.width, videoSize.height)
             }
 
             // Kept so a container that declared no format at all still has one to read a
@@ -1596,7 +1598,30 @@ class Media3Engine(
      * promise the first frame makes for video — "it has started" — and it is only ever
      * used where there is genuinely no picture to wait for.
      */
+    /** The source's own picture size, from its format: what a quality is a class of, whatever the pass draws it at. */
+    private fun sourceSize(): FrameSize? {
+        val format = videoFormat ?: return null
+        if (format.width <= 0 || format.height <= 0) return null
+        return FrameSize.of(format.width, format.height)
+    }
+
+    /**
+     * The size and shape from the source's format, where the player has reported neither by the first picture. Through the
+     * picture pass a size report is not certain to come (owner's video, 2026-12-04: the HD and 16:9 words went once the
+     * channel opened on the pass), and the words above the title are read from these two.
+     */
+    private fun shapeFromFormat() {
+        val format = videoFormat ?: return
+        if (format.width <= 0 || format.height <= 0) return
+        if (_videoSize.value == null) _videoSize.value = FrameSize.of(format.width, format.height)
+        if (_videoAspectRatio.value == null) {
+            val ratio = if (format.pixelWidthHeightRatio > 0f) format.pixelWidthHeightRatio else 1f
+            _videoAspectRatio.value = format.width * ratio / format.height
+        }
+    }
+
     private fun markOpened() {
+        shapeFromFormat()
         // The playlist gave its picture: this server serves them, and the trial is over.
         if (playlistTrial != null) {
             playlistTrial = null
