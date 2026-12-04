@@ -1,0 +1,52 @@
+<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
+body{margin:0;width:2340px;height:1080px;overflow:hidden;font-family:Roboto,'Noto Sans Arabic',Arial,sans-serif;color:#fff;background:#000}
+.bg{position:absolute;inset:0;background:url(live-edge-bg.jpg) center/cover;filter:brightness(1.08) contrast(1.06) saturate(1.15)}
+.pop{position:absolute;right:90px;top:90px;width:760px;background:rgba(14,14,32,.92);border-radius:28px;padding:22px 14px 18px}
+.head{display:flex;align-items:center;gap:18px;font-size:40px;font-weight:700;padding:6px 26px 18px}
+.head .bk{color:#9a98b8;font-size:40px}
+.row{padding:18px 30px 22px;border-radius:24px;margin:4px 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:34px}
+.top .n{font-size:34px;color:#cfcde8;font-variant-numeric:tabular-nums}
+.track{position:relative;height:10px;border-radius:5px;background:#3a3958;margin-top:22px}
+.mid{position:absolute;top:-8px;width:3px;height:26px;background:#9a98b8;right:50%}
+.fill{position:absolute;top:0;height:10px;border-radius:5px;background:linear-gradient(90deg,#9a6cff,#5f8dff)}
+.knob{position:absolute;top:-11px;width:32px;height:32px;border-radius:50%;background:#e6e4ff;margin-right:-16px}
+.sel{background:linear-gradient(90deg,#9a6cff,#5f8dff);outline:4px solid #e6e4ff}
+.sel .track{background:rgba(255,255,255,.3)}.sel .fill{background:#fff}.sel .n{color:#fff;font-weight:700}.sel .mid{background:#fff}
+.arrows{font-size:26px;color:#fff;opacity:.9;margin-top:14px}
+.reset{display:flex;align-items:center;justify-content:space-between;height:90px;padding:0 30px;border-radius:24px;font-size:34px;margin-top:8px;border:2px solid #3a3958}
+.reset .v{color:#9a98b8;font-size:28px}
+.note{position:absolute;right:90px;top:940px;width:732px;font-size:26px;line-height:1.45;color:#dcdaf2;background:rgba(14,14,32,.92);border-radius:22px;padding:16px 28px}
+.side{position:absolute;left:90px;top:90px;width:820px;background:rgba(14,14,32,.94);border-radius:22px;padding:26px 32px;font-size:28px;line-height:1.55;color:#dcdaf2}
+.side b{color:#fff}.side h3{margin:0 0 10px;font-size:32px;color:#fff}
+.mini{margin-top:18px;background:#1c1b36;border-radius:18px;padding:14px 22px}
+.mini .r{display:flex;justify-content:space-between;height:70px;align-items:center;font-size:30px}
+.mini .r.s{background:linear-gradient(90deg,#9a6cff,#5f8dff);border-radius:16px;padding:0 16px;margin:0 -16px}
+.chips{display:flex;gap:12px;padding:4px 26px 16px}
+.chip{flex:1;text-align:center;font-size:30px;padding:14px 0;border-radius:40px;background:#232244;color:#dcdaf2;border:2px solid #3a3958}
+.chip.on{background:linear-gradient(90deg,#9a6cff,#5f8dff);color:#fff;font-weight:700;border-color:#e6e4ff;outline:4px solid #e6e4ff}
+.mode{font-size:26px;color:#9a98b8;padding:0 30px 6px}
+</style></head><body><div class="bg"></div>
+<div class="pop">
+ <div class="head"><span class="bk">›</span>الصورة</div>
+ <div class="chips"><div class="chip">عادي</div><div class="chip">سينما</div><div class="chip on">رياضة</div><div class="chip">حيوي</div></div>
+ <div class="row"><div class="top"><span>السطوع</span><span class="n" dir="ltr">+5</span></div>
+  <div class="track"><div class="mid"></div><div class="fill" style="right:50%;width:5%"></div><div class="knob" style="right:55%"></div></div></div>
+ <div class="row"><div class="top"><span>التباين</span><span class="n" dir="ltr">+8</span></div>
+  <div class="track"><div class="mid"></div><div class="fill" style="right:50%;width:8%"></div><div class="knob" style="right:58%"></div></div></div>
+ <div class="row"><div class="top"><span>تشبّع الألوان</span><span class="n" dir="ltr">+15</span></div>
+  <div class="track"><div class="mid"></div><div class="fill" style="right:50%;width:15%"></div><div class="knob" style="right:65%"></div></div>
+  </div>
+ <div class="row"><div class="top"><span>الحدة</span><span class="n" dir="ltr">4</span></div>
+  <div class="track"><div class="fill" style="right:0;width:40%"></div><div class="knob" style="right:40%"></div></div></div>
+</div>
+<div class="side"><h3>الأوضاع الجاهزة</h3>
+ • في أعلى اللوحة: <b>عادي، سينما، رياضة، حيوي</b>. ضغطة واحدة تضبط الأشرطة الأربعة.
+ <div class="mini"><div class="r"><span>عادي</span><span>صورة المزوّد: كل القيم 0</span></div><div class="r"><span>سينما</span><span dir="ltr">−5 · +10 · −5 · 0</span></div><div class="r s"><span>رياضة</span><span dir="ltr">+5 · +8 · +15 · 4</span></div><div class="r"><span>حيوي</span><span dir="ltr">0 · +10 · +25 · 2</span></div></div>
+ <br>• الأرقام من اليسار: السطوع، التباين، التشبّع، الحدة. القيم مبدئية وتُضبط بعد تجربتك.
+ <br>• إن حُرّك أي شريط بعد اختيار وضع، لا يبقى أي زر مضاءً، وقيمة الصف في قائمة المشغّل تصبح <b>«مخصص»</b>.
+ <br>• قيمة صف «الصورة» في القائمة: اسم الوضع المختار، أو «مخصص».
+ <br>• <b>«عادي»</b> مكان زر «صورة المزوّد»، وهو الافتراضي.
+</div>
+<div class="note">على جهاز يعرض فيه التلفاز الفيديو بنفسه، يُكتب هنا: <b>«لا يمكن تعديل الصورة على هذا الجهاز»</b>، وتُعطَّل الأشرطة.</div>
+</body></html>
