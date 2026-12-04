@@ -1045,8 +1045,9 @@ class PlayerViewModel @Inject constructor(
             return
         }
         memory.choose(key, choice)
-        openSheet(Sheet.Settings)
+        // Opening again starts a fresh state, with no sheet: the settings are brought back after it.
         open(current.request, force = true)
+        openSheet(Sheet.Settings)
     }
 
     /**
