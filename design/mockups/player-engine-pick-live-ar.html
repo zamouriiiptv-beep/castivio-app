@@ -1,18 +1,17 @@
 <!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>
 body{margin:0;width:2340px;height:1080px;overflow:hidden;font-family:Roboto,'Noto Sans Arabic',Arial,sans-serif;color:#fff;background:#000;position:relative}
 .bg{position:absolute;inset:0;background:url(player-settings-now.jpg) 0 0/2340px 1080px}
-.pop{position:absolute;left:1254px;top:290px;width:761px;height:573px;box-sizing:border-box;background:rgb(13,13,30);border:2px solid rgba(255,255,255,.08);border-radius:40px;padding:14px 18px}
-.head{display:flex;align-items:center;gap:20px;height:110px;padding:0 26px;font-size:40px;font-weight:600}
-.head .bk{font-size:46px;color:#cfcde8}
-.opt{display:flex;align-items:center;justify-content:space-between;height:140px;padding:0 30px;border-radius:28px;margin-bottom:6px;font-size:40px}
-.opt .d{font-size:27px;color:#9a98b8;margin-top:8px}
-.opt .ck{font-size:42px}
+.row-on{position:absolute;left:1268px;top:725px;width:733px;height:125px;border-radius:28px;outline:4px solid #e6e4ff;background:rgba(154,108,255,.18)}
+.mini{position:absolute;left:640px;top:470px;width:590px;box-sizing:border-box;background:rgb(13,13,30);border:2px solid rgba(255,255,255,.1);border-radius:36px;padding:14px}
+.opt{display:flex;align-items:center;justify-content:space-between;height:118px;padding:0 26px;border-radius:24px;margin:4px 0;font-size:36px}
+.opt .d{font-size:24px;color:#9a98b8;margin-top:6px}
+.opt .ck{font-size:38px}
 .opt.on{background:linear-gradient(90deg,#9a6cff,#5f8dff);outline:4px solid #e6e4ff}
 .opt.on .d{color:#eeeaff}
 </style></head><body><div class="bg"></div>
-<div class="pop">
- <div class="head"><span class="bk">›</span>المشغّل</div>
- <div class="opt"><div><div>تلقائي</div><div class="d">يبدأ بالمشغّل ١ وينتقل وحده إلى ٢ إن تعثّر</div></div><span class="ck"></span></div>
+<div class="row-on"></div>
+<div class="mini">
+ <div class="opt"><div><div>تلقائي</div><div class="d">يبدأ بالمشغّل ١ وينتقل إلى ٢ إن تعثّر</div></div><span class="ck"></span></div>
  <div class="opt on"><div><div>المشغّل ١</div><div class="d">الأساسي · يدعم تعديل الصورة</div></div><span class="ck">✓</span></div>
  <div class="opt"><div><div>المشغّل ٢</div><div class="d">لقنوات لا يقرأها المشغّل ١</div></div><span class="ck"></span></div>
 </div>
