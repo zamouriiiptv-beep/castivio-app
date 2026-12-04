@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.coroutines.EmptyCoroutineContext
 
 /**
  * The sections being brought onto the device, for the whole application, one at a time.
@@ -40,11 +39,6 @@ import kotlin.coroutines.EmptyCoroutineContext
  *  4. **An answer belongs to one subscription.** When the active one changes, the load
  *     running for the previous one is cancelled, the queue is emptied and every answer is
  *     forgotten, so no card can show the old subscription's state as the new one's.
- *  5. **A load nobody asked for gives way.** [AutoLoads] asks for the sections the viewer has
- *     not opened yet, with `background`; such a load runs in [BackgroundLoad], so it yields the
- *     processor and tells the screens rarely, and [stopBackground] ends it -- the moment
- *     anything plays -- and forgets it, so it is asked again later. A viewer who asks for the
- *     same section makes it theirs, and it is no longer stopped.
  *
  * Pure, and therefore tested without a device. [scope] decides the thread the loads are
  * collected on; the state is guarded on its own, so [request] may come from any thread.
@@ -99,18 +93,11 @@ class SectionLoads(
      *   a load over rows that are already here. The asker knows it, from the rows it counts;
      *   the queue only carries it, on [SectionRun.first].
      */
-    fun request(kind: MediaKind, force: Boolean = false, first: Boolean = false, background: Boolean = false) {
+    fun request(kind: MediaKind, force: Boolean = false, first: Boolean = false) {
         synchronized(lock) {
             val current = _runs.value[kind]?.load
-            if (current is SectionLoad.Queued || current is SectionLoad.Loading) {
-                // Asked by the viewer while it waits or arrives on its own: from now on it is theirs.
-                if (!background) {
-                    waiting.filter { it.kind == kind }.forEach { it.background = false }
-                    runningAsk?.takeIf { it.kind == kind }?.background = false
-                }
-                return
-            }
-            waiting.addLast(Ask(kind, force, first, background))
+            if (current is SectionLoad.Queued || current is SectionLoad.Loading) return
+            waiting.addLast(Ask(kind, force, first))
             // A refresh is kept until it ends with everything in, so one cut off is gone on with: see [PendingRefreshes].
             if (force) source?.let { pending.add(it, kind) }
             _runs.update { it + (kind to SectionRun(SectionLoad.Queued, force, elapsedMs = null, first = first)) }
@@ -127,8 +114,7 @@ class SectionLoads(
             return
         }
         val asked = generation
-        val context = if (next.background) BackgroundLoad() else EmptyCoroutineContext
-        val job = scope.launch(context, start = CoroutineStart.LAZY) { run(next, asked) }
+        val job = scope.launch(start = CoroutineStart.LAZY) { run(next, asked) }
         running = job
         runningAsk = next
         job.invokeOnCompletion {
@@ -204,29 +190,8 @@ class SectionLoads(
         if (id != null) pending.of(id).sorted().forEach { kind -> request(kind, force = true) }
     }
 
-    /**
-     * Ends every load nobody asked for: the one running, if it is one, and those waiting. Each is forgotten -- its card
-     * goes back to what it said before it was asked -- so [AutoLoads] asks for it again once nothing plays. What it wrote
-     * stays, and the next load of the section writes over it. A load the viewer asked for is not touched.
-     */
-    fun stopBackground() {
-        synchronized(lock) {
-            val dropped = waiting.filter { it.background }
-            waiting.removeAll(dropped.toSet())
-            val stopped = runningAsk?.takeIf { it.background }
-            val job = running.takeIf { stopped != null }
-            val forgotten = dropped.map { it.kind } + listOfNotNull(stopped?.kind)
-            if (forgotten.isNotEmpty()) _runs.update { it - forgotten.toSet() }
-            if (job != null) {
-                // Its late answers are dropped from here: they belong to an ask that is no longer running.
-                runningAsk = null
-                job.cancel()
-            }
-        }
-    }
-
     /** One question asked of the queue. Compared by identity: two asks for one kind are two runs. */
-    private class Ask(val kind: MediaKind, val force: Boolean, val first: Boolean, @Volatile var background: Boolean)
+    private class Ask(val kind: MediaKind, val force: Boolean, val first: Boolean)
 }
 
 /**

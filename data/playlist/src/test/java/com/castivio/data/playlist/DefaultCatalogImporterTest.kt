@@ -552,10 +552,6 @@ class DefaultCatalogImporterTest {
     }
 
     /**
-     * The shows category by category, six at once, for an account and for a playlist read through its panel
-     * alike, and written as shells: their one reply came over one slow connection (owner, 2026-12-03).
-     */
-    /**
      * The walk asks only for the categories the panel lists; the film it files under none is fetched once the section is
      * in, by itself, and written beside the walk's under no group.
      */

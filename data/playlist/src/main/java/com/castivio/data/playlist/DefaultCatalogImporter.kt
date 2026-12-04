@@ -29,7 +29,6 @@ import com.castivio.data.parsing.PortalReport
 import com.castivio.data.parsing.SourceIds
 import com.castivio.data.parsing.StalkerImportEngine
 import com.castivio.data.parsing.XtreamImportEngine
-import com.castivio.domain.BackgroundLoad
 import com.castivio.domain.CatalogImporter
 import com.castivio.domain.CatalogItem
 import com.castivio.domain.CatalogWriter
@@ -50,7 +49,6 @@ import com.castivio.domain.panelFailureAllowsPlaylist
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
@@ -354,7 +352,6 @@ class DefaultCatalogImporter(
         PerformanceLog.requestStarted(PLAYLIST_ACTION)
 
         val writer = WatchedWriter(writerFactory())
-        if (currentCoroutineContext()[BackgroundLoad] != null) writer.yieldToScreens()
         // A section's download is kept for the sections after it. And it asks whether the
         // playlist changed only when there is a copy to read if it did not: "not modified"
         // with nothing kept would leave the section nothing to read from.
@@ -528,7 +525,6 @@ class DefaultCatalogImporter(
         // playlist commits its first batch near the end, and its card would wait until then.
         onProgress(ImportProgress.Importing(itemsImported = 0, groupsReady = 0, kind = sections.first()))
         val writer = WatchedWriter(writerFactory())
-        if (currentCoroutineContext()[BackgroundLoad] != null) writer.yieldToScreens()
         val startedAt = clock()
         var read = 0
         var saved = 0
@@ -797,8 +793,6 @@ class DefaultCatalogImporter(
         // A read that fails is a first load: the import it was before.
         val refresh = kind != MediaKind.RADIO && runCatching { writer.holdsRows(sourceId, kind) }.getOrDefault(false)
         if (refresh) writer.tellRarely()
-        // A section brought in by itself, which nobody is waiting for: it gives way to the screens. See `AutoLoads`.
-        if (currentCoroutineContext()[BackgroundLoad] != null) writer.yieldToScreens()
         // Phase B instrumentation, and the only reason these two lines exist: how many
         // requests one section costs is a property of the *user's* provider, so it cannot
         // be learned from this repository or from a fixture -- only from a real
@@ -936,8 +930,7 @@ class DefaultCatalogImporter(
             if (probing) {
                 sampler?.stop()?.let { PerformanceLog.note(NOTE_ROOM_THREADS, it) }
                 frames?.stop()?.let { line ->
-                    val who = if (currentCoroutineContext()[BackgroundLoad] != null) "by itself" else "asked for"
-                    PerformanceLog.note(NOTE_FRAMES, "$line · the load $who")
+                    PerformanceLog.note(NOTE_FRAMES, line)
                 }
                 val ioAfter = ProcStats.ioOfThisProcess()
                 if (ioBefore != null && ioAfter != null) {
@@ -1150,12 +1143,14 @@ class DefaultCatalogImporter(
  * never parsed here.
  */
 /**
- * How many film or show categories are asked for at once: six (owner, 2026-12-03). Six brought the shows in 64 s and the
+ * How many film or show categories are asked for at once: four (owner, 2026-12-04). Six brought the shows in 64 s and the
  * films in 78 s on 4G. Eight was tried, and two panels then stopped taking connections from the owner's network until it
  * changed address -- after dozens of loads in a short time, which a viewer does not do, but a first install loads every
- * section in a row and nobody knows where a panel's limit is. Six is what was measured without a block.
+ * section in a row and nobody knows where a panel's limit is. Six then blocked a panel too, on a first load that walked the
+ * films and the shows one after the other (2026-12-04): four, and no section loads before the viewer opens it, so the
+ * time spent on Home and in a section is the pause between two walks.
  */
-internal const val FILM_CONCURRENCY = 6
+internal const val FILM_CONCURRENCY = 4
 
 /** How long after a section is in its rows of no listed category are asked for: a minute, the owner's choice (2026-12-03). */
 internal const val STRAYS_AFTER_MS = 60_000L
