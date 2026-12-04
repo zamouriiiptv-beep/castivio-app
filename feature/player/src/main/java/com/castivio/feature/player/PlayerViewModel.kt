@@ -14,7 +14,6 @@ import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
 import com.castivio.domain.PictureAdjustments
 import com.castivio.domain.PictureChoice
-import com.castivio.domain.PictureSharpening
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
@@ -122,8 +121,6 @@ class PlayerViewModel @Inject constructor(
      * highest quality, always. Defaulted to never tunneling, which is what a player with nowhere to keep it has.
      */
     private val tunneling: TunnelingVerdict = TunnelingVerdict.Never,
-    /** Whether this device keeps up with an adjusted picture -- see [PictureSharpening]. Defaulted to never, as in a test. */
-    private val sharpening: PictureSharpening = PictureSharpening.Never,
     /** The viewer's picture levels -- see [PictureAdjustments]. Defaulted to the provider's picture. */
     private val adjustments: PictureAdjustments = PictureAdjustments.Provider,
 ) : ViewModel() {
@@ -600,21 +597,23 @@ class PlayerViewModel @Inject constructor(
         PictureLevels(it.brightness, it.contrast, it.saturation, it.sharpness).clamped()
     }
 
-    /** What openings ask for now: the viewer's levels where the device keeps up, and otherwise the provider's picture. */
-    private fun wantedPicture(): PictureLevels = if (sharpening.allowed()) levels() else PictureLevels.PROVIDER
+    /**
+     * What openings ask for now: the viewer's levels, on every device. No device is judged unable to keep up and
+     * refused (owner, 2026-12-04): what a viewer sets stays set, as a television's own picture settings do.
+     */
+    private fun wantedPicture(): PictureLevels = levels()
 
     /**
      * Whether openings set up the picture pass: for an adjusted picture, and -- once the viewer has chosen one -- for the
      * provider's as well, so that a change is never another opening (owner, 2026-12-04). See [PictureAdjustments.passKept].
      */
-    private fun wantsPass(): Boolean = sharpening.allowed() && (levels().adjusted || adjustments.passKept())
+    private fun wantsPass(): Boolean = levels().adjusted || adjustments.passKept()
 
     /**
-     * Whether the Picture panel can act here: the device keeps up, and the engine playing draws its picture where a pass
-     * reaches it -- the backup does not -- and has the graphics chip to spare. No engine yet: the device's verdict alone.
+     * Whether the Picture panel can act here: the engine playing draws its picture where a pass reaches it -- the backup
+     * does not. No engine yet: yes.
      */
-    private fun adjustable(): Boolean =
-        sharpening.allowed() && engineId == EngineId.PRIMARY && (engine?.canAdjustPicture ?: true)
+    private fun adjustable(): Boolean = engineId == EngineId.PRIMARY && (engine?.canAdjustPicture ?: true)
 
     /**
      * This attempt's budget, on [running]. Every open has its own, a kept engine's included.
@@ -2409,9 +2408,6 @@ class PlayerViewModel @Inject constructor(
                         behindLiveMs = behindNow(current, duration, position),
                     )
                     keepUpWithLive(e, current)
-                    // A device dropping frames while it adjusts the picture is told so once, and every later opening
-                    // plays the provider's picture -- see [PictureSharpening].
-                    if (e.struggling && sharpening.allowed()) sharpening.refuse()
                 }
                 delay(TICK_MS)
             }

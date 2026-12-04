@@ -266,12 +266,6 @@ interface PlaybackEngine {
      * and the player opens the source again with [MediaRequest.picture] to have the pass set up or taken away.
      */
     fun adjustPicture(levels: PictureLevels): Boolean = false
-
-    /**
-     * Whether the device is failing to keep up while it adjusts the picture: frames dropped since the source was opened.
-     * The player then stops asking for adjustments on this device -- a finer picture is not worth a jerky one.
-     */
-    val struggling: Boolean get() = false
 }
 
 /**

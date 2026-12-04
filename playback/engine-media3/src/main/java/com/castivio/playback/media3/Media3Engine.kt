@@ -609,7 +609,7 @@ class Media3Engine(
         marginTotalRead = 0
         marginCountRead = 0
         lastMargin = null
-        tunnelAsked = media.tunneling && !((media.picture.adjusted || media.picturePass) && !media.audioOnly && canAffordSharpening)
+        tunnelAsked = media.tunneling && !((media.picture.adjusted || media.picturePass) && !media.audioOnly)
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -672,7 +672,7 @@ class Media3Engine(
         // [PictureEffect]. The pass is set up before the source, and only when it is to come or go: an engine kept for the
         // next channel keeps it, and the levels it draws with are the knobs', which follow the request.
         adjustAsked = (media.picture.adjusted || media.picturePass) && !media.audioOnly
-        val adjustOn = adjustAsked && canAffordSharpening
+        val adjustOn = adjustAsked
         knobs.levels = media.picture
         if (adjustOn != effectsOn) {
             player.setVideoEffects(if (adjustOn) listOf(PictureEffect(knobs, sharpenHeight)) else emptyList())
@@ -1032,16 +1032,6 @@ class Media3Engine(
     /** The levels the picture pass draws with: one set for the engine's life, so a kept engine's pass follows the next. */
     private val knobs = PictureKnobs()
 
-    /**
-     * Whether this device has the room to run a pass of its graphics chip on every frame: not a device Android itself
-     * calls low on memory, and not one that gives an application less than [SHARPEN_MEMORY_MB]. A stick with 1 GB is
-     * left to show the picture as it comes.
-     */
-    private val canAffordSharpening: Boolean by lazy {
-        val manager = appContext.getSystemService(android.content.Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
-        manager != null && !manager.isLowRamDevice && manager.memoryClass >= SHARPEN_MEMORY_MB
-    }
-
     /** The height the sharpening pass draws at: the screen's short side, never above Full HD. */
     private val sharpenHeight: Int by lazy {
         val metrics = appContext.resources.displayMetrics
@@ -1050,7 +1040,8 @@ class Media3Engine(
 
     override val pictureAdjusted: Boolean get() = effectsOn
 
-    override val canAdjustPicture: Boolean get() = canAffordSharpening
+    /** On every device: the picture is the viewer's to adjust, whatever the device (owner, 2026-12-04). */
+    override val canAdjustPicture: Boolean get() = true
 
     /**
      * On the pass already drawing, and only there -- the provider's picture included, which the pass then draws as it
@@ -1061,8 +1052,6 @@ class Media3Engine(
         knobs.levels = levels
         return true
     }
-
-    override val struggling: Boolean get() = effectsOn && droppedFrames >= STRUGGLE_DROPS
 
     /*
      * What the stream does not declare, measured while the statistics panel reads (owner,
@@ -1951,12 +1940,6 @@ class Media3Engine(
 
         /** The tallest the sharpening pass draws: a 4K set's own processor enlarges the rest of the way. */
         const val SHARPEN_MAX_HEIGHT = 1080
-
-        /** The memory an application must be given for the sharpening pass to be worth asking of a device. */
-        const val SHARPEN_MEMORY_MB = 192
-
-        /** Frames dropped while sharpening, since the source opened, that say the device is not keeping up. */
-        const val STRUGGLE_DROPS = 25
 
         /** The least span a measured frame rate or bitrate is worked out over: two of the panel's readings. */
         const val MEASURE_SPAN_MS = 2_000L

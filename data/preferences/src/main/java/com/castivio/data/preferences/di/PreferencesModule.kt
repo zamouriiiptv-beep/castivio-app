@@ -4,7 +4,6 @@ import com.castivio.data.preferences.CatchUpBackfillStore
 import com.castivio.data.preferences.ChannelLockStore
 import com.castivio.data.preferences.ChannelQualityStore
 import com.castivio.data.preferences.PictureAdjustmentsStore
-import com.castivio.data.preferences.PictureSharpeningStore
 import com.castivio.data.preferences.PinStore
 import com.castivio.data.preferences.ProviderStatusStore
 import com.castivio.data.preferences.SectionCatalogueStore
@@ -14,7 +13,6 @@ import com.castivio.domain.CatchUpBackfillMarks
 import com.castivio.domain.ChannelLocks
 import com.castivio.domain.ChannelQualities
 import com.castivio.domain.PictureAdjustments
-import com.castivio.domain.PictureSharpening
 import com.castivio.domain.PinVault
 import com.castivio.domain.ProviderStatusCatalogue
 import com.castivio.domain.SectionCatalogue
@@ -74,11 +72,6 @@ abstract class PreferencesModule {
     @Binds
     @Singleton
     abstract fun tunneling(store: TunnelingStore): TunnelingVerdict
-
-    /** Whether this device keeps up with a picture adjusted on its graphics chip. */
-    @Binds
-    @Singleton
-    abstract fun sharpening(store: PictureSharpeningStore): PictureSharpening
 
     /** The viewer's picture levels: the provider's picture until they move one. */
     @Binds
