@@ -1088,6 +1088,7 @@ private fun sheetTitle(sheet: Sheet): Int = when (sheet) {
     Sheet.Audio -> R.string.player_sheet_audio
     Sheet.Settings -> R.string.player_sheet_settings
     Sheet.Picture -> R.string.player_picture
+    Sheet.Engine -> R.string.stat_engine
     Sheet.More -> R.string.player_more
     Sheet.Playlist -> R.string.player_playlist
     Sheet.Quality -> R.string.player_sheet_quality
@@ -1313,6 +1314,9 @@ private fun sheetRows(sheet: Sheet, state: PlayerState): List<SheetRow> = when (
 
     // The Picture panel is its own -- see `PicturePanel` -- with levels, not choices.
     Sheet.Picture -> emptyList()
+
+    // The engine is chosen on its own panel -- see `EnginePanel` -- in the settings' place.
+    Sheet.Engine -> emptyList()
 
     // The list of channels is the shell's to fill -- see `ChannelListContent` -- and is a panel of its own.
     Sheet.Playlist -> emptyList()

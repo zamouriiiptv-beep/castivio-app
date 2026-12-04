@@ -283,8 +283,9 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 ),
             )
         }
-        // **Which engine plays this channel** (owner, 2026-12-01): automatic, the main one or the second, one press
-        // to the next, and the channel opened again on it. Kept for the channel.
+        // **Which engine plays this channel** (owner, 2026-12-01): automatic, the main one or the second, chosen on the panel
+        // this row opens in the settings' place (owner, 2026-12-04, `design/mockups/player-engine-pick-ar.png`). Kept for
+        // the channel.
         add(
             SettingRow(
                 key = "engine",
@@ -297,7 +298,7 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                         EngineId.BACKUP -> R.string.player_engine_backup
                     },
                 ),
-                onPick = actions.onEngine,
+                onPick = { actions.onSheet(Sheet.Engine) },
             ),
         )
     }

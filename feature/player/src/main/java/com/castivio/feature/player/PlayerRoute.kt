@@ -368,6 +368,7 @@ fun PlayerRoute(
             current.statistics -> model.setStatistics(false)
             // The Picture panel was opened from the settings, and goes back to them.
             current.sheet == Sheet.Picture -> model.openSheet(Sheet.Settings)
+            current.sheet == Sheet.Engine -> model.openSheet(Sheet.Settings)
             current.sheet != null -> model.openSheet(null)
             // The strip of places is the bar's own row: it goes before the bars do.
             current.timeShift.open -> model.openTimeShift(false)
@@ -396,7 +397,7 @@ fun PlayerRoute(
                 onSeekTo = model::seekTo,
                 onToggleControls = { model.showControls(!current.controls) },
                 onAspect = model::setAspect,
-                onEngine = model::cycleEngine,
+                onEngine = model::chooseEngine,
                 onPicture = model::adjustPicture,
                 onNearLive = model::toggleNearLive,
                 onSubtitleStyle = model::setSubtitleStyle,

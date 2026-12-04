@@ -63,6 +63,10 @@
     <string name="player_attempt">Attempt %1$d of %2$d</string>
     <string name="player_engine_backup">Player 2</string>
     <string name="player_engine_auto">Default</string>
+    <string name="player_engine_primary">Player 1</string>
+    <string name="player_engine_auto_detail">Starts on Player 1 and moves to 2 by itself if it stumbles</string>
+    <string name="player_engine_primary_detail">The main one · adjusts the picture</string>
+    <string name="player_engine_backup_detail">For channels Player 1 cannot read</string>
     <string name="player_picture">Picture</string>
     <string name="player_picture_standard">Standard</string>
     <string name="player_picture_cinema">Cinema</string>

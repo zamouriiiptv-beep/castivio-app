@@ -1033,11 +1033,19 @@ class PlayerViewModel @Inject constructor(
      * this channel, and the channel opened again at once on what it now says. Automatic is the memory's and the
      * fallback's as ever; a choice wins over both for this channel until the viewer goes back to automatic.
      */
-    fun cycleEngine() {
+    /**
+     * The engine chosen on the engine panel for this channel -- null is automatic -- and the channel opened again on it, back
+     * on the settings (owner, 2026-12-04, `design/mockups/player-engine-pick-ar.png`). The one already chosen changes nothing.
+     */
+    fun chooseEngine(choice: EngineId?) {
         val current = _state.value ?: return
         val key = FallbackPolicy.sourceKey(current.request.url)
-        val next = FallbackPolicy.nextChoice(memory.chosen(key))
-        memory.choose(key, next)
+        if (memory.chosen(key) == choice) {
+            openSheet(Sheet.Settings)
+            return
+        }
+        memory.choose(key, choice)
+        openSheet(Sheet.Settings)
         open(current.request, force = true)
     }
 

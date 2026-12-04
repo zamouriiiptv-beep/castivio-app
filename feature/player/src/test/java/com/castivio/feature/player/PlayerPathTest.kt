@@ -59,6 +59,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -1238,6 +1239,32 @@ class PlayerPathTest {
         runCurrent()
         advanceTimeBy(5_000)
         assertTrue("the channel asked to be nearer was not kept near", engines.last.keptUp > 0)
+    }
+
+    /**
+     * The engine is chosen on its panel, one press one choice (owner, 2026-12-04, `design/mockups/player-engine-pick-ar.png`):
+     * the channel opens again on it and the settings come back; the engine already chosen changes nothing.
+     */
+    @Test
+    fun `an engine chosen on its panel opens the channel on it, and the same choice changes nothing`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        runCurrent()
+        engines.last.renderFirstFrame()
+        runCurrent()
+        model.openSheet(Sheet.Engine)
+
+        model.chooseEngine(EngineId.BACKUP)
+        runCurrent()
+        assertEquals(EngineId.BACKUP, model.state.value?.engineChoice)
+        assertEquals("the settings did not come back", Sheet.Settings, model.state.value?.sheet)
+
+        val opened = engines.last
+        model.openSheet(Sheet.Engine)
+        model.chooseEngine(EngineId.BACKUP)
+        runCurrent()
+        assertSame("the same choice opened the channel again", opened, engines.last)
+        assertEquals(Sheet.Settings, model.state.value?.sheet)
     }
 
     /** And the ordinary direction, so the fix is not simply "always play". */
@@ -5668,6 +5695,11 @@ class PlayerPathTest {
 
     private class RecordingMemory : EngineMemory {
         private val entries = mutableMapOf<String, EngineId>()
+        private val choices = mutableMapOf<String, EngineId>()
+        override fun chosen(sourceKey: String): EngineId? = choices[sourceKey]
+        override fun choose(sourceKey: String, engine: EngineId?) {
+            if (engine == null) choices.remove(sourceKey) else choices[sourceKey] = engine
+        }
         override fun preferred(sourceKey: String): EngineId? = entries[sourceKey]
         override fun remember(sourceKey: String, engine: EngineId) {
             if (engine == EngineId.BACKUP) entries[sourceKey] = engine else entries.remove(sourceKey)

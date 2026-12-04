@@ -93,6 +93,9 @@ internal object PlayerTags {
 
     /** The Picture panel, and one of its levels -- or its reset row, by `reset`. */
     const val PICTURE = "player.picture"
+    const val ENGINE = "player.engine"
+    const val ENGINE_OPTION = "player.engineOption"
+    fun engineOption(key: String): String = "$ENGINE_OPTION.$key"
     const val PICTURE_LEVEL = "player.pictureLevel"
     fun pictureLevel(key: String): String = "$PICTURE_LEVEL.$key"
 

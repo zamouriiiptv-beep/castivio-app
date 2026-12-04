@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.viewinterop.AndroidView
 import com.castivio.domain.TimeShiftChoice
 import com.castivio.core.design.theme.CastivioTheme
+import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.VideoOutput
@@ -257,6 +258,8 @@ private fun PlayerStage(
                         Sheet.Settings -> Box(Modifier.size(picture)) { SettingsPopover(state, actions) }
                         // Beside the film rather than over it, so the picture being adjusted is the one being watched.
                         Sheet.Picture -> Box(Modifier.size(picture)) { PicturePanel(state, actions) }
+                        // In the settings' place, as the Picture panel is (owner, 2026-12-04, player-engine-pick-ar.png).
+                        Sheet.Engine -> Box(Modifier.size(picture)) { EnginePanel(state, actions) }
                         // The shell's rows in the player's column. Nothing without them: a list nobody gave rows to
                         // is not a sheet to draw empty.
                         Sheet.Playlist -> channelList?.let { PlaylistPanel(it, actions) }
@@ -527,7 +530,8 @@ data class PlayerActions(
     val onToggleControls: () -> Unit = {},
     val onAspect: (AspectMode) -> Unit = {},
     /** The settings' Player row: the next of automatic, the main engine and the second, and the channel again on it. */
-    val onEngine: () -> Unit = {},
+    /** The engine chosen on the engine panel: null is automatic. */
+    val onEngine: (EngineId?) -> Unit = {},
     /** A level moved on the Picture panel: kept for every channel and film, and on the screen at once. */
     val onPicture: (PictureLevels) -> Unit = {},
     /** The settings' Live row: as it comes, or nearer the broadcast, for this channel, and the channel again. */
