@@ -22,7 +22,9 @@ import com.castivio.domain.StreamQuality
  * is what the player is drawn into, because the rows are sized from it as the board's are from the board;
  * [rowHeight] is the floor the player asks of a row. [onTotal] says how long the list is as soon as the
  * first window is read, so the player can write it under its title, and [onPick] is a press on a row: the
- * shell changes channel, and the list then closes through [onClose].
+ * shell changes channel and the list stays open, so the next can be tried from where the viewer is (owner,
+ * 2026-12-04). A press on the channel already on screen is the one that closes it, through [onClose] -- as
+ * Back does.
  *
  * A thin holder in front of [ChannelListRows], which is where the drawing is and which a fixture can feed.
  */
@@ -60,8 +62,7 @@ fun PlayerChannelList(
         qualities = qualities,
         m = metrics,
         onPick = { channel, position ->
-            onPick(channel, position, state.total)
-            onClose()
+            if (channel.id == channelId) onClose() else onPick(channel, position, state.total)
         },
         modifier = modifier,
     )

@@ -48,7 +48,8 @@ import com.castivio.core.design.theme.Spacing
  *
  *  - [rowHeight] is the floor a row may not go under, the player's own target for the device.
  *  - [onTotal] is how long the list is, said as soon as it is known; the panel under the title writes it.
- *  - [onClose] is for the press that has chosen: the panel goes, and the channel is what is on screen.
+ *  - [onClose] is for the second press on the channel already on screen: the panel goes. A press on another
+ *    channel changes channel and leaves the list open (owner, 2026-12-04); Back closes it as well.
  *
  * Absent for a film and for anything that was not pressed in a list, which is what keeps the playlist pill
  * from being drawn: Castivio does not draw a control that cannot act.

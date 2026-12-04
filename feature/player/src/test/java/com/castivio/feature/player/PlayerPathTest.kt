@@ -3110,6 +3110,37 @@ class PlayerPathTest {
         assertEquals("with the new title already on screen", "Second", model.state.value?.request?.title)
     }
 
+    /** A channel chosen in the list of channels leaves the list open; the second press or Back closes it. */
+    @Test
+    fun `a channel change from the list of channels leaves the list open`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        engines.last.renderFirstFrame()
+        runCurrent()
+        model.openSheet(Sheet.Playlist)
+
+        model.switchTo(liveRequest(url = "http://provider.tv/live/2.ts", title = "Second"))
+        runCurrent()
+
+        assertEquals("the new channel is on screen", "Second", model.state.value?.request?.title)
+        assertEquals("and the list is still open", Sheet.Playlist, model.state.value?.sheet)
+    }
+
+    /** Any other sheet is the old channel's, and goes with it. */
+    @Test
+    fun `a channel change closes a sheet that is not the list of channels`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        engines.last.renderFirstFrame()
+        runCurrent()
+        model.openSheet(Sheet.Audio)
+
+        model.switchTo(liveRequest(url = "http://provider.tv/live/2.ts", title = "Second"))
+        runCurrent()
+
+        assertEquals(null, model.state.value?.sheet)
+    }
+
     /* ---------------------------------------------------------- the opening, stage by stage */
 
     /**

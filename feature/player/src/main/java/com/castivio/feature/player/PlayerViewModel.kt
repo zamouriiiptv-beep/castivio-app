@@ -422,6 +422,9 @@ class PlayerViewModel @Inject constructor(
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
             subtitleSearch = subtitleSearch,
+            // A channel chosen in the list of channels leaves the list open (owner, 2026-12-04): the next one is tried from
+            // where the viewer is, and the second press on the channel on screen, or Back, is what closes it.
+            sheet = Sheet.Playlist.takeIf { _state.value?.sheet == it && request.isLive },
         )
         if (kept != null) reopen(kept, request) else start(request, engineId, ready)
         diagnose(case)
