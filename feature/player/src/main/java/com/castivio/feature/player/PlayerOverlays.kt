@@ -28,7 +28,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -120,8 +119,8 @@ internal fun OpeningSpinner(modifier: Modifier = Modifier) {
 }
 
 /**
- * What a channel's loading screen says, for a channel that came with a [OpeningFace]: its logo beside its name, what is on it, a
- * thin bar for the wait, and -- as the wait goes on -- the spinner and its line and, if the server is the slow part, a sentence
+ * What a channel's loading screen says, for a channel that came with a [OpeningFace]: its logo beside its name, what is on it, and
+ * -- as the wait goes on -- the spinner and its line and, if the server is the slow part, a sentence
  * that says so.
  *
  * Everything in it was handed to the player with the press and is already laid out: the logo is the one the row drew, the
@@ -240,20 +239,8 @@ internal fun OpeningFaceContent(state: PlayerState, face: OpeningFace, modifier:
     }
 }
 
-/** The thin bar along the top of a channel's loading screen, which moves for as long as the wait does. */
-@Composable
-internal fun OpeningBar(modifier: Modifier = Modifier) {
-    val colors = CastivioTheme.colors
-    LinearProgressIndicator(
-        color = colors.focusRing,
-        trackColor = colors.glassFillStrong,
-        modifier = modifier.fillMaxWidth().height(FACE_BAR),
-    )
-}
-
-/** The logo's frame as a multiple of the spinner's size, the bar's height, and the slow-provider sentence's fill and edge. */
+/** The logo's frame as a multiple of the spinner's size, and the slow-provider sentence's fill and edge. */
 private const val FACE_LOGO_OF_SPINNER = 2.2f
-private val FACE_BAR = 3.dp
 private const val FACE_HINT_FILL = 0.12f
 private const val FACE_HINT_EDGE = 0.38f
 

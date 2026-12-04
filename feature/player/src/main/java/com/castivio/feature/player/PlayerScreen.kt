@@ -446,8 +446,7 @@ private fun OpeningOverlay(state: PlayerState, inset: androidx.compose.ui.unit.D
     ) {
         val face = state.request.face?.takeIf { state.request.isLive }
         if (face != null) {
-            // A channel that came with its logo and its programme: all of it centred, the wait's bar along the top.
-            OpeningBar(Modifier.align(Alignment.TopCenter))
+            // A channel that came with its logo and its programme: all of it centred. No bar along the top (owner, 2026-12-04).
             OpeningFaceContent(state, face, Modifier.align(Alignment.Center))
         } else {
             OpeningTitle(state, Modifier.align(Alignment.TopStart))
