@@ -109,6 +109,7 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
     Row(
         Modifier
             .fillMaxWidth()
+            .floatingBar(CastivioTheme.colors.background, CastivioTheme.colors.glassBorder)
             .testTag(PlayerTags.TOP),
         horizontalArrangement = Arrangement.spacedBy(barGap()),
         verticalAlignment = Alignment.CenterVertically,
@@ -130,7 +131,7 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
         ) {
             Text(
                 text = state.request.title,
-                style = (if (tv) CastivioType.headlineMedium else CastivioType.titleLarge).ltr(),
+                style = (if (tv) CastivioType.titleLarge else CastivioType.titleMedium).ltr(),
                 color = colors.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -318,6 +319,22 @@ private fun ActionCluster(state: PlayerState, actions: PlayerActions) {
 }
 
 /**
+ * The header and the footer float: a rounded glass plate held off the edge by the screen's inset, so the
+ * middle of the picture is left empty (owner, 2026-12-04, design/mockups/player-footer-ar.png).
+ */
+private fun Modifier.floatingBar(ground: Color, edge: Color): Modifier {
+    val shape = RoundedCornerShape(Radius.lg)
+    return this
+        .clip(shape)
+        .background(ground.copy(alpha = BAR_ALPHA))
+        .border(HAIRLINE, edge, shape)
+        .padding(BAR_PAD)
+}
+
+/** How much of the picture shows through a floating bar: enough to read it as glass, not enough to read the picture under a label. */
+private const val BAR_ALPHA = 0.72f
+
+/**
  * The bottom: the bar, then the transport. Nothing above the bar -- the reference leaves the picture
  * its whole middle, and a channel's programme strip, which sat there, was removed at the owner's request.
  */
@@ -326,6 +343,7 @@ internal fun BottomBar(state: PlayerState, actions: PlayerActions) {
     Column(
         Modifier
             .fillMaxWidth()
+            .floatingBar(CastivioTheme.colors.background, CastivioTheme.colors.glassBorder)
             .testTag(PlayerTags.BOTTOM),
         verticalArrangement = Arrangement.spacedBy(barGap()),
     ) {

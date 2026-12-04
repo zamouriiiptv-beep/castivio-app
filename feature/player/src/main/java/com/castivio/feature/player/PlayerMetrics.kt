@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.dp
 import com.castivio.core.design.theme.CastivioMetrics
 import com.castivio.core.design.theme.CastivioReference
 import com.castivio.core.design.theme.Sizing
+import com.castivio.core.design.theme.Spacing
 import com.castivio.core.design.theme.boundedFraction
 import com.castivio.core.design.theme.castivioMetrics
 
@@ -125,8 +126,8 @@ internal fun playerMetricsFor(tv: Boolean, width: Dp, height: Dp): PlayerMetrics
         width.boundedFraction(PLAYLIST, PLAYLIST_MIN, PLAYLIST_MAX)
     }
     val barGap = width.boundedFraction(BAR_GAP, 8.dp, 22.dp)
-    val play = maxOf(height.boundedFraction(PLAY, 64.dp, 112.dp), target)
-    val step = maxOf(height.boundedFraction(STEP, 48.dp, 80.dp), target)
+    val play = maxOf(height.boundedFraction(PLAY, 56.dp, 88.dp), target)
+    val step = maxOf(height.boundedFraction(STEP, 48.dp, 64.dp), target)
     return PlayerMetrics(
         frame = castivioMetrics(width, height, tv),
         barGap = barGap,
@@ -144,8 +145,8 @@ internal fun playerMetricsFor(tv: Boolean, width: Dp, height: Dp): PlayerMetrics
         // Derived from the chrome it has to clear rather than declared beside it —
         // see [CAPTION_AIR] for why that stopped being a detail. The chrome is the inset, the bar
         // -- a touch target tall -- and the transport under it, whose tallest control is the
-        // play control, each with its gap.
-        captionClearance = inset + target + barGap + play +
+        // play control, each with its gap -- and the floating footer's own padding round them.
+        captionClearance = inset + BAR_PAD * 2 + target + barGap + play +
             height.boundedFraction(CAPTION_AIR, 12.dp, 30.dp),
         captionRaise = height.boundedFraction(CAPTION_RAISE, 56.dp, 110.dp),
         sheetFraction = (sheet / width).coerceIn(0f, 1f),
@@ -176,8 +177,13 @@ internal val LocalPlayerMetrics: ProvidableCompositionLocal<PlayerMetrics> =
 
 private const val BAR_GAP = 21.3f / 1280f
 private const val BAR_GAP_LARGE = 32f / 1280f
-private const val PLAY = 106.7f / 720f
-private const val STEP = 77.8f / 720f
+/*
+ * The transport was drawn smaller when it moved into a floating footer (owner, 2026-12-04,
+ * design/mockups/player-footer-ar.png): about three quarters of the old play control and of the
+ * circles round it. The floor is still the touch target, which the gate measures.
+ */
+private const val PLAY = 80f / 720f
+private const val STEP = 60f / 720f
 /*
  * ## The eleven below are read off the *handset*, and that distinction is the fix
  *
@@ -275,3 +281,6 @@ private val PLAYLIST_MAX = 400.dp
  * the smaller part of its own screen. See [PlayerMetrics.playlistBeside].
  */
 private const val FILM_MIN = 0.5f
+
+/** The padding inside the floating header and footer, between their glass edge and the controls on it. */
+internal val BAR_PAD: Dp = Spacing.sm
