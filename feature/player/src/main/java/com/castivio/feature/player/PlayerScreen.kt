@@ -213,19 +213,18 @@ private fun PlayerStage(
                             // It filled the whole screen, so on a 21:9 phone showing a 16:9 film
                             // the clock at each end of the timeline sat in the black pillar beside
                             // the picture — text floating in the letterbox, pointing at nothing.
-                            // The scrim was worse: a gradient over black, shading a bar that has
-                            // no image in it.
                             //
                             // Sized to the picture and centred with it, everything reads as part
                             // of the film. When there are no bars — fill, or a source whose shape
                             // matches the screen — this is the whole frame and nothing moves.
                             // With the list beside it is the film's region instead: see `chromeBox`.
                             Box(Modifier.size(chromeBox)) {
-                                Scrims()
                                 Column(
                                     Modifier
                                         .fillMaxSize()
-                                        .padding(inset)
+                                        // The plates sit near the picture's top and bottom edges (owner, 2026-12-04,
+                                        // design/mockups/player-no-scrim-ar.png); a television keeps its overscan inset.
+                                        .padding(horizontal = inset, vertical = chromeEdge(tv, inset))
                                         .testTag(PlayerTags.SAFE),
                                     verticalArrangement = Arrangement.SpaceBetween,
                                 ) {
@@ -422,33 +421,6 @@ private const val WIDE = 16f / 9f
 private const val ACADEMY = 4f / 3f
 
 /**
- * The two gradients, and only where a control sits.
- *
- * A full-screen veil would dim the whole film for the sake of two rows of type, which is
- * the mistake most players make. The bottom is deeper than the top because it carries the
- * bar and the transport.
- */
-@Composable
-private fun Scrims() {
-    val colors = CastivioTheme.colors
-    Column(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(TOP_SCRIM)
-                .background(colors.videoScrimTop),
-        )
-        Box(Modifier.fillMaxWidth().weight(MIDDLE_CLEAR))
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .weight(BOTTOM_SCRIM)
-                .background(colors.videoScrimBottom),
-        )
-    }
-}
-
-/**
  * The loading state, in full.
  *
  * A title, a spinner, and nothing else — which is the design constraint made visible. Any
@@ -511,9 +483,6 @@ private fun OpeningCover(dimmed: Boolean) {
 private const val COVER_DIMMED = 0.66f
 
 /** The band weights, read off the drawing. 38% and 46%, with the film between them. */
-private const val TOP_SCRIM = 38f
-private const val MIDDLE_CLEAR = 16f
-private const val BOTTOM_SCRIM = 46f
 
 /**
  * Everything the screen can do, gathered so the composition can be rendered without a

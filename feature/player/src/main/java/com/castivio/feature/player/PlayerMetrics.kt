@@ -155,6 +155,13 @@ internal fun playerMetricsFor(tv: Boolean, width: Dp, height: Dp): PlayerMetrics
     )
 }
 
+/**
+ * How far the chrome's plates sit from the picture's top and bottom edges (owner, 2026-12-04,
+ * `design/mockups/player-no-scrim-ar.png`): close to the edge on a phone or a tablet, where nothing crops the
+ * picture, and the overscan inset on a television, where a broadcast panel may.
+ */
+internal fun chromeEdge(tv: Boolean, inset: Dp): Dp = if (tv) inset else CHROME_EDGE
+
 /** The reference geometry, for anything composed outside the player's own root. */
 internal val LocalPlayerMetrics: ProvidableCompositionLocal<PlayerMetrics> =
     staticCompositionLocalOf {
@@ -280,3 +287,6 @@ private val PLAYLIST_MAX = 400.dp
  * the smaller part of its own screen. See [PlayerMetrics.playlistBeside].
  */
 private const val FILM_MIN = 0.5f
+
+/** The plates' distance from the top and bottom of the picture on a phone or a tablet. */
+private val CHROME_EDGE = 12.dp

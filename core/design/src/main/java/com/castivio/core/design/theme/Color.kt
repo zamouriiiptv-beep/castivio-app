@@ -368,6 +368,9 @@ private const val CARD_EDGE_ALPHA = 0.5f
 
 /** How much of the logo plate is white: drawn at this in `design/mockups/channels-dark-logos-ar.html`. */
 private const val ARTWORK_PLATE_ALPHA = 0.94f
+private const val CHROME_PLATE_ALPHA = 0.42f
+private const val CHROME_PLATE_EDGE_ALPHA = 0.12f
+private const val TITLE_SHADOW_ALPHA = 0.55f
 
 /**
  * Semantic colour tokens. Screens use these names, never raw palette values,
@@ -844,22 +847,19 @@ class CastivioColors(
      * is invisible over a bright frame and a grey smear over a dark one, and a caption
      * on it is unreadable half the time.
      *
-     * So a bar over video takes a scrim instead — the product's own void, fading out —
-     * and only where a control actually sits. A full-screen veil would dim the whole
-     * film for the sake of two rows of type, which is the mistake most players make.
+     * So the controls over video sit on plates instead (owner, 2026-12-04,
+     * `design/mockups/player-no-scrim-ar.png`): a translucent rectangle of the product's own
+     * void behind each group of controls, and nothing at all on the rest of the picture.
      */
 
-    /** Behind the title row. Strong at the edge, gone by 38% of the height. */
-    val videoScrimTop: Brush
-        get() = Brush.verticalGradient(
-            listOf(Palette.Void.copy(alpha = 0.86f), Color.Transparent),
-        )
+    /** The plate a group of controls sits on over the picture: the void at 42%. */
+    val chromePlate: Color get() = Palette.Void.copy(alpha = CHROME_PLATE_ALPHA)
 
-    /** Behind the timeline and tools. Deeper, because it carries two rows and a strip. */
-    val videoScrimBottom: Brush
-        get() = Brush.verticalGradient(
-            listOf(Color.Transparent, Palette.Void.copy(alpha = 0.90f)),
-        )
+    /** The plate's hairline edge. */
+    val chromePlateEdge: Color get() = Palette.White.copy(alpha = CHROME_PLATE_EDGE_ALPHA)
+
+    /** The soft shadow under a title drawn over the picture. */
+    val titleShadow: Color get() = Palette.Void.copy(alpha = TITLE_SHADOW_ALPHA)
 
     /**
      * A panel that has to be read *over* moving video: an error card, the statistics,

@@ -1259,7 +1259,9 @@ class PlayerLayoutTest {
 
         // The inset is 39.6dp and is laid out as 40 pixels at each side: a pixel and a half is rounding, not a region.
         assertEquals("their width is the film's less two insets", film.width.value - 2 * inset.value, safe.width.value, 1.5f)
-        assertEquals("their height is the window's less two insets", root.height.value - 2 * inset.value, safe.height.value, 1.5f)
+        // Top and bottom, the plates sit near the picture's edges (owner, 2026-12-04, design/mockups/player-no-scrim-ar.png).
+        val edge = chromeEdge(false, inset)
+        assertEquals("their height is the window's less the plates' two edges", root.height.value - 2 * edge.value, safe.height.value, 1.5f)
         assertTrue("the controls reach ${safe.right}, under the list from ${panel.left}", safe.right <= panel.left + TOLERANCE)
     }
 

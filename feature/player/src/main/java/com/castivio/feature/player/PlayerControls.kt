@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,11 +35,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
@@ -59,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import com.castivio.core.design.components.StreamQualityIcon
 import com.castivio.core.design.components.rememberIsFocused
 import com.castivio.core.design.icons.CastivioIcons
+import com.castivio.core.design.theme.CastivioColors
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
@@ -107,39 +115,79 @@ import kotlinx.coroutines.delay
 internal fun TopBar(state: PlayerState, actions: PlayerActions) {
     val colors = CastivioTheme.colors
     val tv = CastivioTheme.device.isTv
+    val shadow = Shadow(color = colors.titleShadow, offset = Offset(0f, TITLE_SHADOW_DROP), blurRadius = TITLE_SHADOW_BLUR)
+    // Two plates with the picture between them (owner, 2026-12-04, design/mockups/player-no-scrim-ar.png): the item at
+    // the start, its controls at the end, and nothing drawn over the rest of the frame.
     Row(
         Modifier
             .fillMaxWidth()
             .testTag(PlayerTags.TOP),
-        horizontalArrangement = Arrangement.spacedBy(barGap()),
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PlayerButton(
-            icon = CastivioIcons.ArrowBack,
-            label = stringResource(R.string.player_back),
-            tag = PlayerTags.BACK,
-            onClick = actions.onBack,
-            shape = ControlShape.Round,
-        )
-
-        Column(
+        Row(
             Modifier
-                .weight(1f)
-                .padding(horizontal = Spacing.xs)
-                .testTag(PlayerTags.TITLE),
-            verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+                .weight(1f, fill = false)
+                .chromePlate(colors),
+            horizontalArrangement = Arrangement.spacedBy(barGap()),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = state.request.title,
-                style = (if (tv) CastivioType.titleLarge else CastivioType.titleMedium).ltr(),
-                color = colors.onBackground,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+            PlayerButton(
+                icon = CastivioIcons.ArrowBack,
+                label = stringResource(R.string.player_back),
+                tag = PlayerTags.BACK,
+                onClick = actions.onBack,
+                shape = ControlShape.Round,
             )
-            ChipRow(state)
+
+            Column(
+                Modifier
+                    .weight(1f, fill = false)
+                    .padding(horizontal = Spacing.xs)
+                    .testTag(PlayerTags.TITLE),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
+            ) {
+                Text(
+                    text = state.request.title,
+                    style = (if (tv) CastivioType.titleLarge else CastivioType.titleMedium).ltr().copy(shadow = shadow),
+                    color = colors.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                ChipRow(state)
+            }
         }
 
-        ActionCluster(state, actions)
+        // The plates reach past what they hold, so the gap between them is the bar's gap and both reaches.
+        Spacer(Modifier.width(barGap() + PLATE_REACH * 2))
+
+        ActionCluster(state, actions, Modifier.chromePlate(colors))
+    }
+}
+
+/**
+ * The plate a group of the player's controls sits on (owner, 2026-12-04, `design/mockups/player-no-scrim-ar.png`): a
+ * translucent rectangle with rounded corners and a hairline edge, in place of the gradients that shaded the picture's
+ * top and bottom. It reaches [PLATE_REACH] past what it holds at each side, so the controls keep their places; [trimTop]
+ * draws it lower than the top of what it holds, where that is a touch target's air rather than anything drawn.
+ */
+private fun Modifier.chromePlate(colors: CastivioColors, trimTop: Dp = 0.dp): Modifier {
+    val fill = colors.chromePlate
+    val edge = colors.chromePlateEdge
+    return drawBehind {
+        val reach = PLATE_REACH.toPx()
+        val top = trimTop.toPx()
+        val corner = CornerRadius(PLATE_CORNER.toPx())
+        val plate = Size(size.width + 2 * reach, size.height - top)
+        drawRoundRect(color = fill, topLeft = Offset(-reach, top), size = plate, cornerRadius = corner)
+        val line = HAIRLINE.toPx()
+        drawRoundRect(
+            color = edge,
+            topLeft = Offset(-reach + line / 2, top + line / 2),
+            size = Size(plate.width - line, plate.height - line),
+            cornerRadius = corner,
+            style = Stroke(width = line),
+        )
     }
 }
 
@@ -252,9 +300,10 @@ private fun Chip(text: String, fill: Color?, ink: Color, ringed: Boolean, tag: S
  * switched off in both engines, so a button that opened a list of them would offer what is not there.
  */
 @Composable
-private fun ActionCluster(state: PlayerState, actions: PlayerActions) {
+private fun ActionCluster(state: PlayerState, actions: PlayerActions, modifier: Modifier = Modifier) {
     val live = state.request.isLive
     Row(
+        modifier,
         horizontalArrangement = Arrangement.spacedBy(barGap()),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -326,9 +375,13 @@ private fun ActionCluster(state: PlayerState, actions: PlayerActions) {
 internal fun BottomBar(state: PlayerState, actions: PlayerActions) {
     // No gap between the bar's row and the transport (owner, 2026-12-04, design/mockups/player-footer-ar.png): both are a
     // touch target tall around what is drawn, and that is all the air the drawing has between them.
+    // One plate round the bar and the transport (owner, 2026-12-04, design/mockups/player-no-scrim-ar.png), its top just
+    // above the drawn bar rather than at the top of the bar's touch target.
+    val trim = ((Sizing.minTarget(CastivioTheme.device.isTv) - trackHeight()) / 2 - Spacing.sm).coerceAtLeast(0.dp)
     Column(
         Modifier
             .fillMaxWidth()
+            .chromePlate(CastivioTheme.colors, trimTop = trim)
             .testTag(PlayerTags.BOTTOM),
     ) {
         // The bar's row, whatever is in it: the bar, or -- while the rewind is open -- the places it can go to. The same row at the same
@@ -1017,6 +1070,16 @@ internal fun TextStyle.ltr(): TextStyle = copy(textDirection = TextDirection.Ltr
 
 /** A hairline is one device-independent pixel, everywhere in the product. */
 internal val HAIRLINE = 1.dp
+
+/** How far a plate reaches past the controls it holds, at each side. */
+private val PLATE_REACH = Spacing.md
+
+/** A plate's corners. */
+private val PLATE_CORNER = Radius.sm
+
+/** The title's shadow over the picture, in pixels: a drop and a blur. */
+private const val TITLE_SHADOW_DROP = 2f
+private const val TITLE_SHADOW_BLUR = 6f
 
 /** The line round a control that has the remote, or whose panel is open. */
 private val FOCUS_RING = 2.dp

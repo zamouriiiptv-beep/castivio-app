@@ -349,4 +349,13 @@ class PlayerMetricsTest {
         )
     }
 
+    /**
+     * The plates sit near the picture's top and bottom on a phone (owner, 2026-12-04, design/mockups/player-no-scrim-ar.png),
+     * and a television keeps its overscan inset, where a broadcast panel may crop the edge.
+     */
+    @Test
+    fun `the plates sit near the edge on a phone and inside the overscan on a television`() {
+        assertEquals(12f, chromeEdge(tv = false, inset = 40.dp).value, 0f)
+        assertEquals(48f, chromeEdge(tv = true, inset = 48.dp).value, 0f)
+    }
 }
