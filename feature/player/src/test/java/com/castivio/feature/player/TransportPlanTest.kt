@@ -101,9 +101,10 @@ class TransportPlanTest {
             assertTrue("$row: the start group ${row.startShare} is under its ${row.start}", row.startShare >= row.start + TRANSPORT_SLACK)
         }
 
-        // The play control leaves the centre line by half the difference between the ends: about 35dp on a television.
+        // The play control leaves the centre line by half the difference between the ends: about 23dp on a television,
+        // since the floating footer's circles were drawn smaller (owner, 2026-12-04).
         val shift = (tvRow.endShare - tvRow.startShare) / 2
-        assertTrue("the television's play control moved ${shift.value}dp", shift.value in 32f..38f)
+        assertTrue("the television's play control moved ${shift.value}dp", shift.value in 20f..26f)
     }
 
     /**

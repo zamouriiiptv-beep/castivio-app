@@ -57,10 +57,12 @@ class PlayerMetricsTest {
         val m = playerMetricsFor(tv = true, width = 960.dp, height = 540.dp)
         assertEquals("barGap", 16f, m.barGap.value, 0.5f)
         assertEquals("barGapLarge", 24f, m.barGapLarge.value, 0.5f)
-        assertEquals("play", 80f, m.play.value, 0.5f)
-        assertEquals("step", 58f, m.step.value, 0.5f)
-        // 46 of inset, 56 of bar, 16 of gap, 80 of play control and 22 of air.
-        assertEquals("caption clearance", 220f, m.captionClearance.value, 0.5f)
+        // The floating footer's transport (owner, 2026-12-04, design/mockups/player-footer-ar.png): a quarter smaller,
+        // and the steps at the touch target, which is their floor.
+        assertEquals("play", 60f, m.play.value, 0.5f)
+        assertEquals("step", 56f, m.step.value, 0.5f)
+        // 46 of inset, 16 of the footer's padding, 56 of bar, 16 of gap, 60 of play control and 22 of air.
+        assertEquals("caption clearance", 216f, m.captionClearance.value, 0.5f)
     }
 
     /**
@@ -74,7 +76,8 @@ class PlayerMetricsTest {
     @Test
     fun `the handset stays within a dp or two of what it drew`() {
         val m = playerMetricsFor(tv = false, width = 873.dp, height = 393.dp)
-        assertEquals("play", 64f, m.play.value, 2f)
+        // The floor: the floating footer's play control is drawn at its smallest on a handset.
+        assertEquals("play", 56f, m.play.value, 0.5f)
         assertEquals("caption side margin", 32f, m.captionSide.value, 3f)
         assertEquals("caption edge margin", 28f, m.captionEdge.value, 3f)
         // The clearance is the one figure that moved on a handset, and upward: it is
@@ -157,7 +160,7 @@ class PlayerMetricsTest {
     /**
      * What the bottom of the chrome actually occupies, from the parts that build it.
      *
-     * The inset the safe-area column keeps, the gap, the bar -- which is a touch
+     * The inset the safe-area column keeps, the floating footer's padding, the gap, the bar -- which is a touch
      * target tall -- the gap under it, and the transport, whose tallest control is the play
      * control. Written from the layout rather than
      * from a remembered number, because this is the model that caught the defect: a
@@ -165,7 +168,7 @@ class PlayerMetricsTest {
      * handset, and a caption would have sat on the timeline.
      */
     private fun bottomChrome(surface: Surface, m: PlayerMetrics): Dp =
-        m.inset + m.barGap + Sizing.minTarget(surface.tv) + m.play
+        m.inset + BAR_PAD * 2 + m.barGap + Sizing.minTarget(surface.tv) + m.play
 
     /**
      * The sheet never swallows the film, and never becomes a strip.

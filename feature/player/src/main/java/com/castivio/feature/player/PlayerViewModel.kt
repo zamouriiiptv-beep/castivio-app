@@ -909,12 +909,17 @@ class PlayerViewModel @Inject constructor(
     }
 
     /**
-     * A live channel kept near the broadcast (owner, 2026-12-01): once a second the engine is asked to look at how far
-     * behind it is and set its own speed -- see [LiveCatchUp]. Not on an archive, which is meant to be behind, and not
-     * for a station or a film.
+     * A live channel kept near the broadcast: once a second the engine is asked to look at how far behind it is and set its
+     * own speed -- see [LiveCatchUp]. Not on an archive, which is meant to be behind, and not for a station or a film.
+     *
+     * **Only where the viewer asked for it** (the settings' Live row, `nearLive`). Kept near the broadcast on every channel,
+     * a line barely faster than the channel stopped to load where the other players beside it did not: they keep the
+     * seconds the server sends as a cushion and play at the broadcast's pace. So does every channel here, unless its viewer
+     * chose to be nearer (owner, 2026-12-04: "the important thing is that it does not stop").
      */
     private fun keepUpWithLive(running: PlaybackEngine, current: PlayerState) {
         if (current.request.kind != MediaKind.LIVE || shift != null || current.request.audioOnly) return
+        if (!current.nearLive) return
         if (current.picture !is Picture.Playing) return
         if (++catchUpTicks * TICK_MS < CATCH_UP_EVERY_MS) return
         catchUpTicks = 0

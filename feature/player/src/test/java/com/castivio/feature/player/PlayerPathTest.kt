@@ -1217,6 +1217,29 @@ class PlayerPathTest {
         )
     }
 
+    /**
+     * A live channel plays at the broadcast's pace and keeps the seconds its server sends as a cushion, as the players beside
+     * it do: kept near the broadcast on every channel, a slow line stopped to load where theirs did not (owner, 2026-12-04).
+     * Only a channel its viewer asked to be nearer is kept near.
+     */
+    @Test
+    fun `a live channel is kept near the broadcast only when the viewer asked for it`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        runCurrent()
+        engines.last.renderFirstFrame()
+        runCurrent()
+        advanceTimeBy(5_000)
+        assertEquals("a channel nobody asked to be nearer was hurried", 0, engines.last.keptUp)
+
+        model.toggleNearLive()
+        runCurrent()
+        engines.last.renderFirstFrame()
+        runCurrent()
+        advanceTimeBy(5_000)
+        assertTrue("the channel asked to be nearer was not kept near", engines.last.keptUp > 0)
+    }
+
     /** And the ordinary direction, so the fix is not simply "always play". */
     @Test
     fun `the play control pauses a film that is running`() = playerTest {
@@ -5435,6 +5458,12 @@ class PlayerPathTest {
             _tracks.value = tracks
         }
         override fun setSpeed(speed: Float) = Unit
+
+        /** How many times the player asked this engine to keep near the broadcast. */
+        var keptUp = 0
+        override fun keepUpWithLive() {
+            keptUp++
+        }
         override fun setAspect(mode: com.castivio.playback.api.AspectMode) = Unit
 
         override fun sample(): PlaybackSample {
