@@ -46,3 +46,26 @@ class PictureLevelsTest {
         assertEquals(0.8f, PictureLevels(sharpness = 5).sharpenAmount, 1e-6f)
     }
 }
+
+/** The ready-made pictures: the provider's first, each within the ranges, and a level moved is the viewer's own. */
+class PicturePresetTest {
+
+    @Test
+    fun `standard is the provider's picture, and the provider's picture is standard`() {
+        assertEquals(PictureLevels.PROVIDER, PicturePreset.STANDARD.levels)
+        assertEquals(PicturePreset.STANDARD, PicturePreset.of(PictureLevels.PROVIDER))
+    }
+
+    @Test
+    fun `each preset is inside the ranges and differs from the others`() {
+        PicturePreset.entries.forEach { assertEquals(it.levels, it.levels.clamped()) }
+        assertEquals(PicturePreset.entries.size, PicturePreset.entries.map { it.levels }.toSet().size)
+    }
+
+    @Test
+    fun `a level moved after a preset is the viewer's own`() {
+        val moved = PicturePreset.SPORTS.levels.copy(saturation = 16)
+        assertEquals(null, PicturePreset.of(moved))
+        assertEquals(PicturePreset.SPORTS, PicturePreset.of(moved.copy(saturation = 15)))
+    }
+}

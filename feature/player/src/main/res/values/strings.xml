@@ -64,9 +64,11 @@
     <string name="player_engine_backup">Player 2</string>
     <string name="player_engine_auto">Default</string>
     <string name="player_picture">Picture</string>
-    <string name="player_picture_provider">Provider\'s picture</string>
-    <string name="player_picture_adjusted">Adjusted</string>
-    <string name="player_picture_reset">All back to 0</string>
+    <string name="player_picture_standard">Standard</string>
+    <string name="player_picture_cinema">Cinema</string>
+    <string name="player_picture_sports">Sports</string>
+    <string name="player_picture_vivid">Vivid</string>
+    <string name="player_picture_custom">Custom</string>
     <string name="player_picture_unavailable">The picture cannot be adjusted on this device</string>
     <string name="player_brightness">Brightness</string>
     <string name="player_contrast">Contrast</string>

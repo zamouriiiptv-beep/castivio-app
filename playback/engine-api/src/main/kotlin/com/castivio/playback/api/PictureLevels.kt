@@ -49,3 +49,21 @@ data class PictureLevels(
         private const val SHARPEN_AT_MAX = 1.6f
     }
 }
+
+/**
+ * The ready-made pictures at the top of the Picture panel (owner, 2026-12-04, `design/mockups/picture-presets-ar.png`).
+ * One press sets the four levels; a level moved after it leaves none of them chosen -- the viewer's own, "custom".
+ * [STANDARD] is the provider's picture, the default. The levels are a first guess, to be set on the owner's screen.
+ */
+enum class PicturePreset(val levels: PictureLevels) {
+    STANDARD(PictureLevels.PROVIDER),
+    CINEMA(PictureLevels(brightness = -5, contrast = 10, saturation = -5, sharpness = 0)),
+    SPORTS(PictureLevels(brightness = 5, contrast = 8, saturation = 15, sharpness = 4)),
+    VIVID(PictureLevels(brightness = 0, contrast = 10, saturation = 25, sharpness = 2)),
+    ;
+
+    companion object {
+        /** The preset these levels are exactly, or null for levels of the viewer's own. */
+        fun of(levels: PictureLevels): PicturePreset? = entries.firstOrNull { it.levels == levels }
+    }
+}

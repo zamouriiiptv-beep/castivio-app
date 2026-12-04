@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
@@ -62,11 +63,12 @@ import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
 import com.castivio.playback.api.PictureLevels
+import com.castivio.playback.api.PicturePreset
 import kotlin.math.roundToInt
 
 /* ============================================================================
- * The Picture panel (owner, 2026-12-04, `design/mockups/picture-adjust-ar.png`): four levels and a way back to the
- * provider's picture, where the settings hung, so the film stays in view while it changes. Up and down move between
+ * The Picture panel (owner, 2026-12-04, `design/mockups/picture-adjust-ar.png`, `picture-presets-ar.png`): four
+ * ready-made pictures -- the first the provider's -- over four levels, where the settings hung, so the film stays in view while it changes. Up and down move between
  * the levels, the start and end keys move a level -- the end key always raises it, in either direction of text -- and a
  * thumb drags or taps a track. A level moved is on the screen at once; the view model keeps it for every channel.
  * ========================================================================= */
@@ -133,15 +135,80 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
             )
             return@Column
         }
-        levels.forEachIndexed { index, level ->
+        // The ready-made pictures first: one press sets the four levels under them. The first takes the remote.
+        val chosen = PicturePreset.of(state.pictureLevels)
+        Row(
+            Modifier.fillMaxWidth().padding(bottom = Spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        ) {
+            PicturePreset.entries.forEachIndexed { index, preset ->
+                PresetChip(
+                    name = stringResource(presetName(preset)),
+                    on = preset == chosen,
+                    onPick = { actions.onPicture(preset.levels) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .then(if (index == 0) Modifier.focusRequester(first) else Modifier)
+                        .testTag(PlayerTags.pictureLevel(preset.name.lowercase())),
+                )
+            }
+        }
+        levels.forEach { level ->
             LevelRow(
                 level = level,
                 value = level.read(state.pictureLevels),
                 onValue = { actions.onPicture(level.write(state.pictureLevels, it)) },
-                modifier = if (index == 0) Modifier.focusRequester(first) else Modifier,
+                modifier = Modifier,
             )
         }
-        ResetRow(onReset = { actions.onPicture(PictureLevels.PROVIDER) })
+    }
+}
+
+/** A ready-made picture's name, as its chip and the settings' Picture row say it. */
+internal fun presetName(preset: PicturePreset?): Int = when (preset) {
+    PicturePreset.STANDARD -> R.string.player_picture_standard
+    PicturePreset.CINEMA -> R.string.player_picture_cinema
+    PicturePreset.SPORTS -> R.string.player_picture_sports
+    PicturePreset.VIVID -> R.string.player_picture_vivid
+    null -> R.string.player_picture_custom
+}
+
+/** One ready-made picture: lit in the brand's ramp while it is the picture on the screen, ringed while the remote is on it. */
+@Composable
+private fun PresetChip(name: String, on: Boolean, onPick: () -> Unit, modifier: Modifier) {
+    val colors = CastivioTheme.colors
+    val shape = CircleShape
+    val (focused, focusModifier) = rememberIsFocused()
+    val lit = focused.value
+    Box(
+        modifier
+            .defaultMinSize(minHeight = Sizing.minTarget(CastivioTheme.device.isTv))
+            .clip(shape)
+            .then(
+                if (on) {
+                    Modifier.background(
+                        Brush.horizontalGradient(
+                            listOf(colors.hueAzure.copy(alpha = LIT_ALPHA), colors.hueViolet.copy(alpha = LIT_ALPHA)),
+                        ),
+                    )
+                } else {
+                    Modifier.background(colors.glassFillStrong)
+                },
+            )
+            .border(if (lit) LIT_RING else HAIRLINE, if (lit) colors.focusRing else colors.glassBorder, shape)
+            .then(focusModifier)
+            .semantics { selected = on }
+            .clickable(role = Role.RadioButton, onClick = onPick)
+            .padding(horizontal = Spacing.xs),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = name,
+            style = CastivioType.bodySmall,
+            color = if (on || lit) colors.onBackground else colors.onBackgroundVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -269,44 +336,6 @@ private fun Track(level: Level, value: Int, lit: Boolean, rtl: Boolean, onPick: 
     }
 }
 
-/** Every level back to 0: the provider's picture. */
-@Composable
-private fun ResetRow(onReset: () -> Unit) {
-    val colors = CastivioTheme.colors
-    val shape = RoundedCornerShape(Radius.md)
-    val (focused, focusModifier) = rememberIsFocused()
-    val lit = focused.value
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = Sizing.minTarget(CastivioTheme.device.isTv))
-            .clip(shape)
-            .border(if (lit) LIT_RING else HAIRLINE, if (lit) colors.focusRing else colors.glassBorder, shape)
-            .then(if (lit) Modifier.background(colors.glassFillStrong) else Modifier)
-            .then(focusModifier)
-            .clickable(role = Role.Button, onClick = onReset)
-            .padding(horizontal = Spacing.md)
-            .testTag(PlayerTags.pictureLevel(RESET)),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
-    ) {
-        Text(
-            text = stringResource(R.string.player_picture_provider),
-            style = CastivioType.bodyLarge,
-            color = colors.onBackground,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = stringResource(R.string.player_picture_reset),
-            style = CastivioType.bodySmall,
-            color = colors.onBackgroundVariant,
-            maxLines = 1,
-        )
-    }
-}
-
 /**
  * What a press of the left or right key does to a level: the key toward the end of the reading raises it, because the
  * track fills that way -- right in English, left in Arabic.
@@ -319,8 +348,6 @@ internal fun levelAtShare(fromLeft: Float, rtl: Boolean, min: Int, max: Int): In
     val fromStart = if (rtl) 1f - share else share
     return (min + fromStart * (max - min)).roundToInt()
 }
-
-private const val RESET = "reset"
 
 /** The line round the level the remote is on, as the settings draw theirs. */
 private val LIT_RING = 2.dp

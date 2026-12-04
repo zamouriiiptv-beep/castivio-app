@@ -38,6 +38,7 @@ import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
 import com.castivio.playback.api.EngineId
+import com.castivio.playback.api.PicturePreset
 import com.castivio.playback.api.Track
 import java.util.Locale
 import androidx.compose.foundation.rememberScrollState
@@ -262,12 +263,9 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 key = "picture",
                 icon = CastivioIcons.Quality,
                 name = stringResource(R.string.player_picture),
+                // The ready-made picture on the screen, or "custom"; where nothing can be adjusted, the provider's.
                 value = stringResource(
-                    if (state.pictureAdjustable && state.pictureLevels.adjusted) {
-                        R.string.player_picture_adjusted
-                    } else {
-                        R.string.player_picture_provider
-                    },
+                    presetName(if (state.pictureAdjustable) PicturePreset.of(state.pictureLevels) else PicturePreset.STANDARD),
                 ),
                 onPick = { actions.onSheet(Sheet.Picture) },
             ),
