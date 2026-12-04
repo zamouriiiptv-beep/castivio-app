@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -163,6 +164,20 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
 
         ActionCluster(state, actions, Modifier.chromePlate(colors))
     }
+}
+
+/**
+ * Where a panel opened from the top bar hangs (owner, 2026-12-04, `design/mockups/player-settings-placement-ar.png`):
+ * just under the top plates, its end edge on the end plate's. A television keeps it inside the overscan inset.
+ */
+@Composable
+internal fun panelPlace(): PaddingValues {
+    val m = LocalPlayerMetrics.current
+    val tv = CastivioTheme.device.isTv
+    return PaddingValues(
+        top = chromeEdge(tv, m.inset) + Sizing.minTarget(tv) + Spacing.sm,
+        end = if (tv) m.inset else m.inset - PLATE_REACH,
+    )
 }
 
 /**
@@ -1072,7 +1087,7 @@ internal fun TextStyle.ltr(): TextStyle = copy(textDirection = TextDirection.Ltr
 internal val HAIRLINE = 1.dp
 
 /** How far a plate reaches past the controls it holds, at each side. */
-private val PLATE_REACH = Spacing.md
+internal val PLATE_REACH = Spacing.md
 
 /** A plate's corners. */
 private val PLATE_CORNER = Radius.sm

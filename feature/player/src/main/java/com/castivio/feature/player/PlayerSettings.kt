@@ -90,10 +90,7 @@ internal fun BoxScope.SettingsPopover(state: PlayerState, actions: PlayerActions
             .align(Alignment.TopEnd)
             // Under the top bar, not over it: its inset, its height and the gap the bar keeps from
             // what is below it, so the gear stays visible and lit above the panel it opened.
-            .padding(
-                top = m.inset + Sizing.minTarget(CastivioTheme.device.isTv) + barGap(),
-                end = m.inset,
-            )
+            .padding(panelPlace())
             .width(m.popover)
             .clip(shape)
             // Over a ground of its own: the film and the controls under it must not show through the rows.

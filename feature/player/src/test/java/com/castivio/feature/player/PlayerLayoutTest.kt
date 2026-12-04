@@ -764,7 +764,15 @@ class PlayerLayoutTest {
         val gear = compose.bounds(PlayerTags.SETTINGS)
 
         assertTrue("the panel at ${popover.top} covers the top bar to ${top.bottom}", popover.top >= top.bottom - TOLERANCE)
-        assertTrue("the panel ends at ${popover.right}, past the safe area ${safe.right}", popover.right <= safe.right + TOLERANCE)
+        // Its end edge on the end plate's (owner, 2026-12-04, design/mockups/player-settings-placement-ar.png), which reaches past
+        // the controls it holds.
+        assertEquals(
+            "the panel ends at ${popover.right}, not on the plate's edge",
+            (safe.right + PLATE_REACH).value,
+            popover.right.value,
+            // A pixel and a half is rounding of the inset, not a place.
+            1.5f,
+        )
         assertTrue(
             "the panel ${popover.left}..${popover.right} is not under the gear ${gear.left}..${gear.right}",
             gear.right <= popover.right + TOLERANCE && gear.right >= popover.left,

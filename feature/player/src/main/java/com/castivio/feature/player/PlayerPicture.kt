@@ -106,7 +106,7 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
     Column(
         Modifier
             .align(Alignment.TopEnd)
-            .padding(top = m.inset + Sizing.minTarget(CastivioTheme.device.isTv) + barGap(), end = m.inset)
+            .padding(panelPlace())
             .width(m.popover)
             .clip(shape)
             .background(colors.background.copy(alpha = PANEL_ALPHA))

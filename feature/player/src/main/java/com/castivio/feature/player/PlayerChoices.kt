@@ -66,7 +66,7 @@ internal fun BoxScope.ChoicePanel(
     Column(
         Modifier
             .align(Alignment.TopEnd)
-            .padding(top = m.inset + Sizing.minTarget(CastivioTheme.device.isTv) + barGap(), end = m.inset)
+            .padding(panelPlace())
             .width(m.popover)
             .clip(shape)
             .background(colors.background.copy(alpha = ENGINE_PANEL_ALPHA))
