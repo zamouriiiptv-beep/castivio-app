@@ -653,6 +653,12 @@ class PlayerViewModel @Inject constructor(
                 slowSaid = true
                 _state.value?.takeIf { it.picture is Picture.Opening }?.let { _state.value = it.copy(providerSlow = true) }
             }
+            // Marks that went back to nothing are the engine opening the channel again on its own -- a playlist twin its server
+            // refused, see `NearLiveHls` -- and that open is a step: it is given its own deadline, not the twin's remainder.
+            if (bytesAt != null && marks.firstBytesMs == null) {
+                bytesAt = elapsed
+                tracksAt = null
+            }
             if (bytesAt == null && marks.firstBytesMs != null) bytesAt = elapsed
             if (tracksAt == null && marks.tracksKnownMs != null) tracksAt = elapsed
             when (FallbackPolicy.primaryVerdict(elapsed, bytesAt, tracksAt)) {

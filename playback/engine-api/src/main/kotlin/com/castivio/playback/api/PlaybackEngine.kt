@@ -368,7 +368,8 @@ data class MediaRequest(
     /**
      * A live channel opened as near the broadcast as it can be (owner, 2026-12-03): the seconds a provider's server sends
      * first, from before the moment of asking, are read and not shown, for at most [BurstSkip.BUDGET_MS] -- see
-     * [BurstSkip]. The viewer's choice, for the channel it was made on.
+     * [BurstSkip]. Where the channel's server serves it as a playlist of segments it is opened that way instead, which has
+     * no such seconds to read -- see [NearLiveHls]. The viewer's choice, for the channel it was made on.
      */
     val nearLive: Boolean = false,
 )

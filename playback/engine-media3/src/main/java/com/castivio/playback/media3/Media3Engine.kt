@@ -3,6 +3,8 @@ package com.castivio.playback.media3
 import android.content.Context
 import android.media.MediaCodec
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import android.view.SurfaceView
@@ -45,6 +47,7 @@ import com.castivio.core.platform.DevDiagnostics
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
+import com.castivio.playback.api.HlsVerdicts
 import com.castivio.playback.api.LiveCatchUp
 import com.castivio.playback.api.LiveCushion
 import com.castivio.playback.api.MeasuredRate
@@ -57,6 +60,7 @@ import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.HopLog
 import com.castivio.playback.api.HttpHops
 import com.castivio.playback.api.MediaKind
+import com.castivio.playback.api.NearLiveHls
 import com.castivio.playback.api.MediaRequest
 import com.castivio.playback.api.OpenAttemptLog
 import com.castivio.playback.api.OpenAttempts
@@ -224,6 +228,18 @@ class Media3Engine(
     /** The address of the live channel opened nearer the broadcast, or null: see [BurstSkippingDataSource]. */
     @Volatile
     private var nearLiveTarget: String? = null
+
+    /**
+     * The channel asked for nearer the broadcast and opened as its playlist twin, until its first picture says the server
+     * serves one -- see [NearLiveHls]. Null once the picture is up, and for every other open.
+     */
+    private var playlistTrial: MediaRequest? = null
+
+    /** The source open now is a live channel's playlist twin: its distance from the broadcast is the player's own to keep. */
+    private var playingTwin = false
+
+    /** Where the trial's deadline is posted: the player's own thread, where everything else about an open happens. */
+    private val trialClock = Handler(Looper.getMainLooper())
 
     private var videoFormat: Format? = null
     private var audioFormat: Format? = null
@@ -513,12 +529,14 @@ class Media3Engine(
      * a HEAD request "just to check" would put a whole round trip in front of the picture
      * to learn something the player is about to find out anyway.
      */
-    override fun open(media: MediaRequest) {
+    override fun open(media: MediaRequest) = openGuarded(media, tryPlaylist = true)
+
+    private fun openGuarded(media: MediaRequest, tryPlaylist: Boolean) {
         // Wrapped, because everything below can throw on a real device and none of it is
         // worth ending the process for: a content URI whose permission was revoked while
         // the list was on screen, a scheme no data source claims, a malformed link out of
         // a provider. Each of those is a card the user can act on, and a crash is not.
-        runCatching { openInternal(media) }.onFailure { error ->
+        runCatching { openInternal(media, tryPlaylist) }.onFailure { error ->
             // Classified from the throwable rather than defaulted. A SecurityException on a
             // content URI and an unknown scheme are different problems with different
             // answers, and both used to arrive here as UNKNOWN and leave as "unsupported".
@@ -534,22 +552,40 @@ class Media3Engine(
         }
     }
 
-    private fun openInternal(media: MediaRequest) {
+    private fun openInternal(media: MediaRequest, tryPlaylist: Boolean = true) {
         // Closed before anything else, so nothing the player says about the source before
         // this one is taken as being about this one. See [current].
         current = false
         val mine = ++generation
         openedAtMs = SystemClock.elapsedRealtime()
+        // **A channel asked for nearer the broadcast is tried as its playlist first**, where its server has not refused
+        // one -- see [NearLiveHls]. The deadline is posted now and stands only for this open.
+        val twin = if (tryPlaylist && media.nearLive && media.kind == MediaKind.LIVE) {
+            NearLiveHls.twinOf(media.url)?.takeIf { HlsVerdicts.worthTrying(NearLiveHls.serverOf(media.url)) }
+        } else {
+            null
+        }
+        val address = twin ?: media.url
+        playlistTrial = if (twin != null) media else null
+        playingTwin = twin != null
+        trialClock.removeCallbacksAndMessages(null)
+        if (twin != null) {
+            trialClock.postDelayed({
+                if (generation == mine && playlistTrial != null && _firstFrameAtMs.value == null) {
+                    backToTransportStream("no picture in ${NearLiveHls.TRIAL_MS} ms")
+                }
+            }, NearLiveHls.TRIAL_MS)
+        }
         frameMeter.reset()
         bitMeter.reset()
         receiveMeter.reset()
         // The tries at the address are kept only by a measuring build: a release build has no log, and the listener below
         // does what it did before.
         transferMarks = TransferMarks(
-            url = media.url,
+            url = address,
             generation = mine,
             attempts = if (DevDiagnostics.enabled) OpenAttemptLog(openedAtMs, SystemClock::elapsedRealtime) else null,
-            hops = if (DevDiagnostics.enabled) HopLog(openedAtMs, SystemClock::elapsedRealtime, media.url) else null,
+            hops = if (DevDiagnostics.enabled) HopLog(openedAtMs, SystemClock::elapsedRealtime, address) else null,
             scanner = if (DevDiagnostics.enabled) TsScanner() else null,
             health = if (DevDiagnostics.enabled) DecoderHealthLog() else null,
             epochMs = openedAtMs,
@@ -572,7 +608,7 @@ class Media3Engine(
         decoderInitMs = null
         decoderKept = false
         videoDecoderName = null
-        openedSource = safeSource(media.url)
+        openedSource = safeSource(address)
         _diagnosis.value = null
         _firstFrameAtMs.value = null
         _tracks.value = TrackSet()
@@ -593,7 +629,7 @@ class Media3Engine(
         // The seconds this channel holds against the network, starting where this kind of network last needed: see [LiveCushion].
         cushion = if (liveRequest) LiveCushion(networkKind(), SystemClock.elapsedRealtime()) else null
         // A playlist of segments (HLS) has no held seconds to skip: its own live offset already places it.
-        nearLiveTarget = media.url.takeIf { media.nearLive && liveRequest && !it.contains(".m3u8", ignoreCase = true) }
+        nearLiveTarget = media.url.takeIf { twin == null && media.nearLive && liveRequest && !it.contains(".m3u8", ignoreCase = true) }
 
         // The request's headers and user agent, which the backup engine was always given and
         // this one was not, so that both honour the same request. Nothing in the catalogue
@@ -604,7 +640,8 @@ class Media3Engine(
         http.setDefaultRequestProperties(media.headers.filterKeys { !it.equals(USER_AGENT, ignoreCase = true) })
 
         val item = MediaItem.Builder()
-            .setUri(media.url)
+            .setUri(address)
+            .apply { if (twin != null) setMimeType(MimeTypes.APPLICATION_M3U8) }
             // Live wants the edge, not the start of the window. Without this a channel
             // with a long DVR window opens minutes behind and the user thinks the app is
             // showing them the wrong programme.
@@ -680,6 +717,18 @@ class Media3Engine(
             .send()
         player.prepare()
         player.playWhenReady = true
+    }
+
+    /**
+     * The playlist twin gave no picture -- refused, or slow -- so the server is remembered as one whose transport streams are
+     * opened, and this channel's is, as it would have been without the trial: see [NearLiveHls].
+     */
+    private fun backToTransportStream(why: String) {
+        val media = playlistTrial ?: return
+        playlistTrial = null
+        HlsVerdicts.refuse(NearLiveHls.serverOf(media.url))
+        Log.i(TAG, "near live: no playlist ($why) -- the transport stream instead")
+        openGuarded(media, tryPlaylist = false)
     }
 
     /**
@@ -795,6 +844,8 @@ class Media3Engine(
      */
     override fun keepUpWithLive() {
         if (!liveRequest || !current || _firstFrameAtMs.value == null) return
+        // A playlist twin is placed by its own live offset, which the player keeps: see [NearLiveHls].
+        if (playingTwin) return
         val keeping = cushion ?: return
         keeping.tick(SystemClock.elapsedRealtime())
         val now = player.playbackParameters.speed
@@ -924,6 +975,8 @@ class Media3Engine(
     }
 
     override fun release() {
+        trialClock.removeCallbacksAndMessages(null)
+        playlistTrial = null
         player.removeListener(listener)
         player.removeAnalyticsListener(analytics)
         player.release()
@@ -1221,6 +1274,11 @@ class Media3Engine(
         override fun onPlayerError(error: PlaybackException) {
             // The last source's error is not this one's: see [current].
             if (!current) return
+            // A playlist twin the server refused is not a failure of the channel: its transport stream is opened instead.
+            if (playlistTrial != null && _firstFrameAtMs.value == null) {
+                backToTransportStream(error.errorCodeName)
+                return
+            }
             // **Behind the live window is a position, not a failure.**
             //
             // A live playlist moves on while the player waits -- a rebuffer, a slow segment,
@@ -1536,6 +1594,12 @@ class Media3Engine(
      * used where there is genuinely no picture to wait for.
      */
     private fun markOpened() {
+        // The playlist gave its picture: this server serves them, and the trial is over.
+        if (playlistTrial != null) {
+            playlistTrial = null
+            trialClock.removeCallbacksAndMessages(null)
+            Log.i(TAG, "near live: opened as a playlist")
+        }
         if (_firstFrameAtMs.value == null) {
             _firstFrameAtMs.value = SystemClock.elapsedRealtime()
         }
