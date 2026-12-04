@@ -1008,7 +1008,7 @@ private fun HeroLoad(section: Section, frame: CastivioMetrics) {
 
         is CardLoad.Failed -> if (load.refresh) {
             HeroSentence(section, frame)
-            LoadLine(stringResource(R.string.home_load_refresh_failed), colors.danger, frame, Icons.Rounded.ErrorOutline)
+            LoadLine(stringResource(R.string.home_load_refresh_failed), colors.warning, frame, Icons.Rounded.ErrorOutline)
         } else {
             FailedCause(section.cause, frame)
         }
@@ -1046,7 +1046,7 @@ private fun FailedCause(cause: LoadCause?, frame: CastivioMetrics) {
             LoadCaption(stringResource(R.string.home_load_retry_after_renew), frame, colors.onBackgroundVariant)
         }
         null -> {
-            LoadLine(stringResource(R.string.home_load_failed_live), colors.danger, frame, Icons.Rounded.ErrorOutline)
+            LoadLine(stringResource(R.string.home_load_failed_live), colors.warning, frame, Icons.Rounded.ErrorOutline)
             LoadCaption(stringResource(R.string.home_load_retry), frame, colors.onBackgroundVariant)
         }
     }
@@ -1292,11 +1292,11 @@ private fun LineLoad(section: Section, frame: CastivioMetrics) {
         }
 
         is CardLoad.Failed -> if (load.refresh) {
-            LoadLine(stringResource(R.string.home_load_refresh_failed), colors.danger, frame, Icons.Rounded.ErrorOutline)
+            LoadLine(stringResource(R.string.home_load_refresh_failed), colors.warning, frame, Icons.Rounded.ErrorOutline)
         } else {
             LoadLine(
                 word = stringResource(R.string.home_load_failed),
-                tone = colors.danger,
+                tone = colors.warning,
                 frame = frame,
                 icon = Icons.Rounded.ErrorOutline,
                 figure = stringResource(R.string.home_load_retry_short),
