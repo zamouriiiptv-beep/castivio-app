@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -162,7 +163,9 @@ private fun SettingLine(row: SettingRow, modifier: Modifier) {
                 color = colors.onBackgroundVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(VALUE_WEIGHT, fill = false),
+                // Sized to what it says, up to its share: a weight that did not fill left its unused half as an empty
+                // stretch after the arrow (owner, 2026-12-04), so the name takes whatever the value does not.
+                modifier = Modifier.widthIn(max = LocalPlayerMetrics.current.popover * VALUE_SHARE),
             )
         }
         Icon(
@@ -343,5 +346,5 @@ private const val LIT_ALPHA = 0.85f
 /** How much of the film shows through the panel: a little, so it reads as glass and not as a hole. */
 private const val POPOVER_ALPHA = 0.94f
 
-/** A value may take the room a long name leaves it, and is ellipsised before it pushes the arrow out. */
-private const val VALUE_WEIGHT = 1f
+/** The most of the panel's width a value may take: it is ellipsised before it pushes the name or the arrow out. */
+private const val VALUE_SHARE = 0.4f
