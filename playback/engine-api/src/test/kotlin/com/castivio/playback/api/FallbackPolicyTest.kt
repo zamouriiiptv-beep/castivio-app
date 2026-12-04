@@ -392,6 +392,56 @@ class FallbackPolicyTest {
         assertEquals(PrimaryVerdict.FALL_OVER, FallbackPolicy.primaryVerdict(tracksAt + budget, bytesAt, tracksAt))
     }
 
+    /**
+     * Tracks known and bytes still arriving is a picture on its way -- a keyframe, a buffer filling on a slow link -- and
+     * is left on the primary for eight seconds on a channel and ten on a film (owner, 2026-12-04), not three.
+     */
+    @Test
+    fun `bytes still arriving after the tracks are waited on for the picture bound`() {
+        val tracksAt = 1_000L
+        listOf(true to FallbackPolicy.TRACKS_TO_PICTURE_LIVE_MS, false to FallbackPolicy.TRACKS_TO_PICTURE_VOD_MS).forEach { (live, bound) ->
+            // Bytes seen growing a moment ago, at every tick.
+            fun at(elapsed: Long) = FallbackPolicy.primaryVerdict(elapsed, 500, tracksAt, flowAtMs = elapsed - 100, live = live)
+            assertEquals("three seconds after the tracks, bytes still arriving", PrimaryVerdict.WAIT, at(tracksAt + FallbackPolicy.OPEN_DEADLINE_MS + 1))
+            assertEquals(PrimaryVerdict.WAIT, at(tracksAt + bound - 1))
+            assertEquals(PrimaryVerdict.FALL_OVER, at(tracksAt + bound))
+        }
+        assertEquals(8_000L, FallbackPolicy.tracksToPictureMs(live = true))
+        assertEquals(10_000L, FallbackPolicy.tracksToPictureMs(live = false))
+    }
+
+    /** Bytes that stopped after the tracks are stuck, not slow: the open deadline from the last of them. */
+    @Test
+    fun `bytes that stop after the tracks hand the source over three seconds after the last of them`() {
+        val tracksAt = 1_000L
+        val lastBytes = 2_500L
+        val budget = FallbackPolicy.OPEN_DEADLINE_MS
+
+        assertEquals(PrimaryVerdict.WAIT, FallbackPolicy.primaryVerdict(lastBytes + budget - 1, 500, tracksAt, lastBytes))
+        assertEquals(PrimaryVerdict.FALL_OVER, FallbackPolicy.primaryVerdict(lastBytes + budget, 500, tracksAt, lastBytes))
+    }
+
+    /** Before the tracks, bytes arriving are not enough: a stream the primary cannot read is three seconds, as before. */
+    @Test
+    fun `bytes arriving with no tracks are still three seconds from the first of them`() {
+        val bytesAt = 500L
+        val budget = FallbackPolicy.OPEN_DEADLINE_MS
+
+        assertEquals(
+            PrimaryVerdict.FALL_OVER,
+            FallbackPolicy.primaryVerdict(bytesAt + budget, bytesAt, null, flowAtMs = bytesAt + budget - 100, live = false),
+        )
+    }
+
+    @Test
+    fun `the picture bounds stay longer than the open deadline and inside the ceiling`() {
+        listOf(FallbackPolicy.TRACKS_TO_PICTURE_LIVE_MS, FallbackPolicy.TRACKS_TO_PICTURE_VOD_MS).forEach {
+            assertTrue("a picture bound no longer than the open deadline changes nothing", it > FallbackPolicy.OPEN_DEADLINE_MS)
+            assertTrue("a picture bound past the ceiling is the ceiling", it < FallbackPolicy.OPENING_CEILING_MS)
+        }
+        assertTrue(FallbackPolicy.TRACKS_TO_PICTURE_VOD_MS >= FallbackPolicy.TRACKS_TO_PICTURE_LIVE_MS)
+    }
+
     @Test
     fun `tracks are taken as bytes when only they were seen`() {
         assertEquals(PrimaryVerdict.WAIT, FallbackPolicy.primaryVerdict(2_900, bytesAtMs = null, tracksAtMs = 100))

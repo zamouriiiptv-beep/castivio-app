@@ -15,6 +15,11 @@ data class OpeningMarks(
     val serverAnsweredMs: Long? = null,
     /** The first payload bytes delivered by Media3's transfer listener. */
     val firstBytesMs: Long? = null,
+    /**
+     * Bytes received off the network since the open, so a caller polling the marks can tell bytes still arriving from
+     * bytes that stopped -- see `FallbackPolicy.primaryVerdict`. Zero for an engine that does not count them.
+     */
+    val bytesReceived: Long = 0,
     /** DNS lookup duration(s) observed on the actual HTTP call, summed over every hop; null when no lookup occurred. */
     val dnsMs: Long? = null,
     /** TCP connection establishment duration(s) observed on the actual HTTP call: the sum over every hop of a redirect chain. */

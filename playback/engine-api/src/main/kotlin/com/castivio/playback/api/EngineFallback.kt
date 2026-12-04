@@ -226,12 +226,50 @@ object FallbackPolicy {
      * @param elapsedMs since the engine was asked to open the source.
      * @param bytesAtMs when the first bytes of the stream were seen, on the same clock, or null.
      * @param tracksAtMs when the stream's tracks were seen, or null. Tracks imply bytes.
+     * @param flowAtMs the last time the engine's count of received bytes was seen to grow, or null where the engine does
+     *   not count them -- and then the tracks are the last sign of life, as they were before the count was read.
+     * @param live a channel rather than a film or an episode: see [tracksToPictureMs].
      */
-    fun primaryVerdict(elapsedMs: Long, bytesAtMs: Long?, tracksAtMs: Long?): PrimaryVerdict {
+    fun primaryVerdict(
+        elapsedMs: Long,
+        bytesAtMs: Long?,
+        tracksAtMs: Long?,
+        flowAtMs: Long? = null,
+        live: Boolean = true,
+    ): PrimaryVerdict {
         val lastStepAt = tracksAtMs ?: bytesAtMs
             ?: return if (elapsedMs >= OPENING_CEILING_MS) PrimaryVerdict.GIVE_UP else PrimaryVerdict.WAIT
-        return if (elapsedMs - lastStepAt >= OPEN_DEADLINE_MS) PrimaryVerdict.FALL_OVER else PrimaryVerdict.WAIT
+        if (tracksAtMs == null) {
+            return if (elapsedMs - lastStepAt >= OPEN_DEADLINE_MS) PrimaryVerdict.FALL_OVER else PrimaryVerdict.WAIT
+        }
+        // The tracks are known. Bytes that stopped are stuck after the open deadline; bytes still arriving are a picture
+        // on its way -- a keyframe, a buffer filling on a slow link -- and are given the longer bound.
+        val lastSignAt = maxOf(tracksAtMs, flowAtMs ?: tracksAtMs)
+        return when {
+            elapsedMs - lastSignAt >= OPEN_DEADLINE_MS -> PrimaryVerdict.FALL_OVER
+            elapsedMs - tracksAtMs >= tracksToPictureMs(live) -> PrimaryVerdict.FALL_OVER
+            else -> PrimaryVerdict.WAIT
+        }
     }
+
+    /**
+     * How long a primary that knows the stream's tracks, and is still being sent bytes, is given to draw its first picture
+     * before the backup is tried (owner, 2026-12-04): eight seconds for a channel, ten for a film or an episode.
+     *
+     * Some channels and films were handed to the backup three seconds after their tracks were known while the primary was
+     * still filling its buffer or waiting for a keyframe on a slow link: the hand-over started the stream again from
+     * nothing, on the slower engine, and the picture came later than if the primary had been left alone. A film asks for
+     * more of its buffer before it plays than a channel does, so it is given two seconds more.
+     *
+     * Bytes that stop are still the open deadline's: three seconds of silence after the tracks is stuck, not slow.
+     */
+    fun tracksToPictureMs(live: Boolean): Long = if (live) TRACKS_TO_PICTURE_LIVE_MS else TRACKS_TO_PICTURE_VOD_MS
+
+    /** See [tracksToPictureMs]. */
+    const val TRACKS_TO_PICTURE_LIVE_MS: Long = 8_000
+
+    /** See [tracksToPictureMs]. */
+    const val TRACKS_TO_PICTURE_VOD_MS: Long = 10_000
 
     /**
      * How long a **backup** is waited on for its first picture, from the moment it starts, when the viewer has already

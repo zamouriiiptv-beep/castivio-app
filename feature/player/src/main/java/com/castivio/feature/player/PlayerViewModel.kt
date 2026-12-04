@@ -80,7 +80,8 @@ import kotlinx.coroutines.launch
  *
  * How the time is spent depends on what has reached the engine: see
  * [FallbackPolicy.primaryVerdict]. A stream that is arriving and that engine 1 cannot make a
- * picture of is handed to the backup after [FallbackPolicy.OPEN_DEADLINE_MS] without a step.
+ * picture of is handed to the backup after [FallbackPolicy.OPEN_DEADLINE_MS] without a step, or
+ * -- its tracks known and its bytes still arriving -- after [FallbackPolicy.tracksToPictureMs].
  * A source that has sent it nothing is not: the backup would put the same question to the
  * same server, so engine 1 is waited on until [FallbackPolicy.OPENING_CEILING_MS] from the
  * press and then there is a card, with the backup one press away.
@@ -648,6 +649,10 @@ class PlayerViewModel @Inject constructor(
         var elapsed = 0L
         var bytesAt: Long? = null
         var tracksAt: Long? = null
+        // The last tick the engine's byte count grew: bytes still arriving are a picture on its way, not a stuck engine.
+        var flowAt: Long? = null
+        var received = 0L
+        val live = _state.value?.request?.isLive ?: true
         var slowSaid = false
         while (true) {
             delay(OPENING_TICK_MS)
@@ -665,16 +670,19 @@ class PlayerViewModel @Inject constructor(
             if (bytesAt != null && marks.firstBytesMs == null) {
                 bytesAt = elapsed
                 tracksAt = null
+                flowAt = null
             }
+            if (marks.bytesReceived > received) flowAt = elapsed
+            received = marks.bytesReceived
             if (bytesAt == null && marks.firstBytesMs != null) bytesAt = elapsed
             if (tracksAt == null && marks.tracksKnownMs != null) tracksAt = elapsed
-            when (FallbackPolicy.primaryVerdict(elapsed, bytesAt, tracksAt)) {
+            when (FallbackPolicy.primaryVerdict(elapsed, bytesAt, tracksAt, flowAt, live)) {
                 PrimaryVerdict.WAIT -> Unit
                 PrimaryVerdict.FALL_OVER -> {
                     Log.w(
                         TAG,
-                        "${EngineId.PRIMARY} made no progress for ${FallbackPolicy.OPEN_DEADLINE_MS}ms " +
-                            "(bytes at ${bytesAt}ms, tracks at ${tracksAt}ms) at ${elapsed}ms",
+                        "${EngineId.PRIMARY} drew nothing in time " +
+                            "(bytes at ${bytesAt}ms, tracks at ${tracksAt}ms, last bytes at ${flowAt}ms) at ${elapsed}ms",
                     )
                     timeOut(after = elapsed)
                     return

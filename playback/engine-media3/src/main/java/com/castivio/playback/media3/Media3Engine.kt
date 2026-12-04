@@ -917,6 +917,7 @@ class Media3Engine(
         return OpeningMarks(
             serverAnsweredMs = transfer?.let { since(it.answeredAt.get()) },
             firstBytesMs = transfer?.let { since(it.firstBytesAt.get()) },
+            bytesReceived = transfer?.received?.get() ?: 0L,
             dnsMs = transfer?.let { it.dnsMs.get().takeIf { value -> value >= 0L } },
             tcpMs = transfer?.let { it.tcpMs.get().takeIf { value -> value >= 0L } },
             tlsMs = transfer?.let { it.tlsMs.get().takeIf { value -> value >= 0L } },

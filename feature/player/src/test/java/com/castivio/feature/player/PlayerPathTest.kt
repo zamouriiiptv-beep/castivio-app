@@ -617,6 +617,34 @@ class PlayerPathTest {
         assertTrue(model.state.value?.picture is Picture.Playing)
     }
 
+    /**
+     * A channel whose tracks are known and whose bytes are still arriving is a picture on its way, and is left on the
+     * primary for eight seconds and not three (owner, 2026-12-04): handing it over started it again from nothing.
+     */
+    @Test
+    fun `a channel still being sent bytes after its tracks is left on the primary for the picture bound`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        runCurrent()
+        engines.last.receives(bytesMs = 50, tracksMs = 100)
+        val primary = engines.last
+        var sent = 0L
+        fun trickle(forMs: Long) {
+            repeat((forMs / 500).toInt()) {
+                sent += 4_096
+                primary.marks = primary.marks.copy(bytesReceived = sent)
+                advanceTimeBy(500)
+                runCurrent()
+            }
+        }
+
+        trickle(FallbackPolicy.OPEN_DEADLINE_MS + 2_000)
+        assertEquals("handed over while its bytes were arriving", listOf(EngineId.PRIMARY), engines.built)
+
+        trickle(FallbackPolicy.TRACKS_TO_PICTURE_LIVE_MS)
+        assertEquals("never handed over", listOf(EngineId.PRIMARY, EngineId.BACKUP), engines.built)
+    }
+
     /* --------------------------------------------- the failures found on a device */
 
     /**
