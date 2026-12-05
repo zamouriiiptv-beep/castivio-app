@@ -533,7 +533,8 @@ private fun PagePoster(
 ) {
     val colors = CastivioTheme.colors
     Box(modifier) {
-        PosterFrame(url = url, seed = 0, modifier = Modifier.fillMaxSize(), onShown = onShown)
+        // A film with no poster shows the film strip its card had on the wall (owner, 2026-12-05).
+        PosterFrame(url = url, seed = 0, modifier = Modifier.fillMaxSize(), onShown = onShown, cinematic = true)
         if (cost != null) {
             Text(
                 text = cost,

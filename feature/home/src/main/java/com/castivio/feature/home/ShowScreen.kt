@@ -516,6 +516,8 @@ private fun ShowTop(
                 seed = 0,
                 modifier = Modifier.height(posterHeight).aspectRatio(CATALOG_POSTER_ASPECT),
                 onShown = onPosterShown,
+                // A series with no poster shows the film strip its card had on the wall (owner, 2026-12-05).
+                cinematic = true,
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(m.rowGap)) {
                 // The name, and at the end of the same row the way back: the film page's arrow, in the film page's
