@@ -1946,13 +1946,13 @@ private fun ChannelList(
                 .dragToPlace(
                     listState = listState,
                     enabled = canDrag,
-                    carried = { index -> rows.peek(index)?.id?.let { it in carriedIds } == true },
+                    carried = { index -> rows.peekOrNull(index)?.id?.let { it in carriedIds } == true },
                     onMove = { dragY = it },
                     onDrop = { index ->
                         val target = dropTarget(
                             index = index,
                             count = rows.itemCount,
-                            idAt = { rows.peek(it)?.id },
+                            idAt = { rows.peekOrNull(it)?.id },
                             carried = carriedIds,
                             complete = rows.loadState.append.endOfPaginationReached,
                         )
@@ -1990,7 +1990,7 @@ private fun ChannelList(
                 ChannelRow(
                     channel = channel,
                     // A heading with no country in it wears the logo of the first channel under it.
-                    headingLogo = if (isProviderHeading(channel.title)) (rows.peek(index + 1) as? Channel)?.artworkUrl else null,
+                    headingLogo = if (isProviderHeading(channel.title)) (rows.peekOrNull(index + 1) as? Channel)?.artworkUrl else null,
                     arrange = arrange,
                     // The reference's badge: where this row is in the list as ordered,
                     // one-based. See `ChannelsViewModel.position` for why it is not read

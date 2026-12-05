@@ -148,7 +148,7 @@ fun WorldRadioScreen(
         val open = if (saved != null) {
             OpenStations(saved.stations.size) { saved.stations.getOrNull(it) }
         } else {
-            OpenStations(rows.itemCount) { rows.peek(it) }
+            OpenStations(rows.itemCount) { rows.peekOrNull(it) }
         }
         val station = session.station
         val neighbours = station?.let { current ->

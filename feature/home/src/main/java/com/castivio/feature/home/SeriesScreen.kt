@@ -284,7 +284,7 @@ private fun ShowWall(
         state = gridState,
         ahead = columns * PREFETCH_ROWS,
         itemCount = { shows.itemCount },
-        urlAt = { index -> shows.peek(index)?.artworkUrl },
+        urlAt = { index -> shows.peekOrNull(index)?.artworkUrl },
     )
     LazyVerticalGrid(
         state = gridState,

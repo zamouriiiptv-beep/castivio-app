@@ -285,7 +285,7 @@ private fun MovieWall(
         state = gridState,
         ahead = columns * PREFETCH_ROWS,
         itemCount = { rows.itemCount },
-        urlAt = { index -> (rows.peek(index) as? Movie)?.artworkUrl },
+        urlAt = { index -> (rows.peekOrNull(index) as? Movie)?.artworkUrl },
     )
     LazyVerticalGrid(
         state = gridState,

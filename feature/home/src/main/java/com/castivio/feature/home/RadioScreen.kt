@@ -143,7 +143,7 @@ fun RadioScreen(
         val station = session.station
         val neighbours = remember(station?.id, rows.itemCount, state.selectedGroup, state.favorites, state.recent, state.search, state.sort) {
             station?.let { current ->
-                val idAt: (Int) -> String? = { rows.peek(it)?.id }
+                val idAt: (Int) -> String? = { rows.peekOrNull(it)?.id }
                 (neighbourOf(current.id, by = -1, count = rows.itemCount, idAt = idAt) != null) to
                     (neighbourOf(current.id, by = 1, count = rows.itemCount, idAt = idAt) != null)
             }
@@ -225,8 +225,8 @@ fun RadioScreen(
 /** The station after [by] places in the open list, asked for by the plate's controls: nothing if there is none. */
 private fun step(session: RadioSession, rows: LazyPagingItems<MediaItem>, by: Int) {
     val current = session.station ?: return
-    val target = neighbourOf(current.id, by, rows.itemCount) { rows.peek(it)?.id } ?: return
-    (rows.peek(target) as? Channel)?.let(session::play)
+    val target = neighbourOf(current.id, by, rows.itemCount) { rows.peekOrNull(it)?.id } ?: return
+    (rows.peekOrNull(target) as? Channel)?.let(session::play)
 }
 
 /**
