@@ -846,9 +846,7 @@ class DefaultCatalogImporter(
         val quiet = refresh && alreadyDone.isEmpty()
         val writeMode = if (quiet) ImportMode.REPLACE else mode
         return try {
-            // Films and shows category by category, six at a time (owner, 2026-12-03): measured on 4G, the one reply came at
-            // 0.33 MB/s on a 3.6 MB/s line, 79 MB in 238 s -- the panel sent it uncompressed over one connection,
-            // and one connection is what a 4G line and a panel both hold back. Several at once share the line.
+            // The walk's pace, when there is a walk: for films and shows, the panel's refusal of their one reply.
             val concurrency = if (kind in WALKED_BY_CATEGORY) FILM_CONCURRENCY else XtreamImportEngine.DEFAULT_CONCURRENCY
             val summary = XtreamImportEngine(writer, clock = clock, concurrency = concurrency, cpuClock = readerCpuClock).importCatalogue(
                 sourceId = sourceId,
@@ -862,7 +860,14 @@ class DefaultCatalogImporter(
                 // per category. The radio is its own few categories, asked for one by one rather
                 // than inside the whole live list. The engine falls back to the walk by itself;
                 // see `wholeSection`.
-                wholeSection = if (kind == MediaKind.RADIO || (kind in WALKED_BY_CATEGORY && !quiet)) emptySet() else setOf(kind),
+                //
+                // **Films and shows too, a first load as much as a refresh** (owner, 2026-12-05). Walked category by
+                // category from 2026-12-03, a first load asked a panel for hundreds of replies in a few minutes, and from
+                // then on panels cut the owner's network off -- the wifi's, then the 4G's, in the middle of the shows -- as
+                // they never had while each section was one request. The viewer's category does not wait for the reply: it
+                // is asked for beside it ([earlyAsks]), so what is opened comes in seconds and the rest in the background.
+                // The walk is what is left for a panel that refuses the one reply, or for the categories it left empty.
+                wholeSection = if (kind == MediaKind.RADIO) emptySet() else setOf(kind),
                 downloadFirst = if (refresh) setOf(kind) else emptySet(),
                 onStreams = { report ->
                     replyUsed = report.strategy == XtreamImportEngine.StreamStrategy.WHOLE_SECTION
@@ -1155,7 +1160,10 @@ internal const val FILM_CONCURRENCY = 4
 /** How long after a section is in its rows of no listed category are asked for: a minute, the owner's choice (2026-12-03). */
 internal const val STRAYS_AFTER_MS = 60_000L
 
-/** The sections walked category by category, [FILM_CONCURRENCY] at once, rather than asked for in one reply. */
+/**
+ * The sections that, when they are walked -- their one reply refused or broken -- are walked [FILM_CONCURRENCY] at once, and
+ * whose rows of no listed category are then asked for after the walk ([fetchStrays]). Asked in one reply first like the others.
+ */
 private val WALKED_BY_CATEGORY = setOf(MediaKind.MOVIE, MediaKind.SERIES)
 
 private const val M3U_ENTRY = "#EXTINF:"

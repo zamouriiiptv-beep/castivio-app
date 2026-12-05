@@ -443,11 +443,11 @@ class DefaultCatalogImporterTest {
     /**
      * The channels in one reply, for an Xtream account and — through the very same path —
      * for a playlist read through its panel, the conversion the user never sees. The films
-     * category by category, several at once: their one reply came over one slow connection
-     * (owner, 2026-12-03).
+     * too: walked category by category, a first load was hundreds of requests and panels
+     * cut the network off (owner, 2026-12-05).
      */
     @Test
-    fun `channels are asked for in one reply and films category by category, whichever way the subscription was added`() = runBlocking {
+    fun `channels and films are asked for in one reply, whichever way the subscription was added`() = runBlocking {
         val panel = OneReplyXtreamApi()
         val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
         val link = server.url(PANEL_LINK).toString()
@@ -456,9 +456,8 @@ class DefaultCatalogImporterTest {
         importer(xtreamApi = panel).importKind(routed(link), MediaKind.LIVE).toList()
         importer(xtreamApi = panel).importKind(account, MediaKind.MOVIE).toList()
 
-        assertEquals(listOf(MediaKind.LIVE, MediaKind.LIVE), panel.wholeSectionAsks)
+        assertEquals(listOf(MediaKind.LIVE, MediaKind.LIVE, MediaKind.MOVIE), panel.wholeSectionAsks)
         assertTrue("a live category was asked for on its own", panel.categoryAsks.none { it.first == MediaKind.LIVE })
-        assertTrue("the films were asked for in one reply", MediaKind.MOVIE !in panel.wholeSectionAsks)
         assertEquals("two subscriptions, a channel each", 2, writer.items.count { it.kind == MediaKind.LIVE })
         assertEquals("the stations are the radio's own load", 0, writer.items.count { it.kind == MediaKind.RADIO })
         assertTrue(logged.any { it.contains("LIVE: one reply, 1 rows, 0 under no category, 1 left to another section") })
@@ -552,11 +551,11 @@ class DefaultCatalogImporterTest {
     }
 
     /**
-     * The walk asks only for the categories the panel lists; the film it files under none is fetched once the section is
-     * in, by itself, and written beside the walk's under no group.
+     * A first load of the films is one request (owner, 2026-12-05), and its reply carries the film the panel files under no
+     * listed category: nothing is asked for after it.
      */
     @Test
-    fun `the films of no listed category are added after the walk`() = runBlocking {
+    fun `a first load of the films is one request that carries the films of no listed category`() = runBlocking {
         val panel = StrayFilmsApi()
         val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
         val later = CoroutineScope(SupervisorJob())
@@ -564,10 +563,10 @@ class DefaultCatalogImporterTest {
         importer(xtreamApi = panel, strays = later).importKind(account, MediaKind.MOVIE).toList()
         later.coroutineContext.job.children.forEach { it.join() }
 
-        assertEquals("asked for once, after the walk", listOf(MediaKind.MOVIE), panel.wholeSectionAsks)
+        assertEquals("one request, and nothing after it", listOf(MediaKind.MOVIE), panel.wholeSectionAsks)
+        assertEquals("no category asked", 0, panel.categoryAsks.size)
         assertEquals(listOf("Heat", "Loose Film"), writer.items.map { it.title }.sorted())
         assertEquals(null, writer.items.single { it.title == "Loose Film" }.groupId)
-        assertTrue(logged.any { it.contains("MOVIE: 1 rows under no listed category") })
     }
 
     /**
@@ -592,9 +591,9 @@ class DefaultCatalogImporterTest {
         assertEquals(listOf("Heat", "Loose Film"), writer.items.map { it.title }.sorted())
     }
 
-    /** A first load cut off is not a refresh, though its rows are here: it goes on with its walk and prunes nothing. */
+    /** A first load cut off is not a refresh, though its rows are here: it goes on, from one reply, and prunes nothing. */
     @Test
-    fun `a first load cut off goes on with its walk, though rows are here`() = runBlocking {
+    fun `a first load cut off goes on from one reply, though rows are here`() = runBlocking {
         val panel = StrayFilmsApi()
         val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
         writer.rowsHere = true
@@ -606,12 +605,13 @@ class DefaultCatalogImporterTest {
 
         importer(xtreamApi = panel, resume = resume).importKind(account, MediaKind.MOVIE).toList()
 
-        assertEquals("the walk, not the one reply", listOf("1"), panel.categoryAsks)
+        assertEquals("the one reply, not the walk", listOf(MediaKind.MOVIE), panel.wholeSectionAsks)
+        assertEquals(0, panel.categoryAsks.size)
         assertEquals(listOf(ImportMode.APPEND), writer.began.map { it.second })
     }
 
     @Test
-    fun `shows are walked category by category, whichever way the subscription was added`() = runBlocking {
+    fun `shows are asked for in one reply, whichever way the subscription was added`() = runBlocking {
         val panel = OneReplyShowsApi()
         val account = PlaylistSource.Xtream("http://panel:8080", "user", "pass")
         val link = server.url(PANEL_LINK).toString()
@@ -619,8 +619,8 @@ class DefaultCatalogImporterTest {
         importer(xtreamApi = panel).importKind(account, MediaKind.SERIES).toList()
         importer(xtreamApi = panel).importKind(routed(link), MediaKind.SERIES).toList()
 
-        assertEquals("the list of shows was asked for whole", emptyList<MediaKind>(), panel.wholeSectionAsks)
-        assertEquals(listOf("1", "1"), panel.categoryAsks)
+        assertEquals(listOf(MediaKind.SERIES, MediaKind.SERIES), panel.wholeSectionAsks)
+        assertEquals("no category asked on its own", emptyList<String>(), panel.categoryAsks)
         assertEquals(listOf("Dark Harbor", "Dark Harbor"), writer.items.filter { it.kind == MediaKind.SERIES }.map { it.title })
         assertNothingFrom(link)
     }
