@@ -59,7 +59,13 @@ class StalkerHttpApi(
     private val portalUrl: String,
     private val mac: String,
     private val userAgent: String? = null,
+    /** Told that the portal is the provider's, so every call to it is counted against the server's limit -- see [ProviderGate]. */
+    gate: ProviderGate = ProviderGate.SHARED,
 ) {
+
+    init {
+        gate.register(portalUrl)
+    }
 
     /**
      * Opens a session: finds the endpoint, and gets a token from it.

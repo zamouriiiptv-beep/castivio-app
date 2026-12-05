@@ -45,6 +45,11 @@ object HttpClientProvider {
          * server dropped one answer: see [RememberingDns]. A parameter so a test can name its own addresses.
          */
         dns: Dns = RememberingDns(),
+        /**
+         * The limit on calls at once to the provider's server, shared by everything derived from this client -- the pictures'
+         * client too. Null in tests, which count their own calls.
+         */
+        providerGate: ProviderGate? = null,
     ): OkHttpClient = OkHttpClient.Builder()
         .dns(dns)
         .connectTimeout(connectTimeoutSeconds, TimeUnit.SECONDS)
@@ -56,6 +61,8 @@ object HttpClientProvider {
         .connectionPool(ConnectionPool(MAX_IDLE_CONNECTIONS, KEEP_ALIVE_MINUTES, TimeUnit.MINUTES))
         .apply {
             if (eventListenerFactory != null) eventListenerFactory(eventListenerFactory)
+            // First, so a call waiting for a place on the provider's server has not yet been given anything else.
+            if (providerGate != null) addInterceptor(providerGate)
             // The cache budget comes from the device's own capabilities: a Fire
             // Stick has a few gigabytes of storage in total, a Shield has a disk.
             if (cacheDirectory != null && cacheBytes > 0) {

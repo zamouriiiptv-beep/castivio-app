@@ -7,6 +7,7 @@ import com.castivio.data.networking.CallMetricsListener
 import com.castivio.data.networking.HttpClientProvider
 import com.castivio.data.networking.HttpProviderValidator
 import com.castivio.data.networking.HttpStreamSource
+import com.castivio.data.networking.ProviderGate
 import com.castivio.domain.ProviderValidator
 import com.castivio.domain.identity.DeviceIdentity
 import dagger.Module
@@ -44,6 +45,8 @@ object NetworkingModule {
         // costs, is a property of the user's provider and not of ours: it can only be
         // learned on a real subscription, on the build that user is running.
         eventListenerFactory = CallMetricsListener.FACTORY,
+        // Four calls at once to the provider's server, the pictures' among them (owner, 2026-12-05): see `ProviderGate`.
+        providerGate = ProviderGate.SHARED,
     )
 
     @Provides

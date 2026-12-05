@@ -58,7 +58,13 @@ class XtreamHttpApi(
      * Null takes nothing anywhere: every reply is read as it arrives, which is every caller but an import.
      */
     private val spool: ReplySpool? = null,
+    /** Told that [base] is the provider's, so every call to it is counted against the server's limit -- see [ProviderGate]. */
+    gate: ProviderGate = ProviderGate.SHARED,
 ) : XtreamImportEngine.Api {
+
+    init {
+        gate.register(base)
+    }
 
     override fun categories(kind: MediaKind): Reader = open(
         XtreamUrls.api(base, username, password, action = kind.categoriesAction()),
