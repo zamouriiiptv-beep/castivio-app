@@ -89,6 +89,7 @@ import java.util.concurrent.atomic.AtomicLong
 import okhttp3.Call
 import okhttp3.Connection
 import okhttp3.ConnectionPool
+import okhttp3.Dns
 import okhttp3.EventListener
 import okhttp3.Handshake
 import okhttp3.OkHttpClient
@@ -144,6 +145,12 @@ class Media3Engine(
     context: Context,
     private val profile: EngineProfile,
     private val tuning: PlaybackTuning,
+    /**
+     * How the stream's host name becomes an address: the application's own, which remembers what it found (owner,
+     * 2026-12-05: on a café's weak Wi-Fi a channel stopped with "Unable to resolve host" for a host it had played from a
+     * moment before). A name server that drops one answer is then a lookup answered from memory, not a channel that stops.
+     */
+    dns: Dns = Dns.SYSTEM,
 ) : PlaybackEngine {
 
     private val appContext = context.applicationContext
@@ -405,6 +412,7 @@ class Media3Engine(
     private val httpClient = OkHttpClient.Builder()
         // The process's connections, not this engine's: see [sharedConnections].
         .connectionPool(sharedConnections)
+        .dns(dns)
         .connectTimeout(CONNECT_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
         .readTimeout(READ_TIMEOUT_MS.toLong(), TimeUnit.MILLISECONDS)
         // ExoPlayer owns load retries; do not add invisible transport retries underneath it.
@@ -415,6 +423,9 @@ class Media3Engine(
         .build()
 
     private val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(httpClient)
+
+    /** How the stream's host is looked up: the one given, for a test to see it is the application's. */
+    internal val nameLookups: Dns get() = httpClient.dns
 
     /**
      * The HTTP source the player reads the stream through. In a measuring build, each source it makes is read in passing by

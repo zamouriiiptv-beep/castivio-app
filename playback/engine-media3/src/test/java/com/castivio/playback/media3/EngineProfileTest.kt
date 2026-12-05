@@ -107,6 +107,28 @@ class EngineProfileTest {
      * The engines are only constructed here, never opened. Both hold their native handles
      * behind `lazy`, so no decoder and no LibVLC native library is loaded by this test.
      */
+    /**
+     * The primary looks a stream's host up the way the application does (owner, 2026-12-05): with the addresses it has
+     * found, so a name server that drops one answer on a weak Wi-Fi does not stop the channel.
+     */
+    @Test
+    fun `the primary looks hosts up with the application's own lookups`() {
+        val lookups = okhttp3.Dns { listOf(java.net.InetAddress.getLoopbackAddress()) }
+        val factory = Media3EngineFactory(
+            context = RuntimeEnvironment.getApplication(),
+            capabilities = ConservativeCapabilities,
+            memory = EngineMemory.NONE,
+            appHttp = okhttp3.OkHttpClient.Builder().dns(lookups).build(),
+        )
+
+        val primary = factory.create(EngineId.PRIMARY, MediaKind.LIVE) as Media3Engine
+        try {
+            assertTrue("the application's lookups", primary.nameLookups === lookups)
+        } finally {
+            primary.release()
+        }
+    }
+
     @Test
     fun `the factory builds two genuinely different engines`() {
         val factory = Media3EngineFactory(

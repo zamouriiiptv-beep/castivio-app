@@ -21,6 +21,8 @@ import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
+import okhttp3.Dns
+import okhttp3.OkHttpClient
 
 @Singleton
 class Media3EngineFactory @Inject constructor(
@@ -28,6 +30,12 @@ class Media3EngineFactory @Inject constructor(
     private val capabilities: DeviceCapabilities,
     /** Whether any channel has needed the backup: what decides whether LibVLC is worth getting ready. */
     private val memory: EngineMemory,
+    /**
+     * The application's client, for its name lookups alone: the player asks its own connections, and the addresses the
+     * application has found -- the provider's, the stream host's -- are the ones a lookup that fails falls back on. Null in
+     * a test, where the system's lookups are used as they are.
+     */
+    private val appHttp: OkHttpClient? = null,
 ) : EngineFactory {
 
     /** The primary's warm-up has been begun: it is asked once in the process. */
@@ -87,6 +95,7 @@ class Media3EngineFactory @Inject constructor(
             context = context,
             profile = EngineProfile.PRIMARY,
             tuning = tuningFor(kind),
+            dns = appHttp?.dns ?: Dns.SYSTEM,
         )
         EngineId.BACKUP -> VlcPlaybackEngine(
             context = context,
