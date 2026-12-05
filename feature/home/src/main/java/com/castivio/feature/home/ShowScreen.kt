@@ -382,6 +382,7 @@ fun ShowScreen(
 private fun ShowInfo(show: SeriesSummary, state: ShowState, m: CatalogMetrics, tv: Boolean, onClose: () -> Unit) {
     val colors = CastivioTheme.colors
     val details = state.details
+    val rating = showRating(details?.rating, show.rating)
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val backFocus = remember { FocusRequester() }
     BackHandler(onBack = onClose)
@@ -424,9 +425,9 @@ private fun ShowInfo(show: SeriesSummary, state: ShowState, m: CatalogMetrics, t
                 verticalArrangement = Arrangement.spacedBy(m.bandGap),
             ) {
                 ShowFacts(state, waiting = false, m = m)
-                if (details?.rating != null || details?.addedEpochSeconds != null) {
+                if (rating != null || details?.addedEpochSeconds != null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(m.rowGap), verticalAlignment = Alignment.CenterVertically) {
-                        details.rating?.let {
+                        rating?.let {
                             RatingBadge(
                                 rating = ratingText(it),
                                 labelStyle = castivioChipStyle(m.frame.fsChip),
@@ -435,7 +436,7 @@ private fun ShowInfo(show: SeriesSummary, state: ShowState, m: CatalogMetrics, t
                                 padV = m.entryPadV,
                             )
                         }
-                        details.addedEpochSeconds?.let {
+                        details?.addedEpochSeconds?.let {
                             DetailsDateChip(stringResource(R.string.movie_added, ltrToken(addedDateText(it))), m)
                         }
                     }
@@ -498,6 +499,7 @@ private fun ShowTop(
 ) {
     val colors = CastivioTheme.colors
     val details = state.details
+    val rating = showRating(details?.rating, show.rating)
     // The provider has not answered yet, and may have something to say: quiet bars stand where it would go.
     val waiting = state.asking && details == null
     val target = state.target
@@ -568,7 +570,7 @@ private fun ShowTop(
                     horizontalArrangement = Arrangement.spacedBy(m.rowGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    details?.rating?.let {
+                    rating?.let {
                         RatingBadge(
                             rating = ratingText(it),
                             labelStyle = castivioChipStyle(m.frame.fsChip),
@@ -1074,3 +1076,10 @@ private val BAR_HEIGHT = 3.dp
 
 /** The page's one column, for a test to scroll it to a section. */
 internal const val SHOW_PAGE_TAG = "castivio.show.page"
+
+/**
+ * The rating a show's page shows: what the provider said of the show when its page was opened, and where it said none, the
+ * figure its list gave -- the one on the poster the page was opened from (owner, 2026-12-05). Null where neither gave one.
+ */
+internal fun showRating(details: Double?, listed: Double?): Double? =
+    details?.takeIf { it.isFinite() && it > 0 } ?: listed?.takeIf { it.isFinite() && it > 0 }

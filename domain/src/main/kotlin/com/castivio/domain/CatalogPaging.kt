@@ -67,6 +67,11 @@ data class SeriesSummary(
     val artworkUrl: String?,
     val episodeCount: Int,
     val seasonCount: Int,
+    /**
+     * The provider's rating out of ten, as its list of shows gave it, or null when it gave none or gave zero: what the series
+     * wall draws on the poster, as the films' wall does (owner, 2026-12-05).
+     */
+    val rating: Double? = null,
 )
 
 /** A show's own row: where it came from and how its provider names it. */

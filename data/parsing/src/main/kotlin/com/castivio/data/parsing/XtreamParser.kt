@@ -254,6 +254,7 @@ object XtreamParser {
             var categoryId: String? = null
             var plot: String? = null
             var lastModified: Long? = null
+            var rating: Double? = null
 
             scanner.readObject { field ->
                 when (field) {
@@ -263,13 +264,15 @@ object XtreamParser {
                     "category_id" -> categoryId = scanner.string()
                     "plot" -> plot = scanner.string()
                     "last_modified" -> lastModified = scanner.long()
+                    // A show's row carries its rating, as a film's does: what the series wall draws on its poster.
+                    "rating" -> rating = ratingOf(scanner.string())
                 }
             }
 
             val id = seriesId
             val title = name
             if (id != null && title != null) {
-                onSeries(XtreamSeries(id, title, cover, categoryId, plot, lastModified?.takeIf { it > 0 }))
+                onSeries(XtreamSeries(id, title, cover, categoryId, plot, lastModified?.takeIf { it > 0 }, rating))
                 count++
             }
         }
@@ -675,6 +678,8 @@ data class XtreamSeries(
     val categoryId: String?,
     val plot: String?,
     val lastModifiedEpochSeconds: Long?,
+    /** The provider's rating out of ten, as its list gave it, or null when it gave none or gave zero. */
+    val rating: Double? = null,
 )
 
 data class XtreamEpisode(

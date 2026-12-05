@@ -87,8 +87,11 @@ internal fun creditNames(names: List<String>, rtl: Boolean): String {
 
 internal fun creditLines(fitted: Boolean, whenFitted: Int): Int = if (fitted) whenFitted else Int.MAX_VALUE
 
-internal fun posterRating(movie: Movie): String? =
-    movie.rating?.takeIf { it.isFinite() && it > 0 }?.let(::ratingText)
+internal fun posterRating(movie: Movie): String? = posterRating(movie.rating)
+
+/** A rating as a poster draws it -- a film's or a show's -- or null for none. */
+internal fun posterRating(rating: Double?): String? =
+    rating?.takeIf { it.isFinite() && it > 0 }?.let(::ratingText)
 
 internal fun addedDateText(epochSeconds: Long): String =
     SimpleDateFormat("dd/MM/yyyy", Locale.ROOT).format(Date(epochSeconds * MILLIS_PER_SECOND))

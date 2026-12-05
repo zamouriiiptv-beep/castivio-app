@@ -190,6 +190,7 @@ internal fun SeriesRow.toDomain(): SeriesSummary = SeriesSummary(
     artworkUrl = artworkUrl,
     episodeCount = episodeCount,
     seasonCount = seasonCount,
+    rating = rating?.takeIf { it.isFinite() && it > 0 },
 )
 
 internal fun ProgressEntity.toDomain(): PlaybackProgress = PlaybackProgress(

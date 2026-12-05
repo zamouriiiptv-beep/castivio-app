@@ -1244,6 +1244,8 @@ class XtreamImportEngine(
         episodeNumber = null,
         // When the panel last changed the show -- the date panels show as its "added", and what "newest" orders shows by.
         addedAt = series.lastModifiedEpochSeconds?.let { it * MILLIS_PER_SECOND },
+        // The show's rating from its list row, on its own row: what the series wall draws on its poster (owner, 2026-12-05).
+        rating = series.rating,
     )
 
     /**

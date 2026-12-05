@@ -98,3 +98,10 @@ internal const val SHOW_ADDED =
  */
 internal const val SHOW_POSTER =
     "COALESCE(max(CASE WHEN episode_number IS NULL THEN artwork_url END), artwork_url)"
+
+/**
+ * A show's rating, in the same kind of query: its own row's, the figure the provider's list gave it, and null for a show with
+ * no own row or with none -- an episode carries no rating.
+ */
+internal const val SHOW_RATING =
+    "max(CASE WHEN episode_number IS NULL THEN rating END)"

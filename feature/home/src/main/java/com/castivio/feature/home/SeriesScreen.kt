@@ -329,6 +329,8 @@ private fun ShowWall(
                     artworkScale = ContentScale.Fit,
                     cardFill = CastivioTheme.colors.glassFill,
                     cinematicBackdrop = true,
+                    // The show's rating on its poster, as a film's is on the films' wall (owner, 2026-12-05).
+                    rating = remember(show.rating) { posterRating(show.rating) },
                 )
             }
         }

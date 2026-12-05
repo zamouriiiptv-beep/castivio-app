@@ -513,7 +513,8 @@ interface MediaDao {
                $SHOW_POSTER AS artworkUrl,
                COUNT(episode_number) AS episodeCount,
                COUNT(DISTINCT season_number) AS seasonCount,
-               $SHOW_ORDER AS providerOrder
+               $SHOW_ORDER AS providerOrder,
+               $SHOW_RATING AS rating
         FROM media
         WHERE source_id = $ACTIVE_SOURCE AND kind = 'SERIES' AND series_id IS NOT NULL
         GROUP BY series_id
@@ -529,7 +530,8 @@ interface MediaDao {
                $SHOW_POSTER AS artworkUrl,
                COUNT(episode_number) AS episodeCount,
                COUNT(DISTINCT season_number) AS seasonCount,
-               $SHOW_ORDER AS providerOrder
+               $SHOW_ORDER AS providerOrder,
+               $SHOW_RATING AS rating
         FROM media
         WHERE source_id = $ACTIVE_SOURCE AND kind = 'SERIES' AND series_id IS NOT NULL AND group_id = :groupId
         GROUP BY series_id
@@ -568,7 +570,8 @@ interface MediaDao {
                $SHOW_POSTER AS artworkUrl,
                COUNT(episode_number) AS episodeCount,
                COUNT(DISTINCT season_number) AS seasonCount,
-               $SHOW_ORDER AS providerOrder
+               $SHOW_ORDER AS providerOrder,
+               $SHOW_RATING AS rating
         FROM media
         WHERE source_id = $ACTIVE_SOURCE AND kind = 'SERIES' AND series_id IS NOT NULL
           AND (:match IS NULL OR series_id IN (
@@ -593,7 +596,8 @@ interface MediaDao {
                $SHOW_POSTER AS artworkUrl,
                COUNT(episode_number) AS episodeCount,
                COUNT(DISTINCT season_number) AS seasonCount,
-               $SHOW_ORDER AS providerOrder
+               $SHOW_ORDER AS providerOrder,
+               $SHOW_RATING AS rating
         FROM media
         WHERE source_id = $ACTIVE_SOURCE AND kind = 'SERIES' AND series_id IS NOT NULL AND group_id = :groupId
           AND (:match IS NULL OR series_id IN (
@@ -624,7 +628,8 @@ interface MediaDao {
                m.artwork_url AS artworkUrl,
                (SELECT COUNT(e.episode_number) FROM media e WHERE e.series_id = m.series_id AND e.source_id = m.source_id) AS episodeCount,
                (SELECT COUNT(DISTINCT e.season_number) FROM media e WHERE e.series_id = m.series_id AND e.source_id = m.source_id) AS seasonCount,
-               m.provider_order AS providerOrder
+               m.provider_order AS providerOrder,
+               m.rating AS rating
         FROM favorite f
         CROSS JOIN media m ON m.id = f.media_id
         WHERE m.source_id = $ACTIVE_SOURCE AND m.kind = 'SERIES' AND m.series_id IS NOT NULL AND m.episode_number IS NULL
@@ -654,7 +659,8 @@ interface MediaDao {
                $SHOW_POSTER AS artworkUrl,
                COUNT(episode_number) AS episodeCount,
                COUNT(DISTINCT season_number) AS seasonCount,
-               $SHOW_ORDER AS providerOrder
+               $SHOW_ORDER AS providerOrder,
+               $SHOW_RATING AS rating
         FROM media
         INNER JOIN (
             SELECT w.series_id AS showId, MAX(p.updated_at) AS watchedAt
@@ -735,4 +741,5 @@ data class SeriesRow(
     val episodeCount: Int,
     val seasonCount: Int,
     val providerOrder: Int,
+    val rating: Double?,
 )

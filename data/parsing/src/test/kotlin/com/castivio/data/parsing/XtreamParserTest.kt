@@ -138,6 +138,22 @@ class XtreamParserTest {
         assertEquals(1_700_000_001L, show.lastModifiedEpochSeconds)
     }
 
+    /** A show's list row carries its rating, read as a film's is: a figure above zero, and none for zero or nothing. */
+    @Test
+    fun `a show's rating is read from its list row, and zero is none`() {
+        val json = """
+            [{"name":"Dark","series_id":1,"rating":"8.7"},
+             {"name":"Chicago Med","series_id":2,"rating":"0"},
+             {"name":"Hunted","series_id":3,"rating":""},
+             {"name":"Hard","series_id":4}]
+        """.trimIndent()
+        val series = mutableListOf<XtreamSeries>()
+
+        XtreamParser.parseSeries(StringReader(json)) { series.add(it) }
+
+        assertEquals(listOf(8.7, null, null, null), series.map { it.rating })
+    }
+
     @Test
     fun `series info yields episodes with seasons from the keys`() {
         val json = """
