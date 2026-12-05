@@ -27,6 +27,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.castivio.core.design.components.CastivioIntro
 import com.castivio.core.design.input.KeyRelay
+import com.castivio.core.design.input.KeyboardDismissal
 import com.castivio.core.design.input.LocalKeyRelay
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.platform.AndroidDeviceCapabilities
@@ -237,36 +238,39 @@ class MainActivity : ComponentActivity() {
                     // phone sideways is not that.
                     var introDone by rememberSaveable { mutableStateOf(false) }
 
-                    Box(Modifier.fillMaxSize()) {
-                        // One exit question, above the gate and the shell alike.
-                        // Both used to call `finish()` directly and only the
-                        // shell asked first -- which the gate makes unreachable
-                        // on a fresh install. See `ExitGuard`.
-                        ExitGuard(onExit = { finish() }) { askToExit ->
-                            SplashGate(
-                                onExit = askToExit,
-                                home = {
-                                    ShellScreen(
-                                        motionLevel = motionLevel,
-                                        onMotionLevel = { motionLevel = it },
-                                        onExit = askToExit,
-                                    )
-                                },
-                            )
-                        }
+                    // The keyboard goes with a touch, OK or Back anywhere but the field -- see `KeyboardDismissal`.
+                    KeyboardDismissal {
+                        Box(Modifier.fillMaxSize()) {
+                            // One exit question, above the gate and the shell alike.
+                            // Both used to call `finish()` directly and only the
+                            // shell asked first -- which the gate makes unreachable
+                            // on a fresh install. See `ExitGuard`.
+                            ExitGuard(onExit = { finish() }) { askToExit ->
+                                SplashGate(
+                                    onExit = askToExit,
+                                    home = {
+                                        ShellScreen(
+                                            motionLevel = motionLevel,
+                                            onMotionLevel = { motionLevel = it },
+                                            onExit = askToExit,
+                                        )
+                                    },
+                                )
+                            }
 
-                        // Last, so it is over everything, and gone the moment it
-                        // is done -- a transparent full-screen box that stayed
-                        // would eat every touch that landed on it.
-                        if (!introDone) {
-                            CastivioIntro(onFinished = { introDone = true })
-                        }
+                            // Last, so it is over everything, and gone the moment it
+                            // is done -- a transparent full-screen box that stayed
+                            // would eat every touch that landed on it.
+                            if (!introDone) {
+                                CastivioIntro(onFinished = { introDone = true })
+                            }
 
-                        // Above even the intro, because a build that crashed on launch
-                        // would otherwise hide its own report behind the thing that
-                        // crashed. Debug only, and it draws nothing when there is no
-                        // report to show.
-                        CrashReportSheet()
+                            // Above even the intro, because a build that crashed on launch
+                            // would otherwise hide its own report behind the thing that
+                            // crashed. Debug only, and it draws nothing when there is no
+                            // report to show.
+                            CrashReportSheet()
+                        }
                     }
                 }
             }

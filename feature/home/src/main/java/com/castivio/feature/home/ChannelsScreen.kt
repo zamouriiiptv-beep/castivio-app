@@ -140,6 +140,7 @@ import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.components.castivioTitleStyle
 import com.castivio.core.design.components.formatCount
 import com.castivio.core.design.components.ltrToken
+import com.castivio.core.design.input.typingArea
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
@@ -900,7 +901,7 @@ internal fun RailSearch(
             singleLine = true,
             textStyle = words.copy(color = colors.onBackground),
             cursorBrush = SolidColor(colors.secondary),
-            modifier = Modifier.weight(1f).then(focusModifier),
+            modifier = Modifier.weight(1f).typingArea().then(focusModifier),
             decorationBox = { field ->
                 // The placeholder is drawn under the field rather than inside it, so an
                 // empty box says what it is for without the hint becoming the value.
@@ -1034,6 +1035,7 @@ internal fun HeaderSearchField(
             ),
             modifier = Modifier
                 .weight(1f)
+                .typingArea()
                 .focusRequester(fieldFocus)
                 .then(focusModifier)
                 .onFocusChanged { onFocusChange(it.isFocused) },

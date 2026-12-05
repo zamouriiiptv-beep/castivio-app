@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import com.castivio.core.design.input.typingArea
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Motion
@@ -341,6 +342,7 @@ fun CastivioTextField(
                             interactionSource = interaction,
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .typingArea()
                                 .onFocusChanged { focused = it.isFocused }
                                 .semantics {
                                     contentDescription = label
