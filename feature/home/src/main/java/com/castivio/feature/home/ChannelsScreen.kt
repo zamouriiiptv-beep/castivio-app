@@ -65,6 +65,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.derivedStateOf
@@ -290,6 +291,8 @@ fun ChannelsScreen(
     val fullGuide by previewModel.fullGuide.collectAsStateWithLifecycle()
     val qualities by previewModel.quality.collectAsStateWithLifecycle()
     val searchText by model.searchText.collectAsStateWithLifecycle()
+    // Leaving the board ends its searches (owner, 2026-12-05): coming back finds empty fields, not the last thing looked for.
+    DisposableEffect(model) { onDispose { model.clearSearches() } }
     // Whether the header's field has the remote. The list takes the first focus when it first has
     // rows; it must not take it back from a field somebody is typing into when the results come
     // and go under their keys.
@@ -387,17 +390,23 @@ fun ChannelsScreen(
                     previewModel.select(channel, number)
                     // With the list it was pressed in: the bouquet and the search the rows are those
                     // of. The large player's channel keys step through that list, in its order.
+                    // A channel found by the header's search is a channel found (owner, 2026-12-05): the field is emptied and
+                    // the board opens the channel's own bouquet, so the list it is left on, and the one the keys step
+                    // through, is one the channel is in.
+                    val found = latestState.search.isNotEmpty()
                     val list = CatalogQuery(
                         kind = CatalogSection.Live.kind,
-                        groupId = latestState.selectedGroup,
+                        groupId = if (found) channel.groupId else latestState.selectedGroup,
                         sort = latestState.sort,
-                        search = latestState.search,
+                        search = "",
                         favorites = latestState.favorites,
                         // The keys step through the channel's own bouquet from here -- see `rank` for why.
                         recent = latestState.recent,
                     )
                     // What was on, for the loading screen: from the guide the board already holds, and only if it is this channel's.
                     channel.asSelection()?.copy(listed = list)?.withProgramme(latestPreview.guide?.now)?.let(latestPlay)
+                    if (found) model.choose(channel.groupId)
+                    model.clearSearches()
                     Unit
                 }
                 when (pressVerdictFor(live = true, channelId = channel.id, known = lockModel.locked.value)) {

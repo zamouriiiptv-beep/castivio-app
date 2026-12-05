@@ -514,6 +514,15 @@ class BrowseViewModel @Inject constructor(
         typed.value = text
     }
 
+    /**
+     * Both fields emptied (owner, 2026-12-05): a channel was chosen from what was found, or the viewer left the screen. A
+     * search is for finding, and once it has found, or been left, the board is the bouquet again and the rail all of them.
+     */
+    fun clearSearches() {
+        typed.value = ""
+        railFilter.value = ""
+    }
+
     /** What the rail's field was typed into. Empty shows every category again. */
     fun filterGroups(text: String) {
         if (arrangement.value != null) return
@@ -534,6 +543,8 @@ class BrowseViewModel @Inject constructor(
         favoritesOpen.value = false
         recentOpen.value = false
         typed.value = ""
+        // The bouquet looked for is found (owner, 2026-12-05): the rail is the whole rail again, with it chosen.
+        railFilter.value = ""
         askEarly(groupId)
     }
 
