@@ -4842,11 +4842,11 @@ class PlayerPathTest {
     private fun PlayerViewModel.rewind(): TimeShiftState = state.value!!.timeShift
 
     /**
-     * **Support is confirmed, and after the picture.** The archive is asked about a moment after the first frame, and what it
-     * says is what the pill is drawn from: a channel is not offered a rewind on its provider's claim.
+     * **Claimed at once, confirmed after the picture.** The pill is drawn with the bar's other buttons on the provider's word, and
+     * the archive is asked about a moment after the first frame: what it says is what the pill is kept on.
      */
     @Test
-    fun `a channel with an archive is offered the rewind a moment after its picture and not before`() = playerTest {
+    fun `a channel with an archive shows the rewind at once and has it confirmed a moment after its picture`() = playerTest {
         val source = FakeRewind()
         val model = model()
         model.open(rewindable(source))
@@ -4855,7 +4855,8 @@ class PlayerPathTest {
         runCurrent()
 
         assertEquals("the archive is not asked on the way to the picture", 0, source.asked)
-        assertFalse(model.rewind().offered)
+        assertTrue("the pill is there with the other buttons", model.rewind().offered)
+        assertTrue("on the provider's word", model.rewind().claimed)
 
         advanceTimeBy(PlayerViewModel.TIMESHIFT_SETTLE_MS)
         runCurrent()
@@ -4863,6 +4864,7 @@ class PlayerPathTest {
         assertEquals(1, source.asked)
         assertEquals(source.offered, model.rewind().choices)
         assertTrue(model.rewind().offered)
+        assertFalse("confirmed now", model.rewind().claimed)
         assertFalse("offered is not opened", model.rewind().open)
     }
 
@@ -5235,7 +5237,8 @@ class PlayerPathTest {
 
         val now = model.state.value!!
         assertFalse(now.timeShift.shifted)
-        assertFalse(now.timeShift.offered)
+        assertTrue("the next channel's pill, on its provider's word", now.timeShift.claimed)
+        assertTrue("and nothing of the last channel's archive", now.timeShift.choices.isEmpty())
         assertEquals(0L, now.behindLiveMs)
         assertEquals("the kept engine is handed the next channel", "http://provider.tv/live/2.ts", engine.opened.last().url)
 
@@ -5273,9 +5276,9 @@ class PlayerPathTest {
         assertTrue("and the pill is still there", model.rewind().offered)
     }
 
-    /** The pill is drawn only for what has been proved, so a press that arrives before the archive has been read opens nothing. */
+    /** The pill is drawn on the provider's word, so a press before the archive was read asks it then, and opens what it offers. */
     @Test
-    fun `a press before the archive has been read opens nothing and asks nothing`() = playerTest {
+    fun `a press before the archive has been read asks it and opens what it offers`() = playerTest {
         val source = FakeRewind()
         val model = model()
         model.open(rewindable(source))
@@ -5286,8 +5289,27 @@ class PlayerPathTest {
         model.openTimeShift(true)
         runCurrent()
 
-        assertFalse(model.rewind().open)
-        assertEquals(0, source.asked)
+        assertTrue(model.rewind().open)
+        assertEquals(1, source.asked)
+        assertEquals(source.offered, model.rewind().choices)
+        assertFalse("confirmed now", model.rewind().claimed)
+    }
+
+    /** A claim the archive does not bear out: the press opens nothing, and the pill goes. */
+    @Test
+    fun `a pill on the provider's word that the archive does not bear out goes`() = playerTest {
+        val source = FakeRewind(offered = emptyList())
+        val model = model()
+        model.open(rewindable(source))
+        runCurrent()
+        engines.last.renderFirstFrame()
+        runCurrent()
+        assertTrue(model.rewind().offered)
+
+        advanceTimeBy(PlayerViewModel.TIMESHIFT_SETTLE_MS)
+        runCurrent()
+
+        assertFalse(model.rewind().offered)
     }
 
     /** The strip closes on the press, and does not wait for the archive to make an address. */

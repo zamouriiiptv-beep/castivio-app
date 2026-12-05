@@ -288,9 +288,15 @@ data class TimeShiftState(
     val shifted: Boolean = false,
     /** The last rewind could not be made and the picture is back on the live edge: the bar says so for a few seconds. */
     val failed: Boolean = false,
+    /**
+     * The provider says the channel keeps an archive, and the archive has not been read yet. The pill is drawn on that word, with the
+     * bar's other buttons, rather than two seconds and an answer later (owner, 2026-12-05); the reading a moment after the picture
+     * then confirms it, or takes the pill away.
+     */
+    val claimed: Boolean = false,
 ) {
-    /** Whether the pill that opens the strip is drawn: there is somewhere to go back to. */
-    val offered: Boolean get() = choices.isNotEmpty()
+    /** Whether the pill that opens the strip is drawn: there is somewhere to go back to, or the provider says there is. */
+    val offered: Boolean get() = choices.isNotEmpty() || claimed
 }
 
 /**

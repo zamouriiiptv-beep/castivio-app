@@ -422,6 +422,8 @@ class PlayerViewModel @Inject constructor(
             // A channel chosen in the list of channels leaves the list open (owner, 2026-12-04): the next one is tried from
             // where the viewer is, and the second press on the channel on screen, or Back, is what closes it.
             sheet = Sheet.Playlist.takeIf { _state.value?.sheet == it && request.isLive },
+            // The rewind's pill with the bar's other buttons, on the provider's word: see [TimeShiftState.claimed].
+            timeShift = TimeShiftState(claimed = request.supportsTimeshift),
         )
         if (kept != null) reopen(kept, request) else start(request, engineId, ready)
         diagnose(case)
@@ -1831,9 +1833,9 @@ class PlayerViewModel @Inject constructor(
     /**
      * Asks the channel's archive what it offers, a moment after a picture, and says the answer once.
      *
-     * **Support is confirmed and not claimed.** The pill is drawn only for a channel whose archive has been read and proved to reach back
-     * -- see `TimeShiftPolicy` -- so nothing here draws on the provider's word alone, and a channel with no archive that can be
-     * addressed, or one that did not answer, simply has no pill. The moment is [TIMESHIFT_SETTLE_MS] after the picture, so a viewer
+     * **Support is claimed, then confirmed.** The pill is drawn at once on the provider's word ([TimeShiftState.claimed], owner,
+     * 2026-12-05), and kept only for a channel whose archive is then read and proved to reach back -- see `TimeShiftPolicy`: a channel
+     * with no archive that can be addressed, or one that did not answer, loses it. The moment is [TIMESHIFT_SETTLE_MS] after the picture, so a viewer
      * zapping through channels asks the provider nothing: the job is cancelled with the source it was begun for.
      */
     private fun offerTimeShift(request: PlayerRequest) {
@@ -1846,7 +1848,7 @@ class PlayerViewModel @Inject constructor(
             val choices = choicesOf(source)
             val now = _state.value ?: return@launch
             if (now.request != request) return@launch
-            _state.value = now.copy(timeShift = now.timeShift.copy(choices = choices))
+            _state.value = now.copy(timeShift = now.timeShift.copy(choices = choices, claimed = false))
         }
     }
 
@@ -1863,7 +1865,7 @@ class PlayerViewModel @Inject constructor(
     /**
      * Opens or closes the strip of places.
      *
-     * Opened, it is read again first -- from the archive's memory, so not a request -- and shown only if something is still offered: a
+     * Opened, it is read again first -- from the archive's memory, so not a request, unless the pill is still only claimed -- and shown only if something is still offered: a
      * choice that has lapsed since the pill was drawn is not put in front of the viewer. **Nothing here touches the picture**: the strip
      * is the bar's row, in the bar, and neither the surface nor the engine is asked anything by opening it.
      */
@@ -1881,7 +1883,7 @@ class PlayerViewModel @Inject constructor(
             val choices = choicesOf(source)
             val now = _state.value ?: return@launch
             if (now.request != request) return@launch
-            _state.value = now.copy(timeShift = now.timeShift.copy(choices = choices, open = choices.isNotEmpty()))
+            _state.value = now.copy(timeShift = now.timeShift.copy(choices = choices, open = choices.isNotEmpty(), claimed = false))
         }
     }
 
