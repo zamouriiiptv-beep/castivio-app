@@ -43,7 +43,10 @@ fun PlayerChannelList(
     modifier: Modifier = Modifier,
     model: ChannelListViewModel = hiltViewModel(),
 ) {
-    LaunchedEffect(list, channelId) { model.open(list, channelId) }
+    // Read once each time the list is opened, on the channel on screen then. A channel chosen in it while it stays open
+    // only moves the playing mark: reading it again would empty the rows for a moment and put them back (owner,
+    // 2026-12-05). Opened again later, it opens on the channel on screen by then.
+    LaunchedEffect(list) { model.open(list, channelId) }
     val state by model.state.collectAsStateWithLifecycle()
 
     // Said once the list is known, and said as it is: nothing before, the length after.
