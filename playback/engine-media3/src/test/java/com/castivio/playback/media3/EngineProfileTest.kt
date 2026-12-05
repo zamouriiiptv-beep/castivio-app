@@ -113,7 +113,9 @@ class EngineProfileTest {
      */
     @Test
     fun `the primary looks hosts up with the application's own lookups`() {
-        val lookups = okhttp3.Dns { listOf(java.net.InetAddress.getLoopbackAddress()) }
+        val lookups = object : okhttp3.Dns {
+            override fun lookup(hostname: String): List<java.net.InetAddress> = listOf(java.net.InetAddress.getLoopbackAddress())
+        }
         val factory = Media3EngineFactory(
             context = RuntimeEnvironment.getApplication(),
             capabilities = ConservativeCapabilities,
