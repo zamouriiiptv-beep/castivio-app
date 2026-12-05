@@ -23,14 +23,16 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -255,7 +257,7 @@ fun HomeScreen(
         onStopOrDispose { model.leftHome() }
     }
 
-    // `safeDrawing`, and the metrics are read from what is left after it: turned
+    // The window's insets, and the metrics are read from what is left after them: turned
     // sideways the system's own navigation sits on one *side*, so a screen that
     // measured the display would size itself to room it does not have and draw its
     // trailing column underneath the navigation.
@@ -266,7 +268,13 @@ fun HomeScreen(
     // card ([SectionBoard]'s `radioExtra`); the metrics are still read as if the inset were symmetric, so every other card,
     // the header's buttons and the footer's facts keep the size they had. Start and end rather than left and right, so
     // turning the device over moves the margin with the cutout.
-    val safeArea = WindowInsets.safeDrawing.asPaddingValues()
+    //
+    // **What stays put, and not the keyboard** (owner, 2026-12-05). `safeDrawing` is the union of the bars, the cutout
+    // *and the keyboard*, and the navigation bar the system brings back while a keyboard is up: coming back from the
+    // playlist form, Home was laid out squeezed into the strip above the closing keys and then grew to the whole screen.
+    // Home takes no typing, so it is padded as Channels is -- by the cutout, and the status bar should one show -- and a
+    // keyboard or a navigation bar swiped back for a moment is drawn over it without changing its size.
+    val safeArea = WindowInsets.statusBars.union(WindowInsets.displayCutout).asPaddingValues()
     val reading = LocalLayoutDirection.current
     val startInset = safeArea.calculateStartPadding(reading)
     val endInset = safeArea.calculateEndPadding(reading)
