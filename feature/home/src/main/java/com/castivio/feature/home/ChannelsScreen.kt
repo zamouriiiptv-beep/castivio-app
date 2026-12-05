@@ -1537,6 +1537,17 @@ internal fun CategoryRail(
         LaunchedEffect(railState, heldBouquet, state.shownGroups) {
             if (heldBouquet != null) railState.keepInView(state.shownGroups.indexOfFirst { it.id == heldBouquet })
         }
+        // The bouquet opened from elsewhere -- a channel pressed from the search opens its own -- is brought into the
+        // column, lit, so the viewer sees whose channels are on the right (owner, 2026-12-05). The bouquets are the column's
+        // last rows, whatever entries stand above them. One already in view stays where it is.
+        val latestShown by rememberUpdatedState(state.shownGroups)
+        LaunchedEffect(railState, state.selectedGroup, state.groupFilter, modal) {
+            val opened = state.selectedGroup ?: return@LaunchedEffect
+            if (modal) return@LaunchedEffect
+            val at = latestShown.indexOfFirst { it.id == opened }
+            if (at < 0) return@LaunchedEffect
+            railState.keepInView(railState.layoutInfo.totalItemsCount - latestShown.size + at)
+        }
 
         LazyColumn(
             state = railState,
