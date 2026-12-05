@@ -1151,7 +1151,6 @@ private fun Board(
                     HideBar(hiding = choosing, m = m, onConfirm = hider.confirm, onCancel = hider.cancel)
                 }
 
-                LoadStrip(section = PerfSection.CHANNELS, runningOnly = true, fontSize = m.frame.fsLabel)
                 // The failure still gets said, as a line rather than as a wall. A
                 // refresh that did not work is worth knowing about; it is not worth
                 // the catalogue.

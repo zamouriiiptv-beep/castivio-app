@@ -172,7 +172,6 @@ private fun MoviesBoard(
             // No frame round the board (owner, 2026-11-26): its columns are Home's cards, as on the channels' board.
             .padding(m.panelPad),
     ) {
-        LoadStrip(section = PerfSection.MOVIES, runningOnly = true, fontSize = m.frame.fsLabel)
         FetchNotice(fetch = state.fetch, firstLoad = state.firstLoad, m = m, onRetry = model::refresh)
 
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {

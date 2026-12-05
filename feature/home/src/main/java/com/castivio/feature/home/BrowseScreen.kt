@@ -70,6 +70,7 @@ import com.castivio.domain.MediaItem
 import com.castivio.domain.SectionLoad
 import com.castivio.domain.SeriesSummary
 import com.castivio.domain.SortOrder
+import kotlinx.coroutines.delay
 
 /**
  * One section of the catalogue, categories first.
@@ -456,6 +457,15 @@ internal fun <T : Any> Paged(
  */
 @Composable
 private fun LoadingRows(m: CatalogMetrics) {
+    // Not at once (owner, 2026-12-05): a section read from the device answers in a fraction of a second, and bars drawn
+    // for that fraction flashed in front of the posters like another screen underneath. They come only for a wait a
+    // viewer would notice; until then the board is simply its background.
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(SKELETON_AFTER_MS)
+        shown = true
+    }
+    if (!shown) return
     Column(
         Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(m.rowGap),
@@ -685,6 +695,9 @@ private const val ALL_CATEGORIES = "castivio.all"
 
 /** Enough placeholder rows to fill a television without pretending to know the count. */
 private const val SKELETON_ROWS = 8
+
+/** How long a section may take before its skeleton is drawn: under it, the rows arrive onto an empty board. */
+private const val SKELETON_AFTER_MS = 400L
 
 /**
  * The next order in the cycle.
