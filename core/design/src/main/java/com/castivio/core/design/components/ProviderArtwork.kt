@@ -114,7 +114,8 @@ import kotlin.math.roundToInt
  *   is not scaled by it, **and neither is a picture that is on a plate**, which is drawn whole inside it.
  *   1 is the picture as fitted.
  * @param noLogo what is drawn, in the tile's place, for a logo there is none of or that did not come: the radio's headphones
- *   (owner, 2026-12-03, `design/mockups/radio-no-logo-ar.png`). Null is the tile.
+ *   (owner, 2026-12-03, `design/mockups/radio-no-logo-ar.png`), from the first frame until a logo comes (2026-12-05). Null is the
+ *   tile, after [ArtworkPolicy.TILE_AFTER_MS].
  */
 @Composable
 fun ProviderArtwork(
@@ -199,7 +200,11 @@ fun ProviderArtwork(
             )
         }
         // After the picture, so that it is over it -- and gone when the picture has come: see [ArtworkSlot.showsTile].
-        if (ArtworkSlot.showsTile(address, failed, arrived, waitedOut)) {
+        // A picture of its own for no logo -- the radio's headphones -- is drawn at once, and not after the wait (owner, 2026-12-05):
+        // a station's logo address is often one that never answers, and the slot stood empty for the wait first. It is what the
+        // slot shows until the logo comes, and the logo takes its place then. The plain tile keeps the wait: a coloured square
+        // flashing before every channel's logo is movement nobody asked for.
+        if (ArtworkSlot.showsTile(address, failed, arrived, waitedOut || noLogo != null)) {
             // Decorative: the name beside it is already the row's label, and announcing "no image" on every second row would make
             // a screen reader unusable on this list.
             if (noLogo != null) {
