@@ -185,6 +185,9 @@
     <!-- The statistics panel, which is only ever built when it is opened -->
     <string name="stat_resolution">Resolution</string>
     <string name="stat_frame_rate">Frame rate</string>
+    <string name="stat_scan_type">Scan type</string>
+    <string name="stat_scan_interlaced">Interlaced</string>
+    <string name="stat_scan_progressive">Progressive</string>
     <string name="stat_codec">Codec</string>
     <string name="stat_decoder">Decoder</string>
     <string name="stat_bitrate">Bitrate</string>
