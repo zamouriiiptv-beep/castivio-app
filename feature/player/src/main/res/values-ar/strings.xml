@@ -163,6 +163,9 @@
 
     <string name="stat_resolution">الدقة</string>
     <string name="stat_frame_rate">الإطارات</string>
+    <string name="stat_scan_type">نوع المسح</string>
+    <string name="stat_scan_interlaced">متشابك (Interlaced)</string>
+    <string name="stat_scan_progressive">تقدّمي (Progressive)</string>
     <string name="stat_codec">الترميز</string>
     <string name="stat_decoder">مُفكّك الفيديو</string>
     <string name="stat_bitrate">معدّل البت</string>
