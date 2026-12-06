@@ -1200,24 +1200,6 @@ class Media3Engine(
             val subtitle = mutableListOf<Track>()
             val video = mutableListOf<Track>()
 
-            // Diagnostic boundary 1: subtitle formats exposed by Media3's container parser.
-            // This is NOT a raw manifest/transport-stream dump; it records only what Media3 discovered.
-            val discoveredSubtitles = tracks.groups
-                .filter { it.type == C.TRACK_TYPE_TEXT }
-                .flatMap { group ->
-                    (0 until group.length).map { i ->
-                        val format = group.getTrackFormat(i)
-                        "id=${trackId(group, i)},lang=${format.language ?: "und"}," +
-                            "label=${format.label ?: "-"},mime=${format.sampleMimeType ?: "-"}," +
-                            "selected=${group.isTrackSelected(i)}"
-                    }
-                }
-            Log.i(
-                TAG,
-                "SUBTITLE_DIAG stage=media3_discovered live=$liveRequest count=${discoveredSubtitles.size} " +
-                    "tracks=${discoveredSubtitles.joinToString(" || ")}",
-            )
-
             for (group in tracks.groups) {
                 // A channel offers no subtitle track: the stream may declare some, and none of them is a choice.
                 if (liveRequest && group.type == C.TRACK_TYPE_TEXT) continue
@@ -1251,11 +1233,6 @@ class Media3Engine(
                 }
             }
             _tracks.value = TrackSet(audio = audio, subtitle = subtitle, video = video)
-            Log.i(
-                TAG,
-                "SUBTITLE_DIAG stage=media3_exposed count=${subtitle.size} " +
-                    "tracks=${subtitle.joinToString(" || ") { "id=${it.id},lang=${it.language ?: "und"},label=${it.label},selected=${it.selected}" }}",
-            )
             val callbackFinishedAt = SystemClock.elapsedRealtime()
             if (tracksProcessingMs == null) tracksProcessingMs = (callbackFinishedAt - callbackStartedAt).coerceAtLeast(0)
             if (tracksKnownAt == 0L && tracks.groups.isNotEmpty()) tracksKnownAt = callbackFinishedAt
