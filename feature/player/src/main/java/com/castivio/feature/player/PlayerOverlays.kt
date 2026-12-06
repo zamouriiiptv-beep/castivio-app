@@ -600,6 +600,13 @@ internal fun BoxScope.StatisticsPanel(state: PlayerState, actions: PlayerActions
             if (s.width != null && s.height != null) "${s.width}×${s.height}" else null
         } ?: unknown),
         stringResource(R.string.stat_frame_rate) to (sample?.frameRate?.let { "%.0f f/s".format(it) } ?: unknown),
+        stringResource(R.string.stat_scan_type) to stringResource(
+            when (sample?.interlaced) {
+                true -> R.string.stat_scan_interlaced
+                false -> R.string.stat_scan_progressive
+                null -> R.string.stat_unknown
+            },
+        ),
         stringResource(R.string.stat_codec) to listOfNotNull(sample?.videoCodec, sample?.audioCodec)
             .map { it.substringAfterLast('/').uppercase() }
             .joinToString(" · ")
