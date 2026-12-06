@@ -34,6 +34,22 @@ class SubtitleQueryTest {
     }
 
     @Test
+    fun `provider subtitle language prefixes are removed`() {
+        listOf(
+            "AR-SUBS - Spider-Man: Brand New Day (2026)",
+            "EN-SUBS - Spider-Man: Brand New Day (2026)",
+            "FR-SUBS - Spider-Man: Brand New Day (2026)",
+            "AR_SUBS - Spider-Man: Brand New Day (2026)",
+            "[AR-SUBS] Spider-Man: Brand New Day (2026)",
+            "AR - Spider-Man: Brand New Day (2026)",
+        ).forEach { written ->
+            val query = SubtitleQuery.parse(written)
+            assertEquals(written, "Spider-Man: Brand New Day", query.title)
+            assertEquals(written, 2026, query.year)
+        }
+    }
+
+    @Test
     fun `a name that starts with capitals is kept`() {
         assertEquals("IT: Chapter Two", SubtitleQuery.parse("IT: Chapter Two").title)
         assertEquals("Us", SubtitleQuery.parse("US (2019)").title)
