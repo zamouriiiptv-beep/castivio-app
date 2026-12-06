@@ -369,7 +369,10 @@ data class SubtitleQuery(
         private val ARABIC_SEASON = Regex("""الموسم\s*(\d{1,2})""")
         private val ARABIC_EPISODE = Regex("""الحلقة\s*(\d{1,3})""")
 
-        private val LANGUAGE_TAG = Regex("""^\s*(?:[|\[(]\s*[A-Z]{2,3}\s*[|\])]|[A-Z]{2,3}\s*[|]|[A-Z]{2,3}\s+[-–—])\s*""")
+        private val LANGUAGE_TAG = Regex(
+            """^\s*(?:[|\[(]\s*[A-Z]{2,3}(?:[-_ ]SUBS)?\s*[|)\]]|[A-Z]{2,3}(?:[-_ ]SUBS)?\s*[-–—|])\s*""",
+            RegexOption.IGNORE_CASE,
+        )
 
         private val LEADING_CATEGORY = Regex("""^(فيلم|مسلسل|برنامج|مسرحية|حلقة)\s+""")
 
