@@ -674,6 +674,12 @@ private fun PlayControl(state: PlayerState, actions: PlayerActions) {
     // screen composed from a fixture, which has no engine to ask.
     val playing = state.playRequested ?: (state.picture is Picture.Playing)
     val (focused, focusModifier) = rememberIsFocused()
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        // The play control is the stable entry point for D-pad navigation when the
+        // expanded player's controls first appear.
+        runCatching { focusRequester.requestFocus() }
+    }
     // The ring is the brand's ramp, azure into violet, and it is what makes this the one control
     // the eye lands on: the reference draws it round the play control alone.
     val ring = Brush.horizontalGradient(listOf(colors.hueAzure, colors.hueViolet))
@@ -681,6 +687,7 @@ private fun PlayControl(state: PlayerState, actions: PlayerActions) {
     Box(
         Modifier
             .size(playSize())
+            .focusRequester(focusRequester)
             .then(focusModifier)
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = actions.onPlayPause)
             .testTag(PlayerTags.PLAY),
