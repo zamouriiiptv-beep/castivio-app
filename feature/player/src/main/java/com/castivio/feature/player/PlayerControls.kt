@@ -43,6 +43,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusGroup
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -126,6 +127,9 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
     Row(
         Modifier
             .fillMaxWidth()
+            // Keep the upper controls together so vertical D-pad movement from the
+            // transport resolves into the nearest available top action.
+            .focusGroup()
             .testTag(PlayerTags.TOP),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
@@ -362,7 +366,7 @@ private fun Chip(text: String, fill: Color?, ink: Color, ringed: Boolean, tag: S
 private fun ActionCluster(state: PlayerState, actions: PlayerActions, modifier: Modifier = Modifier) {
     val live = state.request.isLive
     Row(
-        modifier,
+        modifier.focusGroup(),
         horizontalArrangement = Arrangement.spacedBy(barGap()),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -440,6 +444,9 @@ internal fun BottomBar(state: PlayerState, actions: PlayerActions) {
     Column(
         Modifier
             .fillMaxWidth()
+            // Treat the timeline and transport as one navigation region, paired
+            // with TopBar so Up/Down can move between the two control bands.
+            .focusGroup()
             .chromePlate(CastivioTheme.colors, trimTop = trim)
             .testTag(PlayerTags.BOTTOM),
     ) {
