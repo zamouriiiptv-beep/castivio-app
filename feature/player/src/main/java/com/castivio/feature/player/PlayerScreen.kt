@@ -19,6 +19,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -302,7 +305,19 @@ private fun VideoSurface(
     mode: PlayerMode,
 ) {
     val taps = remember { MutableInteractionSource() }
+    val videoFocusRequester = remember { FocusRequester() }
     val covered = state.statistics || state.sheet != null
+    val videoCanFocus = !state.controls &&
+        !state.locked &&
+        state.sheet == null &&
+        !state.statistics &&
+        state.picture !is Picture.Opening
+
+    // The picture owns the remote only while the chrome is hidden. Once the controls
+    // appear, focus belongs to the transport instead of this full-screen click target.
+    LaunchedEffect(videoCanFocus) {
+        if (videoCanFocus) runCatching { videoFocusRequester.requestFocus() }
+    }
     val label = stringResource(
         when {
             mode == PlayerMode.Compact -> R.string.player_expand
@@ -314,6 +329,8 @@ private fun VideoSurface(
     Box(
         Modifier
             .fillMaxSize()
+            .focusRequester(videoFocusRequester)
+            .focusProperties { canFocus = videoCanFocus }
             .testTag(PlayerTags.VIDEO)
             // A tap on the picture is how the controls come back, and there was no such
             // tap: `onToggleControls` existed on the contract and nothing on this screen
