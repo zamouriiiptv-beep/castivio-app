@@ -316,12 +316,15 @@ internal fun MacActivationScreen(
                     .testTag(ActivationTags.HEADER),
             )
 
-            Column(
+            // Keep the cards centred in the available content band. The note is a
+            // sibling below this weighted area, matching SourceChoiceScreen: it therefore
+            // sits at the bottom of the stage instead of being vertically centred with
+            // the cards on tall TV screens.
+            Box(
                 Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
+                contentAlignment = Alignment.Center,
             ) {
                 // The same arrangement in every language (owner, 2026-12-01): the phone's card
                 // and its QR on the left, the identifiers and the choice on the right, as the
@@ -329,38 +332,38 @@ internal fun MacActivationScreen(
                 // inside each card still runs in the interface's own direction.
                 val reading = LocalLayoutDirection.current
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                Row(
-                    Modifier
-                        .padding(top = m.cardsTop)
-                        .fillMaxWidth()
-                        .height(m.cardHeight)
-                        .testTag(ActivationTags.FIELD),
-                    horizontalArrangement = Arrangement.spacedBy(m.cardGap),
-                ) {
-                    AddHere(
-                        reading = reading,
-                        identity = identity,
-                        m = m,
-                        onAddPlaylist = onAddPlaylist,
-                        onPlaylistUrl = onPlaylistUrl,
-                        onXtream = onXtream,
-                        onCopied = onCopied,
-                        modifier = Modifier
-                            .weight(ADD_WIDTH)
-                            .fillMaxHeight(),
-                    )
-                    SendCard(
-                        identity = identity,
-                        m = m,
-                        reading = reading,
-                        modifier = Modifier
-                            .weight(SEND_WIDTH)
-                            .fillMaxHeight(),
-                    )
+                    Row(
+                        Modifier
+                            .padding(top = m.cardsTop)
+                            .fillMaxWidth()
+                            .height(m.cardHeight)
+                            .testTag(ActivationTags.FIELD),
+                        horizontalArrangement = Arrangement.spacedBy(m.cardGap),
+                    ) {
+                        AddHere(
+                            reading = reading,
+                            identity = identity,
+                            m = m,
+                            onAddPlaylist = onAddPlaylist,
+                            onPlaylistUrl = onPlaylistUrl,
+                            onXtream = onXtream,
+                            onCopied = onCopied,
+                            modifier = Modifier
+                                .weight(ADD_WIDTH)
+                                .fillMaxHeight(),
+                        )
+                        SendCard(
+                            identity = identity,
+                            m = m,
+                            reading = reading,
+                            modifier = Modifier
+                                .weight(SEND_WIDTH)
+                                .fillMaxHeight(),
+                        )
+                    }
                 }
-                }
-                Note(m, Modifier.padding(top = m.noteTop))
             }
+            Note(m, Modifier.padding(top = m.noteTop))
         }
     }
 }
