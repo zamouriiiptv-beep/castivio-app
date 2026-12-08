@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  Settings, two other layouts (owner, 2026-12-08: "the layout and the design, not the content").
+  Same content as today; phone landscape at 1170x540 (the owner's phone is 2340x1080).
+    A -- tiles: the five sections as large cards, each with what is set in it; a press opens the section.
+    B -- one page: no side list; every setting visible at once, grouped in two columns, light rows separated by lines.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Settings ideas</title>
+<style>
+:root{--ground:#121535;--violet:#9B6BFF;--violetSoft:rgba(155,107,255,.18);--card:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.08);--edge:rgba(155,107,255,.45);--strong:#F4F2FA;--label:#B9B7D2;--muted:#8C8CA8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#05040E;color:var(--strong);font-family:"Noto Sans Arabic","DejaVu Sans",sans-serif;padding:24px;display:flex;flex-direction:column;gap:28px;align-items:center}
+.cap{font-size:22px;color:#fff;align-self:stretch;direction:rtl}
+.screen{width:1170px;height:540px;position:relative;overflow:hidden;direction:rtl;border-radius:18px;
+  background:radial-gradient(120% 90% at 85% 0%,#1E2150 0%,rgba(30,33,80,0) 60%),linear-gradient(200deg,#151838,var(--ground));padding:22px 34px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.back{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:24px}
+.top h1{font-size:28px;font-weight:700}
+.top .sub{margin-inline-start:auto;color:var(--muted);font-size:15px;direction:ltr}
+.ico{width:22px;height:22px;border-radius:50%;background:var(--violet);flex:none}
+/* A */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;height:400px;grid-template-rows:1fr 1fr}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+.tile .badge{width:54px;height:54px;border-radius:16px;background:var(--violetSoft);display:grid;place-items:center}
+.tile .badge i{width:26px;height:26px;border-radius:8px;background:var(--violet);display:block}
+.tile h2{font-size:22px;font-weight:700;margin-top:auto}
+.tile p{font-size:15px;color:var(--label);line-height:1.6}
+.tile.focus{background:linear-gradient(160deg,rgba(155,107,255,.35),rgba(155,107,255,.12));border:2px solid var(--violet);transform:scale(1.03)}
+.tile .arrow{position:absolute;left:20px;top:24px;color:var(--muted);font-size:20px}
+/* B */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;height:410px}
+.col{display:flex;flex-direction:column;gap:14px}
+.group h3{font-size:14px;color:var(--violet);font-weight:700;margin:0 6px 6px;letter-spacing:.3px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;height:50px;padding:0 18px;border-top:1px solid var(--line);font-size:17px}
+.row:first-child{border-top:none}
+.row .ri{width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.55);flex:none}
+.row .v{margin-inline-start:auto;color:var(--label);font-size:15px}
+.row .chev{color:var(--muted)}
+.row.focus{background:var(--violetSoft);box-shadow:inset 0 0 0 2px var(--violet)}
+.chips{margin-inline-start:auto;display:flex;gap:6px}
+.chip{padding:4px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.08);color:var(--label)}
+.chip.on{background:var(--violet);color:#fff}
+</style>
+</head>
+<body>
+
+<div class="cap">أ — بطاقات كبيرة: كل قسم بطاقة تعرض ما بداخله، والضغط يفتح القسم</div>
+<div class="screen">
+  <div class="top"><div class="back">→</div><span class="ico"></span><h1>الإعدادات</h1><span class="sub">Castivio 1.0.0</span></div>
+  <div class="grid">
+    <div class="tile focus"><span class="arrow">‹</span><div class="badge"><i></i></div><h2>المشغّل</h2><p>الصوت: الأصلي<br>الترجمة: بلا ترجمة</p></div>
+    <div class="tile"><span class="arrow">‹</span><div class="badge"><i></i></div><h2>المكتبة</h2><p>باقات مخفية: 3<br>قنوات مخفية: 12</p></div>
+    <div class="tile"><span class="arrow">‹</span><div class="badge"><i></i></div><h2>قفل القنوات</h2><p>تغيير الرقم السري</p></div>
+    <div class="tile"><span class="arrow">‹</span><div class="badge"><i></i></div><h2>التطبيق</h2><p>الحركة: كاملة<br>الصور: 84 ميغابايت</p></div>
+    <div class="tile"><span class="arrow">‹</span><div class="badge"><i></i></div><h2>المساعدة</h2><p>الدعم · الخصوصية · الشروط</p></div>
+    <div class="tile"><span class="arrow">‹</span><div class="badge"><i></i></div><h2>حول التطبيق</h2><p>الترخيص · الجهاز · الإصدار</p></div>
+  </div>
+</div>
+
+<div class="cap">ب — صفحة واحدة: كل الإعدادات ظاهرة مرة واحدة في عمودين، بدون قائمة جانبية</div>
+<div class="screen">
+  <div class="top"><div class="back">→</div><span class="ico"></span><h1>الإعدادات</h1><span class="sub">Castivio 1.0.0</span></div>
+  <div class="cols">
+    <div class="col">
+      <div class="group"><h3>المشغّل</h3><div class="box">
+        <div class="row focus"><span class="ri"></span>لغة الصوت المفضلة<span class="v">الصوت الأصلي</span><span class="chev">‹</span></div>
+        <div class="row"><span class="ri"></span>لغة الترجمة المفضلة<span class="v">بلا ترجمة</span><span class="chev">‹</span></div>
+      </div></div>
+      <div class="group"><h3>المكتبة</h3><div class="box">
+        <div class="row"><span class="ri"></span>إرجاع الباقات المخفية<span class="v">3</span><span class="chev">‹</span></div>
+        <div class="row"><span class="ri"></span>إرجاع القنوات المخفية<span class="v">12</span><span class="chev">‹</span></div>
+      </div></div>
+      <div class="group"><h3>قفل القنوات</h3><div class="box">
+        <div class="row"><span class="ri"></span>تغيير الرقم السري<span class="chev" style="margin-inline-start:auto">‹</span></div>
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="group"><h3>التطبيق</h3><div class="box">
+        <div class="row"><span class="ri"></span>الحركة<span class="chips"><span class="chip on">كاملة</span><span class="chip">مخففة</span><span class="chip">بدون</span></span></div>
+        <div class="row"><span class="ri"></span>مسح الصور المحفوظة<span class="v">84 MB</span><span class="chev">‹</span></div>
+        <div class="row"><span class="ri"></span>حول التطبيق<span class="v">1.0.0</span><span class="chev">‹</span></div>
+        <div class="row"><span class="ri"></span>تراخيص الخطوط<span class="chev" style="margin-inline-start:auto">‹</span></div>
+      </div></div>
+      <div class="group"><h3>المساعدة</h3><div class="box">
+        <div class="row"><span class="ri"></span>الدعم<span class="chev" style="margin-inline-start:auto">‹</span></div>
+        <div class="row"><span class="ri"></span>الخصوصية · الشروط<span class="chev" style="margin-inline-start:auto">‹</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
