@@ -1,5 +1,7 @@
 package com.castivio.feature.player
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -164,17 +166,20 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
             )
         }
         // Eye care, last and apart from the ready-made pictures: none, light, strong (owner, 2026-12-08).
-        Text(
-            text = stringResource(R.string.player_eye_care),
-            style = CastivioType.bodyLarge,
-            color = colors.onBackground,
-            maxLines = 1,
-            modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.sm),
-        )
+        // Its name and its three steps on one line, as the levels are (owner, 2026-12-08).
         Row(
-            Modifier.fillMaxWidth().padding(bottom = Spacing.xs),
+            Modifier.fillMaxWidth().padding(start = Spacing.md, bottom = Spacing.xs),
+            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
         ) {
+            Text(
+                text = stringResource(R.string.player_eye_care),
+                style = CastivioType.bodyLarge,
+                color = colors.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth(NAME_SHARE).padding(end = Spacing.xs),
+            )
             EYE_CARE_NAMES.forEachIndexed { step, name ->
                 PresetChip(
                     name = stringResource(name),
@@ -256,7 +261,7 @@ private fun LevelRow(level: Level, value: Int, onValue: (Int) -> Unit, modifier:
     fun step(by: Int) = set((current + by).coerceIn(level.min, level.max))
     val shown = if (level.centred && value > 0) "+$value" else value.toString()
 
-    Column(
+    Row(
         modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = Sizing.minTarget(CastivioTheme.device.isTv))
@@ -293,31 +298,43 @@ private fun LevelRow(level: Level, value: Int, onValue: (Int) -> Unit, modifier:
                     true
                 }
             }
-            .padding(horizontal = Spacing.md, vertical = Spacing.sm)
+            .padding(horizontal = Spacing.md, vertical = Spacing.xs)
             .testTag(PlayerTags.pictureLevel(level.key)),
-        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = level.name,
-                style = CastivioType.bodyLarge,
-                color = colors.onBackground,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            Text(text = shown, style = CastivioType.bodyLarge.ltr(), color = if (lit) colors.onBackground else colors.onBackgroundVariant)
-        }
-        Track(level, value, lit, rtl, onPick = { set(it) })
+        // One line a level (owner, 2026-12-08, `design/mockups/picture-compact-ar.png`): its name, its track, its number --
+        // so the whole panel is seen on a phone held sideways without scrolling.
+        Text(
+            text = level.name,
+            style = CastivioType.bodyLarge,
+            color = colors.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fillMaxWidth(NAME_SHARE),
+        )
+        Track(level, value, lit, rtl, onPick = { set(it) }, modifier = Modifier.weight(1f))
+        Text(
+            text = shown,
+            style = CastivioType.bodyLarge.ltr(),
+            color = if (lit) colors.onBackground else colors.onBackgroundVariant,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            modifier = Modifier.widthIn(min = NUMBER_WIDTH),
+        )
     }
 }
+
+/** The share of a level's line its name takes, and the room its number keeps whatever its sign and digits. */
+private const val NAME_SHARE = 0.32f
+private val NUMBER_WIDTH = 36.dp
 
 /**
  * The level's track: filled from 0 to the level -- from the middle for a level about 0 -- with its knob at the level.
  * Laid out from the start edge, so in a right-to-left language it fills leftward without being told.
  */
 @Composable
-private fun Track(level: Level, value: Int, lit: Boolean, rtl: Boolean, onPick: (Int) -> Unit) {
+private fun Track(level: Level, value: Int, lit: Boolean, rtl: Boolean, onPick: (Int) -> Unit, modifier: Modifier = Modifier) {
     val colors = CastivioTheme.colors
     val span = (level.max - level.min).toFloat()
     val at = (value - level.min) / span
@@ -325,8 +342,7 @@ private fun Track(level: Level, value: Int, lit: Boolean, rtl: Boolean, onPick: 
     val pick by rememberUpdatedState(onPick)
     fun levelAt(x: Float, width: Int): Int = levelAtShare(x / width.coerceAtLeast(1), rtl, level.min, level.max)
     BoxWithConstraints(
-        Modifier
-            .fillMaxWidth()
+        modifier
             .height(KNOB)
             .pointerInput(level.key) {
                 detectTapGestures { pick(levelAt(it.x, size.width)) }
