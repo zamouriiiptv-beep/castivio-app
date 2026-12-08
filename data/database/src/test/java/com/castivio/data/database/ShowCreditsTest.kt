@@ -81,12 +81,12 @@ class ShowCreditsTest {
     }
 
     @Test
-    fun `the migration to version 14 is the last of the chain, and the database is at 14`() {
+    fun `the migration to version 15 is the last of the chain, and the database is at 15`() {
         val last = CastivioMigrations.ALL.maxByOrNull { it.startVersion }!!
 
-        assertEquals(13, last.startVersion)
-        assertEquals(14, last.endVersion)
-        assertEquals(14, database.openHelper.readableDatabase.version)
+        assertEquals(14, last.startVersion)
+        assertEquals(15, last.endVersion)
+        assertEquals(15, database.openHelper.readableDatabase.version)
     }
 
     private data class Column(val type: String, val notNull: Int, val default: String?)
