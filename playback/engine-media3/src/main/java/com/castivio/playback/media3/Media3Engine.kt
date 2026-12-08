@@ -438,8 +438,7 @@ class Media3Engine(
      * source other than the one open, reads nothing. Declared here, before the player, because the player is built from it.
      */
     private val probedHttp = DataSource.Factory {
-        // At the address asked ahead of the press, when the list asked one: see [ProviderLookahead].
-        val plain = AheadDataSource(http.createDataSource())
+        val plain = http.createDataSource()
         val marks = transferMarks
         // The channel asked for nearer the broadcast: its held seconds are read and not shown. See [BurstSkip].
         val source = nearLiveTarget?.let { target ->
