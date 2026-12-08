@@ -1,5 +1,6 @@
 package com.castivio.tv.shell
 
+import androidx.compose.ui.input.pointer.pointerInput
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -902,7 +903,18 @@ fun ShellScreen(
             // Settings. Reached from the gate it means leaving Castivio, and
             // that difference is the caller's -- the screen itself has no
             // opinion about where back goes.
-            is Overlay.Licence -> LicenceWithLanguage(onLeave = { overlay = null })
+            // On the page's own ground, and taking every touch: the licence screen draws no ground of its own, and over
+            // Settings the rows behind showed through it and could still be pressed (owner, 2026-12-08).
+            is Overlay.Licence -> LicenceWithLanguage(
+                onLeave = { overlay = null },
+                modifier = Modifier
+                    .castivioBackdrop()
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                        }
+                    },
+            )
             is Overlay.Language -> {
                 val locale = LocalLocaleController.current
                 LanguagePicker(

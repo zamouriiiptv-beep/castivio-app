@@ -528,6 +528,9 @@ private fun LanguageSheet(
             Modifier
                 .fillMaxHeight()
                 .width(SHEET_WIDTH)
+                // The page's own ground first: the well alone is see-through, and the rows of the page behind showed
+                // through the list (owner, 2026-12-08).
+                .background(colors.backdrop)
                 .background(colors.surfaceWell)
                 .border(1.dp, colors.glassBorder)
                 .pointerInput(Unit) { detectTapAnywhere {} }
