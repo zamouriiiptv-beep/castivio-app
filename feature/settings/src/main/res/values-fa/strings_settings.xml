@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">شمارهٔ تلفن، ساعات کاری و پرسش‌های رایج در صفحهٔ پشتیبانی است.</string>
     <string name="prefs_on_site">متن کامل در وب‌سایت است.</string>
     <string name="prefs_open_browser">باز کردن در مرورگر</string>
+    <string name="prefs_screen_rate">هماهنگی نرخ تازه‌سازی صفحه</string>
+    <string name="prefs_screen_rate_hint">اگر هنگام باز کردن کانال صفحه لحظه‌ای سیاه می‌شود، خاموشش کنید</string>
+    <string name="prefs_screen_rate_auto">خودکار</string>
+    <string name="prefs_screen_rate_off">خاموش</string>
 </resources>

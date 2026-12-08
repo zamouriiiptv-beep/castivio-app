@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Nasa pahina ng suporta ang numero ng telepono, oras, at mga karaniwang tanong.</string>
     <string name="prefs_on_site">Nasa website ang buong teksto.</string>
     <string name="prefs_open_browser">Buksan sa browser</string>
+    <string name="prefs_screen_rate">Itugma ang refresh rate</string>
+    <string name="prefs_screen_rate_hint">I-off kung nagiging itim sandali ang screen pagbukas ng channel</string>
+    <string name="prefs_screen_rate_auto">Awto</string>
+    <string name="prefs_screen_rate_off">Off</string>
 </resources>

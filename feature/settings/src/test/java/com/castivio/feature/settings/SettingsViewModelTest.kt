@@ -1,6 +1,7 @@
 package com.castivio.feature.settings
 
 import com.castivio.domain.PictureCache
+import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
 import kotlinx.coroutines.CompletableDeferred
@@ -68,6 +69,25 @@ class SettingsViewModelTest {
         assertNull(kept.sound)
         assertEquals(TrackLanguage.FRENCH, model.state.value.subtitle)
         assertNull(model.state.value.audio)
+    }
+
+    private class Rate(var matching: Boolean) : ScreenRateMatching {
+        override fun on() = matching
+        override fun set(on: Boolean) { matching = on }
+    }
+
+    @Test
+    fun `the screen's rate matching shown is the one kept, and turning it off is kept`() = runTest(dispatcher) {
+        val rate = Rate(matching = true)
+        val model = SettingsViewModel(Kept(), Pictures(), rate)
+
+        assertTrue(model.state.value.screenRate)
+
+        model.setScreenRate(false)
+
+        assertFalse(rate.matching)
+        assertFalse(model.state.value.screenRate)
+        assertFalse(SettingsViewModel(Kept(), Pictures(), rate).state.value.screenRate)
     }
 
     @Test

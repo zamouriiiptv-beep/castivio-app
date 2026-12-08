@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">رقم الهاتف وساعات العمل والأسئلة الشائعة في صفحة الدعم.</string>
     <string name="prefs_on_site">النص الكامل على الموقع.</string>
     <string name="prefs_open_browser">فتح في المتصفح</string>
+    <string name="prefs_screen_rate">مطابقة تردد الشاشة</string>
+    <string name="prefs_screen_rate_hint">أطفئه إن اسودّت الشاشة لحظة عند فتح القنوات</string>
+    <string name="prefs_screen_rate_auto">تلقائي</string>
+    <string name="prefs_screen_rate_off">مطفأ</string>
 </resources>

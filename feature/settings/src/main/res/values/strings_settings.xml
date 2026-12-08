@@ -35,4 +35,8 @@
     <string name="prefs_support_detail">Phone number, opening hours and common questions are on the support page.</string>
     <string name="prefs_on_site">The full text is on the website.</string>
     <string name="prefs_open_browser">Open in the browser</string>
+    <string name="prefs_screen_rate">Match screen rate</string>
+    <string name="prefs_screen_rate_hint">Turn it off if the screen goes black for a moment when a channel opens</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Off</string>
 </resources>

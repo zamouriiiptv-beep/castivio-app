@@ -9,6 +9,7 @@ import com.castivio.data.preferences.PinStore
 import com.castivio.data.preferences.ProviderStatusStore
 import com.castivio.data.preferences.SectionCatalogueStore
 import com.castivio.data.preferences.TrackLanguageStore
+import com.castivio.data.preferences.ScreenRateStore
 import com.castivio.data.preferences.TunnelingStore
 import com.castivio.domain.CatchUpBackfillMarks
 import com.castivio.domain.ChannelLocks
@@ -18,6 +19,7 @@ import com.castivio.domain.PinVault
 import com.castivio.domain.ProviderStatusCatalogue
 import com.castivio.domain.SectionCatalogue
 import com.castivio.domain.TrackLanguagePreferences
+import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.domain.portal.PortalOrigins
 import dagger.Binds
@@ -74,6 +76,11 @@ abstract class PreferencesModule {
     @Binds
     @Singleton
     abstract fun tunneling(store: TunnelingStore): TunnelingVerdict
+
+    /** Whether the screen follows the channel's frame rate: written by Settings, read by the player. */
+    @Binds
+    @Singleton
+    abstract fun screenRate(store: ScreenRateStore): ScreenRateMatching
 
     /** The viewer's picture levels: the provider's picture until they move one. */
     @Binds

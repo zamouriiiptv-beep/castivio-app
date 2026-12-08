@@ -14,6 +14,7 @@ import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
 import com.castivio.domain.PictureAdjustments
 import com.castivio.domain.PictureChoice
+import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
@@ -123,6 +124,8 @@ class PlayerViewModel @Inject constructor(
     private val tunneling: TunnelingVerdict = TunnelingVerdict.Never,
     /** The viewer's picture levels -- see [PictureAdjustments]. Defaulted to the provider's picture. */
     private val adjustments: PictureAdjustments = PictureAdjustments.Provider,
+    /** Whether the screen is set to the channel's frame rate: on unless the viewer turned it off in Settings. */
+    private val screenRates: ScreenRateMatching = ScreenRateMatching.Always,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<PlayerState?>(null)
@@ -948,7 +951,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     /**
-     * The channel's frame rate, for the screen to be set to it -- always, not a setting (owner, 2026-12-01).
+     * The channel's frame rate, for the screen to be set to it -- unless the viewer turned it off (owner, 2026-12-08).
      *
      * Read after the first frame and not before it, so the opening is not slowed by it: the rate a stream declares when
      * it declares one, and otherwise the frames the engine renders, counted over two seconds. A station has no picture to
@@ -957,6 +960,11 @@ class PlayerViewModel @Inject constructor(
     private fun matchScreen(request: PlayerRequest) {
         rateJob?.cancel(); rateJob = null
         if (request.audioOnly) return
+        // Turned off in Settings: the screen is left at the system's rate, and one set before is given back.
+        if (!screenRates.on()) {
+            _screenRate.value = null
+            return
+        }
         rateJob = viewModelScope.launch {
             repeat(RATE_READINGS) {
                 val measured = engine?.frameRate()

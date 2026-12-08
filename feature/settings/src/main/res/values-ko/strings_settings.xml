@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">전화번호, 운영 시간, 자주 묻는 질문은 지원 페이지에 있습니다.</string>
     <string name="prefs_on_site">전체 내용은 웹사이트에 있습니다.</string>
     <string name="prefs_open_browser">브라우저에서 열기</string>
+    <string name="prefs_screen_rate">화면 주사율 맞추기</string>
+    <string name="prefs_screen_rate_hint">채널을 열 때 화면이 잠깐 검게 변하면 끄세요</string>
+    <string name="prefs_screen_rate_auto">자동</string>
+    <string name="prefs_screen_rate_off">끔</string>
 </resources>

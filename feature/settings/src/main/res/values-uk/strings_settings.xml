@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Телефон, години роботи й поширені запитання — на сторінці підтримки.</string>
     <string name="prefs_on_site">Повний текст — на сайті.</string>
     <string name="prefs_open_browser">Відкрити в браузері</string>
+    <string name="prefs_screen_rate">Узгодження частоти екрана</string>
+    <string name="prefs_screen_rate_hint">Вимкніть, якщо екран на мить гасне під час відкриття каналу</string>
+    <string name="prefs_screen_rate_auto">Авто</string>
+    <string name="prefs_screen_rate_off">Вимк.</string>
 </resources>

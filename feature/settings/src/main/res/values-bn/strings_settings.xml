@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">ফোন নম্বর, কাজের সময় ও সাধারণ প্রশ্ন সহায়তা পাতায় আছে।</string>
     <string name="prefs_on_site">পূর্ণ লেখাটি ওয়েবসাইটে আছে।</string>
     <string name="prefs_open_browser">ব্রাউজারে খুলুন</string>
+    <string name="prefs_screen_rate">স্ক্রিন রিফ্রেশ রেট মেলান</string>
+    <string name="prefs_screen_rate_hint">চ্যানেল খোলার সময় স্ক্রিন মুহূর্তের জন্য কালো হলে বন্ধ করুন</string>
+    <string name="prefs_screen_rate_auto">স্বয়ংক্রিয়</string>
+    <string name="prefs_screen_rate_off">বন্ধ</string>
 </resources>

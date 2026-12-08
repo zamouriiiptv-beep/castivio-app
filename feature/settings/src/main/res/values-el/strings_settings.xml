@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Το τηλέφωνο, οι ώρες και οι συχνές ερωτήσεις βρίσκονται στη σελίδα υποστήριξης.</string>
     <string name="prefs_on_site">Το πλήρες κείμενο βρίσκεται στον ιστότοπο.</string>
     <string name="prefs_open_browser">Άνοιγμα στο πρόγραμμα περιήγησης</string>
+    <string name="prefs_screen_rate">Ταίριασμα συχνότητας οθόνης</string>
+    <string name="prefs_screen_rate_hint">Απενεργοποιήστε το αν η οθόνη μαυρίζει στιγμιαία όταν ανοίγει κανάλι</string>
+    <string name="prefs_screen_rate_auto">Αυτόματο</string>
+    <string name="prefs_screen_rate_off">Ανενεργό</string>
 </resources>

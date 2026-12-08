@@ -30,6 +30,7 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.DesktopWindows
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Gavel
@@ -111,7 +112,8 @@ data class DeveloperRow(val label: String, val value: String? = null, val onClic
  * device are on Home; the player's speed, picture shape, quality, sound and subtitles' look are in its own gear panel; a
  * channel is locked from the channels board. What is here:
  *  - **Player**: the language preferred for the sound and for subtitles, picked from a list over the page. The player takes
- *    the track in that language when a film or channel has one (see `PlayerViewModel.preferLanguages`).
+ *    the track in that language when a film or channel has one (see `PlayerViewModel.preferLanguages`). And the screen
+ *    at the channel's frame rate, automatic or off (see `ScreenRateMatching`).
  *  - **Hidden items**: bringing back the bouquets and the channels hidden on the channels board, with how many; none
  *    hidden is a line of information with nothing to press.
  *  - **Channel lock**: the lock's password.
@@ -189,6 +191,7 @@ fun SettingsScreen(
                             onClick = { choosing = LanguageKind.SUBTITLE },
                         )
                     },
+                    { ScreenRateRow(state.screenRate, model::setScreenRate, m) },
                 )
             }
             val library: @Composable () -> Unit = {
@@ -465,6 +468,44 @@ private fun MotionRow(motion: MotionLevel, onMotion: (MotionLevel) -> Unit, m: C
                 onClick = { onMotion(level) },
             )
         }
+    }
+}
+
+/**
+ * The screen at the channel's frame rate, automatic or off (owner, 2026-12-08): its name, a line on when to turn it off,
+ * and the two choices in the row itself, as the motion level has them.
+ */
+@Composable
+private fun ScreenRateRow(on: Boolean, onChange: (Boolean) -> Unit, m: CastivioMetrics) {
+    val colors = CastivioTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = ROW_HEIGHT)
+            .padding(horizontal = Spacing.md, vertical = Spacing.xs)
+            .testTag(SETTINGS_SCREEN_RATE_TAG),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) {
+        Icon(Icons.Rounded.DesktopWindows, null, tint = colors.onBackgroundVariant, modifier = Modifier.size(ROW_ICON))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(R.string.prefs_screen_rate),
+                style = castivioBodyStyle(m.fsBody),
+                color = colors.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                stringResource(R.string.prefs_screen_rate_hint),
+                style = castivioChipStyle(m.fsChip),
+                color = colors.onBackgroundVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        LevelChip(stringResource(R.string.prefs_screen_rate_auto), selected = on, m = m, onClick = { onChange(true) })
+        LevelChip(stringResource(R.string.prefs_screen_rate_off), selected = !on, m = m, onClick = { onChange(false) })
     }
 }
 
@@ -779,6 +820,9 @@ private suspend fun PointerInputScope.detectTapAnywhere(onTap: () -> Unit) {
 
 /** The page's scrolling column, for a test to find and scroll. */
 const val SETTINGS_PAGE_TAG = "castivio.settings.page"
+
+/** The row of the screen's rate matching, for a test to find. */
+const val SETTINGS_SCREEN_RATE_TAG = "castivio.settings.screen_rate"
 
 private val ROW_HEIGHT: Dp = 48.dp
 

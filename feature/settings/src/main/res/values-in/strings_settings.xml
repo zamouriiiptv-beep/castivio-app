@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Nomor telepon, jam layanan, dan pertanyaan umum ada di halaman dukungan.</string>
     <string name="prefs_on_site">Teks lengkapnya ada di situs web.</string>
     <string name="prefs_open_browser">Buka di browser</string>
+    <string name="prefs_screen_rate">Sesuaikan refresh rate layar</string>
+    <string name="prefs_screen_rate_hint">Matikan jika layar menghitam sesaat saat saluran dibuka</string>
+    <string name="prefs_screen_rate_auto">Otomatis</string>
+    <string name="prefs_screen_rate_off">Mati</string>
 </resources>

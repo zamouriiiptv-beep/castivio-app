@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">El teléfono, el horario y las preguntas frecuentes están en la página de soporte.</string>
     <string name="prefs_on_site">El texto completo está en el sitio web.</string>
     <string name="prefs_open_browser">Abrir en el navegador</string>
+    <string name="prefs_screen_rate">Ajustar frecuencia de pantalla</string>
+    <string name="prefs_screen_rate_hint">Desactívalo si la pantalla se pone negra un momento al abrir un canal</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">No</string>
 </resources>

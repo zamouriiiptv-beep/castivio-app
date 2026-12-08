@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">电话号码、服务时间和常见问题都在支持页面上。</string>
     <string name="prefs_on_site">完整内容在网站上。</string>
     <string name="prefs_open_browser">在浏览器中打开</string>
+    <string name="prefs_screen_rate">匹配屏幕刷新率</string>
+    <string name="prefs_screen_rate_hint">如果打开频道时屏幕短暂黑屏，请关闭</string>
+    <string name="prefs_screen_rate_auto">自动</string>
+    <string name="prefs_screen_rate_off">关闭</string>
 </resources>

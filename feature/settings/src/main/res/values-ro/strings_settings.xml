@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Telefonul, programul și întrebările frecvente sunt pe pagina de asistență.</string>
     <string name="prefs_on_site">Textul complet este pe site.</string>
     <string name="prefs_open_browser">Deschide în browser</string>
+    <string name="prefs_screen_rate">Potrivește frecvența ecranului</string>
+    <string name="prefs_screen_rate_hint">Dezactivați dacă ecranul se înnegrește o clipă la deschiderea unui canal</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Oprit</string>
 </resources>

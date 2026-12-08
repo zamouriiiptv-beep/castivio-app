@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">A telefonszám, a nyitvatartás és a gyakori kérdések a támogatási oldalon vannak.</string>
     <string name="prefs_on_site">A teljes szöveg a weboldalon van.</string>
     <string name="prefs_open_browser">Megnyitás böngészőben</string>
+    <string name="prefs_screen_rate">Képfrissítés igazítása</string>
+    <string name="prefs_screen_rate_hint">Kapcsolja ki, ha a képernyő egy pillanatra elsötétül csatornanyitáskor</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Ki</string>
 </resources>

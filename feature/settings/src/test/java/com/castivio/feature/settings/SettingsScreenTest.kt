@@ -89,7 +89,7 @@ class SettingsScreenTest {
         settings()
 
         val rows = listOf(
-            "Preferred audio language", "Preferred subtitle language",
+            "Preferred audio language", "Preferred subtitle language", "Match screen rate",
             "Restore hidden bouquets", "Restore hidden channels",
             "Change the lock password",
             "Motion", "Clear picture cache", "About",

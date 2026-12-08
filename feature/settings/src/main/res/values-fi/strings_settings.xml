@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Puhelinnumero, aukioloajat ja usein kysytyt kysymykset ovat tukisivulla.</string>
     <string name="prefs_on_site">Koko teksti on verkkosivustolla.</string>
     <string name="prefs_open_browser">Avaa selaimessa</string>
+    <string name="prefs_screen_rate">Sovita näytön virkistystaajuus</string>
+    <string name="prefs_screen_rate_hint">Poista käytöstä, jos näyttö pimenee hetkeksi kanavaa avattaessa</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Pois</string>
 </resources>

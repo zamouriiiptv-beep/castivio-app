@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Телефон, работно време и чести въпроси има на страницата за поддръжка.</string>
     <string name="prefs_on_site">Пълният текст е на сайта.</string>
     <string name="prefs_open_browser">Отвори в браузъра</string>
+    <string name="prefs_screen_rate">Съвпадение на честотата</string>
+    <string name="prefs_screen_rate_hint">Изключете, ако екранът потъмнява за миг при отваряне на канал</string>
+    <string name="prefs_screen_rate_auto">Авто</string>
+    <string name="prefs_screen_rate_off">Изкл.</string>
 </resources>

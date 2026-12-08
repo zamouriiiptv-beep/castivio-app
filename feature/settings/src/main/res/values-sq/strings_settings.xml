@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Numri i telefonit, orari dhe pyetjet e shpeshta janë në faqen e mbështetjes.</string>
     <string name="prefs_on_site">Teksti i plotë është në faqen e internetit.</string>
     <string name="prefs_open_browser">Hape në shfletues</string>
+    <string name="prefs_screen_rate">Përputh shpeshtësinë e ekranit</string>
+    <string name="prefs_screen_rate_hint">Fikeni nëse ekrani nxihet për një çast kur hapet një kanal</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Fikur</string>
 </resources>

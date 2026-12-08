@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Telefoonnummer, openingstijden en veelgestelde vragen staan op de supportpagina.</string>
     <string name="prefs_on_site">De volledige tekst staat op de website.</string>
     <string name="prefs_open_browser">Openen in de browser</string>
+    <string name="prefs_screen_rate">Schermfrequentie aanpassen</string>
+    <string name="prefs_screen_rate_hint">Zet uit als het scherm even zwart wordt bij het openen van een zender</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Uit</string>
 </resources>

@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Telefón, otváracie hodiny a časté otázky sú na stránke podpory.</string>
     <string name="prefs_on_site">Celý text je na webe.</string>
     <string name="prefs_open_browser">Otvoriť v prehliadači</string>
+    <string name="prefs_screen_rate">Prispôsobiť obnovovaciu frekvenciu</string>
+    <string name="prefs_screen_rate_hint">Vypnite, ak obrazovka pri otvorení kanála na chvíľu sčernie</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Vyp.</string>
 </resources>

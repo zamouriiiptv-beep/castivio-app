@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">Telefonnummer, öppettider och vanliga frågor finns på supportsidan.</string>
     <string name="prefs_on_site">Hela texten finns på webbplatsen.</string>
     <string name="prefs_open_browser">Öppna i webbläsaren</string>
+    <string name="prefs_screen_rate">Anpassa skärmfrekvens</string>
+    <string name="prefs_screen_rate_hint">Stäng av om skärmen blir svart en stund när en kanal öppnas</string>
+    <string name="prefs_screen_rate_auto">Auto</string>
+    <string name="prefs_screen_rate_off">Av</string>
 </resources>

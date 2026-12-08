@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">電話番号、受付時間、よくある質問はサポートページにあります。</string>
     <string name="prefs_on_site">全文はウェブサイトにあります。</string>
     <string name="prefs_open_browser">ブラウザで開く</string>
+    <string name="prefs_screen_rate">画面のリフレッシュレートを合わせる</string>
+    <string name="prefs_screen_rate_hint">チャンネルを開くときに画面が一瞬暗くなる場合はオフに</string>
+    <string name="prefs_screen_rate_auto">自動</string>
+    <string name="prefs_screen_rate_off">オフ</string>
 </resources>

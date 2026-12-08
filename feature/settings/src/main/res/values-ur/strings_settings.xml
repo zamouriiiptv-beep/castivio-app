@@ -30,4 +30,8 @@
     <string name="prefs_support_detail">فون نمبر، اوقات کار اور عام سوالات سپورٹ صفحے پر ہیں۔</string>
     <string name="prefs_on_site">مکمل متن ویب سائٹ پر ہے۔</string>
     <string name="prefs_open_browser">براؤزر میں کھولیں</string>
+    <string name="prefs_screen_rate">اسکرین ریفریش ریٹ ملائیں</string>
+    <string name="prefs_screen_rate_hint">اگر چینل کھولتے وقت اسکرین لمحے بھر کے لیے کالی ہو جائے تو بند کریں</string>
+    <string name="prefs_screen_rate_auto">خودکار</string>
+    <string name="prefs_screen_rate_off">بند</string>
 </resources>

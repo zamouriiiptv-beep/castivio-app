@@ -3,6 +3,7 @@ package com.castivio.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.castivio.domain.PictureCache
+import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,16 +15,19 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * What Settings holds of its own: the preferred languages and the picture cache. The rest of the screen -- the motion
+ * What Settings holds of its own: the preferred languages, the screen's rate matching and the picture cache. The rest of the screen -- the motion
  * level, the hidden items, the lock's password, the licence -- belongs to the application and is handed in by it.
  */
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val languages: TrackLanguagePreferences,
     private val pictures: PictureCache,
+    private val screenRates: ScreenRateMatching = ScreenRateMatching.Always,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(SettingsState(audio = languages.audio(), subtitle = languages.subtitle()))
+    private val _state = MutableStateFlow(
+        SettingsState(audio = languages.audio(), subtitle = languages.subtitle(), screenRate = screenRates.on()),
+    )
     val state: StateFlow<SettingsState> = _state.asStateFlow()
 
     init {
@@ -38,6 +42,12 @@ class SettingsViewModel @Inject constructor(
     fun setSubtitle(language: TrackLanguage?) {
         languages.setSubtitle(language)
         _state.value = _state.value.copy(subtitle = language)
+    }
+
+    /** Whether the player sets the screen to the channel's frame rate: see [ScreenRateMatching]. */
+    fun setScreenRate(on: Boolean) {
+        screenRates.set(on)
+        _state.value = _state.value.copy(screenRate = on)
     }
 
     /** Empties the pictures' cache, and says how much it holds after -- nothing, or what a screen drew meanwhile. */
@@ -75,6 +85,7 @@ class SettingsViewModel @Inject constructor(
 data class SettingsState(
     val audio: TrackLanguage? = null,
     val subtitle: TrackLanguage? = null,
+    val screenRate: Boolean = true,
     val pictureBytes: Long? = null,
     val clearing: Boolean = false,
 )
