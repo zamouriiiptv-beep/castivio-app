@@ -65,6 +65,7 @@ import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
 import com.castivio.playback.api.AudioDelay
+import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.PicturePreset
 import kotlin.math.roundToInt
@@ -134,7 +135,10 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
         if (!state.pictureAdjustable) {
             // Where no pass can reach the picture, the panel says so and offers nothing to move.
             Text(
-                text = stringResource(R.string.player_picture_unavailable),
+                // The backup engine draws where no pass reaches; the device is not to blame, and the primary would adjust it.
+                text = stringResource(
+                    if (state.engine == EngineId.BACKUP) R.string.player_picture_primary_only else R.string.player_picture_unavailable,
+                ),
                 style = CastivioType.bodyLarge,
                 color = colors.onBackgroundVariant,
                 modifier = Modifier

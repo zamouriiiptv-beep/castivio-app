@@ -74,6 +74,7 @@
     <string name="player_picture_vivid">Vivid</string>
     <string name="player_picture_custom">Custom</string>
     <string name="player_picture_unavailable">The picture cannot be adjusted on this device</string>
+    <string name="player_picture_primary_only">The picture can be adjusted with the main player only</string>
     <string name="player_brightness">Brightness</string>
     <string name="player_contrast">Contrast</string>
     <string name="player_saturation">Colour saturation</string>

@@ -64,6 +64,7 @@
     <string name="player_picture_vivid">حيوي</string>
     <string name="player_picture_custom">مخصص</string>
     <string name="player_picture_unavailable">لا يمكن تعديل الصورة على هذا الجهاز</string>
+    <string name="player_picture_primary_only">تعديل الصورة متاح مع المشغّل الأساسي فقط</string>
     <string name="player_brightness">السطوع</string>
     <string name="player_contrast">التباين</string>
     <string name="player_saturation">تشبّع الألوان</string>
