@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -22,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.ErrorOutline
@@ -140,6 +142,8 @@ internal data class Metrics(
 
     /* the identifiers, right, top */
     val idsHeight: Dp,
+    /** One identifier's line: the copy button's height, or on a television the value's. */
+    val idRow: Dp,
     val idRowGap: Dp,
     val idIcon: Dp,
     val idLabelSize: Dp,
@@ -189,7 +193,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
     val unit = minOf(height / DRAWING_HEIGHT, (width - frame.edge * 2) / ROW_WIDTH, below / CONTENT)
     fun px(drawing: Float): Dp = unit * drawing
     val copy = maxOf(px(66f), frame.touchTarget)
-    val idRow = if (tv) line(px(50f)) else copy
+    val idRow = if (tv) line(px(56f)) else copy
     return Metrics(
         frame = frame,
         unit = unit,
@@ -218,14 +222,15 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         stepNumber = px(23f),
         stepIndent = px(18f),
         idsHeight = maxOf(px(232f), idRow * 2 + px(14f)),
+        idRow = idRow,
         idRowGap = px(14f),
-        idIcon = px(40f),
-        idLabelSize = px(36f),
-        idValueSize = px(50f),
+        idIcon = px(44f),
+        idLabelSize = px(40f),
+        idValueSize = px(56f),
         copy = copy,
         copyShown = !tv,
-        trialHeight = px(48f),
-        trialSize = px(22f),
+        trialHeight = px(56f),
+        trialSize = px(26f),
         headingTop = px(36f),
         headingInset = px(150f),
         headingSize = px(52f),
@@ -635,7 +640,7 @@ private fun Heading(m: Metrics) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Rounded.Layers,
+                Icons.Rounded.PlaylistAdd,
                 contentDescription = null,
                 tint = colors.hueViolet,
                 modifier = Modifier.size(m.headingIcon),
@@ -773,7 +778,11 @@ private fun Identifiers(
         ) {
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 identity.licenceBadge?.let { badge ->
-                    CompositionLocalProvider(LocalLayoutDirection provides reading) { LicenceChip(m, badge) }
+                    // On the key's line, beside what it licenses (owner, 2026-12-08).
+                    val onKeyLine = if (identity.deviceKey != null) (m.idRow + m.idRowGap) / 2 else 0.dp
+                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+                        Box(Modifier.offset(y = onKeyLine)) { LicenceChip(m, badge) }
+                    }
                 }
             }
             Column(
