@@ -239,14 +239,15 @@ object FallbackPolicy {
     ): PrimaryVerdict {
         val lastStepAt = tracksAtMs ?: bytesAtMs
             ?: return if (elapsedMs >= OPENING_CEILING_MS) PrimaryVerdict.GIVE_UP else PrimaryVerdict.WAIT
+        val deadline = openDeadlineMs(live)
         if (tracksAtMs == null) {
-            return if (elapsedMs - lastStepAt >= OPEN_DEADLINE_MS) PrimaryVerdict.FALL_OVER else PrimaryVerdict.WAIT
+            return if (elapsedMs - lastStepAt >= deadline) PrimaryVerdict.FALL_OVER else PrimaryVerdict.WAIT
         }
         // The tracks are known. Bytes that stopped are stuck after the open deadline; bytes still arriving are a picture
         // on its way -- a keyframe, a buffer filling on a slow link -- and are given the longer bound.
         val lastSignAt = maxOf(tracksAtMs, flowAtMs ?: tracksAtMs)
         return when {
-            elapsedMs - lastSignAt >= OPEN_DEADLINE_MS -> PrimaryVerdict.FALL_OVER
+            elapsedMs - lastSignAt >= deadline -> PrimaryVerdict.FALL_OVER
             elapsedMs - tracksAtMs >= tracksToPictureMs(live) -> PrimaryVerdict.FALL_OVER
             else -> PrimaryVerdict.WAIT
         }
@@ -254,7 +255,8 @@ object FallbackPolicy {
 
     /**
      * How long a primary that knows the stream's tracks, and is still being sent bytes, is given to draw its first picture
-     * before the backup is tried (owner, 2026-12-04): eight seconds for a channel, ten for a film or an episode.
+     * before the backup is tried (owner, 2026-12-04): eight seconds for a channel, twenty for a film or an episode
+     * (owner, 2026-12-08: films the backup played late, with stalls, may only have needed the primary to be waited on).
      *
      * Some channels and films were handed to the backup three seconds after their tracks were known while the primary was
      * still filling its buffer or waiting for a keyframe on a slow link: the hand-over started the stream again from
@@ -269,7 +271,18 @@ object FallbackPolicy {
     const val TRACKS_TO_PICTURE_LIVE_MS: Long = 8_000
 
     /** See [tracksToPictureMs]. */
-    const val TRACKS_TO_PICTURE_VOD_MS: Long = 10_000
+    const val TRACKS_TO_PICTURE_VOD_MS: Long = 20_000
+
+    /**
+     * How long a primary is given without a step -- no first bytes turning into tracks, or bytes that stopped -- before
+     * the backup is tried: [OPEN_DEADLINE_MS] for a channel, where a viewer zaps and three seconds of silence is stuck;
+     * [OPEN_DEADLINE_VOD_MS] for a film or an episode, which the backup plays less smoothly and which is pressed once,
+     * not zapped (owner, 2026-12-08).
+     */
+    fun openDeadlineMs(live: Boolean): Long = if (live) OPEN_DEADLINE_MS else OPEN_DEADLINE_VOD_MS
+
+    /** See [openDeadlineMs]. */
+    const val OPEN_DEADLINE_VOD_MS: Long = 8_000
 
     /**
      * How long a **backup** is waited on for its first picture, from the moment it starts, when the viewer has already

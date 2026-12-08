@@ -440,7 +440,7 @@ class PlayerPathTest {
         model.open(vodRequest())
         runCurrent()
         engines.last.receives(bytesMs = 50)
-        advanceTimeBy(FallbackPolicy.OPEN_DEADLINE_MS - 100)
+        advanceTimeBy(FallbackPolicy.OPEN_DEADLINE_VOD_MS - 100)
         assertEquals("still on the first engine inside the budget", 1, engines.built.size)
 
         advanceTimeBy(500)
@@ -688,7 +688,7 @@ class PlayerPathTest {
         model.open(vodRequest())
         runCurrent()
         engines.last.receives()
-        advanceTimeBy(FallbackPolicy.OPEN_DEADLINE_MS + 500)
+        advanceTimeBy(FallbackPolicy.OPEN_DEADLINE_VOD_MS + 500)
         runCurrent()
         // The budget switched to the backup. Let the viewer's wait run out: one wait from the press, the hand-over in it.
         advanceTimeBy(FallbackPolicy.OPENING_CEILING_MS)
@@ -2852,7 +2852,7 @@ class PlayerPathTest {
     @Test
     fun `the engine that worked is remembered and used first next time`() = playerTest {
         val model = model()
-        val request = vodRequest()
+        val request = liveRequest()
         model.open(request)
         runCurrent()
         engines.last.fail(PlaybackError.DECODER_INIT)
@@ -2876,6 +2876,29 @@ class PlayerPathTest {
             listOf(EngineId.BACKUP),
             engines.built,
         )
+    }
+
+    /**
+     * A film or an episode is given to the primary on every press (owner, 2026-12-08): the backup played it with
+     * stalls, so one refusal is not written down as the film's engine.
+     */
+    @Test
+    fun `a film the backup played is not remembered, and opens on the primary next time`() = playerTest {
+        val model = model()
+        val request = vodRequest()
+        model.open(request)
+        runCurrent()
+        engines.last.fail(PlaybackError.DECODER_INIT)
+        runCurrent()
+        engines.last.renderFirstFrame()
+        runCurrent()
+        assertEquals(EngineId.BACKUP, model.now().engine)
+        assertNull(memory.preferred(FallbackPolicy.sourceKey(request.url)))
+
+        engines.built.clear()
+        model().open(request)
+        runCurrent()
+        assertEquals(listOf(EngineId.PRIMARY), engines.built)
     }
 
     /* ----------------------------------------- what the memory is allowed to keep */
@@ -4489,13 +4512,13 @@ class PlayerPathTest {
     }
 
     /**
-     * And for an episode the backup is remembered for, which opens on it directly -- the path
+     * And for an episode the viewer chose the backup for, which opens on it directly -- the path
      * where the backup's first timeout was always the card, with nothing after it to try.
      */
     @Test
     fun `an episode opened on the backup is not timed out for a slow picture`() = playerTest {
         val episode = episodeRequest()
-        memory.remember(FallbackPolicy.sourceKey(episode.url), EngineId.BACKUP)
+        memory.choose(FallbackPolicy.sourceKey(episode.url), EngineId.BACKUP)
         val model = model()
         model.open(episode)
         runCurrent()

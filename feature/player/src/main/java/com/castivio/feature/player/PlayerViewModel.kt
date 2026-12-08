@@ -82,7 +82,7 @@ import kotlinx.coroutines.launch
  *
  * How the time is spent depends on what has reached the engine: see
  * [FallbackPolicy.primaryVerdict]. A stream that is arriving and that engine 1 cannot make a
- * picture of is handed to the backup after [FallbackPolicy.OPEN_DEADLINE_MS] without a step, or
+ * picture of is handed to the backup after [FallbackPolicy.openDeadlineMs] without a step, or
  * -- its tracks known and its bytes still arriving -- after [FallbackPolicy.tracksToPictureMs].
  * A source that has sent it nothing is not: the backup would put the same question to the
  * same server, so engine 1 is waited on until [FallbackPolicy.OPENING_CEILING_MS] from the

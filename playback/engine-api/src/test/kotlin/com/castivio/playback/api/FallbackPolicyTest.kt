@@ -407,7 +407,7 @@ class FallbackPolicyTest {
             assertEquals(PrimaryVerdict.FALL_OVER, at(tracksAt + bound))
         }
         assertEquals(8_000L, FallbackPolicy.tracksToPictureMs(live = true))
-        assertEquals(10_000L, FallbackPolicy.tracksToPictureMs(live = false))
+        assertEquals(20_000L, FallbackPolicy.tracksToPictureMs(live = false))
     }
 
     /** Bytes that stopped after the tracks are stuck, not slow: the open deadline from the last of them. */
@@ -425,7 +425,7 @@ class FallbackPolicyTest {
     @Test
     fun `bytes arriving with no tracks are still three seconds from the first of them`() {
         val bytesAt = 500L
-        val budget = FallbackPolicy.OPEN_DEADLINE_MS
+        val budget = FallbackPolicy.OPEN_DEADLINE_VOD_MS
 
         assertEquals(
             PrimaryVerdict.FALL_OVER,
@@ -639,6 +639,18 @@ class FallbackPolicyTest {
         assertEquals("a channel still follows it", EngineId.BACKUP, FallbackPolicy.first("film", memory, live = true))
         memory.chose["film"] = EngineId.BACKUP
         assertEquals(EngineId.BACKUP, FallbackPolicy.first("film", memory, live = false))
+    }
+
+    /** A film is pressed once and played less smoothly by the backup: it is given eight seconds, a channel three. */
+    @Test
+    fun `a film is given eight seconds without a step, a channel three`() {
+        val bytesAt = 500L
+        fun at(elapsed: Long, live: Boolean) = FallbackPolicy.primaryVerdict(elapsed, bytesAt, null, live = live)
+        assertEquals(PrimaryVerdict.FALL_OVER, at(bytesAt + 3_000, live = true))
+        assertEquals(PrimaryVerdict.WAIT, at(bytesAt + 7_999, live = false))
+        assertEquals(PrimaryVerdict.FALL_OVER, at(bytesAt + 8_000, live = false))
+        assertEquals(8_000L, FallbackPolicy.openDeadlineMs(live = false))
+        assertEquals(FallbackPolicy.OPEN_DEADLINE_MS, FallbackPolicy.openDeadlineMs(live = true))
     }
 
     private class RecordingMemory : EngineMemory {
