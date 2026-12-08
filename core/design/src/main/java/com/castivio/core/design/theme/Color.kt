@@ -351,17 +351,17 @@ private const val WELL_LIT = 0.75f
  */
 private const val CARD_INDIGO_MIX = 0.6f
 
-/** The card's fill at its lit corner and at its far one. The far corner is the page again: a card is a surface, not a film. */
-private const val CARD_TOP_ALPHA = 0.26f
-private const val CARD_FOOT_ALPHA = 0.06f
-
 /**
- * Home's cards, a calmer weight of the same indigo: about three tenths of [CARD_TOP_ALPHA] and [CARD_FOOT_ALPHA], so the card
- * sits a few steps above the page it stands on instead of reading as a lit layer. Same hue, same edge. Drawn first in
- * `design/mockups/home-cards-calm.png`.
+ * The card's fill, one colour from corner to corner (owner, 2026-12-08). It was lit at one corner and nearly the page at
+ * the other, and a fill that thin let the backdrop's glows through: on a television the inside of a frame read as patches
+ * of two colours. Uniform and heavy enough to hide what is behind it, the way a form's fields already are.
  */
-private const val HOME_CARD_TOP_ALPHA = 0.08f
-private const val HOME_CARD_FOOT_ALPHA = 0.02f
+private const val CARD_TOP_ALPHA = 0.26f
+private const val CARD_FOOT_ALPHA = CARD_TOP_ALPHA
+
+/** Home's cards are the same fill now: one card surface in the whole application. */
+private const val HOME_CARD_TOP_ALPHA = CARD_TOP_ALPHA
+private const val HOME_CARD_FOOT_ALPHA = CARD_TOP_ALPHA
 
 /** The card's edge: seen on the page and not a colour -- 2.3:1 against it, on either ground. */
 private const val CARD_EDGE_ALPHA = 0.5f

@@ -231,11 +231,11 @@ class ThemeColorsTest {
 
 
     /**
-     * Home's card is the same indigo as every other card, at a lighter weight -- not a second hue -- and it stays lit at its head
-     * and nearly the page at its foot. The edge is the shared one, which is what keeps a card that close to its page seen.
+     * Home's card is the same indigo as every other card and, since the owner's television showed the backdrop through a
+     * thin fill (2026-12-08), the same weight from corner to corner: one colour inside every frame.
      */
     @Test
-    fun `Home's card is the card's indigo at a calmer weight on both grounds`() {
+    fun `Home's card is the card's indigo, one colour corner to corner`() {
         for ((name, ground) in listOf("dark" to dark)) {
             val indigo = ground.cardIndigo
             for (fill in listOf(ground.homeCardLit, ground.homeCardFoot)) {
@@ -244,18 +244,9 @@ class ThemeColorsTest {
                 assertEquals("$name's Home card keeps the indigo's blue", indigo.blue, fill.blue, 0.001f)
             }
             // A colour keeps its alpha in eight bits, so the weights are compared as colours and not as floats against a tolerance.
-            assertEquals("$name's Home card at its lit corner", indigo.copy(alpha = 0.08f), ground.homeCardLit)
-            assertEquals("$name's Home card at its foot", indigo.copy(alpha = 0.02f), ground.homeCardFoot)
-            assertTrue("$name's Home card is lit at its head", ground.homeCardLit.alpha > ground.homeCardFoot.alpha)
+            assertEquals("$name's Home card at its lit corner", indigo.copy(alpha = 0.26f), ground.homeCardLit)
+            assertEquals("$name's Home card at its foot", indigo.copy(alpha = 0.26f), ground.homeCardFoot)
         }
-
-    }
-
-    /** Calmer means a thinner film of the same indigo, not a different recipe: the card's fill is never heavier than the shared card's. */
-    @Test
-    fun `Home's card is never heavier than the shared card`() {
-        assertTrue(dark.homeCardLit.alpha < 0.26f)
-        assertTrue(dark.homeCardFoot.alpha < 0.06f)
     }
 
     /**
@@ -268,10 +259,8 @@ class ThemeColorsTest {
         for ((name, ground) in listOf("dark" to dark)) {
             val page = ground.background
             val lit = over(ground.cardIndigo, 0.26f, page)
-            val foot = over(ground.cardIndigo, 0.06f, page)
             val edge = over(ground.cardIndigo, 0.5f, page)
-            assertTrue("$name: the lit corner stands off the page (${contrast(lit, page)})", contrast(lit, page) >= 1.35f)
-            assertTrue("$name: the far corner is the page again (${contrast(foot, page)})", contrast(foot, page) <= 1.10f)
+            assertTrue("$name: the card stands off the page (${contrast(lit, page)})", contrast(lit, page) >= 1.35f)
             assertTrue("$name: the edge can be seen (${contrast(edge, page)})", contrast(edge, page) >= 2.2f)
         }
     }
