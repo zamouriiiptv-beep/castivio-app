@@ -1393,6 +1393,8 @@ private fun Columns(
                     onMark = model::mark,
                     onPlace = model::placeHeld,
                     onShowAll = { model.choose(null) },
+                    onWarm = previewModel::warm,
+                    onRest = previewModel::rest,
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
@@ -1889,10 +1891,18 @@ private fun ChannelList(
     onPlace: (beforeId: String?) -> Unit,
     /** The list of favourites has nothing in it: leave it for the whole section. */
     onShowAll: () -> Unit,
+    /** The list has channels, of which this is the first: the provider's host is found now (owner, 2026-12-08). */
+    onWarm: (url: String) -> Unit = {},
+    /** The remote is on this channel's row: its redirect may be asked before the press (owner, 2026-12-08). */
+    onRest: (url: String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
     val mode = state.arranging
+
+    // The provider's host found as soon as the list has a channel, before any press: see `StreamLookahead.warm`.
+    val firstUrl = if (rows.itemCount > 0) (rows.peek(0) as? Channel)?.streamUrl else null
+    LaunchedEffect(firstUrl) { firstUrl?.let(onWarm) }
 
     // The instant the board first has something a viewer can act on. The same boundary
     // `BrowseScreen` reports, reported from the screen that now draws Live — so the
@@ -2021,6 +2031,13 @@ private fun ChannelList(
                     ?.let { rowArrangeOf(Held.Channel(channel.id), it, onMove, onMark) }
                 ChannelRow(
                     channel = channel,
+                    // The remote resting here asks where the stream is, ahead of a press -- only where a press plays it.
+                    // Nothing is drawn and nothing waits: see `StreamLookahead.rest`.
+                    modifier = if (mode == null && !favorites.picking && !hider.channels) {
+                        Modifier.onFocusChanged { if (it.isFocused || it.hasFocus) onRest(channel.streamUrl) }
+                    } else {
+                        Modifier
+                    },
                     // A heading with no country in it wears the logo of the first channel under it.
                     headingLogo = if (isProviderHeading(channel.title)) (rows.peekOrNull(index + 1) as? Channel)?.artworkUrl else null,
                     arrange = arrange,

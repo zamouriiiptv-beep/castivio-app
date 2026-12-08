@@ -127,4 +127,9 @@ internal abstract class PlaybackModule {
     @dagger.Binds
     @Singleton
     abstract fun engineFactory(real: Media3EngineFactory): EngineFactory
+
+    /** What the channel list tells the player's network before a press: see [ProviderLookahead]. */
+    @dagger.Binds
+    @Singleton
+    abstract fun streamLookahead(real: ProviderLookahead): com.castivio.core.common.StreamLookahead
 }

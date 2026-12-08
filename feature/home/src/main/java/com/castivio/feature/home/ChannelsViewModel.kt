@@ -3,6 +3,7 @@ package com.castivio.feature.home
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.castivio.core.common.StreamLookahead
 import com.castivio.core.common.FrameSize
 import com.castivio.domain.CatalogRepository
 import com.castivio.domain.ChannelQualities
@@ -85,7 +86,16 @@ class ChannelsViewModel @Inject constructor(
      * board's quality badge comes from. See [ChannelQualities].
      */
     private val measurements: ChannelQualities,
+    /** The player's network, told which channels the list shows and which row the remote rests on (owner, 2026-12-08). */
+    private val lookahead: StreamLookahead = StreamLookahead.None,
 ) : ViewModel() {
+
+    /** The list is open with [url] among its channels: see [StreamLookahead.warm]. */
+    fun warm(url: String) = lookahead.warm(url)
+
+    /** The remote is on the row of [url]: see [StreamLookahead.rest]. */
+    fun rest(url: String) = lookahead.rest(url)
+
 
     /**
      * What each channel measured at the last time a picture of it was drawn, by id.
