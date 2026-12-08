@@ -3,6 +3,7 @@ package com.castivio.feature.home
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +23,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -39,26 +41,46 @@ import com.castivio.core.design.theme.CastivioTheme
  * understood, or the window closed, leaves the field as it was, with no message.
  */
 @Composable
-internal fun rememberVoiceSearch(onHeard: (String) -> Unit): (() -> Unit)? {
+internal fun rememberVoiceSearch(onHeard: (List<String>) -> Unit): (() -> Unit)? {
     val context = LocalContext.current
     val available = remember(context) { voiceAvailable(context) }
     val heard by rememberUpdatedState(onHeard)
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) return@rememberLauncherForActivityResult
-        val text = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.trim()
-        if (!text.isNullOrEmpty()) heard(text)
+        val alternatives = heardInOrder(result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS).orEmpty())
+        if (alternatives.isNotEmpty()) heard(alternatives)
     }
     if (!available) return null
     val prompt = stringResource(R.string.voice_search_prompt)
-    return { runCatching { launcher.launch(voiceIntent(prompt)) } }
+    val language = listeningLanguage(LocalConfiguration.current.locales[0].language, LocalConfiguration.current.locales[0].toLanguageTag())
+    return { runCatching { launcher.launch(voiceIntent(prompt, language)) } }
 }
 
-/** The system's listening window, in the device's language, for one phrase. */
-private fun voiceIntent(prompt: String): Intent =
+/**
+ * The system's listening window for one phrase, in [language] and not in the voice language of the viewer's account
+ * (owner, 2026-12-08): channel names are written in Latin letters, and a window listening in Arabic writes them in Arabic
+ * ones, which match nothing. A few alternatives are asked for, and where the system can tell the language spoken by
+ * itself (Android 14 on) it chooses among French, English and Arabic.
+ */
+private fun voiceIntent(prompt: String, language: String): Intent =
     Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
         .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, language)
+        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, VOICE_ALTERNATIVES)
         .putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
+        .apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true)
+                putStringArrayListExtra(
+                    RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES,
+                    arrayListOf(language, FRENCH, ENGLISH, ARABIC).distinct().let { ArrayList(it) },
+                )
+            }
+        }
+
+/** How many readings of the phrase the system is asked for: the holder tries them in order until one finds something. */
+private const val VOICE_ALTERNATIVES = 5
 
 /** Whether anything on the device answers the speech intent. Declared in the manifest's queries, so it can be seen. */
 private fun voiceAvailable(context: Context): Boolean =

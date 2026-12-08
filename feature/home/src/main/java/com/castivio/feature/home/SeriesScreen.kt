@@ -135,6 +135,7 @@ fun SeriesScreen(
                 m = m,
                 searchText = typed,
                 onSearch = model::search,
+                onHeard = model::searchHeard,
                 hint = stringResource(R.string.series_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,

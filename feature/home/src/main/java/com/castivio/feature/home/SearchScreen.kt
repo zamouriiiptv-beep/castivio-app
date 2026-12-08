@@ -70,7 +70,7 @@ fun CatalogSearchScreen(
         Smoothness.opened(SMOOTHNESS_SEARCH, (SystemClock.elapsedRealtimeNanos() - typedAt) / 1_000_000L)
     }
 
-    val voice = rememberVoiceSearch(model::type)
+    val voice = rememberVoiceSearch(model::typeHeard)
 
     BoxWithConstraints(modifier.fillMaxSize().statusBarsPadding()) {
     val m = catalogMetricsFor(tv = CastivioTheme.device.isTv, width = maxWidth, height = maxHeight)

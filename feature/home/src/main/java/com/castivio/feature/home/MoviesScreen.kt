@@ -128,6 +128,7 @@ fun MoviesScreen(
                 m = m,
                 searchText = typed,
                 onSearch = model::search,
+                onHeard = model::searchHeard,
                 hint = stringResource(R.string.movies_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,

@@ -181,6 +181,7 @@ fun RadioScreen(
                 m = m,
                 searchText = typed,
                 onSearch = model::search,
+                onHeard = model::searchHeard,
                 hint = stringResource(R.string.radio_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,

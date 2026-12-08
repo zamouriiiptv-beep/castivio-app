@@ -515,6 +515,28 @@ class BrowseViewModel @Inject constructor(
     }
 
     /**
+     * What the listening window heard (owner, 2026-12-08): its readings tried in order, and the first that finds anything
+     * in this section is what the field says, as if it had been typed; where none does, the first, so the field shows what
+     * was heard and the board says it found nothing.
+     */
+    fun searchHeard(readings: List<String>) {
+        if (arrangement.value != null || readings.isEmpty()) return
+        val kind = section.value.kind
+        viewModelScope.launch {
+            val found = readings.firstOrNull { reading ->
+                try {
+                    catalog.search(reading, kind, limit = 1).isNotEmpty()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    false
+                }
+            }
+            search(found ?: readings.first())
+        }
+    }
+
+    /**
      * Both fields emptied (owner, 2026-12-05): a channel was chosen from what was found, or the viewer left the screen. A
      * search is for finding, and once it has found, or been left, the board is the bouquet again and the rail all of them.
      */

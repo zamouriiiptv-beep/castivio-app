@@ -454,6 +454,7 @@ fun ChannelsScreen(
                 m = m,
                 searchText = searchText,
                 onSearch = model::search,
+                onHeard = model::searchHeard,
                 hint = stringResource(R.string.channels_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,
@@ -609,6 +610,8 @@ internal fun BoardBand(
     hideLeading: Boolean = false,
     /** Start search at the poster pane's leading edge, after the category rail and panel inset. */
     alignSearchToPane: Boolean = false,
+    /** What the listening window heard, its readings in order: tried by the holder. Null writes the first, as if typed. */
+    onHeard: ((List<String>) -> Unit)? = null,
 ) {
     val colors = CastivioTheme.colors
 
@@ -663,7 +666,7 @@ internal fun BoardBand(
             }
 
             // What the system heard is written into the field as if it had been typed: see [rememberVoiceSearch].
-            val voice = rememberVoiceSearch(onSearch)
+            val voice = rememberVoiceSearch(onHeard ?: { readings -> onSearch(readings.first()) })
             val field: @Composable () -> Unit = {
                 HeaderSearchField(
                     text = searchText,
