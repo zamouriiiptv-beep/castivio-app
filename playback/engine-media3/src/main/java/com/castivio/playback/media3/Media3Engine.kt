@@ -532,7 +532,8 @@ class Media3Engine(
 
         val sources = DefaultMediaSourceFactory(
             DefaultDataSource.Factory(appContext, probedHttp),
-            extractors,
+            // Dolby Vision read as the picture under it where the device cannot decode Dolby Vision (owner, 2026-12-08).
+            DolbyVisionBaseExtractors(extractors),
         )
 
         return ExoPlayer.Builder(appContext)
