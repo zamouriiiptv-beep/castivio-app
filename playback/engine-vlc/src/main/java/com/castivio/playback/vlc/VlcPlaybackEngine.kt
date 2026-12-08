@@ -347,7 +347,12 @@ class VlcPlaybackEngine(
                 addOption(":clock-synchro=0")
                 // A channel plays without subtitles: no sub-picture is decoded, selected or drawn.
                 addOption(":no-spu")
+                // Every picture of a channel shown, late or not, as before (owner, 2026-12-08): see [sharedLibVlc].
+                addOption(":no-drop-late-frames")
+                addOption(":no-skip-frames")
             }
+            // The device's video decoder first, and the processor only where it refuses (owner, 2026-12-08).
+            if (!media.audioOnly) setHWDecoderEnabled(true, false)
             // A station plays without a picture: no video is demuxed for it, decoded or given an output to open.
             if (media.audioOnly) addOption(":no-video")
             media.userAgent?.let { addOption(":http-user-agent=$it") }
@@ -812,8 +817,9 @@ class VlcPlaybackEngine(
                 shared ?: LibVLC(
                     context.applicationContext,
                     arrayListOf(
-                        "--no-drop-late-frames",
-                        "--no-skip-frames",
+                        // Late pictures dropped, as LibVLC does by default, for a film: shown late, they slowed the
+                        // picture and then jumped it back to the sound (owner, 2026-12-08). A channel keeps them -- see
+                        // the media's own options.
                         "--audio-time-stretch",
                         "--http-reconnect",
                     ),

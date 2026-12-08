@@ -617,6 +617,30 @@ class FallbackPolicyTest {
         assertEquals(EngineId.BACKUP, FallbackPolicy.nextEngine(EngineId.PRIMARY, PlaybackError.TIMEOUT))
     }
 
+    /** A film or an episode goes to the primary on every press: the backup is never written down for it (owner, 2026-12-08). */
+    @Test
+    fun `a film the backup drew is never remembered, whatever the primary left for`() {
+        assertFalse(FallbackPolicy.shouldRemember(EngineId.BACKUP, primaryLeftFor = null, live = false))
+        PlaybackError.entries.forEach {
+            assertFalse("$it", FallbackPolicy.shouldRemember(EngineId.BACKUP, it, live = false))
+            assertTrue("the primary still is: $it", FallbackPolicy.shouldRemember(EngineId.PRIMARY, it, live = false))
+        }
+    }
+
+    @Test
+    fun `a film starts on the primary despite the memory, but on the viewer's own choice`() {
+        val memory = object : EngineMemory {
+            val chose = mutableMapOf<String, EngineId>()
+            override fun preferred(sourceKey: String): EngineId? = EngineId.BACKUP
+            override fun remember(sourceKey: String, engine: EngineId) = Unit
+            override fun chosen(sourceKey: String): EngineId? = chose[sourceKey]
+        }
+        assertEquals(EngineId.PRIMARY, FallbackPolicy.first("film", memory, live = false))
+        assertEquals("a channel still follows it", EngineId.BACKUP, FallbackPolicy.first("film", memory, live = true))
+        memory.chose["film"] = EngineId.BACKUP
+        assertEquals(EngineId.BACKUP, FallbackPolicy.first("film", memory, live = false))
+    }
+
     private class RecordingMemory : EngineMemory {
         private val entries = mutableMapOf<String, EngineId>()
         override fun preferred(sourceKey: String): EngineId? = entries[sourceKey]

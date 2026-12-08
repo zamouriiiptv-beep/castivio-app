@@ -366,7 +366,7 @@ class PlayerViewModel @Inject constructor(
         if (!force && _state.value?.request == request && engine != null) return
         if (request.url != nearLiveUrl) nearLiveUrl = null
         val openedAt = System.nanoTime()
-        val next = FallbackPolicy.first(FallbackPolicy.sourceKey(request.url), memory)
+        val next = FallbackPolicy.first(FallbackPolicy.sourceKey(request.url), memory, live = request.isLive)
         val kept = engine?.takeIf { keeps(it, next, request) }
         // The engine waiting for a channel, when there is none playing to keep -- see [parked].
         val ready = if (engine == null) unpark(next, request) else null
@@ -925,7 +925,7 @@ class PlayerViewModel @Inject constructor(
         // What the picture proves about the *stream* is what is written down. The backup drawing it after the
         // primary ran out of time proves the primary was slow, not that it cannot decode it: see
         // [FallbackPolicy.shouldRemember]. Left out, the source is simply given to the primary again next time.
-        if (FallbackPolicy.shouldRemember(engineId, handover?.reason)) {
+        if (FallbackPolicy.shouldRemember(engineId, handover?.reason, live = current.request.isLive)) {
             memory.remember(FallbackPolicy.sourceKey(current.request.url), engineId)
         }
         // The picture is here, so the wait is over; the spinner goes with the opening below.

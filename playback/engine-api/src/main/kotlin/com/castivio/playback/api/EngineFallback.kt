@@ -293,8 +293,8 @@ object FallbackPolicy {
      * a guess from the container. Guessing from a URL is how a player ends up opening a
      * perfectly ordinary stream on the slow engine because its filename ends in `.ts`.
      */
-    fun first(sourceKey: String, memory: EngineMemory): EngineId =
-        memory.chosen(sourceKey) ?: memory.preferred(sourceKey) ?: EngineId.PRIMARY
+    fun first(sourceKey: String, memory: EngineMemory, live: Boolean = true): EngineId =
+        memory.chosen(sourceKey) ?: (if (live) memory.preferred(sourceKey) else null) ?: EngineId.PRIMARY
 
     /** The next choice in the player's row: automatic, then the main engine, then the second, then automatic again. */
     fun nextChoice(current: EngineId?): EngineId? = when (current) {
@@ -424,9 +424,12 @@ object FallbackPolicy {
      *   A source the memory sent to the backup is remembered again, which changes nothing; it is
      *   not a new claim.
      */
-    fun shouldRemember(engine: EngineId, primaryLeftFor: PlaybackError?): Boolean = when (engine) {
+    fun shouldRemember(engine: EngineId, primaryLeftFor: PlaybackError?, live: Boolean = true): Boolean = when (engine) {
         EngineId.PRIMARY -> true
-        EngineId.BACKUP -> primaryLeftFor == null || isLasting(primaryLeftFor)
+        // A film or an episode is given to the primary on every press (owner, 2026-12-08): one slow or refused opening
+        // sent a series to the backup for good, where it played less smoothly than on the primary that had opened it in
+        // under two seconds. The primary's refusal costs a film a second or two; a remembered backup cost it the picture.
+        EngineId.BACKUP -> live && (primaryLeftFor == null || isLasting(primaryLeftFor))
     }
 
     /**
