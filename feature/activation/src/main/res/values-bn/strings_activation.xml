@@ -49,10 +49,11 @@
     <string name="activate_step_plan">লাইসেন্স বেছে নিন</string>
     <string name="activate_step_auto">নিজেই চালু হবে</string>
     <string name="add_heading">প্লেলিস্ট যোগ করুন</string>
-    <string name="add_sub">কোন ধরনের উৎস যোগ করবেন বেছে নিন</string>
+    <string name="add_sub">উৎসের ধরন বেছে নিন এবং এখনই দেখা শুরু করুন</string>
+    <string name="activate_how">কীভাবে চালু করবেন</string>
+    <string name="kind_stalker_sub">পোর্টালের লিঙ্ক</string>
     <string name="kind_m3u_sub">প্লেলিস্টের লিংক</string>
     <string name="kind_xtream_sub">ইউজারনেম ও পাসওয়ার্ড</string>
-    <string name="add_new_source">নতুন উৎস যোগ করুন</string>
     <string name="activation_exit">প্রস্থান</string>
     <string name="mac_installation_note">অ্যাপের ডেটা মুছলে এই ঠিকানা বদলে যাবে।</string>
     <string name="activation_licence_active">লাইসেন্স সক্রিয় · শেষ হবে %s</string>

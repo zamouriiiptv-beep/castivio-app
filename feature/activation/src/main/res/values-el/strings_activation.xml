@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Επιλέξτε άδεια</string>
     <string name="activate_step_auto">Ενεργή αμέσως</string>
     <string name="add_heading">Προσθέστε τη λίστα</string>
-    <string name="add_sub">Επιλέξτε το είδος της πηγής</string>
+    <string name="add_sub">Επιλέξτε το είδος της πηγής και ξεκινήστε να βλέπετε τώρα</string>
+    <string name="activate_how">Τρόπος ενεργοποίησης</string>
+    <string name="kind_stalker_sub">Σύνδεσμος πύλης</string>
     <string name="kind_m3u_sub">Σύνδεσμος λίστας</string>
     <string name="kind_xtream_sub">Όνομα χρήστη και κωδικός</string>
-    <string name="add_new_source">Νέα πηγή</string>
     <string name="activation_exit">Έξοδος</string>
     <string name="mac_installation_note">Η διεύθυνση αλλάζει αν διαγραφούν τα δεδομένα της εφαρμογής.</string>
     <string name="activation_licence_active">Η άδεια είναι ενεργή · λήγει στις %s</string>

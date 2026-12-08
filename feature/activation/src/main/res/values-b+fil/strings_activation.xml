@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Pumili ng lisensya</string>
     <string name="activate_step_auto">Kusang gagana</string>
     <string name="add_heading">Idagdag ang playlist</string>
-    <string name="add_sub">Piliin ang uri ng source</string>
+    <string name="add_sub">Piliin ang uri ng source at magsimulang manood ngayon</string>
+    <string name="activate_how">Paano i-activate</string>
+    <string name="kind_stalker_sub">Link ng portal</string>
     <string name="kind_m3u_sub">Link ng playlist</string>
     <string name="kind_xtream_sub">Username at password</string>
-    <string name="add_new_source">Magdagdag ng source</string>
     <string name="activation_exit">Lumabas</string>
     <string name="mac_installation_note">Magbabago ang address na ito kapag binura ang data ng app.</string>
     <string name="activation_licence_active">Aktibo ang lisensya · matatapos sa %s</string>

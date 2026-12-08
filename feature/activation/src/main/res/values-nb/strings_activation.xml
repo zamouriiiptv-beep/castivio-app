@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Velg lisens</string>
     <string name="activate_step_auto">Aktiveres selv</string>
     <string name="add_heading">Legg til spillelisten</string>
-    <string name="add_sub">Velg type kilde</string>
+    <string name="add_sub">Velg type kilde og begynn å se nå</string>
+    <string name="activate_how">Slik aktiverer du</string>
+    <string name="kind_stalker_sub">Portallenke</string>
     <string name="kind_m3u_sub">Lenke til spilleliste</string>
     <string name="kind_xtream_sub">Brukernavn og passord</string>
-    <string name="add_new_source">Legg til kilde</string>
     <string name="activation_exit">Avslutt</string>
     <string name="mac_installation_note">Adressen endres hvis appdataene slettes.</string>
     <string name="activation_licence_active">Lisens aktiv · utløper %s</string>

@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Изберете лиценз</string>
     <string name="activate_step_auto">Активира се сам</string>
     <string name="add_heading">Добавете плейлиста</string>
-    <string name="add_sub">Изберете вида източник</string>
+    <string name="add_sub">Изберете вида източник и започнете да гледате сега</string>
+    <string name="activate_how">Как да активирате</string>
+    <string name="kind_stalker_sub">Връзка към портала</string>
     <string name="kind_m3u_sub">Връзка към плейлиста</string>
     <string name="kind_xtream_sub">Потребител и парола</string>
-    <string name="add_new_source">Нов източник</string>
     <string name="activation_exit">Изход</string>
     <string name="mac_installation_note">Адресът се променя, ако данните на приложението бъдат изтрити.</string>
     <string name="activation_licence_active">Лицензът е активен · изтича на %s</string>

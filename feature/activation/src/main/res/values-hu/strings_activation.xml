@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Válassz licencet</string>
     <string name="activate_step_auto">Magától aktív</string>
     <string name="add_heading">Add hozzá a lejátszási listát</string>
-    <string name="add_sub">Válaszd ki a forrás típusát</string>
+    <string name="add_sub">Válaszd ki a forrás típusát, és kezdd a nézést most</string>
+    <string name="activate_how">Az aktiválás módja</string>
+    <string name="kind_stalker_sub">Portál hivatkozás</string>
     <string name="kind_m3u_sub">Lejátszási lista linkje</string>
     <string name="kind_xtream_sub">Felhasználónév és jelszó</string>
-    <string name="add_new_source">Új forrás</string>
     <string name="activation_exit">Kilépés</string>
     <string name="mac_installation_note">A cím megváltozik, ha törlöd az alkalmazás adatait.</string>
     <string name="activation_licence_active">A licenc aktív · lejár: %s</string>

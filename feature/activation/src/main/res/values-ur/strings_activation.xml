@@ -49,10 +49,11 @@
     <string name="activate_step_plan">لائسنس منتخب کریں</string>
     <string name="activate_step_auto">خود بخود فعال</string>
     <string name="add_heading">پلے لسٹ شامل کریں</string>
-    <string name="add_sub">ذریعے کی قسم منتخب کریں</string>
+    <string name="add_sub">ذریعے کی قسم منتخب کریں اور ابھی دیکھنا شروع کریں</string>
+    <string name="activate_how">فعال کرنے کا طریقہ</string>
+    <string name="kind_stalker_sub">پورٹل لنک</string>
     <string name="kind_m3u_sub">پلے لسٹ کا لنک</string>
     <string name="kind_xtream_sub">یوزرنیم اور پاس ورڈ</string>
-    <string name="add_new_source">نیا ذریعہ شامل کریں</string>
     <string name="activation_exit">باہر نکلیں</string>
     <string name="mac_installation_note">ایپ کا ڈیٹا صاف کرنے پر یہ ایڈریس بدل جائے گا۔</string>
     <string name="activation_licence_active">لائسنس فعال · %s کو ختم</string>

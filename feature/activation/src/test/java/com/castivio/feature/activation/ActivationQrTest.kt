@@ -200,17 +200,16 @@ class ActivationQrTest {
     }
 
     /**
-     * The address runs under the steps and the QR, from one edge of the inner frame to
-     * the other (owner, 2026-12-01). Keep its single line within that width on every
-     * supported surface.
+     * The address is written under the QR, inside the panel's padding (owner,
+     * 2026-12-08). Keep its single line within that width on every supported surface.
      */
     @Test
     fun `the written address fits its line on every surface`() {
         val address = ActivationDestination.URL_DISPLAY
         for ((name, width, height) in SURFACES) {
             val m = metricsFor(tv = name.startsWith("television"), width = width, height = height)
-            val line = m.unit * SEND_WIDTH - m.innerInset * 2 - m.innerPad * 2
-            val widest = m.pillSize * ADDRESS_EM_PER_CHAR * address.length + m.pillIcon + m.unit * 16f
+            val line = m.unit * SEND_WIDTH - m.sendPadH * 2
+            val widest = m.urlSize * ADDRESS_EM_PER_CHAR * address.length
             assertTrue(
                 "$name: \"$address\" wants up to $widest in a $line line",
                 widest <= line,

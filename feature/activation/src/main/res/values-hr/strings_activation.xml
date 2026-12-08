@@ -50,10 +50,11 @@
     <string name="activate_step_plan">Odaberite licencu</string>
     <string name="activate_step_auto">Aktivira se sam</string>
     <string name="add_heading">Dodajte popis</string>
-    <string name="add_sub">Odaberite vrstu izvora</string>
+    <string name="add_sub">Odaberite vrstu izvora i počnite gledati odmah</string>
+    <string name="activate_how">Kako aktivirati</string>
+    <string name="kind_stalker_sub">Poveznica portala</string>
     <string name="kind_m3u_sub">Poveznica popisa</string>
     <string name="kind_xtream_sub">Korisničko ime i lozinka</string>
-    <string name="add_new_source">Dodaj izvor</string>
     <string name="activation_exit">Izlaz</string>
     <string name="mac_installation_note">Adresa se mijenja ako se izbrišu podaci aplikacije.</string>
     <string name="activation_licence_active">Licenca aktivna · ističe %s</string>

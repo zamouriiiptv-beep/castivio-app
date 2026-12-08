@@ -49,10 +49,11 @@
     <string name="activate_step_plan">लाइसेंस चुनें</string>
     <string name="activate_step_auto">अपने आप सक्रिय</string>
     <string name="add_heading">प्लेलिस्ट जोड़ें</string>
-    <string name="add_sub">जोड़ने के लिए स्रोत का प्रकार चुनें</string>
+    <string name="add_sub">स्रोत का प्रकार चुनें और अभी देखना शुरू करें</string>
+    <string name="activate_how">सक्रिय कैसे करें</string>
+    <string name="kind_stalker_sub">पोर्टल लिंक</string>
     <string name="kind_m3u_sub">प्लेलिस्ट लिंक</string>
     <string name="kind_xtream_sub">यूज़रनेम और पासवर्ड</string>
-    <string name="add_new_source">नया स्रोत जोड़ें</string>
     <string name="activation_exit">बाहर निकलें</string>
     <string name="mac_installation_note">ऐप का डेटा मिटाने पर यह पता बदल जाएगा।</string>
     <string name="activation_licence_active">लाइसेंस सक्रिय · %s को समाप्त</string>

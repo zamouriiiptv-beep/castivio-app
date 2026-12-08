@@ -51,10 +51,11 @@
     <string name="activate_step_plan">Vyberte licenci</string>
     <string name="activate_step_auto">Aktivuje se sama</string>
     <string name="add_heading">Přidejte playlist</string>
-    <string name="add_sub">Vyberte druh zdroje</string>
+    <string name="add_sub">Vyberte druh zdroje a začněte sledovat hned</string>
+    <string name="activate_how">Jak aktivovat</string>
+    <string name="kind_stalker_sub">Odkaz na portál</string>
     <string name="kind_m3u_sub">Odkaz na playlist</string>
     <string name="kind_xtream_sub">Jméno a heslo</string>
-    <string name="add_new_source">Přidat zdroj</string>
     <string name="activation_exit">Ukončit</string>
     <string name="mac_installation_note">Tato adresa se změní, pokud smažete data aplikace.</string>
     <string name="activation_licence_active">Licence aktivní · vyprší %s</string>

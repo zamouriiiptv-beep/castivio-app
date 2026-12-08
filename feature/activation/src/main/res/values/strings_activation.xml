@@ -63,10 +63,11 @@
     <string name="activate_step_plan">Choose a licence</string>
     <string name="activate_step_auto">Activates by itself</string>
     <string name="add_heading">Add your playlist</string>
-    <string name="add_sub">Choose the kind of source to add</string>
+    <string name="add_sub">Choose the kind of source to add and start watching now</string>
+    <string name="activate_how">How to activate</string>
+    <string name="kind_stalker_sub">Portal link</string>
     <string name="kind_m3u_sub">Playlist link</string>
     <string name="kind_xtream_sub">Username and password</string>
-    <string name="add_new_source">Add a new source</string>
     <string name="activation_exit">Exit</string>
     <string name="activation_licence_active">Licence active · ends on %s</string>
     <string name="activation_licence_lifetime">Licence active for life</string>

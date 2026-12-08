@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Välj licens</string>
     <string name="activate_step_auto">Aktiveras själv</string>
     <string name="add_heading">Lägg till spellistan</string>
-    <string name="add_sub">Välj typ av källa</string>
+    <string name="add_sub">Välj typ av källa och börja titta nu</string>
+    <string name="activate_how">Så aktiverar du</string>
+    <string name="kind_stalker_sub">Portallänk</string>
     <string name="kind_m3u_sub">Länk till spellista</string>
     <string name="kind_xtream_sub">Användarnamn och lösenord</string>
-    <string name="add_new_source">Lägg till källa</string>
     <string name="activation_exit">Avsluta</string>
     <string name="mac_installation_note">Adressen ändras om appens data rensas.</string>
     <string name="activation_licence_active">Licens aktiv · upphör %s</string>

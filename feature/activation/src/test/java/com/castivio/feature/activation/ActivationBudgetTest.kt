@@ -55,9 +55,20 @@ class ActivationBudgetTest {
         for (s in frames) {
             val m = metrics(s)
             assertTrue(
-                "$s: the identifiers, the heading, the kinds and the button need " +
+                "$s: the identifiers, the heading, the kinds and the address need " +
                     "${m.rightColumnHeight()} of a ${m.cardHeight} card",
                 m.rightColumnHeight() <= m.cardHeight,
+            )
+        }
+    }
+
+    @Test
+    fun `the QR's panel holds its title, the QR, the address and the steps`() {
+        for (s in frames) {
+            val m = metrics(s)
+            assertTrue(
+                "$s: the panel needs ${m.sendColumnHeight()} of ${m.cardHeight}",
+                m.sendColumnHeight() <= m.cardHeight,
             )
         }
     }
@@ -82,7 +93,6 @@ class ActivationBudgetTest {
             val m = metrics(s)
             val floor = Sizing.minTarget(s.tv)
             assertTrue("$s: a kind is ${m.kindHeight}", m.kindHeight >= floor)
-            assertTrue("$s: the button is ${m.ctaHeight}", m.ctaHeight >= floor)
             assertTrue("$s: a copy button is ${m.copy}", m.copy >= floor)
             assertTrue("$s: the header is ${m.header}", m.header >= floor)
         }

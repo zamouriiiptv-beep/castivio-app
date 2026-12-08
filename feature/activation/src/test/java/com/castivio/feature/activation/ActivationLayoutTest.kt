@@ -145,18 +145,18 @@ class ActivationLayoutTest {
         )
     }
 
-    /** Each kind opens its own form; the button opens the whole choice (owner, 2026-11-26). */
+    /** Each of the three kinds opens its own form (owner, 2026-12-08). */
     @Test
-    fun `the two kinds and the button each go where they say`() {
+    fun `the three kinds each go where they say`() {
         val pressed = mutableListOf<String>()
         compose.setContent {
             CastivioTheme {
                 Stage(Frame.Phone) {
                     MacActivationScreen(
                         identity = restingIdentity(),
-                        onAddPlaylist = { pressed += "choose" },
                         onPlaylistUrl = { pressed += "m3u" },
                         onXtream = { pressed += "xtream" },
+                        onPortal = { pressed += "stalker" },
                         onRefresh = { pressed += "refresh" },
                         onCopied = {},
                         onOpenLanguage = { pressed += "language" },
@@ -167,10 +167,10 @@ class ActivationLayoutTest {
         }
         compose.onNodeWithTag(ActivationTags.ACT_M3U).performClick()
         compose.onNodeWithTag(ActivationTags.ACT_XTREAM).performClick()
-        compose.onNodeWithTag(ActivationTags.ACTIONS).performClick()
+        compose.onNodeWithTag(ActivationTags.ACT_STALKER).performClick()
         compose.onNodeWithTag(ActivationTags.ACT_EXIT).performClick()
         compose.waitForIdle()
-        assertEquals(listOf("m3u", "xtream", "choose", "exit"), pressed)
+        assertEquals(listOf("m3u", "xtream", "stalker", "exit"), pressed)
     }
 
     /**
@@ -268,9 +268,9 @@ private fun Stage(frame: Frame, content: @Composable () -> Unit) {
 private fun ActivationScreenUnderTest(state: MutableState<ActivationIdentityState>? = null) {
     MacActivationScreen(
         identity = state?.value ?: restingIdentity(),
-        onAddPlaylist = {},
         onPlaylistUrl = {},
         onXtream = {},
+        onPortal = {},
         onRefresh = {},
         onCopied = {},
         onOpenLanguage = {},
@@ -373,7 +373,7 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
             "code ${size(ActivationTags.CODE_ZONE)} | " +
             "mac ${size(ActivationTags.MAC_CAPSULE)} | " +
             "key ${size(ActivationTags.KEY_CAPSULE)} | " +
-            "actions ${size(ActivationTags.ACTIONS)} | " +
+            "stalker ${size(ActivationTags.ACT_STALKER)} | " +
             "qr ${size(ActivationTags.QR)}",
     )
     println(
@@ -405,7 +405,8 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
     byText("the heading", "Add your playlist")
     byTag("the M3U kind", ActivationTags.ACT_M3U, min = target)
     byTag("the Xtream kind", ActivationTags.ACT_XTREAM, min = target)
-    byTag("Add a new source", ActivationTags.ACTIONS, min = target)
+    byTag("the Stalker kind", ActivationTags.ACT_STALKER, min = target)
+    byTag("the page a subscription is sent from", ActivationTags.SITE)
     byTag("the trial's chip", ActivationTags.TRIAL)
     byText("the trial's days", "7-day trial")
 

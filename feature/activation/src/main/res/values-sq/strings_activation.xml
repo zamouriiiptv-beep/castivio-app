@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Zgjidh licencën</string>
     <string name="activate_step_auto">Aktivizim automatik</string>
     <string name="add_heading">Shto listën</string>
-    <string name="add_sub">Zgjidh llojin e burimit</string>
+    <string name="add_sub">Zgjidh llojin e burimit dhe fillo të shikosh tani</string>
+    <string name="activate_how">Si të aktivizosh</string>
+    <string name="kind_stalker_sub">Lidhja e portalit</string>
     <string name="kind_m3u_sub">Lidhja e listës</string>
     <string name="kind_xtream_sub">Përdoruesi dhe fjalëkalimi</string>
-    <string name="add_new_source">Shto burim</string>
     <string name="activation_exit">Dil</string>
     <string name="mac_installation_note">Adresa ndryshon nëse fshihen të dhënat e aplikacionit.</string>
     <string name="activation_licence_active">Licenca aktive · mbaron më %s</string>

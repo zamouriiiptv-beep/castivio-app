@@ -38,16 +38,6 @@ internal object ActivationTags {
      */
     const val ADDRESS = "activation.address"
 
-    /**
-     * The two buttons, as a row.
-     *
-     * Tagged because the text finders reach the label inside a button, not the
-     * button. A label is a line of type and stays its own height while the
-     * control around it is crushed to 26dp — which is what a short band does
-     * first, and what "Add playlist is placed" fails to notice.
-     */
-    const val ACTIONS = "activation.actions"
-
     /** Reserved height whether or not it has anything to say, so it is tagged. */
     const val STATUS = "activation.status"
 
@@ -57,6 +47,10 @@ internal object ActivationTags {
     const val ACT_EXIT = "activation.exit"
     const val ACT_M3U = "activation.kind.m3u"
     const val ACT_XTREAM = "activation.kind.xtream"
+    const val ACT_STALKER = "activation.kind.stalker"
+
+    /** The page a subscription is sent from, written large under the kinds. */
+    const val SITE = "activation.site"
 
     /** The trial's chip under the first screen's button. */
     const val TRIAL = "activation.trial"

@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Valitse lisenssi</string>
     <string name="activate_step_auto">Aktivoituu itse</string>
     <string name="add_heading">Lisää soittolista</string>
-    <string name="add_sub">Valitse lähteen tyyppi</string>
+    <string name="add_sub">Valitse lähteen tyyppi ja aloita katselu heti</string>
+    <string name="activate_how">Näin aktivoit</string>
+    <string name="kind_stalker_sub">Portaalin linkki</string>
     <string name="kind_m3u_sub">Soittolistan linkki</string>
     <string name="kind_xtream_sub">Käyttäjätunnus ja salasana</string>
-    <string name="add_new_source">Lisää lähde</string>
     <string name="activation_exit">Poistu</string>
     <string name="mac_installation_note">Osoite vaihtuu, jos sovelluksen tiedot tyhjennetään.</string>
     <string name="activation_licence_active">Lisenssi voimassa · päättyy %s</string>

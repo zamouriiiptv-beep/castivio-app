@@ -48,10 +48,11 @@
     <string name="activate_step_plan">選擇授權</string>
     <string name="activate_step_auto">自動啟用</string>
     <string name="add_heading">新增播放清單</string>
-    <string name="add_sub">選擇要新增的來源類型</string>
+    <string name="add_sub">選擇要新增的來源類型，立即開始觀看</string>
+    <string name="activate_how">啟用方法</string>
+    <string name="kind_stalker_sub">入口網站連結</string>
     <string name="kind_m3u_sub">播放清單連結</string>
     <string name="kind_xtream_sub">使用者名稱和密碼</string>
-    <string name="add_new_source">新增來源</string>
     <string name="activation_exit">離開</string>
     <string name="mac_installation_note">清除應用程式資料後此位址會改變。</string>
     <string name="activation_licence_active">授權有效 · %s 到期</string>

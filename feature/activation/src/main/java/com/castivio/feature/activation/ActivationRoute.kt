@@ -499,7 +499,6 @@ private fun Steps(
         when (current) {
             ActivationStep.Mac -> MacActivationScreen(
                 identity = identity,
-                onAddPlaylist = { onStep(ActivationStep.Choose) },
                 onPlaylistUrl = {
                     activation.usePlaylistUrl()
                     onStep(ActivationStep.Playlist)
@@ -507,6 +506,10 @@ private fun Steps(
                 onXtream = {
                     activation.useXtream()
                     onStep(ActivationStep.Xtream)
+                },
+                onPortal = {
+                    activation.usePortal()
+                    onStep(ActivationStep.Portal)
                 },
                 onRefresh = onRefresh,
                 onCopied = onCopied,

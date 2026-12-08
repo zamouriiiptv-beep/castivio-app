@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Escolha a licença</string>
     <string name="activate_step_auto">Ativa-se sozinha</string>
     <string name="add_heading">Adicione a sua lista</string>
-    <string name="add_sub">Escolha o tipo de fonte a adicionar</string>
+    <string name="add_sub">Escolha o tipo de fonte e comece a ver agora</string>
+    <string name="activate_how">Como ativar</string>
+    <string name="kind_stalker_sub">Ligação do portal</string>
     <string name="kind_m3u_sub">Ligação da lista</string>
     <string name="kind_xtream_sub">Utilizador e palavra-passe</string>
-    <string name="add_new_source">Adicionar fonte</string>
     <string name="activation_exit">Sair</string>
     <string name="mac_installation_note">Este endereço muda se os dados da aplicação forem apagados.</string>
     <string name="activation_licence_active">Licença ativa · termina a %s</string>

@@ -48,10 +48,11 @@
     <string name="activate_step_plan">ライセンスを選ぶ</string>
     <string name="activate_step_auto">自動で有効化</string>
     <string name="add_heading">プレイリストを追加</string>
-    <string name="add_sub">追加するソースの種類を選択</string>
+    <string name="add_sub">ソースの種類を選んで、今すぐ視聴を始めましょう</string>
+    <string name="activate_how">有効化の方法</string>
+    <string name="kind_stalker_sub">ポータルのリンク</string>
     <string name="kind_m3u_sub">プレイリストのリンク</string>
     <string name="kind_xtream_sub">ユーザー名とパスワード</string>
-    <string name="add_new_source">ソースを追加</string>
     <string name="activation_exit">終了</string>
     <string name="mac_installation_note">アプリのデータを消去するとこのアドレスは変わります。</string>
     <string name="activation_licence_active">ライセンス有効 · %s まで</string>

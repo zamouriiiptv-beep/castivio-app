@@ -51,10 +51,11 @@
     <string name="activate_step_plan">Выберите лицензию</string>
     <string name="activate_step_auto">Включится сам</string>
     <string name="add_heading">Добавьте плейлист</string>
-    <string name="add_sub">Выберите тип источника</string>
+    <string name="add_sub">Выберите тип источника и начните смотреть прямо сейчас</string>
+    <string name="activate_how">Как активировать</string>
+    <string name="kind_stalker_sub">Ссылка на портал</string>
     <string name="kind_m3u_sub">Ссылка на плейлист</string>
     <string name="kind_xtream_sub">Логин и пароль</string>
-    <string name="add_new_source">Добавить источник</string>
     <string name="activation_exit">Выход</string>
     <string name="mac_installation_note">Адрес изменится, если очистить данные приложения.</string>
     <string name="activation_licence_active">Лицензия активна · до %s</string>

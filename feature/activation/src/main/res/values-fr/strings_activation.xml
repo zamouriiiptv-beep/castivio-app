@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Choisissez la licence</string>
     <string name="activate_step_auto">S\'active tout seul</string>
     <string name="add_heading">Ajoutez votre playlist</string>
-    <string name="add_sub">Choisissez le type de source à ajouter</string>
+    <string name="add_sub">Choisissez le type de source et commencez à regarder</string>
+    <string name="activate_how">Comment activer</string>
+    <string name="kind_stalker_sub">Lien du portail</string>
     <string name="kind_m3u_sub">Lien de la playlist</string>
     <string name="kind_xtream_sub">Nom d\'utilisateur et mot de passe</string>
-    <string name="add_new_source">Ajouter une source</string>
     <string name="activation_exit">Quitter</string>
     <string name="mac_installation_note">Cette adresse change si les données de l\'app sont effacées.</string>
     <string name="activation_licence_active">Licence active · expire le %s</string>

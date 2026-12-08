@@ -48,10 +48,11 @@
     <string name="activate_step_plan">Pilih lisensi</string>
     <string name="activate_step_auto">Aktif otomatis</string>
     <string name="add_heading">Tambahkan playlist</string>
-    <string name="add_sub">Pilih jenis sumber</string>
+    <string name="add_sub">Pilih jenis sumber dan mulai menonton sekarang</string>
+    <string name="activate_how">Cara mengaktifkan</string>
+    <string name="kind_stalker_sub">Tautan portal</string>
     <string name="kind_m3u_sub">Tautan playlist</string>
     <string name="kind_xtream_sub">Nama pengguna dan kata sandi</string>
-    <string name="add_new_source">Tambah sumber baru</string>
     <string name="activation_exit">Keluar</string>
     <string name="mac_installation_note">Alamat ini berubah jika data aplikasi dihapus.</string>
     <string name="activation_licence_active">Lisensi aktif · berakhir %s</string>

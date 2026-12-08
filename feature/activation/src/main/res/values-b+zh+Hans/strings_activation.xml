@@ -48,10 +48,11 @@
     <string name="activate_step_plan">选择许可证</string>
     <string name="activate_step_auto">自动激活</string>
     <string name="add_heading">添加播放列表</string>
-    <string name="add_sub">选择要添加的来源类型</string>
+    <string name="add_sub">选择要添加的来源类型，立即开始观看</string>
+    <string name="activate_how">激活方法</string>
+    <string name="kind_stalker_sub">门户链接</string>
     <string name="kind_m3u_sub">播放列表链接</string>
     <string name="kind_xtream_sub">用户名和密码</string>
-    <string name="add_new_source">添加新来源</string>
     <string name="activation_exit">退出</string>
     <string name="mac_installation_note">清除应用数据后此地址会改变。</string>
     <string name="activation_licence_active">许可证有效 · %s 到期</string>

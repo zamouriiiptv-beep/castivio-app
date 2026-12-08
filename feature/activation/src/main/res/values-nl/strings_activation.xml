@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Kies de licentie</string>
     <string name="activate_step_auto">Vanzelf actief</string>
     <string name="add_heading">Voeg je playlist toe</string>
-    <string name="add_sub">Kies het soort bron</string>
+    <string name="add_sub">Kies het soort bron en begin nu met kijken</string>
+    <string name="activate_how">Zo activeer je</string>
+    <string name="kind_stalker_sub">Portaallink</string>
     <string name="kind_m3u_sub">Playlistlink</string>
     <string name="kind_xtream_sub">Gebruikersnaam en wachtwoord</string>
-    <string name="add_new_source">Nieuwe bron toevoegen</string>
     <string name="activation_exit">Afsluiten</string>
     <string name="mac_installation_note">Dit adres verandert als de appgegevens worden gewist.</string>
     <string name="activation_licence_active">Licentie actief · verloopt op %s</string>

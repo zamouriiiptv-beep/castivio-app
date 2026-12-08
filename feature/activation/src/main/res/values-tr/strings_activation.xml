@@ -49,10 +49,11 @@
     <string name="activate_step_plan">Lisansı seç</string>
     <string name="activate_step_auto">Otomatik açılır</string>
     <string name="add_heading">Oynatma listeni ekle</string>
-    <string name="add_sub">Eklemek istediğin kaynak türünü seç</string>
+    <string name="add_sub">Kaynak türünü seç ve hemen izlemeye başla</string>
+    <string name="activate_how">Nasıl etkinleştirilir</string>
+    <string name="kind_stalker_sub">Portal bağlantısı</string>
     <string name="kind_m3u_sub">Oynatma listesi bağlantısı</string>
     <string name="kind_xtream_sub">Kullanıcı adı ve şifre</string>
-    <string name="add_new_source">Yeni kaynak ekle</string>
     <string name="activation_exit">Çıkış</string>
     <string name="mac_installation_note">Uygulama verileri silinirse bu adres değişir.</string>
     <string name="activation_licence_active">Lisans etkin · bitiş %s</string>

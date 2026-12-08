@@ -48,10 +48,11 @@
     <string name="activate_step_plan">เลือกไลเซนส์</string>
     <string name="activate_step_auto">เปิดใช้เอง</string>
     <string name="add_heading">เพิ่มเพลย์ลิสต์</string>
-    <string name="add_sub">เลือกประเภทแหล่งที่จะเพิ่ม</string>
+    <string name="add_sub">เลือกประเภทแหล่งแล้วเริ่มรับชมได้ทันที</string>
+    <string name="activate_how">วิธีเปิดใช้งาน</string>
+    <string name="kind_stalker_sub">ลิงก์พอร์ทัล</string>
     <string name="kind_m3u_sub">ลิงก์เพลย์ลิสต์</string>
     <string name="kind_xtream_sub">ชื่อผู้ใช้และรหัสผ่าน</string>
-    <string name="add_new_source">เพิ่มแหล่งใหม่</string>
     <string name="activation_exit">ออก</string>
     <string name="mac_installation_note">ที่อยู่นี้จะเปลี่ยนหากล้างข้อมูลแอป</string>
     <string name="activation_licence_active">ไลเซนส์ใช้งานได้ · หมดอายุ %s</string>
