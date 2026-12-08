@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -33,9 +34,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -462,6 +465,7 @@ private fun ChoiceRow(option: ChoiceOption, onClick: () -> Unit, modifier: Modif
  * happened here. The password dialog is the third modal and is drawn by this too.
  */
 @Composable
+@OptIn(ExperimentalComposeUiApi::class)
 internal fun DialogPanel(
     title: String,
     onScrim: () -> Unit,
@@ -508,6 +512,9 @@ internal fun DialogPanel(
         modifier
             .fillMaxSize()
             .background(colors.scrim)
+            // Not a stop for the remote: it is everywhere at once, and nothing is drawn
+            // on it when it holds focus.
+            .focusProperties { canFocus = false }
             // The scrim absorbs presses rather than letting them through to a
             // screen that is no longer answering. That is what makes this modal
             // instead of a decoration drawn over something still live.
@@ -536,6 +543,12 @@ internal fun DialogPanel(
 
             Column(
                 Modifier
+                    // **The remote cannot leave it.** What is behind the scrim is still on
+                    // screen and still focusable, and an arrow past the panel's edge used to
+                    // walk the screen behind it with the question still up (owner, 2026-12-08).
+                    // Back and the buttons are the ways out.
+                    .focusProperties { exit = { FocusRequester.Cancel } }
+                    .focusGroup()
                     .widthIn(max = maxOf(m.width, minPanel) * widthShare)
                     // Never taller than most of the screen. On the 360dp frame that
                     // is 288dp, which is the number that makes the notice scroll

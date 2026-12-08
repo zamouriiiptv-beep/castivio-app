@@ -5,6 +5,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,9 +36,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -99,6 +102,7 @@ import com.castivio.core.design.theme.rememberMetrics
  * means wrapping the `Context` an activity was built on.
  */
 @Composable
+@OptIn(ExperimentalComposeUiApi::class)
 fun LanguagePicker(
     selected: CastivioLanguage,
     onPick: (CastivioLanguage) -> Unit,
@@ -115,6 +119,8 @@ fun LanguagePicker(
         modifier
             .fillMaxSize()
             .background(colors.scrim)
+            // Not a stop for the remote, which would find nothing drawn on it.
+            .focusProperties { canFocus = false }
             // The scrim absorbs presses instead of letting them through to the
             // screen underneath. That is what makes this modal rather than a
             // decoration drawn over something still live.
@@ -156,7 +162,13 @@ fun LanguagePicker(
                 .clip(shape)
                 .background(colors.backgroundElevated)
                 .border(BorderStroke(1.dp, colors.glassBorderSoft), shape)
-                // Presses inside the panel are the panel's, not the scrim's.
+                // The remote stays in the list: an arrow past its edge used to walk the
+                // screen behind it (owner, 2026-12-08). Back and the close button leave.
+                .focusProperties { exit = { FocusRequester.Cancel } }
+                .focusGroup()
+                // Presses inside the panel are the panel's, not the scrim's -- and the
+                // panel itself is not a stop for the remote.
+                .focusProperties { canFocus = false }
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

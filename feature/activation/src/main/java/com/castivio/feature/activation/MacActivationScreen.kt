@@ -552,8 +552,8 @@ private fun AddHere(
         Heading(m)
 
         // M3U on the right, then Xtream, then Stalker, in every language, as drawn.
-        // On a television the remote starts on the first of them, the one thing the screen
-        // is for, and not on Refresh at the far end of the header. Once, on arrival; a phone
+        // On a television the remote starts on Xtream, the kind most subscriptions are
+        // (owner, 2026-12-08), and not on Refresh at the far end of the header. Once, on arrival; a phone
         // is left alone, where a focus ring a thumb did not ask for is noise.
         val start = remember { FocusRequester() }
         val tv = CastivioTheme.device.isTv
@@ -575,7 +575,6 @@ private fun AddHere(
                     onClick = onPlaylistUrl,
                     modifier = Modifier
                         .weight(1f)
-                        .focusRequester(start)
                         .testTag(ActivationTags.ACT_M3U),
                 )
                 Kind(
@@ -587,6 +586,7 @@ private fun AddHere(
                     onClick = onXtream,
                     modifier = Modifier
                         .weight(1f)
+                        .focusRequester(start)
                         .testTag(ActivationTags.ACT_XTREAM),
                 )
                 Kind(
@@ -855,7 +855,9 @@ private fun Identifier(
         horizontalArrangement = Arrangement.spacedBy(m.unit * ID_GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SelectionContainer {
+        // Selectable only where it can be copied. On a television a selection area is a
+        // stop for the remote with nothing drawn on it -- focus that seems lost.
+        val row: @Composable () -> Unit = {
             Row(
                 Modifier.then(
                     if (spoken != null) Modifier.semantics(mergeDescendants = true) { contentDescription = spoken } else Modifier,
@@ -883,6 +885,7 @@ private fun Identifier(
                 )
             }
         }
+        if (m.copyShown) SelectionContainer { row() } else row()
         if (m.copyShown) CopyButton(
             size = m.copy,
             label = copyLabel,
@@ -928,7 +931,7 @@ private fun Kind(
             .onFocusChanged { focused = it.isFocused }
             .clip(shape)
             .background(colors.homeCardSurface)
-            .background(colors.primaryBrush, alpha = KIND_TINT)
+            .background(colors.primaryBrush, alpha = if (focused) KIND_TINT_FOCUSED else KIND_TINT)
             // A very thin line in the brand's violet into blue at rest; the focus ring,
             // heavier, under the remote.
             .border(
@@ -970,6 +973,9 @@ private fun Kind(
 }
 
 private const val KIND_TINT = 0.18f
+
+/** Under the remote the card lights up as well as taking the ring, so it is seen from the sofa. */
+private const val KIND_TINT_FOCUSED = 0.5f
 
 /** A kind's corners against the panel's: the drawing's 24 to its 30. */
 private const val KIND_RADIUS = 0.8f
