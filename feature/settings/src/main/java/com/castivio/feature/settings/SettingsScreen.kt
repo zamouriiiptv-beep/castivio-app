@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DesktopWindows
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Gavel
@@ -95,6 +96,7 @@ import com.castivio.core.design.theme.Spacing
 import com.castivio.core.design.theme.castivioBackdrop
 import com.castivio.core.design.theme.castivioStage
 import com.castivio.core.design.theme.rememberMetrics
+import com.castivio.domain.RefreshEvery
 import com.castivio.domain.TrackLanguage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -114,7 +116,7 @@ data class DeveloperRow(val label: String, val value: String? = null, val onClic
  *  - **Player**: the language preferred for the sound and for subtitles, picked from a list over the page. The player takes
  *    the track in that language when a film or channel has one (see `PlayerViewModel.preferLanguages`). And the screen
  *    at the channel's frame rate, automatic or off (see `ScreenRateMatching`).
- *  - **Hidden items**: bringing back the bouquets and the channels hidden on the channels board, with how many; none
+ *  - **Library**: how often the lists are fetched again by themselves, with when they last arrived. **Hidden items**: bringing back the bouquets and the channels hidden on the channels board, with how many; none
  *    hidden is a line of information with nothing to press.
  *  - **Channel lock**: the lock's password.
  *  - **Application**: the motion level, emptying the pictures' cache (with its size), and About -- the licence screen.
@@ -196,6 +198,7 @@ fun SettingsScreen(
             }
             val library: @Composable () -> Unit = {
                 Section(stringResource(R.string.prefs_library), m,
+                    { RefreshRow(state.refreshEvery, state.lastRefresh, model::setRefreshEvery, m) },
                     {
                         SettingRow(
                             Icons.AutoMirrored.Rounded.ListAlt,
@@ -477,35 +480,90 @@ private fun MotionRow(motion: MotionLevel, onMotion: (MotionLevel) -> Unit, m: C
  */
 @Composable
 private fun ScreenRateRow(on: Boolean, onChange: (Boolean) -> Unit, m: CastivioMetrics) {
+    ChoiceRow(
+        icon = Icons.Rounded.DesktopWindows,
+        title = stringResource(R.string.prefs_screen_rate),
+        hint = stringResource(R.string.prefs_screen_rate_hint),
+        choices = listOf(
+            stringResource(R.string.prefs_screen_rate_auto) to on,
+            stringResource(R.string.prefs_screen_rate_off) to !on,
+        ),
+        onPick = { index -> onChange(index == 0) },
+        m = m,
+        modifier = Modifier.testTag(SETTINGS_SCREEN_RATE_TAG),
+    )
+}
+
+/**
+ * How often the lists are fetched again by themselves (owner, 2026-12-08, `design/mockups/auto-refresh-ar.png`): its
+ * name, when they last arrived, and the four choices in the row itself.
+ */
+@Composable
+private fun RefreshRow(every: RefreshEvery, last: RefreshedAt?, onChange: (RefreshEvery) -> Unit, m: CastivioMetrics) {
+    val hint = last?.let {
+        if (it.today) stringResource(R.string.prefs_refresh_last_today, it.time)
+        else stringResource(R.string.prefs_refresh_last_on, it.date, it.time)
+    }
+    ChoiceRow(
+        icon = Icons.Rounded.Sync,
+        title = stringResource(R.string.prefs_refresh),
+        hint = hint,
+        choices = RefreshEvery.entries.map { stringResource(it.labelRes()) to (it == every) },
+        onPick = { index -> onChange(RefreshEvery.entries[index]) },
+        m = m,
+        modifier = Modifier.testTag(SETTINGS_REFRESH_TAG),
+    )
+}
+
+private fun RefreshEvery.labelRes(): Int = when (this) {
+    RefreshEvery.ON_OPEN -> R.string.prefs_refresh_on_open
+    RefreshEvery.DAILY -> R.string.prefs_refresh_daily
+    RefreshEvery.WEEKLY -> R.string.prefs_refresh_weekly
+    RefreshEvery.MANUAL -> R.string.prefs_refresh_manual
+}
+
+/** A setting whose few choices are in its row: its icon, its name over a quiet line, and a chip for each choice. */
+@Composable
+private fun ChoiceRow(
+    icon: ImageVector,
+    title: String,
+    hint: String?,
+    choices: List<Pair<String, Boolean>>,
+    onPick: (Int) -> Unit,
+    m: CastivioMetrics,
+    modifier: Modifier = Modifier,
+) {
     val colors = CastivioTheme.colors
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .heightIn(min = ROW_HEIGHT)
-            .padding(horizontal = Spacing.md, vertical = Spacing.xs)
-            .testTag(SETTINGS_SCREEN_RATE_TAG),
+            .padding(horizontal = Spacing.md, vertical = Spacing.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
-        Icon(Icons.Rounded.DesktopWindows, null, tint = colors.onBackgroundVariant, modifier = Modifier.size(ROW_ICON))
+        Icon(icon, null, tint = colors.onBackgroundVariant, modifier = Modifier.size(ROW_ICON))
         Column(Modifier.weight(1f)) {
             Text(
-                stringResource(R.string.prefs_screen_rate),
+                title,
                 style = castivioBodyStyle(m.fsBody),
                 color = colors.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                stringResource(R.string.prefs_screen_rate_hint),
-                style = castivioChipStyle(m.fsChip),
-                color = colors.onBackgroundVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (hint != null) {
+                Text(
+                    hint,
+                    style = castivioChipStyle(m.fsChip),
+                    color = colors.onBackgroundVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
-        LevelChip(stringResource(R.string.prefs_screen_rate_auto), selected = on, m = m, onClick = { onChange(true) })
-        LevelChip(stringResource(R.string.prefs_screen_rate_off), selected = !on, m = m, onClick = { onChange(false) })
+        choices.forEachIndexed { index, (label, selected) ->
+            LevelChip(label, selected = selected, m = m, onClick = { onPick(index) })
+        }
     }
 }
 
@@ -823,6 +881,9 @@ const val SETTINGS_PAGE_TAG = "castivio.settings.page"
 
 /** The row of the screen's rate matching, for a test to find. */
 const val SETTINGS_SCREEN_RATE_TAG = "castivio.settings.screen_rate"
+
+/** The row of the lists' automatic refresh, for a test to find. */
+const val SETTINGS_REFRESH_TAG = "castivio.settings.refresh"
 
 private val ROW_HEIGHT: Dp = 48.dp
 

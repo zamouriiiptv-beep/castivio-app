@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Вимкніть, якщо екран на мить гасне під час відкриття каналу</string>
     <string name="prefs_screen_rate_auto">Авто</string>
     <string name="prefs_screen_rate_off">Вимк.</string>
+    <string name="prefs_refresh">Оновлення списків</string>
+    <string name="prefs_refresh_on_open">Під час запуску</string>
+    <string name="prefs_refresh_daily">Щодня</string>
+    <string name="prefs_refresh_weekly">Щотижня</string>
+    <string name="prefs_refresh_manual">Вручну</string>
+    <string name="prefs_refresh_last_today">Останнє: сьогодні %1$s</string>
+    <string name="prefs_refresh_last_on">Останнє: %1$s %2$s</string>
 </resources>

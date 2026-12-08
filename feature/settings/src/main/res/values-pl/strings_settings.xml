@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Wyłącz, jeśli ekran na chwilę czernieje przy otwieraniu kanału</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Wył.</string>
+    <string name="prefs_refresh">Odświeżanie list</string>
+    <string name="prefs_refresh_on_open">Przy otwarciu</string>
+    <string name="prefs_refresh_daily">Codziennie</string>
+    <string name="prefs_refresh_weekly">Co tydzień</string>
+    <string name="prefs_refresh_manual">Ręcznie</string>
+    <string name="prefs_refresh_last_today">Ostatnio: dziś %1$s</string>
+    <string name="prefs_refresh_last_on">Ostatnio: %1$s %2$s</string>
 </resources>

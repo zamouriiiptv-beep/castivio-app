@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">اگر هنگام باز کردن کانال صفحه لحظه‌ای سیاه می‌شود، خاموشش کنید</string>
     <string name="prefs_screen_rate_auto">خودکار</string>
     <string name="prefs_screen_rate_off">خاموش</string>
+    <string name="prefs_refresh">به‌روزرسانی فهرست‌ها</string>
+    <string name="prefs_refresh_on_open">هنگام باز کردن</string>
+    <string name="prefs_refresh_daily">روزانه</string>
+    <string name="prefs_refresh_weekly">هفتگی</string>
+    <string name="prefs_refresh_manual">دستی</string>
+    <string name="prefs_refresh_last_today">آخرین به‌روزرسانی: امروز %1$s</string>
+    <string name="prefs_refresh_last_on">آخرین به‌روزرسانی: %1$s %2$s</string>
 </resources>

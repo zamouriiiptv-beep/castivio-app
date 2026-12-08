@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">I-off kung nagiging itim sandali ang screen pagbukas ng channel</string>
     <string name="prefs_screen_rate_auto">Awto</string>
     <string name="prefs_screen_rate_off">Off</string>
+    <string name="prefs_refresh">I-refresh ang mga listahan</string>
+    <string name="prefs_refresh_on_open">Pagbukas</string>
+    <string name="prefs_refresh_daily">Araw-araw</string>
+    <string name="prefs_refresh_weekly">Lingguhan</string>
+    <string name="prefs_refresh_manual">Mano-mano</string>
+    <string name="prefs_refresh_last_today">Huling na-refresh: ngayon %1$s</string>
+    <string name="prefs_refresh_last_on">Huling na-refresh: %1$s %2$s</string>
 </resources>

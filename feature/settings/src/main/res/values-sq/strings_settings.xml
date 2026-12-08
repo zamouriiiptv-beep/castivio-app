@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Fikeni nëse ekrani nxihet për një çast kur hapet një kanal</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Fikur</string>
+    <string name="prefs_refresh">Rifresko listat</string>
+    <string name="prefs_refresh_on_open">Në hapje</string>
+    <string name="prefs_refresh_daily">Çdo ditë</string>
+    <string name="prefs_refresh_weekly">Çdo javë</string>
+    <string name="prefs_refresh_manual">Me dorë</string>
+    <string name="prefs_refresh_last_today">E fundit: sot %1$s</string>
+    <string name="prefs_refresh_last_on">E fundit: %1$s %2$s</string>
 </resources>

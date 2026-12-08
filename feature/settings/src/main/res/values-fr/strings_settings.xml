@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Désactivez-le si l\'écran devient noir un instant à l\'ouverture d\'une chaîne</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Désactivé</string>
+    <string name="prefs_refresh">Actualiser les listes</string>
+    <string name="prefs_refresh_on_open">À l\'ouverture</string>
+    <string name="prefs_refresh_daily">Chaque jour</string>
+    <string name="prefs_refresh_weekly">Chaque semaine</string>
+    <string name="prefs_refresh_manual">Manuel</string>
+    <string name="prefs_refresh_last_today">Dernière : aujourd\'hui %1$s</string>
+    <string name="prefs_refresh_last_on">Dernière : %1$s %2$s</string>
 </resources>

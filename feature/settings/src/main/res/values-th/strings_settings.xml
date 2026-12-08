@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">ปิดไว้หากหน้าจอดำชั่วครู่เมื่อเปิดช่อง</string>
     <string name="prefs_screen_rate_auto">อัตโนมัติ</string>
     <string name="prefs_screen_rate_off">ปิด</string>
+    <string name="prefs_refresh">รีเฟรชรายการ</string>
+    <string name="prefs_refresh_on_open">เมื่อเปิด</string>
+    <string name="prefs_refresh_daily">ทุกวัน</string>
+    <string name="prefs_refresh_weekly">ทุกสัปดาห์</string>
+    <string name="prefs_refresh_manual">ด้วยตนเอง</string>
+    <string name="prefs_refresh_last_today">ล่าสุด: วันนี้ %1$s</string>
+    <string name="prefs_refresh_last_on">ล่าสุด: %1$s %2$s</string>
 </resources>

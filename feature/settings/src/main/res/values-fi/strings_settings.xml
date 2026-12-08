@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Poista käytöstä, jos näyttö pimenee hetkeksi kanavaa avattaessa</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Pois</string>
+    <string name="prefs_refresh">Päivitä listat</string>
+    <string name="prefs_refresh_on_open">Avattaessa</string>
+    <string name="prefs_refresh_daily">Päivittäin</string>
+    <string name="prefs_refresh_weekly">Viikoittain</string>
+    <string name="prefs_refresh_manual">Käsin</string>
+    <string name="prefs_refresh_last_today">Viimeksi: tänään %1$s</string>
+    <string name="prefs_refresh_last_on">Viimeksi: %1$s %2$s</string>
 </resources>

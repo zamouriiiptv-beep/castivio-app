@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">চ্যানেল খোলার সময় স্ক্রিন মুহূর্তের জন্য কালো হলে বন্ধ করুন</string>
     <string name="prefs_screen_rate_auto">স্বয়ংক্রিয়</string>
     <string name="prefs_screen_rate_off">বন্ধ</string>
+    <string name="prefs_refresh">তালিকা রিফ্রেশ</string>
+    <string name="prefs_refresh_on_open">খোলার সময়</string>
+    <string name="prefs_refresh_daily">প্রতিদিন</string>
+    <string name="prefs_refresh_weekly">প্রতি সপ্তাহে</string>
+    <string name="prefs_refresh_manual">নিজে</string>
+    <string name="prefs_refresh_last_today">শেষ রিফ্রেশ: আজ %1$s</string>
+    <string name="prefs_refresh_last_on">শেষ রিফ্রেশ: %1$s %2$s</string>
 </resources>

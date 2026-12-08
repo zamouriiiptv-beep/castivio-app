@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Slå fra, hvis skærmen bliver sort et øjeblik, når en kanal åbnes</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Fra</string>
+    <string name="prefs_refresh">Opdater lister</string>
+    <string name="prefs_refresh_on_open">Ved åbning</string>
+    <string name="prefs_refresh_daily">Dagligt</string>
+    <string name="prefs_refresh_weekly">Ugentligt</string>
+    <string name="prefs_refresh_manual">Manuelt</string>
+    <string name="prefs_refresh_last_today">Sidst opdateret: i dag %1$s</string>
+    <string name="prefs_refresh_last_on">Sidst opdateret: %1$s %2$s</string>
 </resources>

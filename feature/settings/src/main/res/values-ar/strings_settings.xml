@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">أطفئه إن اسودّت الشاشة لحظة عند فتح القنوات</string>
     <string name="prefs_screen_rate_auto">تلقائي</string>
     <string name="prefs_screen_rate_off">مطفأ</string>
+    <string name="prefs_refresh">تحديث القوائم</string>
+    <string name="prefs_refresh_on_open">عند الفتح</string>
+    <string name="prefs_refresh_daily">يوميًا</string>
+    <string name="prefs_refresh_weekly">أسبوعيًا</string>
+    <string name="prefs_refresh_manual">يدوي</string>
+    <string name="prefs_refresh_last_today">آخر تحديث: اليوم %1$s</string>
+    <string name="prefs_refresh_last_on">آخر تحديث: %1$s %2$s</string>
 </resources>

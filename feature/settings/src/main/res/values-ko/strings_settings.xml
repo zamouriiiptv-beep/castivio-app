@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">채널을 열 때 화면이 잠깐 검게 변하면 끄세요</string>
     <string name="prefs_screen_rate_auto">자동</string>
     <string name="prefs_screen_rate_off">끔</string>
+    <string name="prefs_refresh">목록 새로고침</string>
+    <string name="prefs_refresh_on_open">열 때</string>
+    <string name="prefs_refresh_daily">매일</string>
+    <string name="prefs_refresh_weekly">매주</string>
+    <string name="prefs_refresh_manual">수동</string>
+    <string name="prefs_refresh_last_today">마지막: 오늘 %1$s</string>
+    <string name="prefs_refresh_last_on">마지막: %1$s %2$s</string>
 </resources>

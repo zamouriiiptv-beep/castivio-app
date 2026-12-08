@@ -10,6 +10,7 @@ import com.castivio.data.preferences.ProviderStatusStore
 import com.castivio.data.preferences.SectionCatalogueStore
 import com.castivio.data.preferences.TrackLanguageStore
 import com.castivio.data.preferences.AudioDelayStore
+import com.castivio.data.preferences.RefreshScheduleStore
 import com.castivio.data.preferences.ScreenRateStore
 import com.castivio.data.preferences.TunnelingStore
 import com.castivio.domain.CatchUpBackfillMarks
@@ -21,6 +22,7 @@ import com.castivio.domain.ProviderStatusCatalogue
 import com.castivio.domain.SectionCatalogue
 import com.castivio.domain.TrackLanguagePreferences
 import com.castivio.domain.AudioDelayPreference
+import com.castivio.domain.RefreshSchedule
 import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.domain.portal.PortalOrigins
@@ -83,6 +85,11 @@ abstract class PreferencesModule {
     @Binds
     @Singleton
     abstract fun screenRate(store: ScreenRateStore): ScreenRateMatching
+
+    /** How often the lists are fetched again by themselves: written by Settings, read by Home as Castivio opens. */
+    @Binds
+    @Singleton
+    abstract fun refreshSchedule(store: RefreshScheduleStore): RefreshSchedule
 
     /** The sound's delay against the picture: set on the player's sound panel, kept for every channel. */
     @Binds

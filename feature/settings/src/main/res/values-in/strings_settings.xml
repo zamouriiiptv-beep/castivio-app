@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Matikan jika layar menghitam sesaat saat saluran dibuka</string>
     <string name="prefs_screen_rate_auto">Otomatis</string>
     <string name="prefs_screen_rate_off">Mati</string>
+    <string name="prefs_refresh">Segarkan daftar</string>
+    <string name="prefs_refresh_on_open">Saat dibuka</string>
+    <string name="prefs_refresh_daily">Harian</string>
+    <string name="prefs_refresh_weekly">Mingguan</string>
+    <string name="prefs_refresh_manual">Manual</string>
+    <string name="prefs_refresh_last_today">Terakhir: hari ini %1$s</string>
+    <string name="prefs_refresh_last_on">Terakhir: %1$s %2$s</string>
 </resources>

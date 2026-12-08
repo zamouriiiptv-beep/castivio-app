@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Vypnite, ak obrazovka pri otvorení kanála na chvíľu sčernie</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Vyp.</string>
+    <string name="prefs_refresh">Obnovovať zoznamy</string>
+    <string name="prefs_refresh_on_open">Pri otvorení</string>
+    <string name="prefs_refresh_daily">Denne</string>
+    <string name="prefs_refresh_weekly">Týždenne</string>
+    <string name="prefs_refresh_manual">Ručne</string>
+    <string name="prefs_refresh_last_today">Naposledy: dnes %1$s</string>
+    <string name="prefs_refresh_last_on">Naposledy: %1$s %2$s</string>
 </resources>

@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Απενεργοποιήστε το αν η οθόνη μαυρίζει στιγμιαία όταν ανοίγει κανάλι</string>
     <string name="prefs_screen_rate_auto">Αυτόματο</string>
     <string name="prefs_screen_rate_off">Ανενεργό</string>
+    <string name="prefs_refresh">Ανανέωση λιστών</string>
+    <string name="prefs_refresh_on_open">Στο άνοιγμα</string>
+    <string name="prefs_refresh_daily">Καθημερινά</string>
+    <string name="prefs_refresh_weekly">Εβδομαδιαία</string>
+    <string name="prefs_refresh_manual">Χειροκίνητα</string>
+    <string name="prefs_refresh_last_today">Τελευταία: σήμερα %1$s</string>
+    <string name="prefs_refresh_last_on">Τελευταία: %1$s %2$s</string>
 </resources>

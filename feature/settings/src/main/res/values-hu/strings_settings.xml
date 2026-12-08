@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Kapcsolja ki, ha a képernyő egy pillanatra elsötétül csatornanyitáskor</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Ki</string>
+    <string name="prefs_refresh">Listák frissítése</string>
+    <string name="prefs_refresh_on_open">Megnyitáskor</string>
+    <string name="prefs_refresh_daily">Naponta</string>
+    <string name="prefs_refresh_weekly">Hetente</string>
+    <string name="prefs_refresh_manual">Kézi</string>
+    <string name="prefs_refresh_last_today">Utoljára: ma %1$s</string>
+    <string name="prefs_refresh_last_on">Utoljára: %1$s %2$s</string>
 </resources>

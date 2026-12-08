@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Isključite ako zaslon na trenutak pocrni pri otvaranju kanala</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Isk.</string>
+    <string name="prefs_refresh">Osvježavanje popisa</string>
+    <string name="prefs_refresh_on_open">Pri otvaranju</string>
+    <string name="prefs_refresh_daily">Dnevno</string>
+    <string name="prefs_refresh_weekly">Tjedno</string>
+    <string name="prefs_refresh_manual">Ručno</string>
+    <string name="prefs_refresh_last_today">Zadnje: danas %1$s</string>
+    <string name="prefs_refresh_last_on">Zadnje: %1$s %2$s</string>
 </resources>

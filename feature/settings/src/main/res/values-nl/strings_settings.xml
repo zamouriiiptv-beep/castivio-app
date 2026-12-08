@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Zet uit als het scherm even zwart wordt bij het openen van een zender</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Uit</string>
+    <string name="prefs_refresh">Lijsten vernieuwen</string>
+    <string name="prefs_refresh_on_open">Bij openen</string>
+    <string name="prefs_refresh_daily">Dagelijks</string>
+    <string name="prefs_refresh_weekly">Wekelijks</string>
+    <string name="prefs_refresh_manual">Handmatig</string>
+    <string name="prefs_refresh_last_today">Laatst: vandaag %1$s</string>
+    <string name="prefs_refresh_last_on">Laatst: %1$s %2$s</string>
 </resources>

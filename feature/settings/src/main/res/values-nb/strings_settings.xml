@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Slå av hvis skjermen blir svart et øyeblikk når en kanal åpnes</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Av</string>
+    <string name="prefs_refresh">Oppdater lister</string>
+    <string name="prefs_refresh_on_open">Ved åpning</string>
+    <string name="prefs_refresh_daily">Daglig</string>
+    <string name="prefs_refresh_weekly">Ukentlig</string>
+    <string name="prefs_refresh_manual">Manuelt</string>
+    <string name="prefs_refresh_last_today">Sist oppdatert: i dag %1$s</string>
+    <string name="prefs_refresh_last_on">Sist oppdatert: %1$s %2$s</string>
 </resources>

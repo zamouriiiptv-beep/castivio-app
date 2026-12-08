@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">如果打开频道时屏幕短暂黑屏，请关闭</string>
     <string name="prefs_screen_rate_auto">自动</string>
     <string name="prefs_screen_rate_off">关闭</string>
+    <string name="prefs_refresh">刷新列表</string>
+    <string name="prefs_refresh_on_open">打开时</string>
+    <string name="prefs_refresh_daily">每天</string>
+    <string name="prefs_refresh_weekly">每周</string>
+    <string name="prefs_refresh_manual">手动</string>
+    <string name="prefs_refresh_last_today">上次刷新：今天 %1$s</string>
+    <string name="prefs_refresh_last_on">上次刷新：%1$s %2$s</string>
 </resources>

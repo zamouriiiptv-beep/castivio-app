@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Desative se o ecrã ficar preto por um instante ao abrir um canal</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">Desligado</string>
+    <string name="prefs_refresh">Atualizar listas</string>
+    <string name="prefs_refresh_on_open">Ao abrir</string>
+    <string name="prefs_refresh_daily">Diariamente</string>
+    <string name="prefs_refresh_weekly">Semanalmente</string>
+    <string name="prefs_refresh_manual">Manual</string>
+    <string name="prefs_refresh_last_today">Última: hoje %1$s</string>
+    <string name="prefs_refresh_last_on">Última: %1$s %2$s</string>
 </resources>

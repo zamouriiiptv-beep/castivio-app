@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Disattivalo se lo schermo diventa nero per un attimo all\'apertura di un canale</string>
     <string name="prefs_screen_rate_auto">Auto</string>
     <string name="prefs_screen_rate_off">No</string>
+    <string name="prefs_refresh">Aggiorna liste</string>
+    <string name="prefs_refresh_on_open">All\'apertura</string>
+    <string name="prefs_refresh_daily">Ogni giorno</string>
+    <string name="prefs_refresh_weekly">Ogni settimana</string>
+    <string name="prefs_refresh_manual">Manuale</string>
+    <string name="prefs_refresh_last_today">Ultimo: oggi %1$s</string>
+    <string name="prefs_refresh_last_on">Ultimo: %1$s %2$s</string>
 </resources>

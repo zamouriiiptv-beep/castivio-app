@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">चैनल खोलते समय स्क्रीन पल भर काली हो जाए तो इसे बंद करें</string>
     <string name="prefs_screen_rate_auto">ऑटो</string>
     <string name="prefs_screen_rate_off">बंद</string>
+    <string name="prefs_refresh">सूचियाँ रीफ़्रेश करें</string>
+    <string name="prefs_refresh_on_open">खोलने पर</string>
+    <string name="prefs_refresh_daily">रोज़</string>
+    <string name="prefs_refresh_weekly">हर हफ़्ते</string>
+    <string name="prefs_refresh_manual">मैन्युअल</string>
+    <string name="prefs_refresh_last_today">पिछला रीफ़्रेश: आज %1$s</string>
+    <string name="prefs_refresh_last_on">पिछला रीफ़्रेश: %1$s %2$s</string>
 </resources>

@@ -20,6 +20,8 @@ import com.castivio.domain.Refreshed
 import com.castivio.domain.SectionCatalogue
 import com.castivio.domain.SectionLoad
 import com.castivio.domain.SectionLoads
+import com.castivio.domain.RefreshSchedule
+import com.castivio.domain.AutoRefresh
 import com.castivio.domain.SectionRun
 import com.castivio.domain.SourceKind
 import com.castivio.domain.SourceRepository
@@ -35,6 +37,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -328,7 +331,7 @@ class HomeViewModel @Inject constructor(
     private val catalog: CatalogRepository,
     private val sources: SourceRepository,
     entitlement: EntitlementRepository,
-    marks: SectionCatalogue,
+    private val marks: SectionCatalogue,
     statuses: ProviderStatusCatalogue,
     identity: DeviceIdentity,
     private val refresher: RefreshProvider,
@@ -347,6 +350,8 @@ class HomeViewModel @Inject constructor(
      * on the website is also removed as Castivio opens (owner, 2026-12-08). A test that has no portal has nothing sent.
      */
     private val portal: SentSubscriptionReceiver = NothingSent,
+    /** How often the lists are fetched again by themselves, as Castivio opens -- see [refreshIfDue]. */
+    private val schedule: RefreshSchedule = RefreshSchedule.Manual,
 ) : ViewModel() {
 
     private val mac: String = identity.current().macAddress.value
@@ -450,6 +455,17 @@ class HomeViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    /**
+     * The lists fetched again by themselves (owner, 2026-12-08, `design/mockups/auto-refresh-ar.png`): the sections on
+     * the device that the viewer's [RefreshEvery] says are due, in a refresh's order, each keeping its rows until its new
+     * load has succeeded -- the same fetch as Refresh, in the background, with nothing said about it.
+     */
+    private suspend fun refreshIfDue(sourceId: String) {
+        val loaded = marks.loaded(sourceId).first()
+        val due = AutoRefresh.due(schedule.every(), loaded, clock.nowMs())
+        REFRESH_ORDER.filter { it in due }.forEach { kind -> loads.request(kind, force = true) }
     }
 
     /** The timer that ends the card's "refreshed", while one is running. */
@@ -622,7 +638,11 @@ class HomeViewModel @Inject constructor(
                 contact.value = null
                 if (id == null) return@collectLatest
                 try {
-                    contact.value = contactOf(refresher.ask(clock.nowMs()))
+                    val answer = refresher.ask(clock.nowMs())
+                    contact.value = contactOf(answer)
+                    // Only where the provider answered: a server that does not would fail every section it was asked
+                    // for, and the lists already here are the better thing to show (owner, 2026-12-08).
+                    if (answer is Refreshed.Updated) refreshIfDue(id)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {

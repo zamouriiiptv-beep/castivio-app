@@ -34,4 +34,11 @@
     <string name="prefs_screen_rate_hint">Kanal açılırken ekran bir anlığına kararıyorsa kapatın</string>
     <string name="prefs_screen_rate_auto">Otomatik</string>
     <string name="prefs_screen_rate_off">Kapalı</string>
+    <string name="prefs_refresh">Listeleri yenile</string>
+    <string name="prefs_refresh_on_open">Açılışta</string>
+    <string name="prefs_refresh_daily">Günlük</string>
+    <string name="prefs_refresh_weekly">Haftalık</string>
+    <string name="prefs_refresh_manual">Elle</string>
+    <string name="prefs_refresh_last_today">Son: bugün %1$s</string>
+    <string name="prefs_refresh_last_on">Son: %1$s %2$s</string>
 </resources>

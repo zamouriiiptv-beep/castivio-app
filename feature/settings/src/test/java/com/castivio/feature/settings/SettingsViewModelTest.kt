@@ -1,6 +1,8 @@
 package com.castivio.feature.settings
 
 import com.castivio.domain.PictureCache
+import com.castivio.domain.RefreshEvery
+import com.castivio.domain.RefreshSchedule
 import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
@@ -88,6 +90,23 @@ class SettingsViewModelTest {
         assertFalse(rate.matching)
         assertFalse(model.state.value.screenRate)
         assertFalse(SettingsViewModel(Kept(), Pictures(), rate).state.value.screenRate)
+    }
+
+    @Test
+    fun `how often the lists are refreshed is the one kept, and a choice is kept`() = runTest(dispatcher) {
+        val kept = object : RefreshSchedule {
+            var every = RefreshEvery.DAILY
+            override fun every() = every
+            override fun set(every: RefreshEvery) { this.every = every }
+        }
+        val model = SettingsViewModel(Kept(), Pictures(), schedule = kept)
+
+        assertEquals(RefreshEvery.DAILY, model.state.value.refreshEvery)
+
+        model.setRefreshEvery(RefreshEvery.WEEKLY)
+
+        assertEquals(RefreshEvery.WEEKLY, kept.every)
+        assertEquals(RefreshEvery.WEEKLY, model.state.value.refreshEvery)
     }
 
     @Test
