@@ -100,7 +100,7 @@ internal class Choice(val key: String, val name: String, val detail: String?, va
  * a thumb can reach as well as the remote's key, on every panel the settings open.
  */
 @Composable
-internal fun PanelHead(title: String, actions: PlayerActions) {
+internal fun PanelHead(title: String, actions: PlayerActions, back: Sheet? = Sheet.Settings) {
     val colors = CastivioTheme.colors
     Row(
         Modifier.fillMaxWidth(),
@@ -111,7 +111,7 @@ internal fun PanelHead(title: String, actions: PlayerActions) {
             icon = CastivioIcons.ArrowBack,
             label = stringResource(R.string.player_back),
             tag = PlayerTags.PANEL_BACK,
-            onClick = { actions.onSheet(Sheet.Settings) },
+            onClick = { actions.onSheet(back) },
             shape = ControlShape.Round,
         )
         Text(
@@ -239,7 +239,7 @@ private fun EngineRow(name: String, detail: String?, on: Boolean, onPick: () -> 
 }
 
 /** The chosen row's ramp, as the Picture panel's chosen chip. */
-private const val ENGINE_LIT_ALPHA = 0.85f
+internal const val ENGINE_LIT_ALPHA = 0.85f
 
 /** The remote's ring round the row it is on. */
-private val ENGINE_RING = 2.dp
+internal val ENGINE_RING = 2.dp

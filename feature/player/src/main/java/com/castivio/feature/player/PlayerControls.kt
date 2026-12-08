@@ -197,7 +197,9 @@ internal fun panelPlace(): PaddingValues {
  * anybody can reach, and the panel has the height it would have covered. The top plate stays, its gear lit.
  */
 internal val Sheet.isPanel: Boolean
-    get() = this == Sheet.Settings || this == Sheet.Picture || this == Sheet.Engine || this == Sheet.Aspect || this == Sheet.Live
+    // Every sheet but the list of channels, which is a column beside the film (owner, 2026-12-08,
+    // `design/mockups/player-panels-all-ar.png`).
+    get() = this != Sheet.Playlist
 
 /**
  * A panel open over the player keeps the remote inside it (owner, 2026-12-04): a press past its first or last row stays

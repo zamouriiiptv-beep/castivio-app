@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -37,14 +36,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import com.castivio.core.design.components.rememberIsFocused
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -55,7 +58,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.castivio.core.design.components.CastivioTextField
 import com.castivio.core.design.components.ProviderArtwork
@@ -878,86 +880,65 @@ private fun StatRow(label: String, value: String) {
 internal fun BoxScope.PlayerSheet(sheet: Sheet, state: PlayerState, actions: PlayerActions) {
     val colors = CastivioTheme.colors
     val m = LocalPlayerMetrics.current
-    val inset = m.inset
+    val shape = RoundedCornerShape(Radius.lg)
+    val rows = sheetRows(sheet, state)
+    // The row in force takes the remote, as on the shape's panel; with none in force, the first that can be pressed.
+    val focusAt = rows.indexOfFirst { it.selected && !it.heading }.takeIf { it >= 0 } ?: rows.indexOfFirst { !it.heading }
+    val first = remember(sheet) { FocusRequester() }
+    LaunchedEffect(sheet) { if (focusAt >= 0) runCatching { first.requestFocus() } }
 
+    // The panel of the shape of the picture, for every sheet (owner, 2026-12-08, `design/mockups/player-panels-all-ar.png`):
+    // under the top plate at the end edge, a back control rather than a cross, the row in force in the brand's ramp.
     Column(
         Modifier
-            .align(Alignment.CenterEnd)
-            .fillMaxHeight()
-            .fillMaxWidth(m.sheetFraction)
-            // On a plate clear of the screen's edges, in the colour of every panel in the player (owner, 2026-12-04,
-            // `design/mockups/player-playlist-floating-ar.png`).
-            .padding(chromeEdge(CastivioTheme.device.isTv, inset))
-            .clip(RoundedCornerShape(Radius.lg))
+            .align(Alignment.TopEnd)
+            .padding(panelPlace())
+            .width(m.popover)
+            .clip(shape)
             .background(colors.chromePlate)
-            .border(HAIRLINE, colors.chromePlateEdge, RoundedCornerShape(Radius.lg))
+            .border(HAIRLINE, colors.chromePlateEdge, shape)
+            .keepsFocus()
+            .verticalScroll(rememberScrollState())
+            .padding(Spacing.sm)
             .testTag(PlayerTags.SHEET),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
     ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(start = inset, end = inset, top = inset, bottom = Spacing.sm),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(sheetTitle(sheet)),
-                style = CastivioType.titleMedium,
-                color = colors.onBackground,
-                modifier = Modifier.weight(1f),
-            )
-            Icon(
-                CastivioIcons.Close,
-                contentDescription = stringResource(R.string.player_close),
-                tint = colors.onBackground,
-                modifier = Modifier
-                    .size(Sizing.minTarget(CastivioTheme.device.isTv))
-                    .clip(RoundedCornerShape(Radius.pill))
-                    .clickable(role = Role.Button) { actions.onSheet(null) }
-                    .padding(Spacing.md)
-                    .testTag(PlayerTags.SHEET_CLOSE),
-            )
-        }
+        PanelHead(stringResource(sheetTitle(sheet)), actions, back = sheet.backTo)
 
-        // Above the list and outside it, which is not a cosmetic choice: a text field placed
-        // in a `LazyColumn` is destroyed when it scrolls out of view, taking the caret, the
-        // keyboard and half a typed word with it.
         if (sheet == Sheet.SubtitleSearch) {
-            SubtitleQueryField(state.subtitleSearch, actions, inset)
+            SubtitleQueryField(state.subtitleSearch, actions, 0.dp)
         }
 
-        val rows = sheetRows(sheet, state)
         if (rows.isEmpty()) {
             Text(
                 text = stringResource(R.string.player_no_tracks),
                 style = CastivioType.bodySmall,
                 color = colors.onBackgroundVariant,
-                modifier = Modifier.padding(horizontal = inset),
+                modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm),
             )
         } else {
-            LazyColumn(
-                Modifier
-                    .weight(1f)
-                    .padding(horizontal = inset),
-                verticalArrangement = Arrangement.spacedBy(Spacing.xs),
-            ) {
-                items(count = rows.size) { index ->
-                    val row = rows[index]
-                    SheetOption(row) { row.onPick(actions) }
-                }
+            rows.forEachIndexed { index, row ->
+                SheetOption(
+                    row,
+                    if (index == focusAt) Modifier.focusRequester(first) else Modifier,
+                ) { row.onPick(actions) }
             }
         }
 
         // Under the sound's tracks, the sound's delay (owner, 2026-12-08, `design/mockups/audio-sync-ar.png`).
         if (sheet == Sheet.Audio) {
-            AudioSyncBlock(
-                state,
-                actions,
-                Modifier.padding(start = inset, end = inset, top = Spacing.sm, bottom = inset),
-            )
+            AudioSyncBlock(state, actions, Modifier.padding(horizontal = Spacing.sm, vertical = Spacing.sm))
         }
     }
 }
+
+/** Where the back control of a sheet goes: the sheet that opened it, or nowhere for those the top plate opens. */
+private val Sheet.backTo: Sheet?
+    get() = when (this) {
+        Sheet.Quality -> Sheet.Settings
+        Sheet.SubtitleLook, Sheet.SubtitleSearch -> Sheet.Subtitles
+        else -> null
+    }
 
 /**
  * What is being searched for, and the key that searches for it.
@@ -1016,41 +997,49 @@ private fun SubtitleQueryField(search: SubtitleSearch, actions: PlayerActions, i
     }
 }
 
-/** One line of a sheet: an icon, a name, a figure, and a tick when it is the current one. */
+/**
+ * One line of a sheet, drawn as a row of the shape's panel (owner, 2026-12-08, `design/mockups/player-panels-all-ar.png`):
+ * a name, a figure at the end, the row in force in the brand's ramp with a tick, and a chevron on a row that opens another.
+ */
 @Composable
-private fun SheetOption(row: SheetRow, onClick: () -> Unit) {
+private fun SheetOption(row: SheetRow, modifier: Modifier, onClick: () -> Unit) {
     val colors = CastivioTheme.colors
     if (row.heading) {
         Text(
             text = row.name,
             style = CastivioType.overline,
             color = colors.onBackgroundVariant,
-            modifier = Modifier.padding(top = Spacing.md, bottom = Spacing.xxs),
+            modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.sm, bottom = Spacing.xxs),
         )
         return
     }
+    val shape = RoundedCornerShape(Radius.md)
+    val (focused, focusModifier) = rememberIsFocused()
+    val lit = focused.value
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = Sizing.minTarget(CastivioTheme.device.isTv))
-            .clip(RoundedCornerShape(Radius.md))
-            .background(if (row.selected) colors.glassFillStrong else colors.background.copy(alpha = 0f))
+            .clip(shape)
+            .then(
+                if (row.selected) {
+                    Modifier.background(
+                        Brush.horizontalGradient(
+                            listOf(colors.hueAzure.copy(alpha = ENGINE_LIT_ALPHA), colors.hueViolet.copy(alpha = ENGINE_LIT_ALPHA)),
+                        ),
+                    )
+                } else {
+                    Modifier
+                },
+            )
+            .border(if (lit) ENGINE_RING else HAIRLINE, if (lit) colors.focusRing else colors.glassBorder, shape)
+            .then(focusModifier)
+            .semantics { selected = row.selected }
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = Spacing.md),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+            .padding(horizontal = Spacing.md, vertical = Spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
-            row.icon,
-            contentDescription = null,
-            tint = colors.onBackground,
-            modifier = Modifier
-                .size(Sizing.iconMd)
-                .scale(
-                    scaleX = if (row.mirror && LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f,
-                    scaleY = 1f,
-                ),
-        )
         Text(
             row.name,
             style = CastivioType.bodyLarge,
@@ -1060,13 +1049,24 @@ private fun SheetOption(row: SheetRow, onClick: () -> Unit) {
             modifier = Modifier.weight(1f),
         )
         row.detail?.let {
-            Text(it, style = CastivioType.bodySmall, color = colors.onBackgroundVariant, maxLines = 1)
+            Text(
+                it,
+                style = CastivioType.bodySmall,
+                color = if (row.selected) colors.onBackground else colors.onBackgroundVariant,
+                maxLines = 1,
+            )
         }
-        if (row.selected) {
-            Icon(
+        when {
+            row.selected -> Icon(
                 CastivioIcons.Tick,
                 contentDescription = null,
-                tint = colors.focusRing,
+                tint = colors.onBackground,
+                modifier = Modifier.size(Sizing.iconMd),
+            )
+            row.opens -> Icon(
+                CastivioIcons.Chevron,
+                contentDescription = null,
+                tint = colors.onBackgroundVariant,
                 modifier = Modifier.size(Sizing.iconSm),
             )
         }
@@ -1089,6 +1089,8 @@ private data class SheetRow(
     val heading: Boolean = false,
     /** Mirrored in Arabic, for the two rows whose icon is a direction rather than a thing. */
     val mirror: Boolean = false,
+    /** Opens another sheet rather than making a choice: drawn with a chevron. */
+    val opens: Boolean = false,
     val onPick: (PlayerActions) -> Unit = {},
 )
 
@@ -1150,6 +1152,7 @@ private fun sheetRows(sheet: Sheet, state: PlayerState): List<SheetRow> = when (
                 detail = if (state.subtitleSearch.available) null else {
                     stringResource(R.string.player_subtitles_not_set_up)
                 },
+                opens = state.subtitleSearch.available,
                 onPick = { if (state.subtitleSearch.available) it.onSheet(Sheet.SubtitleSearch) },
             ),
         )
@@ -1184,6 +1187,7 @@ private fun sheetRows(sheet: Sheet, state: PlayerState): List<SheetRow> = when (
             SheetRow(
                 icon = CastivioIcons.Quality,
                 name = stringResource(R.string.player_subtitle_look),
+                opens = true,
                 onPick = { it.onSheet(Sheet.SubtitleLook) },
             ),
         )
