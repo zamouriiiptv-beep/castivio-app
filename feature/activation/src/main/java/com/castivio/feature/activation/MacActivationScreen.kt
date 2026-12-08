@@ -1,5 +1,16 @@
 package com.castivio.feature.activation
 
+import kotlin.math.roundToInt
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -329,7 +340,13 @@ internal fun MacActivationScreen(
 ) {
     val tv = CastivioTheme.device.isTv
 
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    // Where the kinds end and the foot begins, so the page a subscription is sent from sits midway between them
+    // (owner, 2026-12-08).
+    var kinds by remember { mutableStateOf<Rect?>(null) }
+    var foot by remember { mutableStateOf<Rect?>(null) }
+    var origin by remember { mutableStateOf(Offset.Zero) }
+
+    BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInRoot() }) {
         val m = metricsFor(tv, maxWidth, maxHeight)
         Column(
             Modifier
@@ -377,6 +394,7 @@ internal fun MacActivationScreen(
                             onXtream = onXtream,
                             onPortal = onPortal,
                             onCopied = onCopied,
+                            onKindsPlaced = { kinds = it },
                             modifier = Modifier
                                 .weight(ADD_WIDTH)
                                 .fillMaxHeight(),
@@ -392,9 +410,56 @@ internal fun MacActivationScreen(
                     }
                 }
             }
-            Note(m, Modifier.fillMaxWidth().padding(top = m.noteTop))
+            Note(
+                m,
+                Modifier
+                    .fillMaxWidth()
+                    .padding(top = m.noteTop)
+                    .onGloballyPositioned { foot = it.boundsInRoot() },
+            )
         }
+        val k = kinds
+        val f = foot
+        if (k != null && f != null) SiteLine(m, kinds = k, footTop = f.top, origin = origin)
     }
+}
+
+/**
+ * The page a subscription is sent from, large, as wide as the kinds and midway between their foot and the screen's
+ * (owner, 2026-12-08). On a television it is an address to type on a phone; on a phone or a tablet, a press opens it in
+ * the browser.
+ */
+@Composable
+private fun SiteLine(m: Metrics, kinds: Rect, footTop: Float, origin: Offset) {
+    val colors = CastivioTheme.colors
+    val uri = LocalUriHandler.current
+    val density = LocalDensity.current
+    var height by remember { mutableIntStateOf(0) }
+    Text(
+        text = ActivationDestination.CONNECT_URL,
+        style = text(CastivioType.headlineMedium, m.siteSize, FontWeight.Bold)
+            .copy(brush = colors.primaryBrush, letterSpacing = 0.04.em, textAlign = TextAlign.Center),
+        maxLines = 1,
+        modifier = Modifier
+            // Absolute on purpose: the place is read from the root's coordinates, which are left to right in every
+            // language, so a mirrored offset would put the line under the QR's panel in Arabic.
+            .absoluteOffset {
+                IntOffset(
+                    (kinds.left - origin.x).roundToInt(),
+                    ((kinds.bottom + footTop) / 2f - height / 2f - origin.y).roundToInt(),
+                )
+            }
+            .width(with(density) { kinds.width.toDp() })
+            .onSizeChanged { height = it.height }
+            .then(
+                if (m.copyShown) {
+                    Modifier.clickable(role = Role.Button) { runCatching { uri.openUri(ActivationDestination.CONNECT_URL) } }
+                } else {
+                    Modifier
+                },
+            )
+            .testTag(ActivationTags.SITE),
+    )
 }
 
 /* -------------------------------------------------------------------- header */
@@ -531,6 +596,7 @@ private fun AddHere(
     onXtream: () -> Unit,
     onPortal: () -> Unit,
     onCopied: (Copied) -> Unit,
+    onKindsPlaced: (Rect) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
@@ -564,7 +630,8 @@ private fun AddHere(
                 Modifier
                     .padding(top = m.kindsTop)
                     .fillMaxWidth()
-                    .height(m.kindHeight),
+                    .height(m.kindHeight)
+                    .onGloballyPositioned { onKindsPlaced(it.boundsInRoot()) },
                 horizontalArrangement = Arrangement.spacedBy(m.kindGap),
             ) {
                 Kind(
@@ -604,27 +671,6 @@ private fun AddHere(
             }
         }
 
-        // The page a subscription is sent from, large, under the kinds (owner, 2026-12-08).
-        // On a television it is an address to type on a phone; on a phone or a tablet, a press
-        // opens it in the browser (owner, 2026-12-08: "the link is not tied to the page").
-        val uri = LocalUriHandler.current
-        Text(
-            text = ActivationDestination.CONNECT_URL,
-            style = text(CastivioType.headlineMedium, m.siteSize, FontWeight.Bold)
-                .copy(brush = colors.primaryBrush, letterSpacing = 0.04.em, textAlign = TextAlign.Center),
-            maxLines = 1,
-            modifier = Modifier
-                .padding(top = m.siteTop)
-                .fillMaxWidth()
-                .then(
-                    if (m.copyShown) {
-                        Modifier.clickable(role = Role.Button) { runCatching { uri.openUri(ActivationDestination.CONNECT_URL) } }
-                    } else {
-                        Modifier
-                    },
-                )
-                .testTag(ActivationTags.SITE),
-        )
     }
     }
 }
