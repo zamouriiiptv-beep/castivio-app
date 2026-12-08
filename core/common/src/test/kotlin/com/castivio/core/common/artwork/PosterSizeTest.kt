@@ -80,4 +80,12 @@ class PosterSizeTest {
         assertEquals("https://image.tmdb.org/t/p/w300/b.jpg", PosterSize.forSoftBackdrop("https://image.tmdb.org/t/p/w300/b.jpg"))
         assertEquals("http://cdn.example/b.jpg", PosterSize.forSoftBackdrop("http://cdn.example/b.jpg"))
     }
+
+    @Test
+    fun `an episode's still is asked for at w300, and one at it or under, or off TMDB, is left`() {
+        assertEquals("https://image.tmdb.org/t/p/w300/s.jpg", PosterSize.forStill("https://image.tmdb.org/t/p/original/s.jpg"))
+        assertEquals("https://image.tmdb.org/t/p/w300/s.jpg", PosterSize.forStill("https://image.tmdb.org/t/p/w780/s.jpg"))
+        assertEquals("https://image.tmdb.org/t/p/w185/s.jpg", PosterSize.forStill("https://image.tmdb.org/t/p/w185/s.jpg"))
+        assertEquals("http://panel.example/s.jpg", PosterSize.forStill("http://panel.example/s.jpg"))
+    }
 }

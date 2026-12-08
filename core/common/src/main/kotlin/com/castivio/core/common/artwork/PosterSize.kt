@@ -49,6 +49,17 @@ object PosterSize {
     /** [url] as a title's page asks for the wide picture behind it: `w300`, by the same rule as [forCard]. */
     fun forSoftBackdrop(url: String): String = atMost(url, SOFT_SIZE, SOFT_WIDTH)
 
+    /**
+     * TMDB's width for an episode's still: a thumbnail on a show's page, a few hundred pixels wide. `w300` is one of the steps
+     * TMDB lists for stills, and a fifth of the bytes of the page's `w780` the still was asked for at before.
+     */
+    const val STILL_SIZE = "w300"
+
+    private const val STILL_WIDTH = 300
+
+    /** [url] as an episode's row asks for its still: `w300`, by the same rule as [forCard]. */
+    fun forStill(url: String): String = atMost(url, STILL_SIZE, STILL_WIDTH)
+
     /** TMDB's width for a picture that fills a screen: a wide picture behind a title's page, dimmed to a third. */
     const val SCREEN_SIZE = "w1280"
 

@@ -89,6 +89,8 @@ internal fun PosterArtwork(
      * wall; false for a film's page, whose one large poster is drawn several times the card's size.
      */
     cardSize: Boolean = false,
+    /** Asked for at an episode still's size ([PosterSize.forStill]): a thumbnail on a show's page, not a large poster. */
+    still: Boolean = false,
     /** Told how the picture came, once it is on screen: a title's page prints it in a development build. */
     onShown: ((ArtworkShown) -> Unit)? = null,
 ) {
@@ -129,7 +131,7 @@ internal fun PosterArtwork(
 
     if (failedNow) return
     AsyncImage(
-        model = pictureRequest(context, url, cardSize),
+        model = pictureRequest(context, url, cardSize, still),
         contentDescription = null,
         contentScale = contentScale,
         onSuccess = { success ->
@@ -153,13 +155,19 @@ internal fun PosterArtwork(
  * A card's poster is asked for at the card's size: the provider's 600-pixel or original picture was three times the bytes a
  * card draws, over the connection and on the processor the film list was arriving on, and a scrolled wall showed it late.
  */
-private fun pictureRequest(context: Context, url: String, cardSize: Boolean): ImageRequest =
+private fun pictureRequest(context: Context, url: String, cardSize: Boolean, still: Boolean): ImageRequest =
     ImageRequest.Builder(context)
-        .data(if (cardSize) PosterSize.forCard(url) else PosterSize.forPage(url))
+        .data(
+            when {
+                cardSize -> PosterSize.forCard(url)
+                still -> PosterSize.forStill(url)
+                else -> PosterSize.forPage(url)
+            },
+        )
         // A title's page draws its large poster where the viewer has just pressed its card: the card's picture is in the
         // loader's memory under its own address, and is drawn in the frame at once until the large one has come. A memory
         // miss -- a page reached without its card, an episode's still -- draws nothing, as before.
-        .apply { if (!cardSize) placeholderMemoryCacheKey(PosterSize.forCard(url)) }
+        .apply { if (!cardSize && !still) placeholderMemoryCacheKey(PosterSize.forCard(url)) }
         .addHeader(ArtworkPolicy.KIND_HEADER, ArtworkPolicy.KIND_PICTURE)
         .crossfade(false)
         .build()
@@ -307,6 +315,8 @@ fun PosterFrame(
      * the cinema, not a block of colour.
      */
     cinematic: Boolean = false,
+    /** An episode's still, drawn as a thumbnail: asked for at [PosterSize.forStill] and not at a page's poster size. */
+    still: Boolean = false,
 ) {
     val shape = RoundedCornerShape(Radius.sm)
     Box(
@@ -323,7 +333,7 @@ fun PosterFrame(
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        if (!url.isNullOrBlank()) PosterArtwork(url, Modifier.fillMaxSize(), onShown = onShown)
+        if (!url.isNullOrBlank()) PosterArtwork(url, Modifier.fillMaxSize(), still = still, onShown = onShown)
     }
 }
 

@@ -893,6 +893,8 @@ private fun EpisodeRow(
                 onShown = onStillShown,
                 // An episode with no picture, or one still coming, stands on the films' cinematic ground.
                 cinematic = true,
+                // A thumbnail: asked for at a still's size, a fifth of the bytes of a page's poster.
+                still = true,
             )
             when (mark) {
                 EpisodeMark.Watched -> Icon(
