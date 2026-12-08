@@ -615,10 +615,12 @@ class PlayerViewModel @Inject constructor(
     private fun wantedPicture(): PictureLevels = levels()
 
     /**
-     * Whether openings set up the picture pass: for an adjusted picture, and -- once the viewer has chosen one -- for the
-     * provider's as well, so that a change is never another opening (owner, 2026-12-04). See [PictureAdjustments.passKept].
+     * Whether openings set up the picture pass: for an adjusted picture only (owner, 2026-12-08). It was kept for the
+     * provider's picture too once a viewer had moved a level, so that a change was never another opening; every film then
+     * went through the graphics chip, frame by frame, for nothing, and played less smoothly than in another player. The
+     * provider's picture goes to the screen as the device decodes it, and a first level moved is one opening again.
      */
-    private fun wantsPass(): Boolean = levels().adjusted || adjustments.passKept()
+    private fun wantsPass(): Boolean = levels().adjusted
 
     /**
      * Whether the Picture panel can act here: the engine playing draws its picture where a pass reaches it -- the backup
@@ -1092,8 +1094,6 @@ class PlayerViewModel @Inject constructor(
         val levels = asked.clamped()
         if (levels == current.pictureLevels) return
         adjustments.save(PictureChoice(levels.brightness, levels.contrast, levels.saturation, levels.sharpness, levels.gamma, levels.eyeCare))
-        // Chosen once, the pass stays: every later change -- back to the provider's picture included -- is made on it.
-        if (levels.adjusted) adjustments.keepPass()
         _state.value = current.copy(pictureLevels = levels)
         if (engine?.adjustPicture(levels) == true) return
         if ((engine?.pictureAdjusted ?: false) == wantsPass()) return
