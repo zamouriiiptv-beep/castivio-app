@@ -317,6 +317,11 @@ fun PosterFrame(
     cinematic: Boolean = false,
     /** An episode's still, drawn as a thumbnail: asked for at [PosterSize.forStill] and not at a page's poster size. */
     still: Boolean = false,
+    /**
+     * A small poster -- a line's thumbnail, not a page's one large picture: asked for at a card's size ([PosterSize.forCard]),
+     * which is also the address the wall's card already brought into the cache.
+     */
+    cardSize: Boolean = false,
 ) {
     val shape = RoundedCornerShape(Radius.sm)
     Box(
@@ -333,7 +338,7 @@ fun PosterFrame(
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        if (!url.isNullOrBlank()) PosterArtwork(url, Modifier.fillMaxSize(), still = still, onShown = onShown)
+        if (!url.isNullOrBlank()) PosterArtwork(url, Modifier.fillMaxSize(), cardSize = cardSize, still = still, onShown = onShown)
     }
 }
 

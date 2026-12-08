@@ -135,6 +135,8 @@ internal fun ContinueRow(
                                 url = offer.artworkUrl,
                                 seed = offer.title.hashCode(),
                                 modifier = Modifier.size(width = side * POSTER_ASPECT, height = side),
+                                // A thumbnail: the card's size, which the wall's card has most likely cached already.
+                                cardSize = true,
                             )
                         }
                     }

@@ -53,6 +53,8 @@ internal fun TileThumb(resume: SectionResume, height: Dp, modifier: Modifier = M
                 url = resume.artworkUrl,
                 seed = resume.title.hashCode(),
                 modifier = modifier.size(width = poster * POSTER_ASPECT, height = poster),
+                // A thumbnail: the card's size, which the wall's card has most likely cached already.
+                cardSize = true,
             )
         }
     }
