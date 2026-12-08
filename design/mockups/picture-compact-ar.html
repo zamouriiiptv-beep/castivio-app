@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- The Picture panel, compact (owner, 2026-12-08): each level on one line -- name, track, number -- so the whole panel
+     fits a phone held sideways without scrolling. Phone geometry of the owner's screenshot (2340x1080). -->
+<html dir="rtl"><head><meta charset="utf-8"><style>
+body{margin:0;width:2340px;height:1080px;overflow:hidden;font-family:Roboto,'Noto Sans Arabic',Arial,sans-serif;color:#fff;background:#000}
+.bg{position:absolute;inset:0;background:url(live-edge-bg.jpg) center/cover;filter:brightness(1.05)}
+.bar{position:absolute;top:36px;height:130px;border-radius:30px;background:rgba(14,14,32,.72)}
+.pop{position:absolute;right:80px;top:195px;width:760px;background:rgba(14,14,32,.85);border-radius:32px;padding:18px 20px 20px;box-sizing:border-box}
+.head{display:flex;align-items:center;gap:22px;font-size:36px;padding:0 12px 14px}
+.back{width:84px;height:84px;border-radius:50%;border:2px solid #3a3958;display:grid;place-items:center;font-size:40px}
+.chips{display:flex;gap:12px;margin-bottom:10px}
+.chip{flex:1;text-align:center;font-size:30px;height:72px;line-height:72px;border-radius:40px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);color:#dcdaf2}
+.chip.on{background:linear-gradient(90deg,#9a6cff,#5f8dff);color:#fff;border-color:transparent}
+.row{display:flex;align-items:center;gap:22px;height:92px;padding:0 22px;border-radius:24px}
+.row .name{width:210px;font-size:32px;white-space:nowrap}
+.track{position:relative;flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.mid{position:absolute;top:-9px;width:3px;height:26px;background:#9a98b8;right:50%}
+.fill{position:absolute;top:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#9a6cff,#5f8dff)}
+.knob{position:absolute;top:-16px;width:40px;height:40px;border-radius:50%;background:#fff;margin-right:-20px}
+.n{width:64px;text-align:left;font-size:32px;color:#cfcde8;direction:ltr}
+.sel{background:linear-gradient(90deg,rgba(154,108,255,.55),rgba(95,141,255,.55));outline:4px solid #e6e4ff}
+.sel .fill{background:#fff}.sel .n{color:#fff;font-weight:700}
+.eye{display:flex;align-items:center;gap:16px;height:96px;padding:0 22px}
+.eye .name{width:210px;font-size:32px;white-space:nowrap}
+.eye .chip{height:64px;line-height:64px;font-size:28px}
+.side{position:absolute;left:80px;top:195px;width:900px;background:rgba(14,14,32,.92);border-radius:24px;padding:28px 34px;font-size:30px;line-height:1.6;color:#dcdaf2}
+.side b{color:#fff}.side h3{margin:0 0 10px;font-size:34px;color:#fff}
+</style></head><body><div class="bg"></div>
+<div class="bar" style="left:290px;width:1000px"></div><div class="bar" style="right:80px;width:640px"></div>
+<div class="pop">
+ <div class="head"><div class="back">→</div>الصورة</div>
+ <div class="chips"><div class="chip on">عادي</div><div class="chip">سينما</div><div class="chip">رياضة</div><div class="chip">حيوي</div></div>
+ <div class="row"><span class="name">السطوع</span><div class="track"><div class="mid"></div><div class="knob" style="right:50%"></div></div><span class="n">0</span></div>
+ <div class="row"><span class="name">التباين</span><div class="track"><div class="mid"></div><div class="knob" style="right:50%"></div></div><span class="n">0</span></div>
+ <div class="row sel"><span class="name">جاما</span><div class="track"><div class="mid"></div><div class="fill" style="right:50%;width:15%"></div><div class="knob" style="right:65%"></div></div><span class="n">+3</span></div>
+ <div class="row"><span class="name">تشبّع الألوان</span><div class="track"><div class="mid"></div><div class="knob" style="right:50%"></div></div><span class="n">0</span></div>
+ <div class="row"><span class="name">الحدة</span><div class="track"><div class="knob" style="right:100%"></div></div><span class="n">0</span></div>
+ <div class="eye"><span class="name">حماية العين</span><div class="chip on">بلا</div><div class="chip">خفيفة</div><div class="chip">قوية</div></div>
+</div>
+<div class="side"><h3>اللوحة المضغوطة</h3>
+ • كل شريط في <b>سطر واحد</b>: الاسم، ثم الشريط، ثم الرقم.<br>
+ • حماية العين في سطر واحد أيضاً: الاسم ثم الأزرار الثلاثة.<br>
+ • أزرار الأوضاع أقصر قليلاً.<br>
+ • النتيجة: اللوحة كلها ظاهرة <b>بلا تمرير</b> على الهاتف، وعلى التلفاز من باب أولى.<br>
+ • الريموت كما هو: أعلى/أسفل بين الصفوف، يمين/يسار يحرّك الشريط أو يختار الزر.<br>
+ • اللمس كما هو: سحب الشريط أو لمس أي نقطة عليه.
+</div>
+</body></html>
