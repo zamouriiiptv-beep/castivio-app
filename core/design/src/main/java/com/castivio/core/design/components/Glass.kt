@@ -129,12 +129,18 @@ fun InteractiveGlassCard(
         label = "border",
     )
     val glow = if (focused) colors.focusGlow else restGlow ?: Elevation.spot
+    // Home's card, wherever it is drawn: a gradient compares by its colours.
+    val seeThrough = fill == colors.homeCardSurface
 
     Box(
         modifier
             .castivioFocusScale(Motion.focusScaleCard, interaction)
             .onFocusChanged { focused = it.isFocused || it.hasFocus }
-            .shadow(elevation, shape, ambientColor = Elevation.ambient, spotColor = glow)
+            // No shadow under Home's card. Its surface is a few percent of a colour, so the
+            // shadow is drawn *through* it -- and a television's renderer draws it as a dark
+            // rectangle inside the frame (owner's photograph, 2026-12-08). The ring and the
+            // lift are what say "here is the remote" on that card.
+            .then(if (seeThrough) Modifier else Modifier.shadow(elevation, shape, ambientColor = Elevation.ambient, spotColor = glow))
             .clip(shape)
             .background(fill)
             .border(if (!focused && restEdge != null) BorderStroke(1.dp, restEdge) else BorderStroke(1.dp, border), shape)
