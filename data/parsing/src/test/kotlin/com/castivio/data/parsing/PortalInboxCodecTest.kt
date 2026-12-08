@@ -3,6 +3,7 @@ package com.castivio.data.parsing
 import com.castivio.domain.portal.SentSource
 import com.castivio.domain.portal.SentSubscription
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -123,6 +124,26 @@ class PortalInboxCodecTest {
         )
 
         assertEquals("مرحبا 📺", sent.single().name)
+    }
+
+    @Test
+    fun `what the portal still holds is read, before or after the playlists`() {
+        val before = PortalInboxCodec.parseInbox(StringReader("""{"held":["a","b"],"playlists":[]}"""))
+        val after = PortalInboxCodec.parseInbox(
+            StringReader("""{"playlists":[{"id":"a","version":"1","sourceType":"m3u_url","m3uUrl":"https://x.example/a"}],"held":["a"]}"""),
+        )
+
+        assertEquals(setOf("a", "b"), before.held)
+        assertEquals(setOf("a"), after.held)
+        assertEquals(1, after.waiting.size)
+        assertEquals(emptySet<String>(), PortalInboxCodec.parseInbox(StringReader("""{"held":[]}""")).held)
+    }
+
+    @Test
+    fun `a portal that does not say what it holds says nothing, which removes nothing`() {
+        assertNull(PortalInboxCodec.parseInbox(StringReader("""{"playlists":[]}""")).held)
+        assertNull(PortalInboxCodec.parseInbox(StringReader("""{"held":null}""")).held)
+        assertNull(PortalInboxCodec.parseInbox(StringReader("""{"held":"a"}""")).held)
     }
 
     @Test

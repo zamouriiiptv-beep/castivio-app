@@ -6,6 +6,8 @@ import com.castivio.core.common.Outcome
 import com.castivio.core.common.config.PortalConfig
 import com.castivio.data.parsing.PortalInboxCodec
 import com.castivio.domain.identity.DeviceIdentity
+import com.castivio.core.common.map
+import com.castivio.domain.portal.InboxAnswer
 import com.castivio.domain.portal.SentSubscription
 import com.castivio.domain.portal.SubscriptionInbox
 import kotlinx.coroutines.withContext
@@ -60,9 +62,11 @@ internal class HttpSubscriptionInbox(
         post("device/register", PortalInboxCodec.registerBody(mac, key, device.modelName, device.platform)) { Unit }
     }
 
-    override suspend fun waiting(): Outcome<List<SentSubscription>> = withContext(dispatchers.io) {
+    override suspend fun waiting(): Outcome<List<SentSubscription>> = inbox().map { it.waiting }
+
+    override suspend fun inbox(): Outcome<InboxAnswer> = withContext(dispatchers.io) {
         val (mac, key) = credentials()
-        post("device/inbox", PortalInboxCodec.inboxBody(mac, key), PortalInboxCodec::parseWaiting)
+        post("device/inbox", PortalInboxCodec.inboxBody(mac, key), PortalInboxCodec::parseInbox)
     }
 
     override suspend fun acknowledge(taken: List<SentSubscription>): Outcome<Unit> = withContext(dispatchers.io) {

@@ -1,5 +1,6 @@
 package com.castivio.data.parsing
 
+import com.castivio.domain.portal.InboxAnswer
 import com.castivio.domain.portal.SentSource
 import com.castivio.domain.portal.SentSubscription
 import java.io.Reader
@@ -31,17 +32,30 @@ import java.io.Reader
 object PortalInboxCodec {
 
     /** `POST /device/inbox`'s answer: `{"playlists":[{id, version, name, sourceType, …}]}`. */
-    fun parseWaiting(reader: Reader): List<SentSubscription> {
+    fun parseWaiting(reader: Reader): List<SentSubscription> = parseInbox(reader).waiting
+
+    /**
+     * The same answer whole: what is waiting, and `held` -- the ids of every subscription the
+     * portal keeps for this device. `held` absent (a portal older than it) is null, never an
+     * empty set: an empty set would say the website holds nothing, and remove everything.
+     */
+    fun parseInbox(reader: Reader): InboxAnswer {
         val found = ArrayList<SentSubscription>()
+        var held: MutableSet<String>? = null
         val scanner = JsonScanner(reader)
         scanner.readObject { field ->
-            if (field == "playlists") {
-                scanner.readArray {
+            when (field) {
+                "playlists" -> scanner.readArray {
                     readSubscription(scanner)?.let(found::add)
+                }
+                "held" -> {
+                    val ids = HashSet<String>()
+                    // Only a list is an answer: `"held": null` says nothing, and must not read as "holds nothing".
+                    if (scanner.readArray { scanner.string()?.let(ids::add) }) held = ids
                 }
             }
         }
-        return found
+        return InboxAnswer(found, held)
     }
 
     private fun readSubscription(scanner: JsonScanner): SentSubscription? {

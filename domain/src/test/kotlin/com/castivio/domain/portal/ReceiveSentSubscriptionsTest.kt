@@ -7,7 +7,12 @@ import com.castivio.domain.ImportProgress
 import com.castivio.domain.PlaylistSource
 import com.castivio.domain.ProviderSource
 import com.castivio.domain.ProviderStatus
+import com.castivio.domain.ProviderStatusCatalogue
 import com.castivio.domain.ProviderValidator
+import com.castivio.domain.RemoveSource
+import com.castivio.domain.SectionCatalogue
+import com.castivio.domain.MediaKind
+import com.castivio.domain.Recorded
 import com.castivio.domain.SourceKind
 import com.castivio.domain.SourceRepository
 import com.castivio.domain.SyncState
@@ -17,8 +22,10 @@ import com.castivio.domain.time.TimeReading
 import com.castivio.domain.time.TimeTrust
 import com.castivio.domain.time.TrustedTime
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -54,6 +61,14 @@ class ReceiveSentSubscriptionsTest {
         override suspend fun waiting(): Outcome<List<SentSubscription>> {
             asked++
             return waitingAnswer
+        }
+
+        /** What the portal says it still holds; null is an older portal that does not say. */
+        var held: Set<String>? = null
+
+        override suspend fun inbox(): Outcome<InboxAnswer> = when (val w = waiting()) {
+            is Outcome.Failure -> w
+            is Outcome.Success -> Outcome.Success(InboxAnswer(w.value, held))
         }
 
         override suspend fun acknowledge(taken: List<SentSubscription>): Outcome<Unit> {
@@ -126,10 +141,37 @@ class ReceiveSentSubscriptionsTest {
         override fun anchor(epochMs: Long, source: TimeAnchorSource) = now()
     }
 
+    private class Origins : PortalOrigins {
+        val map = linkedMapOf<String, String>()
+        override fun all(): Map<String, String> = map.toMap()
+        override fun remember(portalId: String, sourceId: String) { map[portalId] = sourceId }
+        override fun forget(portalId: String) { map.remove(portalId) }
+    }
+
+    private object NoMarks : SectionCatalogue {
+        override suspend fun loadedAt(sourceId: String, kind: MediaKind): Long? = null
+        override fun loaded(sourceId: String): Flow<Map<MediaKind, Long>> = MutableStateFlow(emptyMap())
+        override suspend fun markLoaded(sourceId: String, kind: MediaKind, atMs: Long) = Unit
+        override suspend fun forget(sourceId: String) = Unit
+    }
+
+    private object NoStatuses : ProviderStatusCatalogue {
+        override suspend fun record(sourceId: String, status: ProviderStatus, atMs: Long) = Unit
+        override fun of(sourceId: String): Flow<Recorded?> = MutableStateFlow(null)
+        override suspend fun forget(sourceId: String) = Unit
+    }
+
     private val inbox = Inbox()
     private val sources = Sources()
     private val validator = Validator()
-    private val receive = ReceiveSentSubscriptions(inbox, ActivateProvider(validator, NoDownload, sources), FixedClock(t0))
+    private val origins = Origins()
+    private val receive = ReceiveSentSubscriptions(
+        inbox,
+        ActivateProvider(validator, NoDownload, sources),
+        FixedClock(t0),
+        origins,
+        RemoveSource(sources, NoMarks, NoStatuses),
+    )
 
     private fun xtream(
         id: String,
@@ -345,5 +387,89 @@ class ReceiveSentSubscriptionsTest {
         receive.receive()
 
         assertEquals(1, sources.stored.size)
+    }
+
+    // ------------------------------------------------------------------ deleted on the website
+
+    @Test
+    fun `what was received is remembered by its portal id`() = runTest {
+        inbox.sent(playlist("a"))
+
+        receive.receive()
+
+        assertEquals(mapOf("a" to "m:https://list.example.com/a.m3u8"), origins.map)
+    }
+
+    @Test
+    fun `a subscription deleted on the website is removed on the next press`() = runTest {
+        inbox.sent(playlist("a"), playlist("b"))
+        receive.receive()
+
+        inbox.sent()
+        inbox.held = setOf("b")
+        receive.receive()
+
+        assertFalse("m:https://list.example.com/a.m3u8" in sources.stored)
+        assertTrue("m:https://list.example.com/b.m3u8" in sources.stored)
+        assertEquals(setOf("b"), origins.map.keys)
+    }
+
+    @Test
+    fun `opening the app removes what was deleted, and adds nothing`() = runTest {
+        inbox.sent(playlist("a"))
+        receive.receive()
+
+        inbox.sent(playlist("new"))
+        inbox.held = emptySet()
+        receive.prune()
+
+        assertTrue(sources.stored.isEmpty())
+        assertTrue(origins.map.isEmpty())
+        assertEquals("prune acknowledges nothing", 1, inbox.acknowledgements)
+    }
+
+    @Test
+    fun `a portal that does not say what it holds removes nothing`() = runTest {
+        inbox.sent(playlist("a"))
+        receive.receive()
+
+        inbox.sent()
+        inbox.held = null
+        receive.receive()
+        receive.prune()
+
+        assertEquals(1, sources.stored.size)
+        assertEquals(setOf("a"), origins.map.keys)
+    }
+
+    @Test
+    fun `an unreachable portal removes nothing`() = runTest {
+        inbox.sent(playlist("a"))
+        receive.receive()
+
+        inbox.held = emptySet()
+        inbox.waitingAnswer = refusal(AppError.NETWORK_UNAVAILABLE)
+        receive.receive()
+        receive.prune()
+
+        assertEquals(1, sources.stored.size)
+    }
+
+    @Test
+    fun `a subscription added by hand is never removed`() = runTest {
+        sources.register(PlaylistSource.M3u("https://mine.example.com/list.m3u"), "Mine")
+        inbox.held = emptySet()
+
+        receive.receive()
+        receive.prune()
+
+        assertEquals(1, sources.stored.size)
+    }
+
+    @Test
+    fun `nothing is asked on opening when nothing came from the website`() = runTest {
+        receive.prune()
+
+        assertEquals(0, inbox.asked)
     }
 }

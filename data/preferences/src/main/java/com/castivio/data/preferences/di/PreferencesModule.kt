@@ -4,6 +4,7 @@ import com.castivio.data.preferences.CatchUpBackfillStore
 import com.castivio.data.preferences.ChannelLockStore
 import com.castivio.data.preferences.ChannelQualityStore
 import com.castivio.data.preferences.PictureAdjustmentsStore
+import com.castivio.data.preferences.PortalOriginStore
 import com.castivio.data.preferences.PinStore
 import com.castivio.data.preferences.ProviderStatusStore
 import com.castivio.data.preferences.SectionCatalogueStore
@@ -18,6 +19,7 @@ import com.castivio.domain.ProviderStatusCatalogue
 import com.castivio.domain.SectionCatalogue
 import com.castivio.domain.TrackLanguagePreferences
 import com.castivio.domain.TunnelingVerdict
+import com.castivio.domain.portal.PortalOrigins
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -77,4 +79,9 @@ abstract class PreferencesModule {
     @Binds
     @Singleton
     abstract fun pictureAdjustments(store: PictureAdjustmentsStore): PictureAdjustments
+
+    /** Which subscriptions came from the website, so one deleted there is removed here. */
+    @Binds
+    @Singleton
+    abstract fun portalOrigins(store: PortalOriginStore): PortalOrigins
 }

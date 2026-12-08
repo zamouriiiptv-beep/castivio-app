@@ -3,6 +3,7 @@ package com.castivio.domain.portal
 import com.castivio.core.common.AppError
 import com.castivio.core.common.Outcome
 import com.castivio.domain.PlaylistSource
+import com.castivio.domain.RemoveSource
 import com.castivio.domain.activation.ActivateProvider
 import com.castivio.domain.activation.ActivationPhase
 import com.castivio.domain.provider.M3uFormCheck
@@ -31,6 +32,12 @@ interface SentSubscriptionReceiver {
 
     /** One press of Refresh: asks what was sent, adds it, and says how it ended. */
     suspend fun receive(): Reception
+
+    /**
+     * Removes what was received from the website and has since been deleted there, and adds
+     * nothing. For the app's opening; [receive] does the same before it adds.
+     */
+    suspend fun prune() = Unit
 }
 
 /**
@@ -69,6 +76,9 @@ class ReceiveSentSubscriptions(
     private val inbox: SubscriptionInbox,
     private val activate: ActivateProvider,
     private val clock: TrustedTime,
+    /** Which subscriptions came from the website. Null: none is remembered and none is removed. */
+    private val origins: PortalOrigins? = null,
+    private val remove: RemoveSource? = null,
 ) : SentSubscriptionReceiver {
 
     override suspend fun announce() {
@@ -83,10 +93,12 @@ class ReceiveSentSubscriptions(
             is Outcome.Success -> Unit
         }
 
-        val waiting = when (val asked = inbox.waiting()) {
+        val answer = when (val asked = inbox.inbox()) {
             is Outcome.Failure -> return failed(asked.error)
             is Outcome.Success -> asked.value
         }
+        dropDeleted(answer.held)
+        val waiting = answer.waiting
         if (waiting.isEmpty()) return Reception.NothingSent
 
         val added = ArrayList<SentSubscription>(waiting.size)
@@ -101,15 +113,36 @@ class ReceiveSentSubscriptions(
         return Reception.Added(added = added.size, rejected = waiting.size - added.size)
     }
 
+    override suspend fun prune() {
+        if (origins == null || remove == null || origins.all().isEmpty()) return
+        val answer = (inbox.inbox() as? Outcome.Success)?.value ?: return
+        dropDeleted(answer.held)
+    }
+
+    /**
+     * Removes every subscription that came from the website and is no longer [held] there
+     * (owner, 2026-12-08). Nothing when the portal did not say what it holds: only an answer
+     * removes anything, never a failure or a silence.
+     */
+    private suspend fun dropDeleted(held: Set<String>?) {
+        if (held == null || origins == null || remove == null) return
+        for ((portalId, sourceId) in origins.all()) {
+            if (portalId in held) continue
+            remove(sourceId)
+            origins.forget(portalId)
+        }
+    }
+
     /** Whether the subscription is now on the device. */
     private suspend fun add(sent: SentSubscription): Boolean {
         val (source, label) = sent.toSource() ?: return false
 
-        var succeeded = false
+        var added: String? = null
         activate.activate(source, label, clock.nowMs(), fetchCatalogue = false).collect { phase ->
-            if (phase is ActivationPhase.Succeeded) succeeded = true
+            if (phase is ActivationPhase.Succeeded) added = phase.sourceId
         }
-        return succeeded
+        added?.let { origins?.remember(sent.id, it) }
+        return added != null
     }
 
     private fun failed(error: AppError): Reception = when (error) {

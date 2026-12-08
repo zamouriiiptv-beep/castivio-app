@@ -342,9 +342,9 @@ class HomeViewModel @Inject constructor(
     /** What is on the channel watched last: read from storage, never asked of the provider -- see [programmeOn]. */
     private val epg: EpgRepository,
     /**
-     * The website's mailbox, asked when Refresh is pressed and at no other time (owner, 2026-12-02): a subscription
-     * sent from the website arrives on a device that already has one by this press. A test that has no portal has
-     * nothing sent.
+     * The website's mailbox. What was sent is added when Refresh is pressed and at no other time (owner, 2026-12-02):
+     * a subscription sent from the website arrives on a device that already has one by this press. What was deleted
+     * on the website is also removed as Castivio opens (owner, 2026-12-08). A test that has no portal has nothing sent.
      */
     private val portal: SentSubscriptionReceiver = NothingSent,
 ) : ViewModel() {
@@ -597,6 +597,17 @@ class HomeViewModel @Inject constructor(
     private val arrived = MutableStateFlow<Set<MediaKind>>(emptySet())
 
     init {
+        // Each time Castivio is opened: a subscription received from the website and deleted there since is
+        // removed here (owner, 2026-12-08). One small request, and only an answer from the portal removes anything.
+        viewModelScope.launch {
+            try {
+                portal.prune()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Not reached, or not understood: everything stays as it is until the next time.
+            }
+        }
         // The subscription is asked about, quietly, when this holder starts -- each time
         // Castivio is opened -- and again for every subscription the menu switches to: the
         // expiry date belongs on the card before any section is loaded, and whether the

@@ -1,6 +1,7 @@
 package com.castivio.domain.portal
 
 import com.castivio.core.common.Outcome
+import com.castivio.core.common.map
 
 /**
  * What the owner sent to this device from the website, and the three things the device
@@ -52,6 +53,37 @@ interface SubscriptionInbox {
      * in the meantime stays waiting.
      */
     suspend fun acknowledge(taken: List<SentSubscription>): Outcome<Unit>
+
+    /**
+     * The same answer as [waiting], with what else it says: which subscriptions the portal
+     * still holds for this device, taken or not. A subscription deleted on the website is no
+     * longer held, and the device removes the one it took (owner, 2026-12-08).
+     *
+     * [InboxAnswer.held] is null when the portal did not say -- one older than the list --
+     * and then nothing may be removed, because silence is not an answer.
+     */
+    suspend fun inbox(): Outcome<InboxAnswer> = waiting().map { InboxAnswer(it, held = null) }
+}
+
+/** What the portal answers a device that asks: what is waiting, and what it still holds. */
+data class InboxAnswer(
+    val waiting: List<SentSubscription>,
+    /** The portal's ids of every subscription it keeps for this device; null when it did not say. */
+    val held: Set<String>?,
+)
+
+/**
+ * Which subscriptions on this device came from the website, by the portal's id for each.
+ *
+ * Kept so that only those can be removed when the website no longer holds them: one the user
+ * typed on the device itself never comes from the portal, is never in here, and is never
+ * removed because of it.
+ */
+interface PortalOrigins {
+    /** Portal id to the id of the subscription it became on this device. */
+    fun all(): Map<String, String>
+    fun remember(portalId: String, sourceId: String)
+    fun forget(portalId: String)
 }
 
 /** A subscription the owner sent to this device. */

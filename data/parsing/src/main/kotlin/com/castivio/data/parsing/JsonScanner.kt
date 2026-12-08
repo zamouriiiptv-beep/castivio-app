@@ -99,8 +99,11 @@ class JsonScanner(private val source: Reader) {
         }
     }
 
-    /** Reads an array, invoking [onElement] once per element. */
-    fun readArray(onElement: () -> Unit) {
+    /**
+     * Reads an array, invoking [onElement] once per element. Returns whether there was an
+     * array: false for a `null`, a `false` or anything else in its place.
+     */
+    fun readArray(onElement: () -> Unit): Boolean {
         val asMember = valuePending
         valuePending = false
         skipWhitespace()
@@ -109,13 +112,13 @@ class JsonScanner(private val source: Reader) {
         // array at all is a failure the caller has to hear about.
         if (peek() == 'n' || (asMember && peek() != '[')) {
             skip()
-            return
+            return false
         }
         expect('[')
         skipWhitespace()
         if (peek() == ']') {
             advance()
-            return
+            return true
         }
         while (true) {
             valuePending = true
@@ -124,7 +127,7 @@ class JsonScanner(private val source: Reader) {
             skipWhitespace()
             when (val c = read()) {
                 ',' -> Unit
-                ']' -> return
+                ']' -> return true
                 else -> error("expected , or ] but found '$c'")
             }
         }

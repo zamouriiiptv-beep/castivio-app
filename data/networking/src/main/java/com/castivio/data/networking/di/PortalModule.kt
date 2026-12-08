@@ -9,9 +9,11 @@ import com.castivio.core.common.config.PortalConfig
 import com.castivio.data.networking.HttpEntitlementSource
 import com.castivio.data.networking.HttpSubscriptionInbox
 import com.castivio.data.networking.PortalDevice
+import com.castivio.domain.RemoveSource
 import com.castivio.domain.activation.ActivateProvider
 import com.castivio.domain.entitlement.EntitlementSource
 import com.castivio.domain.identity.DeviceIdentity
+import com.castivio.domain.portal.PortalOrigins
 import com.castivio.domain.portal.ReceiveSentSubscriptions
 import com.castivio.domain.portal.SentSubscriptionReceiver
 import com.castivio.domain.portal.SubscriptionInbox
@@ -93,7 +95,9 @@ object PortalModule {
         inbox: SubscriptionInbox,
         activate: ActivateProvider,
         clock: TrustedTime,
-    ): SentSubscriptionReceiver = ReceiveSentSubscriptions(inbox, activate, clock)
+        origins: PortalOrigins,
+        remove: RemoveSource,
+    ): SentSubscriptionReceiver = ReceiveSentSubscriptions(inbox, activate, clock, origins, remove)
 
     /**
      * What the website shows beside the address, so the owner can tell their devices apart.
