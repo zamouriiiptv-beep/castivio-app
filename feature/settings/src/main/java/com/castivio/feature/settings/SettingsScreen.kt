@@ -155,6 +155,7 @@ fun SettingsScreen(
 
     BoxWithConstraints(modifier.fillMaxSize().castivioBackdrop()) {
         val m = rememberMetrics(maxWidth, maxHeight)
+        val twoColumns = maxWidth >= TWO_COLUMNS_FROM
         // Left out while a page of the site covers it, so the remote cannot wander into rows nobody can see.
         //
         // **One page, two columns** (owner, 2026-12-08, design/mockups/settings-ideas-ar.png, layout B): every setting at
@@ -278,7 +279,7 @@ fun SettingsScreen(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .testTag(SETTINGS_PAGE_TAG)
-            if (maxWidth >= TWO_COLUMNS_FROM) {
+            if (twoColumns) {
                 Row(page, horizontalArrangement = Arrangement.spacedBy(Spacing.lg)) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.md)) {
                         player(); library(); lock()
