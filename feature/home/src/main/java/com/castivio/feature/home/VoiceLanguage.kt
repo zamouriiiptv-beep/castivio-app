@@ -27,3 +27,6 @@ internal const val ARABIC = "ar"
 
 private val FRENCH_FOR = setOf("ar", "fa", "ur")
 private val ENGLISH_FOR = setOf("ru", "uk", "bg", "sr", "el", "zh", "ja", "ko", "hi", "bn", "th", "he", "iw")
+
+/** How long the other readings of what was heard are tried before the first one, already in the field, is left as it is. */
+internal const val HEARD_TRY_MS = 1_500L

@@ -1235,7 +1235,12 @@ class Media3Engine(
                             C.TRACK_TYPE_TEXT -> TrackType.SUBTITLE
                             else -> TrackType.VIDEO
                         },
-                        label = format.label ?: format.language ?: describe(format),
+                        // A picture is named by its height and rate (owner, 2026-12-08): "en" named nothing anyone chooses by.
+                        label = if (group.type == C.TRACK_TYPE_VIDEO) {
+                            pictureLabel(format)
+                        } else {
+                            format.label ?: format.language ?: describe(format)
+                        },
                         language = format.language,
                         channels = format.channelCount.takeIf { it != Format.NO_VALUE },
                         selected = selected,
@@ -1706,6 +1711,14 @@ class Media3Engine(
     override val durationMs: Long? get() = player.duration.takeIf { it != C.TIME_UNSET }
     override val isSeekable: Boolean get() = player.isCurrentMediaItemSeekable
     override val isPlayRequested: Boolean get() = player.playWhenReady
+
+    /** "1080p · 6.1 Mb/s", or as much of it as the stream declares. */
+    private fun pictureLabel(format: Format): String {
+        val height = format.height.takeIf { it != Format.NO_VALUE && it > 0 }?.let { "${it}p" }
+        val rate = format.bitrate.takeIf { it != Format.NO_VALUE && it > 0 }
+            ?.let { String.format(java.util.Locale.US, "%.1f Mb/s", it / 1_000_000.0) }
+        return listOfNotNull(height, rate).joinToString(" · ").ifEmpty { format.label ?: describe(format) }
+    }
 
     private fun describe(format: Format): String =
         format.sampleMimeType?.substringAfterLast('/')?.uppercase() ?: UNKNOWN_TRACK

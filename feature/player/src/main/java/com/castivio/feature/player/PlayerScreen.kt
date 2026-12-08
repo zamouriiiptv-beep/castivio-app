@@ -275,7 +275,8 @@ private fun PlayerStage(
                         // The shell's rows in the player's column. Nothing without them: a list nobody gave rows to
                         // is not a sheet to draw empty.
                         Sheet.Playlist -> channelList?.let { PlaylistPanel(it, actions) }
-                        else -> PlayerSheet(sheet, state, actions)
+                        // In the picture's box with the others, so it hangs under the top plate's end as they do.
+                        else -> Box(Modifier.size(picture)) { PlayerSheet(sheet, state, actions) }
                     }
                 }
 

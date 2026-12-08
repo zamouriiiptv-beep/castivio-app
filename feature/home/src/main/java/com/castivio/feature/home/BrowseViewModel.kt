@@ -44,6 +44,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * What the category pane and the header need, which is everything except the rows.
@@ -521,18 +522,26 @@ class BrowseViewModel @Inject constructor(
      */
     fun searchHeard(readings: List<String>) {
         if (arrangement.value != null || readings.isEmpty()) return
+        // The first reading is in the field at once, as a typed word is (owner, 2026-12-08): the window closed on what it
+        // heard, and the field says so whatever the other readings turn out to find.
+        val first = readings.first()
+        search(first)
+        if (readings.size == 1) return
         val kind = section.value.kind
         viewModelScope.launch {
-            val found = readings.firstOrNull { reading ->
-                try {
-                    catalog.search(reading, kind, limit = 1).isNotEmpty()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    false
+            val found = withTimeoutOrNull(HEARD_TRY_MS) {
+                readings.firstOrNull { reading ->
+                    try {
+                        catalog.search(reading, kind, limit = 1).isNotEmpty()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        false
+                    }
                 }
             }
-            search(found ?: readings.first())
+            // Only over the reading it replaces: a word typed meanwhile is the viewer's, and stays.
+            if (found != null && found != first && typed.value == first) search(found)
         }
     }
 

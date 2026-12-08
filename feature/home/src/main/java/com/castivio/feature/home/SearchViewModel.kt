@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.CancellationException
 import javax.inject.Inject
 
@@ -101,18 +102,23 @@ class SearchViewModel @Inject constructor(
     /** What the listening window heard: the first reading that finds anything, or the first -- see `BrowseViewModel.searchHeard`. */
     fun typeHeard(readings: List<String>) {
         if (readings.isEmpty()) return
+        val first = readings.first()
+        type(first)
+        if (readings.size == 1) return
         val kind = restriction.value
         viewModelScope.launch {
-            val found = readings.firstOrNull { reading ->
-                try {
-                    (if (kind == null) catalog.search(reading, 1) else catalog.search(reading, kind, 1)).isNotEmpty()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    false
+            val found = withTimeoutOrNull(HEARD_TRY_MS) {
+                readings.firstOrNull { reading ->
+                    try {
+                        (if (kind == null) catalog.search(reading, 1) else catalog.search(reading, kind, 1)).isNotEmpty()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        false
+                    }
                 }
             }
-            type(found ?: readings.first())
+            if (found != null && found != first && typed.value == first) type(found)
         }
     }
 
