@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Voice search (owner, 2026-12-08): a microphone at the end of the top bar's search field. Phone landscape 1170x540. -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Voice search</title><style>
+body{margin:0;background:#05040E;color:#F4F2FA;font-family:"Noto Sans Arabic","DejaVu Sans",sans-serif;padding:24px;display:flex;flex-direction:column;gap:22px;align-items:center}
+.cap{font-size:21px;align-self:stretch}
+.screen{width:1170px;height:300px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(200deg,#151838,#121535)}
+.top{display:flex;align-items:center;height:76px;padding:0 30px;gap:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+.clock{font-size:30px;font-weight:700;direction:ltr}.clock small{display:block;font-size:13px;color:#8C8CA8;font-weight:400}
+.field{width:420px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);display:flex;align-items:center;padding:0 8px 0 16px;gap:10px;font-size:17px;color:#9a98b8}
+.field .q{flex:1}.field .typed{flex:1;color:#fff}
+.mag{width:16px;height:16px;border:2px solid #9a98b8;border-radius:50%}
+.mic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(155,107,255,.22)}
+.mic i{display:block;width:10px;height:16px;border-radius:6px;background:#cbb8ff;position:relative}
+.mic.focus{background:#9B6BFF;box-shadow:0 0 0 3px #fff}.mic.focus i{background:#fff}
+.mid{color:#B9B7D2;font-size:15px}.mid b{display:block;color:#9B6BFF;font-weight:400;font-size:14px}
+.brand{margin-inline-start:auto;font-size:26px;font-weight:700}
+.body{padding:20px 30px;display:flex;gap:16px}
+.row{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px;font-size:17px;width:330px}
+.row.on{background:rgba(155,107,255,.35);outline:2px solid #9B6BFF}
+.sys{position:absolute;left:0;right:0;bottom:0;height:150px;background:#2b2d3a;border-radius:22px 22px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:20px}
+.sys .bigmic{width:60px;height:60px;border-radius:50%;background:#4285f4;display:grid;place-items:center}
+.sys .bigmic i{width:16px;height:26px;border-radius:9px;background:#fff;display:block}
+.sys small{font-size:13px;color:#aaa}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.note{width:1170px;font-size:17px;color:#cfcde6;line-height:1.8}
+</style></head><body>
+
+<div class="cap">١ — زر الميكروفون في آخر خانة البحث العلوية (القنوات، الأفلام، المسلسلات). الريموت عليه:</div>
+<div class="screen">
+ <div class="top"><div class="clock">09:08<small>8-12-2026</small></div>
+  <div class="field"><span class="mag"></span><span class="q">ابحث في القنوات</span><span class="mic focus"><i></i></span></div>
+  <div class="mid"><b>البث المباشر</b>FR| FRANCE 4K</div><div class="brand">Castivio</div></div>
+ <div class="body"><div class="row">FR| TF1 4K</div><div class="row">FR| FRANCE 2 4K</div><div class="row">FR| FRANCE 3 4K</div></div>
+</div>
+
+<div class="cap">٢ — بعد الضغط: نافذة الاستماع من النظام نفسه (شكلها يختلف من جهاز لآخر)</div>
+<div class="screen">
+ <div class="top"><div class="clock">09:08<small>8-12-2026</small></div>
+  <div class="field"><span class="mag"></span><span class="q">ابحث في القنوات</span><span class="mic"><i></i></span></div>
+  <div class="mid"><b>البث المباشر</b>FR| FRANCE 4K</div><div class="brand">Castivio</div></div>
+ <div class="dim"></div>
+ <div class="sys"><div class="bigmic"><i></i></div>تحدّث الآن…<small>نافذة النظام — ليست من التطبيق</small></div>
+</div>
+
+<div class="cap">٣ — الكلام يُكتب في الخانة والنتائج تظهر فورًا، والريموت على أول نتيجة</div>
+<div class="screen">
+ <div class="top"><div class="clock">09:08<small>8-12-2026</small></div>
+  <div class="field"><span class="mag"></span><span class="typed">bein sports</span><span class="mic"><i></i></span></div>
+  <div class="mid"><b>البث المباشر</b>FR| FRANCE 4K</div><div class="brand">Castivio</div></div>
+ <div class="body"><div class="row on">AR| BEIN SPORTS 1 FHD</div><div class="row">AR| BEIN SPORTS 2 FHD</div><div class="row">AR| BEIN SPORTS 3 FHD</div></div>
+</div>
+
+<div class="note">• الزر في خانة البحث العلوية فقط (القنوات والأفلام والمسلسلات وصفحة البحث)، لا في خانة البحث في الباقات.<br>
+• على الريموت: من الخانة، سهم واحد نحو آخرها يصل إلى الميكروفون.<br>
+• لغة التعرّف هي لغة الجهاز.<br>
+• إن لم يجد الجهاز من يتعرّف على الكلام (بعض الصناديق بلا خدمات Google) لا يظهر الزر أصلًا.<br>
+• إن لم يُفهم شيء أو أُغلقت النافذة: تبقى الخانة كما كانت، بلا رسالة خطأ.<br>
+• التطبيق لا يسجّل الصوت ولا يرسله: النظام يعطيه النص فقط.</div>
+</body></html>
