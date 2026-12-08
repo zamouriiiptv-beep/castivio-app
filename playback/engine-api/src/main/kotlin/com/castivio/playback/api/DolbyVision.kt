@@ -28,4 +28,54 @@ object DolbyVision {
             else -> null
         }
     }
+
+    /**
+     * The HEVC access unit in [data] from [from] to [to], in Annex B form (start codes, as the player's readers hand it
+     * on), without its Dolby Vision units: the RPU (NAL type 62) and the enhancement layer (63) (owner, 2026-12-08).
+     *
+     * Read as its base layer, a Dolby Vision stream still carried those units, and a decoder with no Dolby Vision in it
+     * stopped on them (`c2.exynos.hevc.decoder`, error 0x80000000) where the base layer alone is the HDR10 picture it
+     * plays. Every other unit is kept, byte for byte, with its own start code. Bytes before the first start code are
+     * kept. An access unit with nothing but Dolby Vision units in it is returned as it was: an empty one is not a picture.
+     */
+    fun withoutDolbyVisionUnits(data: ByteArray, from: Int = 0, to: Int = data.size): ByteArray {
+        val starts = ArrayList<Int>()
+        var i = from
+        while (i + 2 < to) {
+            if (data[i].toInt() == 0 && data[i + 1].toInt() == 0 && data[i + 2].toInt() == 1) {
+                // A four-byte start code belongs to the unit after it, not to the one before.
+                starts += if (i > from && data[i - 1].toInt() == 0) i - 1 else i
+                i += 3
+            } else {
+                i++
+            }
+        }
+        if (starts.isEmpty()) return data.copyOfRange(from, to)
+        val out = java.io.ByteArrayOutputStream(to - from)
+        out.write(data, from, starts[0] - from)
+        var dropped = false
+        var kept = false
+        starts.forEachIndexed { n, start ->
+            val end = if (n + 1 < starts.size) starts[n + 1] else to
+            val header = if (data[start].toInt() == 0 && data[start + 1].toInt() == 0 && data[start + 2].toInt() == 1) {
+                start + 3
+            } else {
+                start + 4
+            }
+            val type = if (header < end) (data[header].toInt() shr 1) and 0x3F else -1
+            if (type == RPU || type == ENHANCEMENT_LAYER) {
+                dropped = true
+            } else {
+                kept = true
+                out.write(data, start, end - start)
+            }
+        }
+        return if (dropped && kept) out.toByteArray() else data.copyOfRange(from, to)
+    }
+
+    /** HEVC's unspecified NAL type 62: Dolby Vision's reference processing unit, its picture metadata. */
+    const val RPU: Int = 62
+
+    /** HEVC's unspecified NAL type 63: Dolby Vision's enhancement layer, in a single-track profile 7 stream. */
+    const val ENHANCEMENT_LAYER: Int = 63
 }
