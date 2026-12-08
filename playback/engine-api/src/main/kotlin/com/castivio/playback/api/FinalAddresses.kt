@@ -10,9 +10,11 @@ package com.castivio.playback.api
  * goes through the redirect as it always did.
  *
  * Kept for [TTL_MS], so a film paused for an evening does not try an address its server has long since retired. One per
- * open: a new film, or a channel, begins with none. Pure and thread-safe, so the rule is tested without a player.
+ * open: a new film begins with none. A channel's are kept for the process, for [LIVE_TTL_MS]: a channel returned to a
+ * moment later goes straight to where it last played (owner, 2026-12-08). Pure and thread-safe, so the rule is tested
+ * without a player.
  */
-class FinalAddresses(private val clock: () -> Long) {
+class FinalAddresses(private val clock: () -> Long, private val ttlMs: Long = TTL_MS) {
 
     private val finals = HashMap<String, Pair<String, Long>>()
 
@@ -27,7 +29,7 @@ class FinalAddresses(private val clock: () -> Long) {
     @Synchronized
     fun finalOf(asked: String): String? {
         val (final, at) = finals[asked] ?: return null
-        if (clock() - at >= TTL_MS) {
+        if (clock() - at >= ttlMs) {
             finals.remove(asked)
             return null
         }
@@ -43,5 +45,8 @@ class FinalAddresses(private val clock: () -> Long) {
     companion object {
         /** Ten minutes: long enough for the opening and the seeks of a sitting, short of a token's usual life. */
         const val TTL_MS: Long = 10 * 60_000L
+
+        /** A channel's: under the two minutes the owner's provider was seen to change a channel's address within. */
+        const val LIVE_TTL_MS: Long = 90_000L
     }
 }

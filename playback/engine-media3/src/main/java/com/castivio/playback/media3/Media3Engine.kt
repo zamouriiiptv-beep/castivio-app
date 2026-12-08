@@ -236,7 +236,7 @@ class Media3Engine(
     /** The live channel's cushion, or null for anything else: see [LiveCushion]. */
     private var cushion: LiveCushion? = null
 
-    /** Where the film open now was redirected to, for its later requests and seeks; null for a channel. See [FinalAddresses]. */
+    /** Where the film or channel open now was redirected to, for its later requests. See [FinalAddresses]. */
     @Volatile
     private var finalAddresses: FinalAddresses? = null
 
@@ -673,7 +673,8 @@ class Media3Engine(
         displayHeight = null
         _state.value = PlaybackState.Opening
         liveRequest = media.kind == MediaKind.LIVE
-        finalAddresses = if (liveRequest) null else FinalAddresses(SystemClock::elapsedRealtime)
+        // A channel's are the process's, so a channel returned to goes straight to where it last played; a film's are its own.
+        finalAddresses = if (liveRequest) liveFinalAddresses else FinalAddresses(SystemClock::elapsedRealtime)
         // The seconds this channel holds against the network, starting where this kind of network last needed: see [LiveCushion].
         cushion = if (liveRequest) LiveCushion(networkKind(), SystemClock.elapsedRealtime()) else null
         // A playlist of segments (HLS) has no held seconds to skip: its own live offset already places it.
@@ -2048,6 +2049,9 @@ class Media3Engine(
          * to it.
          */
         internal val sharedConnections = ConnectionPool()
+
+        /** Where each channel was last redirected to, for the next open of it within a minute and a half: see [FinalAddresses]. */
+        internal val liveFinalAddresses = FinalAddresses(SystemClock::elapsedRealtime, FinalAddresses.LIVE_TTL_MS)
 
         /**
          * The formats channels and films arrive in, whose decoders the platform is asked for ahead of the first open:
