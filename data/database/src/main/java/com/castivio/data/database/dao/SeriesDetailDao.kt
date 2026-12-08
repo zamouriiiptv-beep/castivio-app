@@ -21,6 +21,13 @@ interface SeriesDetailDao {
     @Query("SELECT * FROM series_detail WHERE series_id = :seriesId")
     fun details(seriesId: String): Flow<SeriesDetailEntity?>
 
+    /** The backdrop the provider's list of shows gave the show, kept on its own row; null where it gave none. */
+    @Query(
+        "SELECT backdrop_url FROM media WHERE series_id = :seriesId AND episode_number IS NULL " +
+            "AND backdrop_url IS NOT NULL LIMIT 1",
+    )
+    suspend fun listBackdrop(seriesId: String): String?
+
     /**
      * The plots of one show's episodes: the rows of `episode_plot` that name a row of this show.
      * Joined on the primary key of `media`, over the show's few hundred rows at most.

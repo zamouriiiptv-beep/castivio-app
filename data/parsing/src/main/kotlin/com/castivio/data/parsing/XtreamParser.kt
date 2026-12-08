@@ -255,6 +255,7 @@ object XtreamParser {
             var plot: String? = null
             var lastModified: Long? = null
             var rating: Double? = null
+            var backdrop: String? = null
 
             scanner.readObject { field ->
                 when (field) {
@@ -266,13 +267,20 @@ object XtreamParser {
                     "last_modified" -> lastModified = scanner.long()
                     // A show's row carries its rating, as a film's does: what the series wall draws on its poster.
                     "rating" -> rating = ratingOf(scanner.string())
+                    // The show's wide picture, as its page's reply gives it: the first of an array of addresses. Kept from
+                    // the list so the page draws it as it opens, not after its reply (owner, 2026-12-08). Anything that is not
+                    // an array is none.
+                    "backdrop_path" -> scanner.readArray {
+                        val url = scanner.string()?.takeIf { it.isNotBlank() }
+                        if (backdrop == null) backdrop = url
+                    }
                 }
             }
 
             val id = seriesId
             val title = name
             if (id != null && title != null) {
-                onSeries(XtreamSeries(id, title, cover, categoryId, plot, lastModified?.takeIf { it > 0 }, rating))
+                onSeries(XtreamSeries(id, title, cover, categoryId, plot, lastModified?.takeIf { it > 0 }, rating, backdrop))
                 count++
             }
         }
@@ -680,6 +688,8 @@ data class XtreamSeries(
     val lastModifiedEpochSeconds: Long?,
     /** The provider's rating out of ten, as its list gave it, or null when it gave none or gave zero. */
     val rating: Double? = null,
+    /** The first of the row's `backdrop_path` addresses: the show's wide picture, or null where it gave none. */
+    val backdropUrl: String? = null,
 )
 
 data class XtreamEpisode(

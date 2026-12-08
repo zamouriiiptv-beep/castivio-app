@@ -6,6 +6,7 @@ import com.castivio.data.database.entity.SeriesDetailEntity
 import com.castivio.domain.SeriesDetails
 import com.castivio.domain.SeriesDetailsStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 
 /** The details of the shows whose pages were opened, kept in Room. */
@@ -13,6 +14,8 @@ class RoomSeriesDetailsStore(private val dao: SeriesDetailDao) : SeriesDetailsSt
 
     override fun details(seriesId: String): Flow<SeriesDetails?> =
         dao.details(seriesId).map { it?.toDomain() }
+
+    override fun listBackdrop(seriesId: String): Flow<String?> = flow { emit(dao.listBackdrop(seriesId)) }
 
     override fun episodePlots(seriesId: String): Flow<Map<String, String>> =
         dao.plots(seriesId).map { rows -> rows.associate { it.mediaId to it.plot } }

@@ -225,7 +225,9 @@ fun ShowScreen(
 
         // The show's wide picture behind the whole page, under its scrim: see `ShowBackdrop` and
         // design/mockups/details-backdrop-ar.html. Nothing until it comes; the page never waits for it.
-        details?.backdropUrl?.let { url -> ShowBackdrop(url, Modifier.fillMaxSize(), onShown = { backdropShown = it }) }
+        (state.listBackdrop ?: details?.backdropUrl)?.let { url ->
+            ShowBackdrop(url, Modifier.fillMaxSize(), onShown = { backdropShown = it })
+        }
 
         // One column across the whole width, with no rail beside it (design/mockups/series-info-show-phone.png).
         Box(Modifier.fillMaxSize().castivioStage(m.frame)) {
@@ -262,7 +264,7 @@ fun ShowScreen(
                             poster = posterShown?.since(openStart),
                             posterAsked = !show.artworkUrl.isNullOrBlank(),
                             backdrop = backdropShown?.since(openStart),
-                            backdropAsked = details?.backdropUrl != null,
+                            backdropAsked = (state.listBackdrop ?: details?.backdropUrl) != null,
                             stills = season?.episodes?.takeIf { it.isNotEmpty() }?.let { episodes ->
                                 val urls = episodes.mapNotNull { it.artworkUrl?.takeIf(String::isNotBlank) }
                                 val sizes = urls.mapNotNull(PosterSize::sizeOf)
@@ -394,7 +396,7 @@ private fun ShowInfo(show: SeriesSummary, state: ShowState, m: CatalogMetrics, t
             .pointerInput(Unit) {}
             .castivioBackdrop(),
     ) {
-        details?.backdropUrl?.let { url -> ShowBackdrop(url, Modifier.fillMaxSize()) }
+        (state.listBackdrop ?: details?.backdropUrl)?.let { url -> ShowBackdrop(url, Modifier.fillMaxSize()) }
         Column(
             Modifier
                 .fillMaxSize()

@@ -1,6 +1,7 @@
 package com.castivio.domain
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * What a provider tells about one show beyond its list row: the rating, the story, the people in it, the year,
@@ -52,4 +53,10 @@ interface SeriesDetailsStore {
 
     /** Keeps what the provider just said of the show: [details] when it said anything, and the episodes' [plots]. */
     suspend fun put(seriesId: String, details: SeriesDetails?, plots: Map<String, String>, now: Long)
+
+    /**
+     * The show's wide picture as its list row gave it, or null where it gave none (owner, 2026-12-08): what the page draws
+     * from the moment it opens, before what the provider says of the show has come. One value, read once.
+     */
+    fun listBackdrop(seriesId: String): Flow<String?> = flowOf(null)
 }

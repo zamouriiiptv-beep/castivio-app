@@ -136,6 +136,22 @@ class XtreamParserTest {
         assertEquals("http://cdn/c.jpg", show.coverUrl)
         assertEquals("1986", show.plot)
         assertEquals(1_700_000_001L, show.lastModifiedEpochSeconds)
+        assertEquals("http://cdn/b1.jpg", show.backdropUrl)
+    }
+
+    /** The list row's first backdrop is kept, so the show's page draws it before asking for the details. */
+    @Test
+    fun `a show's backdrop is the first non-blank one of its list row, and none where it gives none`() {
+        val json = """
+            [{"name":"A","series_id":1,"backdrop_path":["","http://cdn/a.jpg"]},
+             {"name":"B","series_id":2,"backdrop_path":[]},
+             {"name":"C","series_id":3}]
+        """.trimIndent()
+        val series = mutableListOf<XtreamSeries>()
+
+        XtreamParser.parseSeries(StringReader(json)) { series.add(it) }
+
+        assertEquals(listOf("http://cdn/a.jpg", null, null), series.map { it.backdropUrl })
     }
 
     /** A show's list row carries its rating, read as a film's is: a figure above zero, and none for zero or nothing. */

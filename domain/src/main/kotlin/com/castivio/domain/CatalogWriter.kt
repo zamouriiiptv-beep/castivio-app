@@ -196,6 +196,11 @@ data class CatalogItem(
      */
     val rating: Double? = null,
     /**
+     * A show's wide picture, from its list row, or null for anything else and for a show whose row gave none: what the
+     * show's page draws behind it from the moment it opens, before its own reply (owner, 2026-12-08).
+     */
+    val backdropUrl: String? = null,
+    /**
      * When the provider says it added this row, in epoch milliseconds, or null when it says nothing -- an M3U playlist never
      * does. What "newest" orders by (owner, 2026-12-01): a row with none is dated the first time an import saw it, which is
      * the same instant for a whole first load, so that order was the provider's own until this was kept.

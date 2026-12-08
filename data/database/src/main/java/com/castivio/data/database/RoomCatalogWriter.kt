@@ -386,6 +386,8 @@ class RoomCatalogWriter(
         statement.bindNullable(22, item.catchUpHours)
         // A film's rating, from the list row. `clearBindings` left the slot null, and a row with none says so.
         item.rating?.let { statement.bindDouble(23, it) }
+        // A show's wide picture, from its list row: see `MediaEntity.backdropUrl`.
+        statement.bindNullable(24, item.backdropUrl)
         statement.executeInsert()
         val details = item.details
         val providerRef = item.providerRef
@@ -977,10 +979,10 @@ class RoomCatalogWriter(
                 id, source_id, kind, title, sort_title, search_text, stream_url,
                 artwork_url, group_id, epg_channel_id, provider_ref, provider_order,
                 duration_seconds, series_id, series_title, season_number,
-                episode_number, generation, added_at, catch_up_hours, rating
+                episode_number, generation, added_at, catch_up_hours, rating, backdrop_url
             ) VALUES (
                 ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                COALESCE(?, (SELECT added_at FROM media WHERE id = ?), ?), ?, ?
+                COALESCE(?, (SELECT added_at FROM media WHERE id = ?), ?), ?, ?, ?
             )
         """
 

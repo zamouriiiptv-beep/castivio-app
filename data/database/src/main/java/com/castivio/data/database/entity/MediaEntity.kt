@@ -151,6 +151,13 @@ data class MediaEntity(
      */
     @ColumnInfo(name = "rating")
     val rating: Double? = null,
+
+    /**
+     * A show's wide picture, from its list row; null for every other row and for a show whose row gave none. Written by the
+     * import and read only by the show's page, once, as it opens -- see `CastivioMigrations.ADD_SHOW_BACKDROP`.
+     */
+    @ColumnInfo(name = "backdrop_url")
+    val backdropUrl: String? = null,
 )
 
 /**

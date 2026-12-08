@@ -52,7 +52,7 @@ object CastivioMigrations {
         get() = arrayOf(
             REKEY_SOURCES, SCOPE_TO_SOURCE, KEY_SEARCH_BY_ROW, ADD_CUSTOM_ORDER, ADD_HIDDEN_ITEM, ADD_VOD_DETAIL,
             ADD_SERIES_DETAIL, guarded(DROP_EPG_INDEX), guarded(ADD_CATCH_UP), guarded(ADD_RATING),
-            guarded(ADD_PROVIDER_IDS), guarded(ADD_FILM_BACKDROP), guarded(ADD_SHOW_CREDITS),
+            guarded(ADD_PROVIDER_IDS), guarded(ADD_FILM_BACKDROP), guarded(ADD_SHOW_CREDITS), guarded(ADD_SHOW_BACKDROP),
         )
 
     /** The first version a database may be in with the sort-title index out: see [guarded]. */
@@ -422,6 +422,17 @@ object CastivioMigrations {
         override fun migrate(db: SupportSQLiteDatabase) {
             db.execSQL("ALTER TABLE `series_detail` ADD COLUMN `director` TEXT")
             db.execSQL("ALTER TABLE `series_detail` ADD COLUMN `added_epoch` INTEGER")
+        }
+    }
+
+    /**
+     * 14 → 15: `media.backdrop_url`, a show's wide picture from its list row, drawn as its page opens rather than after its
+     * reply (owner, 2026-12-08). One nullable column; a show already here has none until its list is read again, and its
+     * page draws the picture its reply brings, as before.
+     */
+    private val ADD_SHOW_BACKDROP = object : Migration(14, 15) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `media` ADD COLUMN `backdrop_url` TEXT")
         }
     }
 

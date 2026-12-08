@@ -78,7 +78,9 @@ import com.castivio.data.database.entity.VodDetailEntity
     //    provider once more, behind its page, and gets its picture. No sync state is forgotten.
     // 14: two columns added to `series_detail`, `director` and `added_epoch` -- see `CastivioMigrations.ADD_SHOW_CREDITS`.
     //    Nothing stored changes; a show's details are asked for again when its page opens.
-    version = 14,
+    // 15: one column added to `media`, `backdrop_url`, a show's wide picture from its list row -- see
+    //    `CastivioMigrations.ADD_SHOW_BACKDROP`. Nothing stored changes; the next read of the shows' list fills it.
+    version = 15,
     exportSchema = true,
 )
 abstract class CastivioDatabase : RoomDatabase() {

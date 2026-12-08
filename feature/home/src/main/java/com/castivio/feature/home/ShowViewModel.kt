@@ -71,6 +71,11 @@ data class ShowState(
     val details: SeriesDetails? = null,
     /** The plot of each episode that has one, by the episode's id. */
     val plots: Map<String, String> = emptyMap(),
+    /**
+     * The backdrop the provider's list of shows gave, kept with the catalogue: drawn the moment the page opens, before
+     * the provider has been asked for the show's details. Null where the list gave none.
+     */
+    val listBackdrop: String? = null,
     /** Whether the viewer has marked the show as a favourite. */
     val favorite: Boolean = false,
     /** Other shows of the same category, for the page to offer; empty where there are none. */
@@ -154,6 +159,11 @@ class ShowViewModel @Inject constructor(
         details.episodePlots(id).map { Of(id, it) }.onStart { emit(Of(id, emptyMap())) }
     }
 
+    /** The backdrop the list of shows gave, read once from the catalogue when the page opens. */
+    private val listed = shown.filterNotNull().flatMapLatest { id ->
+        details.listBackdrop(id).map { Of(id, it) }.onStart { emit(Of(id, null)) }
+    }
+
     /** The show's own row, which a favourite of the show is kept under; null until it has been looked up. */
     private val rowId = MutableStateFlow<String?>(null)
     private val favorite = rowId.flatMapLatest { id -> if (id == null) flowOf(false) else favorites.isFavorite(id) }
@@ -163,7 +173,7 @@ class ShowViewModel @Inject constructor(
     /** Why the last asking failed; null while it has not, and again once another asking is begun. */
     private val failure = MutableStateFlow<String?>(null)
 
-    private val read = combine(seasons, said, episodePlots, fresh) { held, info, plots, early ->
+    private val read = combine(seasons, said, episodePlots, fresh, listed) { held, info, plots, early, backdrop ->
         val sent = early?.takeIf { it.seriesId == held.seriesId }?.value
         Held(
             seriesId = held.seriesId,
@@ -172,6 +182,7 @@ class ShowViewModel @Inject constructor(
             load = ShowLoad.Loading,
             details = info.takeIf { it.seriesId == held.seriesId }?.value ?: sent?.details,
             plots = plots.takeIf { it.seriesId == held.seriesId }?.value.orEmpty().ifEmpty { sent?.plots.orEmpty() },
+            listBackdrop = backdrop.takeIf { it.seriesId == held.seriesId }?.value,
         )
     }
 
@@ -200,6 +211,7 @@ class ShowViewModel @Inject constructor(
             target = continueTarget(held.seasons, positions),
             details = held.details,
             plots = held.plots,
+            listBackdrop = held.listBackdrop,
             asking = loadState == ShowLoad.Loading,
         )
     }
@@ -233,6 +245,7 @@ class ShowViewModel @Inject constructor(
         val load: ShowLoad,
         val details: SeriesDetails?,
         val plots: Map<String, String>,
+        val listBackdrop: String?,
     )
 
     /** Opens [seriesId]'s page: asks its provider for the episodes, once for each show shown. */
