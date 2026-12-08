@@ -38,6 +38,8 @@ internal fun BoardHeader(
      * cell, as the channels' band always had it.
      */
     alignSearchToPane: Boolean = true,
+    /** What the listening window heard, its readings in order, for the holder to try: see [BoardBand]. */
+    onHeard: ((List<String>) -> Unit)? = null,
 ) {
     val control: (@Composable () -> Unit)? = if (order == null) null else ({ SortChip(order, m, onOrder) })
     BoardBand(
@@ -50,5 +52,6 @@ internal fun BoardHeader(
         trailing = control,
         hideLeading = true,
         alignSearchToPane = alignSearchToPane,
+        onHeard = onHeard,
     )
 }
