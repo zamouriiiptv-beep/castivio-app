@@ -2116,8 +2116,6 @@ internal fun ChannelListEmpty(
     }
 }
 
-}
-
 // `basicMarquee` is stable from Compose Foundation 1.7, which is the line this BOM
 // pins. Declared anyway: an opt-in that turns out to be unnecessary costs a warning,
 // and one that turns out to be necessary costs a red CI run.
