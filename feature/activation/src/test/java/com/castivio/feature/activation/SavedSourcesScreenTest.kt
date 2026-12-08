@@ -1,5 +1,12 @@
 package com.castivio.feature.activation
 
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.NativeKeyEvent
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyPress
+import androidx.compose.ui.test.requestFocus
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.runtime.Composable
@@ -457,6 +464,35 @@ class SavedSourcesScreenTest {
 
     /** A date a panel could state. Any instant does; it is read back, never computed. */
     private val EXPIRY_MS = 1_805_000_000_000L
+
+    /**
+     * **The remote reaches a row's own buttons** (owner, 2026-12-08): from the row toward
+     * its end is Edit, then Delete, and back toward its start is the row again. They sit
+     * inside the row, so without saying so a remote never found them.
+     */
+    @Test
+    fun `the remote walks from a row to its Edit and its Delete and back`() {
+        compose.show(SavedSourcesState.Ready(saved = twoSources(), activeId = "b"))
+
+        compose.onNodeWithContentDescription("Home").requestFocus()
+        compose.dpad(NativeKeyEvent.KEYCODE_DPAD_RIGHT)
+        compose.onAllNodesWithTag(ActivationTags.SAVED_EDIT)[0].assertIsFocused()
+
+        compose.dpad(NativeKeyEvent.KEYCODE_DPAD_RIGHT)
+        compose.onAllNodesWithTag(ActivationTags.SAVED_DELETE)[0].assertIsFocused()
+
+        compose.dpad(NativeKeyEvent.KEYCODE_DPAD_LEFT)
+        compose.onAllNodesWithTag(ActivationTags.SAVED_EDIT)[0].assertIsFocused()
+
+        compose.dpad(NativeKeyEvent.KEYCODE_DPAD_LEFT)
+        compose.onNodeWithContentDescription("Home").assertIsFocused()
+    }
+
+    private fun ComposeContentTestRule.dpad(code: Int) {
+        onRoot().performKeyPress(KeyEvent(NativeKeyEvent(NativeKeyEvent.ACTION_DOWN, code)))
+        onRoot().performKeyPress(KeyEvent(NativeKeyEvent(NativeKeyEvent.ACTION_UP, code)))
+        waitForIdle()
+    }
 
     private fun twoSources() = listOf(
         ProviderSource(id = "a", kind = SourceKind.XTREAM, label = "Home", url = "http://one.example"),

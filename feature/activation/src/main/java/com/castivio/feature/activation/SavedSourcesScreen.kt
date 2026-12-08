@@ -31,6 +31,12 @@ import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -152,6 +158,43 @@ internal fun SavedSourcesScreen(
     var renaming by remember { mutableStateOf<ProviderSource?>(null) }
     var deleting by remember { mutableStateOf<ProviderSource?>(null) }
 
+    // **Where the remote is, kept through everything that removes what it was on.**
+    //
+    // A dialog's buttons vanish when it closes and a deleted row vanishes with its
+    // buttons, and focus on a node that leaves goes nowhere: on a television the screen
+    // then shows no ring at all and the next press lands somewhere arbitrary (owner,
+    // 2026-12-08). So the control that opened a dialog takes the remote back when it
+    // closes, and a deletion hands it to the row in use, or the first.
+    val focus = remember { mutableMapOf<String, RowFocus>() }
+    fun focusOf(id: String) = focus.getOrPut(id) { RowFocus() }
+    var returnTo by remember { mutableStateOf<FocusRequester?>(null) }
+    var toList by remember { mutableStateOf(false) }
+    var placed by rememberSaveable { mutableStateOf(false) }
+    val ready = state as? SavedSourcesState.Ready
+    val ids = ready?.saved?.map { it.id }
+
+    LaunchedEffect(renaming, deleting) {
+        if (renaming == null && deleting == null) {
+            returnTo?.let { target ->
+                withFrameNanos { }
+                runCatching { target.requestFocus() }
+            }
+            returnTo = null
+        }
+    }
+    LaunchedEffect(ids, toList) {
+        if (ids.isNullOrEmpty()) return@LaunchedEffect
+        // On arrival, on a television: the subscription in use, where a user who came to
+        // switch or tidy starts. Once, so a return from a dialog is not overridden.
+        if (toList || (tv && !placed)) {
+            val target = ready?.activeId?.takeIf { it in ids } ?: ids.first()
+            withFrameNanos { }
+            runCatching { focusOf(target).row.requestFocus() }
+            placed = true
+            toList = false
+        }
+    }
+
     BoxWithConstraints(modifier.fillMaxSize()) {
         val m = sourceMetricsFor(tv = tv, width = maxWidth, height = maxHeight)
         val rows = rowMetricsFor(height = maxHeight, touchTarget = m.frame.touchTarget)
@@ -183,8 +226,15 @@ internal fun SavedSourcesScreen(
                 rows = rows,
                 state = state,
                 onChoose = onChoose,
-                onRename = { renaming = it },
-                onDelete = { deleting = it },
+                onRename = {
+                    returnTo = focusOf(it.id).edit
+                    renaming = it
+                },
+                onDelete = {
+                    returnTo = focusOf(it.id).delete
+                    deleting = it
+                },
+                focusOf = ::focusOf,
             )
         }
 
@@ -231,6 +281,9 @@ internal fun SavedSourcesScreen(
                 confirmFill = SolidColor(CastivioTheme.colors.danger),
                 onConfirm = {
                     onDelete(source.id)
+                    // Its buttons go with it; the list takes the remote instead.
+                    returnTo = null
+                    toList = true
                     deleting = null
                 },
                 onDismiss = { deleting = null },
@@ -256,6 +309,7 @@ private fun ColumnScope.SavedBand(
     onChoose: (String) -> Unit,
     onRename: (ProviderSource) -> Unit,
     onDelete: (ProviderSource) -> Unit,
+    focusOf: (String) -> RowFocus,
 ) {
     val band = Modifier.weight(1f).fillMaxWidth()
 
@@ -306,6 +360,7 @@ private fun ColumnScope.SavedBand(
                         onClick = { onChoose(source.id) },
                         onRename = { onRename(source) },
                         onDelete = { onDelete(source) },
+                        focus = focusOf(source.id),
                     )
                 }
             }
@@ -389,6 +444,7 @@ private fun SavedSourceRow(
     onClick: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
+    focus: RowFocus,
 ) {
     val colors = CastivioTheme.colors
     val inUse = stringResource(R.string.saved_sources_active)
@@ -400,6 +456,13 @@ private fun SavedSourceRow(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
+            // **The way to the row's own buttons.** They sit inside the row, and a remote
+            // only moves to what lies beyond the edge of what it is on -- so from the row
+            // they could never be reached (owner, 2026-12-08). Toward the row's end is
+            // Edit, then Delete; back toward its start is the row again. Start and end,
+            // so it is the same in both reading directions.
+            .focusRequester(focus.row)
+            .focusProperties { end = focus.edit }
             .semantics(mergeDescendants = true) {
                 contentDescription = if (isActive) "$title. $inUse" else title
             },
@@ -497,6 +560,12 @@ private fun SavedSourceRow(
                 edge = colors.edgeQuiet,
                 onClick = onRename,
                 tag = ActivationTags.SAVED_EDIT,
+                modifier = Modifier
+                    .focusRequester(focus.edit)
+                    .focusProperties {
+                        start = focus.row
+                        end = focus.delete
+                    },
             )
             RowAction(
                 rows = rows,
@@ -507,9 +576,19 @@ private fun SavedSourceRow(
                 edge = colors.discBorder(colors.danger),
                 onClick = onDelete,
                 tag = ActivationTags.SAVED_DELETE,
+                modifier = Modifier
+                    .focusRequester(focus.delete)
+                    .focusProperties { start = focus.edit },
             )
         }
     }
+}
+
+/** A row's three stops for the remote: the row, its Edit, its Delete. */
+internal class RowFocus {
+    val row = FocusRequester()
+    val edit = FocusRequester()
+    val delete = FocusRequester()
 }
 
 /**
@@ -619,12 +698,13 @@ private fun RowAction(
     edge: Color,
     onClick: () -> Unit,
     tag: String,
+    modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
     val shape = RoundedCornerShape(rows.actionRadius)
     InteractiveGlassCard(
         onClick = onClick,
-        modifier = Modifier
+        modifier = modifier
             .size(rows.action)
             .testTag(tag)
             .semantics(mergeDescendants = true) { contentDescription = label },
