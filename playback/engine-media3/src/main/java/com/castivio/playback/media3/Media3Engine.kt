@@ -45,6 +45,7 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import com.castivio.core.common.FrameSize
 import com.castivio.core.platform.DevDiagnostics
+import com.castivio.playback.api.FinalAddresses
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.DecoderHealth
@@ -234,6 +235,10 @@ class Media3Engine(
 
     /** The live channel's cushion, or null for anything else: see [LiveCushion]. */
     private var cushion: LiveCushion? = null
+
+    /** Where the film open now was redirected to, for its later requests and seeks; null for a channel. See [FinalAddresses]. */
+    @Volatile
+    private var finalAddresses: FinalAddresses? = null
 
     /** The address of the live channel opened nearer the broadcast, or null: see [BurstSkippingDataSource]. */
     @Volatile
@@ -438,7 +443,8 @@ class Media3Engine(
      * source other than the one open, reads nothing. Declared here, before the player, because the player is built from it.
      */
     private val probedHttp = DataSource.Factory {
-        val plain = http.createDataSource()
+        // A film's requests after its first go to where the first was redirected: see [FinalAddressDataSource].
+        val plain = http.createDataSource().let { source -> finalAddresses?.let { FinalAddressDataSource(source, it) } ?: source }
         val marks = transferMarks
         // The channel asked for nearer the broadcast: its held seconds are read and not shown. See [BurstSkip].
         val source = nearLiveTarget?.let { target ->
@@ -667,6 +673,7 @@ class Media3Engine(
         displayHeight = null
         _state.value = PlaybackState.Opening
         liveRequest = media.kind == MediaKind.LIVE
+        finalAddresses = if (liveRequest) null else FinalAddresses(SystemClock::elapsedRealtime)
         // The seconds this channel holds against the network, starting where this kind of network last needed: see [LiveCushion].
         cushion = if (liveRequest) LiveCushion(networkKind(), SystemClock.elapsedRealtime()) else null
         // A playlist of segments (HLS) has no held seconds to skip: its own live offset already places it.
