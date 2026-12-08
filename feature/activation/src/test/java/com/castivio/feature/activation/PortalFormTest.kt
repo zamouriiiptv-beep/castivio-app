@@ -21,7 +21,6 @@ import com.castivio.domain.activation.ActivationForm
 import com.castivio.domain.activation.ActivationUiState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import androidx.compose.ui.semantics.getOrElse
 import androidx.compose.ui.semantics.SemanticsProperties
 import org.junit.Rule
 import org.junit.Test
