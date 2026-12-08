@@ -68,6 +68,11 @@
     <string name="player_contrast">التباين</string>
     <string name="player_saturation">تشبّع الألوان</string>
     <string name="player_sharpness">الحدة</string>
+    <string name="player_gamma">جاما</string>
+    <string name="player_eye_care">حماية العين</string>
+    <string name="player_eye_care_off">بلا</string>
+    <string name="player_eye_care_light">خفيفة</string>
+    <string name="player_eye_care_strong">قوية</string>
     <string name="player_near_live">البث المباشر</string>
     <string name="player_near_live_off">عادي</string>
     <string name="player_near_live_on">أقرب للحظة</string>

@@ -78,6 +78,11 @@
     <string name="player_contrast">Contrast</string>
     <string name="player_saturation">Colour saturation</string>
     <string name="player_sharpness">Sharpness</string>
+    <string name="player_gamma">Gamma</string>
+    <string name="player_eye_care">Eye protection</string>
+    <string name="player_eye_care_off">Off</string>
+    <string name="player_eye_care_light">Light</string>
+    <string name="player_eye_care_strong">Strong</string>
     <string name="player_near_live">Live</string>
     <string name="player_near_live_off">As it comes</string>
     <string name="player_near_live_on">Nearer the moment</string>

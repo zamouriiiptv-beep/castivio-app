@@ -21,7 +21,8 @@ import com.castivio.playback.api.PictureLevels
  *     bands of a sky; and a real edge -- a luma step of 0.035 and more -- is pushed from its surroundings by
  *     [PictureLevels.sharpenAmount]. The smoothing and the dither are for a picture below Full HD, which is also drawn
  *     enlarged to the screen ([targetHeight], at most 1080) so the edge is pushed at the size it is seen.
- *  2. **Brightness, contrast and saturation**, after it, in that order.
+ *  2. **Brightness, contrast, gamma and saturation**, after it, in that order; then **eye care**, which takes blue and a
+ *     little green out of the picture (owner, 2026-12-08).
  *
  * [knobs] is read on every frame, so a level the viewer moves is on the next frame and the pass is never set up again.
  */
@@ -86,6 +87,8 @@ private class PictureProgram(
             program.setFloatUniform("uBrightness", levels.brightnessOffset)
             program.setFloatUniform("uContrast", levels.contrastFactor)
             program.setFloatUniform("uSaturation", levels.saturationFactor)
+            program.setFloatUniform("uGamma", levels.gammaExponent)
+            program.setFloatsUniform("uWarm", floatArrayOf(1f, levels.eyeCareGreen, levels.eyeCareBlue))
             program.bindAttributesAndUniforms()
             GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
         } catch (e: GlUtil.GlException) {
@@ -127,6 +130,8 @@ private class PictureProgram(
             uniform float uBrightness;
             uniform float uContrast;
             uniform float uSaturation;
+            uniform float uGamma;
+            uniform vec3 uWarm;
             varying vec2 vTexSamplingCoord;
             vec3 at(float x, float y) {
               return texture2D(uTexSampler, vTexSamplingCoord + vec2(x * uTexelSize.x, y * uTexelSize.y)).rgb;
@@ -147,8 +152,12 @@ private class PictureProgram(
               colour += uClean * (noise - 0.5) / 255.0;
               // 4. The viewer's brightness, contrast about mid-grey, and saturation about the pixel's own grey.
               colour = (colour + uBrightness - 0.5) * uContrast + 0.5;
+              // 5. Gamma: the shadows opened or deepened, black and white where they were.
+              colour = pow(clamp(colour, 0.0, 1.0), vec3(uGamma));
               float luma = dot(colour, vec3(0.299, 0.587, 0.114));
               colour = mix(vec3(luma), colour, uSaturation);
+              // 6. Eye care: less blue, and a little less green.
+              colour *= uWarm;
               gl_FragColor = vec4(clamp(colour, 0.0, 1.0), centre.a);
             }
         """

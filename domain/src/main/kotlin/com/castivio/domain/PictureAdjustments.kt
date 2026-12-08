@@ -26,10 +26,12 @@ interface PictureAdjustments {
     }
 }
 
-/** The four levels as the viewer left them. All 0: the provider's picture. */
+/** The levels as the viewer left them, and their eye care. All 0: the provider's picture. */
 data class PictureChoice(
     val brightness: Int = 0,
     val contrast: Int = 0,
     val saturation: Int = 0,
     val sharpness: Int = 0,
+    val gamma: Int = 0,
+    val eyeCare: Int = 0,
 )

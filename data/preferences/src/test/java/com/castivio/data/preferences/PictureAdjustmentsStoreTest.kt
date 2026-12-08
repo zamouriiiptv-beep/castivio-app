@@ -32,7 +32,7 @@ class PictureAdjustmentsStoreTest {
 
     @Test
     fun `the levels the viewer left are there after the app is started again`() {
-        val levels = PictureChoice(brightness = 5, contrast = -8, saturation = 15, sharpness = 3)
+        val levels = PictureChoice(brightness = 5, contrast = -8, saturation = 15, sharpness = 3, gamma = -4, eyeCare = 1)
         PictureAdjustmentsStore(context).save(levels)
         assertEquals(levels, PictureAdjustmentsStore(context).load())
     }

@@ -21,6 +21,8 @@ class PictureAdjustmentsStore @Inject constructor(
         contrast = prefs.getInt(CONTRAST, 0),
         saturation = prefs.getInt(SATURATION, 0),
         sharpness = prefs.getInt(SHARPNESS, 0),
+        gamma = prefs.getInt(GAMMA, 0),
+        eyeCare = prefs.getInt(EYE_CARE, 0),
     )
 
     override fun save(choice: PictureChoice) {
@@ -29,6 +31,8 @@ class PictureAdjustmentsStore @Inject constructor(
             .putInt(CONTRAST, choice.contrast)
             .putInt(SATURATION, choice.saturation)
             .putInt(SHARPNESS, choice.sharpness)
+            .putInt(GAMMA, choice.gamma)
+            .putInt(EYE_CARE, choice.eyeCare)
             .apply()
     }
 
@@ -44,6 +48,8 @@ class PictureAdjustmentsStore @Inject constructor(
         const val CONTRAST = "contrast"
         const val SATURATION = "saturation"
         const val SHARPNESS = "sharpness"
+        const val GAMMA = "gamma"
+        const val EYE_CARE = "eye_care"
         const val PASS_KEPT = "pass_kept"
     }
 }

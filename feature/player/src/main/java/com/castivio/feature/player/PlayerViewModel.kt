@@ -596,7 +596,7 @@ class PlayerViewModel @Inject constructor(
 
     /** The viewer's levels as kept, inside their ranges. */
     private fun levels(): PictureLevels = adjustments.load().let {
-        PictureLevels(it.brightness, it.contrast, it.saturation, it.sharpness).clamped()
+        PictureLevels(it.brightness, it.contrast, it.saturation, it.sharpness, it.gamma, it.eyeCare).clamped()
     }
 
     /**
@@ -1077,7 +1077,7 @@ class PlayerViewModel @Inject constructor(
         if (!adjustable()) return
         val levels = asked.clamped()
         if (levels == current.pictureLevels) return
-        adjustments.save(PictureChoice(levels.brightness, levels.contrast, levels.saturation, levels.sharpness))
+        adjustments.save(PictureChoice(levels.brightness, levels.contrast, levels.saturation, levels.sharpness, levels.gamma, levels.eyeCare))
         // Chosen once, the pass stays: every later change -- back to the provider's picture included -- is made on it.
         if (levels.adjusted) adjustments.keepPass()
         _state.value = current.copy(pictureLevels = levels)

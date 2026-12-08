@@ -96,6 +96,11 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
     val levels = listOf(
         Level("brightness", stringResource(R.string.player_brightness), -range, range, { it.brightness }, { l, v -> l.copy(brightness = v) }),
         Level("contrast", stringResource(R.string.player_contrast), -range, range, { it.contrast }, { l, v -> l.copy(contrast = v) }),
+        // Between contrast and saturation, as drawn (owner, 2026-12-08, `design/mockups/picture-gamma-eye-ar.png`).
+        Level(
+            "gamma", stringResource(R.string.player_gamma), -PictureLevels.GAMMA_RANGE, PictureLevels.GAMMA_RANGE,
+            { it.gamma }, { l, v -> l.copy(gamma = v) },
+        ),
         Level("saturation", stringResource(R.string.player_saturation), -range, range, { it.saturation }, { l, v -> l.copy(saturation = v) }),
         Level("sharpness", stringResource(R.string.player_sharpness), 0, PictureLevels.SHARPNESS_MAX, { it.sharpness }, { l, v -> l.copy(sharpness = v) }),
     )
@@ -142,7 +147,7 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
                 PresetChip(
                     name = stringResource(presetName(preset)),
                     on = preset == chosen,
-                    onPick = { actions.onPicture(preset.levels) },
+                    onPick = { actions.onPicture(preset.applied(state.pictureLevels)) },
                     modifier = Modifier
                         .weight(1f)
                         .then(if (index == 0) Modifier.focusRequester(first) else Modifier)
@@ -158,8 +163,38 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
                 modifier = Modifier,
             )
         }
+        // Eye care, last and apart from the ready-made pictures: none, light, strong (owner, 2026-12-08).
+        Text(
+            text = stringResource(R.string.player_eye_care),
+            style = CastivioType.bodyLarge,
+            color = colors.onBackground,
+            maxLines = 1,
+            modifier = Modifier.padding(start = Spacing.md, end = Spacing.md, top = Spacing.sm),
+        )
+        Row(
+            Modifier.fillMaxWidth().padding(bottom = Spacing.xs),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
+        ) {
+            EYE_CARE_NAMES.forEachIndexed { step, name ->
+                PresetChip(
+                    name = stringResource(name),
+                    on = state.pictureLevels.eyeCare == step,
+                    onPick = { actions.onPicture(state.pictureLevels.copy(eyeCare = step)) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag(PlayerTags.pictureLevel("eye_care_$step")),
+                )
+            }
+        }
     }
 }
+
+/** The steps of eye care, in order: none, light, strong. */
+private val EYE_CARE_NAMES = listOf(
+    R.string.player_eye_care_off,
+    R.string.player_eye_care_light,
+    R.string.player_eye_care_strong,
+)
 
 /** A ready-made picture's name, as its chip and the settings' Picture row say it. */
 internal fun presetName(preset: PicturePreset?): Int = when (preset) {

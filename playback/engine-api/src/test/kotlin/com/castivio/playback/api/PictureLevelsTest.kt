@@ -16,6 +16,29 @@ class PictureLevelsTest {
         assertEquals(1f, provider.contrastFactor, 0f)
         assertEquals(1f, provider.saturationFactor, 0f)
         assertEquals(0f, provider.sharpenAmount, 0f)
+        assertEquals(1f, provider.gammaExponent, 0f)
+        assertEquals(1f, provider.eyeCareGreen, 0f)
+        assertEquals(1f, provider.eyeCareBlue, 0f)
+    }
+
+    @Test
+    fun `gamma opens the shadows above nought and deepens them below, and is held in its range`() {
+        assertTrue(PictureLevels(gamma = 10).gammaExponent < 1f)
+        assertTrue(PictureLevels(gamma = -10).gammaExponent > 1f)
+        assertEquals(10, PictureLevels(gamma = 40).clamped().gamma)
+        assertEquals(-10, PictureLevels(gamma = -40).clamped().gamma)
+    }
+
+    @Test
+    fun `eye care takes more blue than green at each step, and red never`() {
+        val light = PictureLevels(eyeCare = 1)
+        val strong = PictureLevels(eyeCare = 2)
+        assertTrue(light.eyeCareBlue < light.eyeCareGreen)
+        assertTrue(strong.eyeCareBlue < light.eyeCareBlue)
+        assertTrue(strong.eyeCareGreen < light.eyeCareGreen)
+        assertTrue(light.adjusted)
+        assertEquals(2, PictureLevels(eyeCare = 9).clamped().eyeCare)
+        assertEquals(0, PictureLevels(eyeCare = -1).clamped().eyeCare)
     }
 
     @Test
@@ -60,6 +83,15 @@ class PicturePresetTest {
     fun `each preset is inside the ranges and differs from the others`() {
         PicturePreset.entries.forEach { assertEquals(it.levels, it.levels.clamped()) }
         assertEquals(PicturePreset.entries.size, PicturePreset.entries.map { it.levels }.toSet().size)
+    }
+
+    @Test
+    fun `eye care is apart from the presets, kept by one and never the reason to lose one`() {
+        val warm = PictureLevels(eyeCare = 2)
+        val sports = PicturePreset.SPORTS.applied(warm)
+        assertEquals(2, sports.eyeCare)
+        assertEquals(PicturePreset.SPORTS, PicturePreset.of(sports))
+        assertEquals(PicturePreset.STANDARD, PicturePreset.of(warm))
     }
 
     @Test

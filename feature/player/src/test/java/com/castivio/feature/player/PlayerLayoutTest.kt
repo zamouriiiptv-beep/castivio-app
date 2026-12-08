@@ -874,7 +874,8 @@ class PlayerLayoutTest {
     @Test
     fun `down on a panel's last row keeps the remote in the panel`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Picture, pictureAdjustable = true))
-        val last = compose.onNodeWithTag(PlayerTags.pictureLevel("sharpness"))
+        // Eye care is the last row now (owner, 2026-12-08): its first step.
+        val last = compose.onNodeWithTag(PlayerTags.pictureLevel("eye_care_0"))
 
         last.performSemanticsAction(SemanticsActions.RequestFocus)
         last.assertIsFocused()
