@@ -145,6 +145,12 @@ internal data class Metrics(
     val idLabelSize: Dp,
     val idValueSize: Dp,
     val copy: Dp,
+    /**
+     * Whether the two copy buttons are drawn: on a phone and a tablet, where a provider
+     * is a message away, and not on a television, which has nothing to paste into
+     * (owner, 2026-12-08).
+     */
+    val copyShown: Boolean,
 
     /* the licence's chip, on the identifiers' line */
     val trialHeight: Dp,
@@ -182,7 +188,8 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
     val below = height - headerBand - frame.stageBottom
     val unit = minOf(height / DRAWING_HEIGHT, (width - frame.edge * 2) / ROW_WIDTH, below / CONTENT)
     fun px(drawing: Float): Dp = unit * drawing
-    val copy = maxOf(px(96f), frame.touchTarget)
+    val copy = maxOf(px(66f), frame.touchTarget)
+    val idRow = if (tv) line(px(50f)) else copy
     return Metrics(
         frame = frame,
         unit = unit,
@@ -210,12 +217,13 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         stepBadge = px(40f),
         stepNumber = px(23f),
         stepIndent = px(18f),
-        idsHeight = maxOf(px(232f), copy * 2 + px(14f)),
+        idsHeight = maxOf(px(232f), idRow * 2 + px(14f)),
         idRowGap = px(14f),
         idIcon = px(40f),
         idLabelSize = px(36f),
         idValueSize = px(50f),
         copy = copy,
+        copyShown = !tv,
         trialHeight = px(48f),
         trialSize = px(22f),
         headingTop = px(46f),
@@ -866,7 +874,7 @@ private fun Identifier(
                 )
             }
         }
-        CopyButton(
+        if (m.copyShown) CopyButton(
             size = m.copy,
             label = copyLabel,
             isCopied = isCopied,
@@ -883,8 +891,8 @@ private fun Identifier(
 private const val ID_GAP = 22f
 private const val ID_MARK_GAP = 14f
 
-/** The copy disc against its press target: the drawing's 96 at the reference. */
-private const val COPY_DISC = 1f
+/** The copy disc against its press target: a small grey disc, the press target stays the floor. */
+private const val COPY_DISC = 0.72f
 
 /**
  * One kind of source: its mark in a disc at the start, its name and what it asks for

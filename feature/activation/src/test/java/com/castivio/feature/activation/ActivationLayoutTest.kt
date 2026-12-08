@@ -394,8 +394,11 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
     byText("the MAC label", "Mac")
     byText("the device key label", "Device key")
     byDescription("the MAC address, spoken", "MAC address 2F 19 EB 20 44 7C")
-    byDescription("the copy-MAC control", "Copy MAC address", min = MIN_TARGET)
-    byDescription("the copy-key control", "Copy device key", min = MIN_TARGET)
+    // A television has nothing to paste into, so it draws no copy buttons (owner, 2026-12-08).
+    if (!television) {
+        byDescription("the copy-MAC control", "Copy MAC address", min = MIN_TARGET)
+        byDescription("the copy-key control", "Copy device key", min = MIN_TARGET)
+    }
 
     byText("the screen's name", "Set up a viewing source")
     byTag("Refresh", ActivationTags.ACT_REFRESH, min = target)
