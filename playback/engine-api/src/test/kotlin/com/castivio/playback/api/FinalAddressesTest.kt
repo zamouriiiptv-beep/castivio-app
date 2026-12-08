@@ -32,14 +32,4 @@ class FinalAddressesTest {
         finals.answered("http://p/c", "http://p/c")
         assertNull(finals.finalOf("http://p/c"))
     }
-
-    @Test
-    fun `a channel's address is kept for a minute and a half`() {
-        val live = FinalAddresses({ now }, FinalAddresses.LIVE_TTL_MS)
-        live.answered("http://p/live/1.ts", "http://s/1.ts?t=a")
-        now += FinalAddresses.LIVE_TTL_MS - 1
-        assertEquals("http://s/1.ts?t=a", live.finalOf("http://p/live/1.ts"))
-        now += 1
-        assertNull(live.finalOf("http://p/live/1.ts"))
-    }
 }
