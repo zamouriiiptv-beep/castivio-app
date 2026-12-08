@@ -1,5 +1,6 @@
 package com.castivio.feature.activation
 
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -604,7 +605,9 @@ private fun AddHere(
         }
 
         // The page a subscription is sent from, large, under the kinds (owner, 2026-12-08).
-        // Read rather than pressed: on a television it is an address to type on a phone.
+        // On a television it is an address to type on a phone; on a phone or a tablet, a press
+        // opens it in the browser (owner, 2026-12-08: "the link is not tied to the page").
+        val uri = LocalUriHandler.current
         Text(
             text = ActivationDestination.CONNECT_URL,
             style = text(CastivioType.headlineMedium, m.siteSize, FontWeight.Bold)
@@ -613,6 +616,13 @@ private fun AddHere(
             modifier = Modifier
                 .padding(top = m.siteTop)
                 .fillMaxWidth()
+                .then(
+                    if (m.copyShown) {
+                        Modifier.clickable(role = Role.Button) { runCatching { uri.openUri(ActivationDestination.CONNECT_URL) } }
+                    } else {
+                        Modifier
+                    },
+                )
                 .testTag(ActivationTags.SITE),
         )
     }
@@ -1033,6 +1043,8 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
         } else {
             Spacer(Modifier.padding(top = m.plateTop).size(m.plate))
         }
+        // Under the code, the same page as an address: pressed on a phone or a tablet, it opens there.
+        val uri = LocalUriHandler.current
         Text(
             text = ActivationDestination.URL_DISPLAY,
             style = text(CastivioType.titleMedium, m.urlSize, FontWeight.Normal),
@@ -1040,6 +1052,13 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
             maxLines = 1,
             modifier = Modifier
                 .padding(top = m.urlTop)
+                .then(
+                    if (m.copyShown) {
+                        Modifier.clickable(role = Role.Button) { runCatching { uri.openUri(ActivationDestination.URL) } }
+                    } else {
+                        Modifier
+                    },
+                )
                 .testTag(ActivationTags.ADDRESS),
         )
         Box(
