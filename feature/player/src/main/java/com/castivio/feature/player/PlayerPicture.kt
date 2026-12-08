@@ -64,6 +64,7 @@ import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
+import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.PictureLevels
 import com.castivio.playback.api.PicturePreset
 import kotlin.math.roundToInt
@@ -83,6 +84,10 @@ private data class Level(
     val max: Int,
     val read: (PictureLevels) -> Int,
     val write: (PictureLevels, Int) -> PictureLevels,
+    /** How the level's number is written, where it is not the bare step: the sound's delay is in milliseconds. */
+    val shown: ((Int) -> String)? = null,
+    /** The room the number keeps, whatever its sign and digits. */
+    val numberWidth: Dp = NUMBER_WIDTH,
 ) {
     /** A level about 0 is drawn filled from the middle; one from 0 up, from its start. */
     val centred: Boolean get() = min < 0
@@ -194,6 +199,63 @@ internal fun BoxScope.PicturePanel(state: PlayerState, actions: PlayerActions) {
     }
 }
 
+/**
+ * The sound's delay, under the sound tracks (owner, 2026-12-08, `design/mockups/audio-sync-ar.png`): its heading, one level
+ * from half a second early to half a second late in steps of 20 ms, and a reset that is there only while there is
+ * something to reset. Moved as the picture's levels are, with the remote's start and end keys or a thumb on the track.
+ */
+@Composable
+internal fun AudioSyncBlock(state: PlayerState, actions: PlayerActions, modifier: Modifier = Modifier) {
+    val colors = CastivioTheme.colors
+    val row = remember { FocusRequester() }
+    val level = Level(
+        key = "audio_delay",
+        name = stringResource(R.string.player_audio_delay),
+        min = -AudioDelay.STEPS,
+        max = AudioDelay.STEPS,
+        read = { 0 },
+        write = { l, _ -> l },
+        shown = { AudioDelay.label(it * AudioDelay.STEP_MS) },
+        numberWidth = DELAY_NUMBER_WIDTH,
+    )
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Text(
+            text = stringResource(R.string.player_audio_sync),
+            style = CastivioType.bodySmall,
+            color = colors.secondary,
+            modifier = Modifier.padding(horizontal = Spacing.md),
+        )
+        LevelRow(
+            level,
+            value = state.audioDelayMs / AudioDelay.STEP_MS,
+            onValue = { actions.onAudioDelay(it * AudioDelay.STEP_MS) },
+            modifier = Modifier.focusRequester(row),
+        )
+        if (state.audioDelayMs != 0) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                PresetChip(
+                    name = stringResource(R.string.player_audio_delay_reset),
+                    on = false,
+                    onPick = {
+                        // The reset goes as it is pressed: the remote is given back to the level, not to nothing.
+                        runCatching { row.requestFocus() }
+                        actions.onAudioDelay(0)
+                    },
+                    modifier = Modifier
+                        .widthIn(min = RESET_WIDTH)
+                        .testTag(PlayerTags.AUDIO_DELAY_RESET),
+                )
+            }
+        }
+    }
+}
+
+/** Room for `+500 ms` and `-500 ms`. */
+private val DELAY_NUMBER_WIDTH = 72.dp
+
+/** A reset wide enough to read as a button and not as a word. */
+private val RESET_WIDTH = 120.dp
+
 /** The steps of eye care, in order: none, light, strong. */
 private val EYE_CARE_NAMES = listOf(
     R.string.player_eye_care_off,
@@ -259,7 +321,7 @@ private fun LevelRow(level: Level, value: Int, onValue: (Int) -> Unit, modifier:
     val current by rememberUpdatedState(value)
     val set by rememberUpdatedState(onValue)
     fun step(by: Int) = set((current + by).coerceIn(level.min, level.max))
-    val shown = if (level.centred && value > 0) "+$value" else value.toString()
+    val shown = level.shown?.invoke(value) ?: if (level.centred && value > 0) "+$value" else value.toString()
 
     Row(
         modifier
@@ -320,7 +382,7 @@ private fun LevelRow(level: Level, value: Int, onValue: (Int) -> Unit, modifier:
             color = if (lit) colors.onBackground else colors.onBackgroundVariant,
             textAlign = TextAlign.End,
             maxLines = 1,
-            modifier = Modifier.widthIn(min = NUMBER_WIDTH),
+            modifier = Modifier.widthIn(min = level.numberWidth),
         )
     }
 }

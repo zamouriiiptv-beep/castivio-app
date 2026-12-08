@@ -234,4 +234,7 @@
     <string name="stat_reconnects">Reconnections</string>
     <string name="stat_share">Share the report</string>
     <string name="stat_unknown">—</string>
+    <string name="player_audio_sync">Audio sync</string>
+    <string name="player_audio_delay">Delay</string>
+    <string name="player_audio_delay_reset">Reset</string>
 </resources>

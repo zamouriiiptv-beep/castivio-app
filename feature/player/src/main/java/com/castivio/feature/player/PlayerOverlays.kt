@@ -947,6 +947,15 @@ internal fun BoxScope.PlayerSheet(sheet: Sheet, state: PlayerState, actions: Pla
                 }
             }
         }
+
+        // Under the sound's tracks, the sound's delay (owner, 2026-12-08, `design/mockups/audio-sync-ar.png`).
+        if (sheet == Sheet.Audio) {
+            AudioSyncBlock(
+                state,
+                actions,
+                Modifier.padding(start = inset, end = inset, top = Spacing.sm, bottom = inset),
+            )
+        }
     }
 }
 

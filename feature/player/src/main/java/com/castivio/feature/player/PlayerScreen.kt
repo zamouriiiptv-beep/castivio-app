@@ -531,6 +531,8 @@ data class PlayerActions(
     val onEngine: (EngineId?) -> Unit = {},
     /** A level moved on the Picture panel: kept for every channel and film, and on the screen at once. */
     val onPicture: (PictureLevels) -> Unit = {},
+    /** The sound's delay moved on the sound panel: kept for every channel and film, and heard at once. */
+    val onAudioDelay: (Int) -> Unit = {},
     /** The settings' Live row: as it comes, or nearer the broadcast, for this channel, and the channel again. */
     val onNearLive: () -> Unit = {},
     val onSubtitleStyle: (SubtitleStyle) -> Unit = {},

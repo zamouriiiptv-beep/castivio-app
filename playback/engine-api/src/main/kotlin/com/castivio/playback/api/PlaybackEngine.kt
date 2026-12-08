@@ -266,6 +266,9 @@ interface PlaybackEngine {
      * and the player opens the source again with [MediaRequest.picture] to have the pass set up or taken away.
      */
     fun adjustPicture(levels: PictureLevels): Boolean = false
+
+    /** The viewer moved the sound's delay while this source plays: heard at once. See [MediaRequest.audioDelayMs]. */
+    fun setAudioDelay(delayMs: Int) = Unit
 }
 
 /**
@@ -377,6 +380,12 @@ data class MediaRequest(
      * no such seconds to read -- see [NearLiveHls]. The viewer's choice, for the channel it was made on.
      */
     val nearLive: Boolean = false,
+    /**
+     * How much later than the picture the sound is heard, in milliseconds: positive holds the sound back, negative brings
+     * it forward (owner, 2026-12-08, `design/mockups/audio-sync-ar.png`). Within [AudioDelay.MAX_MS] either way. Never with
+     * [tunneling], whose clock is the device's and cannot be moved.
+     */
+    val audioDelayMs: Int = 0,
 )
 
 enum class MediaKind { LIVE, VOD, SERIES_EPISODE }

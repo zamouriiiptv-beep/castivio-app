@@ -212,4 +212,7 @@
     <string name="stat_reconnects">إعادة الاتصال</string>
     <string name="stat_share">مشاركة التقرير</string>
     <string name="stat_unknown">—</string>
+    <string name="player_audio_sync">مزامنة الصوت</string>
+    <string name="player_audio_delay">التأخير</string>
+    <string name="player_audio_delay_reset">إعادة الضبط</string>
 </resources>

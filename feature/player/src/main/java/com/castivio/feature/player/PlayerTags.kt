@@ -104,6 +104,8 @@ internal object PlayerTags {
     fun choice(key: String): String = "$CHOICE.$key"
     const val PICTURE_LEVEL = "player.pictureLevel"
     fun pictureLevel(key: String): String = "$PICTURE_LEVEL.$key"
+    /** The sound panel's reset of the sound's delay, there only while the delay is not zero. */
+    const val AUDIO_DELAY_RESET = "player.audioDelayReset"
 
     const val TIMELINE = "player.timeline"
     const val THUMB = "player.timeline.thumb"

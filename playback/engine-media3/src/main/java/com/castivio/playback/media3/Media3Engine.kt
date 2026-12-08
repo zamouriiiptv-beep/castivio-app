@@ -33,6 +33,7 @@ import androidx.media3.exoplayer.ExoPlaybackException
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.mediacodec.MediaCodecDecoderException
 import androidx.media3.exoplayer.mediacodec.MediaCodecRenderer
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
@@ -45,6 +46,7 @@ import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import com.castivio.core.common.FrameSize
 import com.castivio.core.platform.DevDiagnostics
 import com.castivio.playback.api.AspectMode
+import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
 import com.castivio.playback.api.HlsVerdicts
@@ -457,10 +459,24 @@ class Media3Engine(
      * decoder setup — tens of milliseconds of it — from where nobody is waiting to the
      * exact moment somebody is.
      */
+    /**
+     * The sound's sink, wrapped so the picture's clock can be read early or late by the viewer's delay -- see
+     * [DelayedClockSink]. Declared before [player], whose building sets it.
+     */
+    @Volatile
+    private var delaySink: DelayedClockSink? = null
+
     private val player: ExoPlayer = buildPlayer()
 
     private fun buildPlayer(): ExoPlayer {
-        val renderers = DefaultRenderersFactory(appContext).apply {
+        val renderers = object : DefaultRenderersFactory(appContext) {
+            override fun buildAudioSink(
+                context: Context,
+                enableFloatOutput: Boolean,
+                enableAudioTrackPlaybackParams: Boolean,
+            ): AudioSink? = super.buildAudioSink(context, enableFloatOutput, enableAudioTrackPlaybackParams)
+                ?.let { sink -> DelayedClockSink(sink).also { delaySink = it } }
+        }.apply {
             when (profile) {
                 // Hardware only, and fail rather than crawl: a software fallback that
                 // engages silently turns a fast channel into a hot phone at four frames a
@@ -620,7 +636,8 @@ class Media3Engine(
         marginTotalRead = 0
         marginCountRead = 0
         lastMargin = null
-        tunnelAsked = media.tunneling && !((media.picture.adjusted || media.picturePass) && !media.audioOnly)
+        tunnelAsked = media.tunneling && media.audioDelayMs == 0 && !((media.picture.adjusted || media.picturePass) && !media.audioOnly)
+        setAudioDelay(media.audioDelayMs)
         tracksCallbackAt = 0
         tracksProcessingMs = null
         tracksKnownAt = 0
@@ -710,7 +727,7 @@ class Media3Engine(
         // **Tunneled**, when the viewer asked for it (Settings → Player): the picture and the sound handed to the device's
         // own chip. The track selector turns it on only where the device's decoders can tunnel this source.
         // Not with an adjusted picture: tunneling hands the picture past the graphics chip that would adjust it.
-        val tunnel = media.tunneling && !effectsOn
+        val tunnel = media.tunneling && media.audioDelayMs == 0 && !effectsOn
         val tunnelWas = (choices as? DefaultTrackSelector.Parameters)?.tunnelingEnabled ?: false
         if (choices.overrides.isNotEmpty() || textWasOff != textOff || videoWasOff != videoOff ||
             highestWas != highest || tunnelWas != tunnel
@@ -817,6 +834,10 @@ class Media3Engine(
                 return
             }
         }
+    }
+
+    override fun setAudioDelay(delayMs: Int) {
+        delaySink?.delayUs = AudioDelay.clamped(delayMs) * 1_000L
     }
 
     override fun setSpeed(speed: Float) {

@@ -858,6 +858,34 @@ class PlayerLayoutTest {
         assertEquals("the panel does not reach the plates' edge", safe.bottom.value, panel.bottom.value, 1.5f)
     }
 
+    /**
+     * The sound's delay under the sound tracks (owner, 2026-12-08, design/mockups/audio-sync-ar.png): the level always,
+     * written in milliseconds, and the reset only while there is a delay to reset, which it sets back to none.
+     */
+    @Test
+    fun `the sound panel holds the delay, and its reset only while there is a delay`() {
+        val delays = mutableListOf<Int>()
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingFilm().copy(sheet = Sheet.Audio, audioDelayMs = 120),
+            actions = PlayerActions(onAudioDelay = { delays += it }),
+        )
+
+        compose.onNodeWithTag(PlayerTags.pictureLevel("audio_delay")).assertExists()
+        compose.onNodeWithText("+120 ms").assertExists()
+        compose.onNodeWithTag(PlayerTags.AUDIO_DELAY_RESET).performClick()
+        assertEquals(listOf(0), delays)
+    }
+
+    @Test
+    fun `with no delay there is no reset`() {
+        compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Audio))
+
+        compose.onNodeWithText("0 ms").assertExists()
+        compose.onAllNodesWithTag(PlayerTags.AUDIO_DELAY_RESET).assertCountEquals(0)
+    }
+
     /** Closed, the bottom plate is back. */
     @Test
     fun `the bottom plate is drawn when no panel is open`() {

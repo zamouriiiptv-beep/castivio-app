@@ -400,6 +400,7 @@ fun PlayerRoute(
                 onAspect = model::setAspect,
                 onEngine = model::chooseEngine,
                 onPicture = model::adjustPicture,
+                onAudioDelay = model::setAudioDelay,
                 onNearLive = model::toggleNearLive,
                 onSubtitleStyle = model::setSubtitleStyle,
                 onFindSubtitles = model::findSubtitles,

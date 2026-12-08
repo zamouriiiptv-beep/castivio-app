@@ -64,6 +64,8 @@ data class PlayerState(
     val pictureLevels: PictureLevels = PictureLevels.PROVIDER,
     /** Whether the Picture panel can adjust the picture on this device and this engine; otherwise it says it cannot. */
     val pictureAdjustable: Boolean = false,
+    /** How much later than the picture the sound is heard, in ms, for every channel and film -- see `AudioDelay`. */
+    val audioDelayMs: Int = 0,
     /** This channel is open as near the broadcast as it can be: the settings' Live row, see `MediaRequest.nearLive`. */
     val nearLive: Boolean = false,
     val controls: Boolean = true,

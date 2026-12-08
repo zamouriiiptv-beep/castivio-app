@@ -14,6 +14,7 @@ import com.castivio.domain.TrackLanguage
 import com.castivio.domain.TrackLanguagePreferences
 import com.castivio.domain.PictureAdjustments
 import com.castivio.domain.PictureChoice
+import com.castivio.domain.AudioDelayPreference
 import com.castivio.domain.ScreenRateMatching
 import com.castivio.domain.TunnelingVerdict
 import com.castivio.playback.api.AspectMode
@@ -36,6 +37,7 @@ import com.castivio.playback.api.TrackType
 import com.castivio.playback.api.VideoOutput
 import com.castivio.playback.api.EngineFactory
 import com.castivio.playback.api.LiveCatchUp
+import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.RefreshMatch
 import com.castivio.data.subtitles.SubtitleAllowance
 import com.castivio.data.subtitles.SubtitleFailure
@@ -126,6 +128,8 @@ class PlayerViewModel @Inject constructor(
     private val adjustments: PictureAdjustments = PictureAdjustments.Provider,
     /** Whether the screen is set to the channel's frame rate: on unless the viewer turned it off in Settings. */
     private val screenRates: ScreenRateMatching = ScreenRateMatching.Always,
+    /** The sound's delay against the picture, kept for every channel: see [setAudioDelay]. */
+    private val audioDelay: AudioDelayPreference = AudioDelayPreference.None,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<PlayerState?>(null)
@@ -418,6 +422,7 @@ class PlayerViewModel @Inject constructor(
             engineChoice = memory.chosen(FallbackPolicy.sourceKey(request.url)),
             pictureLevels = levels(),
             pictureAdjustable = adjustable(),
+            audioDelayMs = delayMs(),
             nearLive = request.kind == MediaKind.LIVE && request.url == nearLiveUrl,
             attempt = beginWait(since = askedAtNanos),
             subtitleStyle = style,
@@ -589,6 +594,7 @@ class PlayerViewModel @Inject constructor(
         picture = wantedPicture(),
         picturePass = wantsPass(),
         nearLive = kind == MediaKind.LIVE && url == nearLiveUrl,
+        audioDelayMs = delayMs(),
     )
 
     /**
@@ -1095,6 +1101,29 @@ class PlayerViewModel @Inject constructor(
         releaseParked()
         open(current.request, force = true)
     }
+
+    /**
+     * The sound moved against the picture on the sound panel (owner, 2026-12-08, `design/mockups/audio-sync-ar.png`):
+     * kept for every channel and film, and heard at once. A delay cannot be made on a tunneled picture, whose clock is the
+     * device's, so a channel playing tunneled is opened again without it the first time the delay leaves zero.
+     */
+    fun setAudioDelay(asked: Int) {
+        noteInteraction()
+        val current = _state.value ?: return
+        val delay = AudioDelay.clamped(asked)
+        if (delay == current.audioDelayMs) return
+        audioDelay.save(delay)
+        _state.value = current.copy(audioDelayMs = delay)
+        engine?.setAudioDelay(delay)
+        if (delay != 0 && engine?.tunneled == true) {
+            stopEngine()
+            releaseParked()
+            open(current.request, force = true)
+        }
+    }
+
+    /** The viewer's delay as kept, on a step and within its range. */
+    private fun delayMs(): Int = AudioDelay.clamped(audioDelay.delayMs())
 
     /**
      * The settings' Live row (owner, 2026-12-03): this channel as it comes, or nearer the broadcast, and the channel opened
@@ -1955,6 +1984,7 @@ class PlayerViewModel @Inject constructor(
                 tunneling = tunneling.allowed(),
                 picture = wantedPicture(),
                 picturePass = wantsPass(),
+                audioDelayMs = delayMs(),
             ),
         )
         _state.value = _state.value?.let {
