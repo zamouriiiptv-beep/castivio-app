@@ -1,0 +1,59 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:2000px;height:1876px;background:#05040f;font-family:"Noto Sans Arabic",Roboto,sans-serif;color:#fff}
+.scr{position:relative;width:2000px;height:923px;background:radial-gradient(circle at 70% 0,#1d1a4a,#0b0a24 60%);overflow:hidden;margin-bottom:30px}
+.lbl{position:absolute;right:110px;top:50px;font:700 44px "Noto Sans Arabic";color:#ffcf4a}
+.list{position:absolute;right:110px;top:150px;width:760px}
+.row{height:96px;border-radius:24px;margin-bottom:14px;display:flex;align-items:center;gap:24px;padding:0 30px;background:rgba(255,255,255,.04);font:500 36px Roboto;direction:ltr;justify-content:flex-end}
+.row .n{color:#8e8cb5;width:70px;text-align:right}
+.row.f{background:linear-gradient(90deg,#5f8dff,#8a6cff);font-weight:700}
+.tag{position:absolute;font:500 28px "Noto Sans Arabic";padding:8px 22px;border-radius:20px}
+.hid{background:rgba(255,207,74,.12);border:2px dashed #ffcf4a;color:#ffd36b}
+.tl{position:absolute;left:110px;top:170px;width:930px}
+.tl h4{font:600 34px "Noto Sans Arabic";color:#d8d6ff;margin:0 0 18px}
+.bar{display:flex;height:70px;border-radius:18px;overflow:hidden;margin-bottom:12px;direction:ltr;font:600 26px Roboto}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.r{background:#c0405e}.s{background:#4b6bd6}.p{background:#2fae7a}.w{background:#3a3768;color:#aaa}
+.cap{font:400 28px "Noto Sans Arabic";color:#cfd0ea;margin-bottom:34px}
+.note{position:absolute;left:110px;bottom:50px;width:1780px;color:#ffcf4a;font:500 30px/1.6 "Noto Sans Arabic"}
+</style></head><body>
+
+<div class="scr">
+ <div class="lbl">1 · تسخين الاتصال عند فتح قائمة القنوات (آمن)</div>
+ <div class="list">
+  <div class="row"><span>FR| FRANCE 5 4K</span><span class="n">10</span></div>
+  <div class="row"><span>FR| FRANCE 5 FHD</span><span class="n">11</span></div>
+  <div class="row"><span>FR| FRANCE 5 HD</span><span class="n">12</span></div>
+  <div class="row"><span>FR| FRANCE 5 LQ</span><span class="n">13</span></div>
+ </div>
+ <div class="tag hid" style="right:110px;top:640px">لا شيء يظهر للمشاهد: يحدث في الخلفية</div>
+ <div class="tl">
+  <h4>أول قناة بعد فتح القائمة</h4>
+  <div class="bar"><div class="r" style="width:33%">DNS 0.8</div><div class="s" style="width:34%">تحويل 0.5</div><div class="p" style="width:33%">صورة 1.1</div></div>
+  <div class="cap">اليوم: 2.4 ث</div>
+  <div class="bar"><div class="s" style="width:34%">تحويل 0.5</div><div class="p" style="width:33%">صورة 1.1</div><div class="w" style="width:33%"></div></div>
+  <div class="cap">بعد: 1.6 ث — العنوان والاتصال جاهزان قبل الضغط</div>
+ </div>
+ <div class="note">عند فتح قائمة القنوات يبحث التطبيق عن عنوان خادم الاشتراك ويفتح اتصالًا إليه، دون طلب أي قناة. يوفّر حتى 0.8 ث في أول قناة فقط؛ بعدها الاتصال مفتوح أصلًا.</div>
+</div>
+
+<div class="scr">
+ <div class="lbl">2 · سؤال الخادم عن القناة المحدَّدة قبل الضغط (تجربة)</div>
+ <div class="list">
+  <div class="row"><span>FR| FRANCE 5 4K</span><span class="n">10</span></div>
+  <div class="row"><span>FR| FRANCE 5 FHD</span><span class="n">11</span></div>
+  <div class="row f"><span>FR| FRANCE 5 HD</span><span class="n">12</span></div>
+  <div class="row"><span>FR| FRANCE 5 LQ</span><span class="n">13</span></div>
+ </div>
+ <div class="tag hid" style="right:110px;top:640px">التحديد يقف ½ ث ← يُطلب التحويل فقط، لا القناة</div>
+ <div class="tl">
+  <h4>FRANCE 5 HD</h4>
+  <div class="bar"><div class="s" style="width:78%">تحويل 3.2</div><div class="p" style="width:22%">صورة 0.9</div></div>
+  <div class="cap">اليوم: 4.1 ث</div>
+  <div class="bar"><div class="p" style="width:22%">صورة 0.9</div><div class="w" style="width:78%"></div></div>
+  <div class="cap">بعد: 0.9 ث — إن ضغط خلال دقيقة من الوقوف، والعنوان ما زال صالحًا</div>
+ </div>
+ <div class="note">يُطلب التحويل وحده ويُغلق قبل البث، فلا تُفتح القناة. يُرمى العنوان بعد دقيقة، أو إن رفضه الخادم عند الضغط فيُطلب من جديد كما اليوم. التمرير السريع لا يطلب شيئًا. لا شيء يتغيّر على الشاشة.</div>
+</div>
+</body></html>
