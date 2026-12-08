@@ -1478,6 +1478,13 @@ class PlayerViewModel @Inject constructor(
         _state.value = current.copy(interactions = current.interactions + 1)
     }
 
+    /**
+     * A key of the remote pressed while the controls are up: walking them is using them (owner, 2026-12-08). Only the
+     * presses that act came here, so a viewer arrowing from Play to the picture settings saw the controls vanish under
+     * the remote after four seconds -- and the next Up, on the bare picture, changed the channel.
+     */
+    fun noteActivity() = noteInteraction()
+
     /** Forget an aim: the source under it is gone, or has been jumped past by other means. */
     private fun clearAim() {
         seekTarget = null

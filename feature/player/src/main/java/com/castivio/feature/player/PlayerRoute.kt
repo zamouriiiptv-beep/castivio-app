@@ -396,6 +396,7 @@ fun PlayerRoute(
                 onSeekBy = model::seekBy,
                 onSeekTo = model::seekTo,
                 onToggleControls = { model.showControls(!current.controls) },
+                onActivity = model::noteActivity,
                 onAspect = model::setAspect,
                 onEngine = model::chooseEngine,
                 onPicture = model::adjustPicture,

@@ -1,5 +1,11 @@
 package com.castivio.feature.player
 
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.KeyEvent
 import android.view.SurfaceView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -126,6 +132,7 @@ private fun PlayerStage(
             // the sticks Castivio targets. Nothing of it would be visible in any
             // case: the video covers the middle and the chrome covers the rest.
             .background(colors.background)
+            .then(if (expanded) Modifier.onPreviewKeyEvent { remoteKey(it, state, actions) } else Modifier)
             .testTag(PlayerTags.ROOT),
         contentAlignment = Alignment.Center,
     ) {
@@ -516,6 +523,8 @@ data class PlayerActions(
     val onSeekBy: (Long) -> Unit = {},
     val onSeekTo: (Long) -> Unit = {},
     val onToggleControls: () -> Unit = {},
+    /** A key of the remote went down while the controls are drawn: they stay while they are walked. */
+    val onActivity: () -> Unit = {},
     val onAspect: (AspectMode) -> Unit = {},
     /** The settings' Player row: the next of automatic, the main engine and the second, and the channel again on it. */
     /** The engine chosen on the engine panel: null is automatic. */
@@ -592,3 +601,40 @@ enum class PlayerMode {
     /** The whole viewport, with everything. The player as it has always been. */
     Expanded,
 }
+
+/**
+ * What the player does with a key of the remote before the focus sees it (owner, 2026-12-08).
+ *
+ * **While the controls are drawn**, every press keeps them: walking from Play to the picture
+ * settings is using them, and they used to hide four seconds after the last press that *acted*,
+ * under a remote still travelling. The key itself goes on to the focus.
+ *
+ * **While only the picture is drawn**, an arrow brings the controls back and does nothing else --
+ * there is nothing for it to walk, and a viewer pressing one is looking for them. Up and down on a
+ * channel never get here: they are the channel keys, taken by the activity first.
+ */
+internal fun remoteKey(event: KeyEvent, state: PlayerState, actions: PlayerActions): Boolean {
+    if (event.type != KeyEventType.KeyDown) return false
+    if (state.controls) {
+        actions.onActivity()
+        return false
+    }
+    val arrow = event.key == Key.DirectionLeft || event.key == Key.DirectionRight ||
+        event.key == Key.DirectionUp || event.key == Key.DirectionDown
+    if (arrow && arrowsReveal(state)) {
+        actions.onToggleControls()
+        return true
+    }
+    return false
+}
+
+/**
+ * Whether an arrow on the picture brings the controls back.
+ *
+ * Only over the bare picture: not when they are already up, not on a locked screen, a sheet or the
+ * statistics, and not over the card an opening or stopped stream shows -- its buttons are what the
+ * arrows walk there.
+ */
+internal fun arrowsReveal(state: PlayerState): Boolean =
+    !state.controls && !state.locked && state.sheet == null && !state.statistics &&
+        state.picture !is Picture.Opening && state.picture !is Picture.Failed
