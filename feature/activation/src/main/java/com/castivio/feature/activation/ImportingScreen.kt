@@ -1,5 +1,10 @@
 package com.castivio.feature.activation
 
+import com.castivio.domain.activation.ActivationFailure
+import com.castivio.core.design.theme.castivioBackdrop
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -158,5 +163,17 @@ internal fun ActivationFailureScreen(
             onSecondaryAction = if (failed.retryable) onEdit else null,
             modifier = Modifier.fillMaxWidth().padding(Spacing.lg),
         )
+    }
+}
+
+/**
+ * The failure screen for [reason], alone on the page's ground: a development build's preview of it from Settings
+ * (owner, 2026-12-08), so each sentence can be seen on the device without a provider failing. Every button closes it.
+ */
+@Composable
+fun ActivationFailurePreview(reason: ActivationFailure, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    Box(Modifier.fillMaxSize().castivioBackdrop()) {
+        ActivationFailureScreen(failed = ActivationPhase.Failed(reason), onRetry = onClose, onEdit = onClose)
     }
 }

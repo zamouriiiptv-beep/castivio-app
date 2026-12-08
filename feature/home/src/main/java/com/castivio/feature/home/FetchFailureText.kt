@@ -1,5 +1,14 @@
 package com.castivio.feature.home
 
+import com.castivio.core.design.theme.castivioBackdrop
+import com.castivio.core.design.components.ErrorState
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.activity.compose.BackHandler
 import com.castivio.core.common.AppError
 
 /**
@@ -24,4 +33,21 @@ internal fun AppError.fetchFailureDetail(): Int = when (this) {
     AppError.SERVER_ERROR -> R.string.browse_fetch_failed_server
     AppError.MALFORMED_PLAYLIST -> R.string.browse_fetch_failed_unreadable
     AppError.UNKNOWN -> R.string.browse_fetch_failed_unknown
+}
+
+/**
+ * What a board says when its provider could not be reached and nothing is on the device, for [error], alone on the
+ * page's ground: a development build's preview of it from Settings (owner, 2026-12-08). Its button closes it.
+ */
+@Composable
+fun ProviderDownPreview(error: AppError, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    Box(Modifier.fillMaxSize().castivioBackdrop(), contentAlignment = Alignment.Center) {
+        ErrorState(
+            title = stringResource(R.string.channels_fetch_failed),
+            detail = stringResource(error.fetchFailureDetail()),
+            actionLabel = stringResource(R.string.browse_fetch_retry),
+            onAction = onClose,
+        )
+    }
 }

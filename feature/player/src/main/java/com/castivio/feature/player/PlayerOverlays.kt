@@ -1,5 +1,6 @@
 package com.castivio.feature.player
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -1523,3 +1524,15 @@ internal fun aspectLabel(mode: AspectMode): String = stringResource(
         AspectMode.ZOOM -> R.string.player_aspect_zoom
     },
 )
+
+/**
+ * The card a stopped stream shows, for [reason], alone on the page's ground: a development build's preview of it from
+ * Settings (owner, 2026-12-08), so it can be seen without a stream failing. Both its buttons close it.
+ */
+@Composable
+fun PlayerFailurePreview(reason: PlaybackError, canTryBackup: Boolean, onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    Box(Modifier.fillMaxSize().background(CastivioTheme.colors.backdrop)) {
+        FailureCard(Picture.Failed(reason, canTryBackup), null, PlayerActions(onRetry = onClose, onTryBackup = onClose))
+    }
+}

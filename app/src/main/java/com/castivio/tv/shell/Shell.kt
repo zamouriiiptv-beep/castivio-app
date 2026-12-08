@@ -1,5 +1,13 @@
 package com.castivio.tv.shell
 
+import com.castivio.feature.player.PlayerFailurePreview
+import com.castivio.feature.home.ProviderDownPreview
+import com.castivio.feature.activation.ActivationFailurePreview
+import com.castivio.playback.api.PlaybackError
+import com.castivio.core.common.AppError
+import com.castivio.domain.activation.ActivationFailure
+import com.castivio.domain.entitlement.ServiceFault
+import com.castivio.domain.entitlement.EntitlementState
 import androidx.compose.ui.input.pointer.pointerInput
 import android.os.SystemClock
 import androidx.activity.compose.BackHandler
@@ -230,6 +238,16 @@ private sealed interface Overlay {
      * Settings, which is where it was opened from.
      */
     data object Licence : Overlay
+
+    /**
+     * A development build's previews of the screens a viewer meets only when something has gone wrong (owner,
+     * 2026-12-08): the licence's refusals, a source that would not import, a provider that would not answer, a stream that
+     * stopped. Opened from Settings' development rows; Back closes each.
+     */
+    data class LicencePreview(val state: EntitlementState) : Overlay
+    data class ImportFailurePreview(val reason: ActivationFailure) : Overlay
+    data class ProviderDownPreview(val error: AppError) : Overlay
+    data class StreamFailurePreview(val reason: PlaybackError, val backup: Boolean) : Overlay
 
     /**
      * The language chooser, over the shell.
@@ -823,7 +841,7 @@ fun ShellScreen(
                             listOf(
                                 DeveloperRow(stringResource(R.string.settings_state_board), onClick = { overlay = Overlay.StateBoard }),
                                 DeveloperRow(stringResource(R.string.settings_device_class), value = CastivioTheme.device.name),
-                            )
+                            ) + previewRows { overlay = it }
                         } else {
                             emptyList()
                         },
@@ -948,6 +966,20 @@ fun ShellScreen(
                     )
                 }
             }
+            is Overlay.LicencePreview -> LicenceWithLanguage(
+                onLeave = { overlay = null },
+                forcedState = o.state,
+                modifier = Modifier
+                    .castivioBackdrop()
+                    .pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                        }
+                    },
+            )
+            is Overlay.ImportFailurePreview -> ActivationFailurePreview(o.reason, onClose = { overlay = null })
+            is Overlay.ProviderDownPreview -> ProviderDownPreview(o.error, onClose = { overlay = null })
+            is Overlay.StreamFailurePreview -> PlayerFailurePreview(o.reason, o.backup, onClose = { overlay = null })
             null -> {}
         }
 
@@ -1246,3 +1278,27 @@ private fun StateBoardOverlay(onBack: () -> Unit) {
 
 /** For the smoothness panel's timings, which are in milliseconds. */
 private const val NANOS_PER_MS = 1_000_000L
+
+/**
+ * Settings' development rows that open each screen a viewer meets only when something has gone wrong (owner, 2026-12-08:
+ * "the most important thing is that I see these screens"). In the owner's language, the one the owner reads; never in a
+ * viewer's build, whose Settings has no development rows.
+ */
+private fun previewRows(open: (Overlay) -> Unit): List<DeveloperRow> = listOf(
+    DeveloperRow("معاينة: انتهت التجربة", onClick = { open(Overlay.LicencePreview(EntitlementState.TrialExpired)) }),
+    DeveloperRow("معاينة: انتهى الاشتراك", onClick = { open(Overlay.LicencePreview(EntitlementState.AnnualExpired())) }),
+    DeveloperRow("معاينة: الترخيص ملغى", onClick = { open(Overlay.LicencePreview(EntitlementState.Revoked(null))) }),
+    DeveloperRow("معاينة: لا ترخيص بعد", onClick = { open(Overlay.LicencePreview(EntitlementState.Unknown)) }),
+    DeveloperRow(
+        "معاينة: خادم الترخيص لا يرد",
+        onClick = { open(Overlay.LicencePreview(EntitlementState.ServiceUnavailable(ServiceFault.NOT_CONFIGURED))) },
+    ),
+    DeveloperRow("معاينة: المزوّد لا يُوصل إليه", onClick = { open(Overlay.ImportFailurePreview(ActivationFailure.UNREACHABLE)) }),
+    DeveloperRow("معاينة: بيانات الدخول مرفوضة", onClick = { open(Overlay.ImportFailurePreview(ActivationFailure.REJECTED)) }),
+    DeveloperRow("معاينة: اشتراك المزوّد منتهٍ", onClick = { open(Overlay.ImportFailurePreview(ActivationFailure.SUBSCRIPTION_ENDED)) }),
+    DeveloperRow("معاينة: القائمة فارغة", onClick = { open(Overlay.ImportFailurePreview(ActivationFailure.EMPTY)) }),
+    DeveloperRow("معاينة: لا إنترنت", onClick = { open(Overlay.ProviderDownPreview(AppError.NETWORK_UNAVAILABLE)) }),
+    DeveloperRow("معاينة: خادم المزوّد معطّل", onClick = { open(Overlay.ProviderDownPreview(AppError.SERVER_ERROR)) }),
+    DeveloperRow("معاينة: توقّف البث", onClick = { open(Overlay.StreamFailurePreview(PlaybackError.NETWORK, backup = true)) }),
+    DeveloperRow("معاينة: البث غير موجود", onClick = { open(Overlay.StreamFailurePreview(PlaybackError.NOT_FOUND, backup = false)) }),
+)
