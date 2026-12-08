@@ -38,6 +38,7 @@ import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
+import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PicturePreset
 import com.castivio.playback.api.Track
@@ -200,8 +201,7 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
 
     return buildList {
         // **A channel's rows are the ones it can act on.** The picture's quality where the stream declared more than one to choose
-        // from, and its shape; the sound is a button of its own in the top bar when there is more than one track, so it is not asked
-        // twice. A film keeps all five.
+        // from, and its shape; its sound comes after the picture -- see below -- for the delay. A film keeps all five.
         if (!live || state.videoTracks.size > 1) {
             add(
                 SettingRow(
@@ -271,6 +271,20 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 onPick = { actions.onSheet(Sheet.Picture) },
             ),
         )
+        // **The sound, on a channel too** (owner, 2026-12-08): its panel holds the sound's delay under its tracks, and a
+        // channel with one track has no sound button in the top bar to reach it by. Said as the delay, the one thing on that
+        // panel a channel always has. A film's row is above, in the reference's place, and says its track.
+        if (live) {
+            add(
+                SettingRow(
+                    key = "audio",
+                    icon = CastivioIcons.AudioTrack,
+                    name = stringResource(R.string.player_sheet_audio),
+                    value = AudioDelay.label(state.audioDelayMs),
+                    onPick = { actions.onSheet(Sheet.Audio) },
+                ),
+            )
+        }
         // **Nearer the broadcast** (owner, 2026-12-03, `design/mockups/live-edge-ar.png`): as it comes, or nearer the moment,
         // for this channel alone. A live channel only, and not while it plays from its archive.
         if (live && !state.timeShift.shifted) {

@@ -717,15 +717,20 @@ class PlayerLayoutTest {
 
     /**
      * A channel's settings are the rows it can act on: the shape of the picture always, the quality where the stream declared more than
-     * one to choose from, and not the sound, whose button is in the top bar when there is more than one track.
+     * one to choose from, and the sound after the picture, for its delay (owner, 2026-12-08), even with one track.
      */
     @Test
-    fun `a channel's settings are its shape, and its quality where there is a choice`() {
-        compose.show(HANDSET, DeviceClass.Expanded, playingLive().copy(sheet = Sheet.Settings))
+    fun `a channel's settings are its shape, its sound, and its quality where there is a choice`() {
+        compose.show(HANDSET, DeviceClass.Expanded, playingLive().copy(sheet = Sheet.Settings, audioDelayMs = 120))
 
         compose.onNodeWithTag(PlayerTags.popoverRow("aspect")).assertIsDisplayed()
         compose.onAllNodesWithTag(PlayerTags.popoverRow("quality")).assertCountEquals(0)
-        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(1)
+        compose.onNodeWithText("+120 ms").assertExists()
+        assertTrue(
+            "the sound is not after the picture",
+            compose.bounds(PlayerTags.popoverRow("audio")).top > compose.bounds(PlayerTags.popoverRow("picture")).top,
+        )
     }
 
     @Test
@@ -741,7 +746,7 @@ class PlayerLayoutTest {
 
         compose.onNodeWithTag(PlayerTags.popoverRow("quality")).assertIsDisplayed()
         compose.onNodeWithTag(PlayerTags.popoverRow("aspect")).assertIsDisplayed()
-        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(1)
     }
 
     @Test
