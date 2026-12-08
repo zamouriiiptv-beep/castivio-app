@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Je abonnement is verlopen op %1$s</string>
     <string name="home_load_renew">Verleng het bij je aanbieder</string>
     <string name="home_load_retry_after_renew">Druk na verlengen om het opnieuw te proberen</string>
+    <string name="voice_search">Zoeken met spraak</string>
+    <string name="voice_search_prompt">Zeg een zender of film</string>
 </resources>

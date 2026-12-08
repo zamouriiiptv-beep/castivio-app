@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Az előfizetésed lejárt: %1$s</string>
     <string name="home_load_renew">Hosszabbítsd meg a szolgáltatódnál</string>
     <string name="home_load_retry_after_renew">Megújítás után nyomd meg az újrapróbáláshoz</string>
+    <string name="voice_search">Hangalapú keresés</string>
+    <string name="voice_search_prompt">Mondjon egy csatornát vagy filmet</string>
 </resources>

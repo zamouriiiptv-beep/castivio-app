@@ -252,4 +252,6 @@
     <string name="home_load_ran_out">Tu suscripción caducó el %1$s</string>
     <string name="home_load_renew">Renuévala con tu proveedor</string>
     <string name="home_load_retry_after_renew">Pulsa para reintentar después de renovar</string>
+    <string name="voice_search">Buscar por voz</string>
+    <string name="voice_search_prompt">Di un canal o una película</string>
 </resources>

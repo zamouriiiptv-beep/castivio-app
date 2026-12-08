@@ -350,4 +350,6 @@
     <string name="home_load_ran_out">انتهى اشتراكك في %1$s</string>
     <string name="home_load_renew">جدّده عند مزوّدك</string>
     <string name="home_load_retry_after_renew">اضغط لإعادة المحاولة بعد التجديد</string>
+    <string name="voice_search">البحث بالصوت</string>
+    <string name="voice_search_prompt">قل اسم قناة أو فيلم</string>
 </resources>

@@ -248,4 +248,6 @@
     <string name="home_load_ran_out">การสมัครสมาชิกหมดอายุเมื่อ %1$s</string>
     <string name="home_load_renew">ต่ออายุกับผู้ให้บริการของคุณ</string>
     <string name="home_load_retry_after_renew">กดเพื่อลองอีกครั้งหลังต่ออายุ</string>
+    <string name="voice_search">ค้นหาด้วยเสียง</string>
+    <string name="voice_search_prompt">พูดชื่อช่องหรือภาพยนตร์</string>
 </resources>

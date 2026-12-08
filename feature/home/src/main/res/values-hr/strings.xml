@@ -252,4 +252,6 @@
     <string name="home_load_ran_out">Vaša pretplata istekla je %1$s</string>
     <string name="home_load_renew">Obnovite je kod svog pružatelja</string>
     <string name="home_load_retry_after_renew">Nakon obnove pritisnite za ponovni pokušaj</string>
+    <string name="voice_search">Glasovno pretraživanje</string>
+    <string name="voice_search_prompt">Recite kanal ili film</string>
 </resources>

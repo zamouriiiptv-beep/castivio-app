@@ -32,6 +32,7 @@ import com.castivio.core.design.components.castivioBodyStyle
 import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.components.castivioTitleStyle
 import com.castivio.core.design.theme.CastivioTheme
+import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.castivioStage
 import com.castivio.domain.MediaKind
 
@@ -69,6 +70,8 @@ fun CatalogSearchScreen(
         Smoothness.opened(SMOOTHNESS_SEARCH, (SystemClock.elapsedRealtimeNanos() - typedAt) / 1_000_000L)
     }
 
+    val voice = rememberVoiceSearch(model::type)
+
     BoxWithConstraints(modifier.fillMaxSize().statusBarsPadding()) {
     val m = catalogMetricsFor(tv = CastivioTheme.device.isTv, width = maxWidth, height = maxHeight)
 
@@ -85,6 +88,8 @@ fun CatalogSearchScreen(
             placeholder = stringResource(R.string.search_placeholder),
             imeAction = ImeAction.Search,
             modifier = Modifier.fillMaxWidth(),
+            // The microphone inside the field's end (owner, 2026-12-08, `design/mockups/voice-search-ar.png`).
+            trailing = voice?.let { listen -> { VoiceButton(onClick = listen, size = Sizing.minTarget(CastivioTheme.device.isTv)) } },
         )
 
         when {

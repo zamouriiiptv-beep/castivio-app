@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Abonimi juaj skadoi më %1$s</string>
     <string name="home_load_renew">Rinovojeni te ofruesi juaj</string>
     <string name="home_load_retry_after_renew">Shtypni për të provuar sërish pas rinovimit</string>
+    <string name="voice_search">Kërko me zë</string>
+    <string name="voice_search_prompt">Thoni një kanal ose film</string>
 </resources>

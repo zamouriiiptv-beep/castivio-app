@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">آپ کی سبسکرپشن %1$s کو ختم ہو گئی</string>
     <string name="home_load_renew">اپنے فراہم کنندہ سے اس کی تجدید کریں</string>
     <string name="home_load_retry_after_renew">تجدید کے بعد دوبارہ کوشش کے لیے دبائیں</string>
+    <string name="voice_search">آواز سے تلاش</string>
+    <string name="voice_search_prompt">کسی چینل یا فلم کا نام بولیں</string>
 </resources>

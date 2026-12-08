@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Nag-expire ang iyong subscription noong %1$s</string>
     <string name="home_load_renew">I-renew ito sa iyong provider</string>
     <string name="home_load_retry_after_renew">Pindutin para subukan muli pagkatapos mag-renew</string>
+    <string name="voice_search">Maghanap gamit ang boses</string>
+    <string name="voice_search_prompt">Sabihin ang channel o pelikula</string>
 </resources>

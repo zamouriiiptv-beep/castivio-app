@@ -254,4 +254,6 @@
     <string name="home_load_ran_out">Vaše předplatné vypršelo %1$s</string>
     <string name="home_load_renew">Obnovte ho u svého poskytovatele</string>
     <string name="home_load_retry_after_renew">Po obnovení stiskněte pro nový pokus</string>
+    <string name="voice_search">Hledat hlasem</string>
+    <string name="voice_search_prompt">Řekněte kanál nebo film</string>
 </resources>

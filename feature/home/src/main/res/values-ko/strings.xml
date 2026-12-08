@@ -248,4 +248,6 @@
     <string name="home_load_ran_out">구독이 %1$s에 만료되었습니다</string>
     <string name="home_load_renew">제공업체에서 갱신하세요</string>
     <string name="home_load_retry_after_renew">갱신 후 눌러서 다시 시도</string>
+    <string name="voice_search">음성 검색</string>
+    <string name="voice_search_prompt">채널이나 영화 이름을 말하세요</string>
 </resources>

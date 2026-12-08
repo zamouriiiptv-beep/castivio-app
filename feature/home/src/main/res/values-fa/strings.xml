@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">اشتراک شما در %1$s تمام شد</string>
     <string name="home_load_renew">آن را نزد ارائه‌دهنده تمدید کنید</string>
     <string name="home_load_retry_after_renew">پس از تمدید برای تلاش دوباره فشار دهید</string>
+    <string name="voice_search">جستجوی صوتی</string>
+    <string name="voice_search_prompt">نام یک کانال یا فیلم را بگویید</string>
 </resources>

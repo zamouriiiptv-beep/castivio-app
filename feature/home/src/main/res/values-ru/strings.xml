@@ -254,4 +254,6 @@
     <string name="home_load_ran_out">Ваша подписка закончилась %1$s</string>
     <string name="home_load_renew">Продлите её у провайдера</string>
     <string name="home_load_retry_after_renew">Нажмите, чтобы повторить после продления</string>
+    <string name="voice_search">Голосовой поиск</string>
+    <string name="voice_search_prompt">Назовите канал или фильм</string>
 </resources>

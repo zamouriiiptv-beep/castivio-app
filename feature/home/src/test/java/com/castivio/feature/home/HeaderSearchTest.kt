@@ -13,12 +13,14 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
@@ -79,6 +81,25 @@ class HeaderSearchTest {
     }
 
     private val field get() = compose.onNode(hasSetTextAction())
+
+    /** Voice search (owner, 2026-12-08): the microphone is at the field's end only where there is something to hear with. */
+    @Test
+    fun `the microphone is drawn only for a field that can listen, and a press asks to listen`() {
+        var asked = 0
+        compose.setContent {
+            CastivioTheme {
+                val m = channelsMetricsFor(tv = true, width = 960.dp, height = 540.dp)
+                Column {
+                    HeaderSearchField(text = "", m = m, onType = {}, onVoice = { asked++ })
+                    HeaderSearchField(text = "", m = m, onType = {})
+                }
+            }
+        }
+
+        compose.onAllNodesWithTag(VOICE_SEARCH_TAG).assertCountEquals(1)
+        compose.onNodeWithTag(VOICE_SEARCH_TAG).performClick()
+        assertEquals(1, asked)
+    }
 
     @Test
     fun `an empty field says what it is for`() {

@@ -248,4 +248,6 @@
     <string name="home_load_ran_out">你的订阅已于 %1$s 到期</string>
     <string name="home_load_renew">请向服务商续订</string>
     <string name="home_load_retry_after_renew">续订后按此重试</string>
+    <string name="voice_search">语音搜索</string>
+    <string name="voice_search_prompt">说出频道或电影名称</string>
 </resources>

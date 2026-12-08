@@ -252,4 +252,6 @@
     <string name="home_load_ran_out">Ваша претплата је истекла %1$s</string>
     <string name="home_load_renew">Обновите је код свог добављача</string>
     <string name="home_load_retry_after_renew">Притисните за поновни покушај након обнове</string>
+    <string name="voice_search">Гласовна претрага</string>
+    <string name="voice_search_prompt">Реците канал или филм</string>
 </resources>

@@ -662,6 +662,8 @@ internal fun BoardBand(
                 }
             }
 
+            // What the system heard is written into the field as if it had been typed: see [rememberVoiceSearch].
+            val voice = rememberVoiceSearch(onSearch)
             val field: @Composable () -> Unit = {
                 HeaderSearchField(
                     text = searchText,
@@ -670,6 +672,7 @@ internal fun BoardBand(
                     onFocusChange = onSearchFocus,
                     enabled = searchEnabled,
                     hint = hint,
+                    onVoice = voice.takeIf { searchEnabled },
                 )
             }
 
@@ -973,6 +976,8 @@ internal fun HeaderSearchField(
      * header has room the band's does not, and is the thing to find there.
      */
     scale: Float = 1f,
+    /** The microphone at the field's end -- see [rememberVoiceSearch] -- or null for none: a field with nothing to hear with. */
+    onVoice: (() -> Unit)? = null,
 ) {
     val colors = CastivioTheme.colors
     val (focused, focusModifier) = rememberFocusFlag()
@@ -990,7 +995,10 @@ internal fun HeaderSearchField(
             .clip(shape)
             .background(colors.glassFill)
             .border(1.dp, if (focused) colors.focusRing else colors.glassBorderSoft, shape)
-            .padding(start = if (markAsButton) MARK_PLATE_INSET else FIELD_INSET, end = FIELD_INSET),
+            .padding(
+                start = if (markAsButton) MARK_PLATE_INSET else FIELD_INSET,
+                end = if (onVoice != null) MARK_PLATE_INSET else FIELD_INSET,
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(m.factGap),
     ) {
@@ -1060,6 +1068,10 @@ internal fun HeaderSearchField(
                 field()
             },
         )
+        // At the field's end, a stop of its own for the remote (owner, 2026-12-08, `design/mockups/voice-search-ar.png`).
+        if (onVoice != null) {
+            VoiceButton(onClick = onVoice, size = m.header * FIELD_OF_HEADER * scale * MARK_OF_FIELD)
+        }
     }
 }
 

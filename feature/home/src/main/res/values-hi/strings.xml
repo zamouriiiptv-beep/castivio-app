@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">आपकी सदस्यता %1$s को समाप्त हो गई</string>
     <string name="home_load_renew">इसे अपने प्रदाता से नवीनीकृत करें</string>
     <string name="home_load_retry_after_renew">नवीनीकरण के बाद फिर से कोशिश करने के लिए दबाएँ</string>
+    <string name="voice_search">आवाज़ से खोजें</string>
+    <string name="voice_search_prompt">किसी चैनल या फ़िल्म का नाम बोलें</string>
 </resources>

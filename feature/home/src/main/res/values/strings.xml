@@ -459,4 +459,6 @@
     <string name="home_load_ran_out">Your subscription expired on %1$s</string>
     <string name="home_load_renew">Renew it with your provider</string>
     <string name="home_load_retry_after_renew">Press to try again after renewing</string>
+    <string name="voice_search">Search by voice</string>
+    <string name="voice_search_prompt">Say a channel or film</string>
 </resources>

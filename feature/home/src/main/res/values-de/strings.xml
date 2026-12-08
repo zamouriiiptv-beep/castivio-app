@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Dein Abo ist am %1$s abgelaufen</string>
     <string name="home_load_renew">Verlängere es bei deinem Anbieter</string>
     <string name="home_load_retry_after_renew">Nach der Verlängerung drücken, um es erneut zu versuchen</string>
+    <string name="voice_search">Sprachsuche</string>
+    <string name="voice_search_prompt">Sagen Sie einen Sender oder Film</string>
 </resources>

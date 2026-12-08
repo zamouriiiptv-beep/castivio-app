@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Tilauksesi päättyi %1$s</string>
     <string name="home_load_renew">Uusi se palveluntarjoajaltasi</string>
     <string name="home_load_retry_after_renew">Paina yrittääksesi uudelleen uusimisen jälkeen</string>
+    <string name="voice_search">Puhehaku</string>
+    <string name="voice_search_prompt">Sano kanava tai elokuva</string>
 </resources>

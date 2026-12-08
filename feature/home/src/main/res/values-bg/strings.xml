@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Абонаментът ви изтече на %1$s</string>
     <string name="home_load_renew">Подновете го при доставчика си</string>
     <string name="home_load_retry_after_renew">Натиснете, за да опитате отново след подновяване</string>
+    <string name="voice_search">Гласово търсене</string>
+    <string name="voice_search_prompt">Кажете канал или филм</string>
 </resources>

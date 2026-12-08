@@ -248,4 +248,6 @@
     <string name="home_load_ran_out">你的訂閱已於 %1$s 到期</string>
     <string name="home_load_renew">請向服務商續訂</string>
     <string name="home_load_retry_after_renew">續訂後按此重試</string>
+    <string name="voice_search">語音搜尋</string>
+    <string name="voice_search_prompt">說出頻道或電影名稱</string>
 </resources>

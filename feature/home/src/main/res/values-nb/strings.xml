@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Abonnementet ditt utløp %1$s</string>
     <string name="home_load_renew">Forny det hos leverandøren din</string>
     <string name="home_load_retry_after_renew">Trykk for å prøve igjen etter fornyelse</string>
+    <string name="voice_search">Søk med stemmen</string>
+    <string name="voice_search_prompt">Si en kanal eller film</string>
 </resources>

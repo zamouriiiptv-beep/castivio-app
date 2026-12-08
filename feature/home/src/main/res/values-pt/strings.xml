@@ -252,4 +252,6 @@
     <string name="home_load_ran_out">Sua assinatura expirou em %1$s</string>
     <string name="home_load_renew">Renove com seu provedor</string>
     <string name="home_load_retry_after_renew">Pressione para tentar de novo após renovar</string>
+    <string name="voice_search">Pesquisa por voz</string>
+    <string name="voice_search_prompt">Diga um canal ou filme</string>
 </resources>

@@ -248,4 +248,6 @@
     <string name="home_load_ran_out">Gói đăng ký của bạn đã hết hạn vào %1$s</string>
     <string name="home_load_renew">Gia hạn với nhà cung cấp của bạn</string>
     <string name="home_load_retry_after_renew">Nhấn để thử lại sau khi gia hạn</string>
+    <string name="voice_search">Tìm bằng giọng nói</string>
+    <string name="voice_search_prompt">Nói tên kênh hoặc phim</string>
 </resources>

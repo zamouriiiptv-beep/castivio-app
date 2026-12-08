@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Aboneliğin %1$s tarihinde sona erdi</string>
     <string name="home_load_renew">Sağlayıcından yenile</string>
     <string name="home_load_retry_after_renew">Yeniledikten sonra tekrar denemek için bas</string>
+    <string name="voice_search">Sesle ara</string>
+    <string name="voice_search_prompt">Bir kanal ya da film söyleyin</string>
 </resources>

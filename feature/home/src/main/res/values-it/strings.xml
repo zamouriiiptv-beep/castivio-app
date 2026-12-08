@@ -252,4 +252,6 @@
     <string name="home_load_ran_out">Il tuo abbonamento è scaduto il %1$s</string>
     <string name="home_load_renew">Rinnovalo presso il tuo fornitore</string>
     <string name="home_load_retry_after_renew">Premi per riprovare dopo il rinnovo</string>
+    <string name="voice_search">Ricerca vocale</string>
+    <string name="voice_search_prompt">Di\' un canale o un film</string>
 </resources>

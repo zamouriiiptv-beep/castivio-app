@@ -252,4 +252,6 @@
     <string name="home_load_ran_out">Votre abonnement a expiré le %1$s</string>
     <string name="home_load_renew">Renouvelez-le auprès de votre fournisseur</string>
     <string name="home_load_retry_after_renew">Appuyez pour réessayer après le renouvellement</string>
+    <string name="voice_search">Recherche vocale</string>
+    <string name="voice_search_prompt">Dites une chaîne ou un film</string>
 </resources>

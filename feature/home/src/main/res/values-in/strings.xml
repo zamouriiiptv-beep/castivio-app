@@ -248,4 +248,6 @@
     <string name="home_load_ran_out">Langganan Anda berakhir pada %1$s</string>
     <string name="home_load_renew">Perpanjang di penyedia Anda</string>
     <string name="home_load_retry_after_renew">Tekan untuk mencoba lagi setelah memperpanjang</string>
+    <string name="voice_search">Cari dengan suara</string>
+    <string name="voice_search_prompt">Ucapkan saluran atau film</string>
 </resources>

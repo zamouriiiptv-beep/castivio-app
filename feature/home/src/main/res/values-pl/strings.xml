@@ -254,4 +254,6 @@
     <string name="home_load_ran_out">Twoja subskrypcja wygasła %1$s</string>
     <string name="home_load_renew">Odnów ją u swojego dostawcy</string>
     <string name="home_load_retry_after_renew">Po odnowieniu naciśnij, aby spróbować ponownie</string>
+    <string name="voice_search">Wyszukiwanie głosowe</string>
+    <string name="voice_search_prompt">Powiedz nazwę kanału lub filmu</string>
 </resources>

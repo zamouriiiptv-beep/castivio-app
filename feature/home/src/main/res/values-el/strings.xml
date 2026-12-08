@@ -250,4 +250,6 @@
     <string name="home_load_ran_out">Η συνδρομή σας έληξε στις %1$s</string>
     <string name="home_load_renew">Ανανεώστε τη στον πάροχό σας</string>
     <string name="home_load_retry_after_renew">Πατήστε για νέα δοκιμή μετά την ανανέωση</string>
+    <string name="voice_search">Φωνητική αναζήτηση</string>
+    <string name="voice_search_prompt">Πείτε ένα κανάλι ή μια ταινία</string>
 </resources>
