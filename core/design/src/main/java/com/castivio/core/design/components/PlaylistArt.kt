@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SettingsInputAntenna
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -93,6 +94,8 @@ import com.castivio.core.design.theme.Palette
 fun CastivioPlaylistArt(
     labels: List<String>,
     modifier: Modifier = Modifier,
+    /** What stands in front of the set. The playlist's sheet unless a form says otherwise. */
+    front: ArtFront = ArtFront.Playlist,
 ) {
     BoxWithConstraints(
         // One announcement for the whole illustration, and it is none: everything it
@@ -108,9 +111,9 @@ fun CastivioPlaylistArt(
 
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             Box(Modifier.width(unit).height(unit * ART_RATIO)) {
-                Ring()
+                Ring(front)
                 TelevisionSet(unit, labels)
-                PlaylistSheet(unit)
+                PlaylistSheet(unit, front)
             }
         }
     }
@@ -118,14 +121,15 @@ fun CastivioPlaylistArt(
 
 /** The lit ellipse the set stands on: a stage, and the only thing here that glows. */
 @Composable
-private fun Ring() {
+private fun Ring(front: ArtFront) {
     val colors = CastivioTheme.colors
     // The halo is five strokes, which is five draw calls per frame on a surface that
     // never animates -- but a cheap box draws this behind a form on first paint, and
     // the performance profile is the project's one answer to "how much may a
     // decoration cost here".
     val halo = LocalPerformanceProfile.current.animatedBackdrop
-    val line = colors.accent.copy(alpha = RING_INK)
+    val hue = if (front == ArtFront.Portal) Palette.Amber else colors.accent
+    val line = hue.copy(alpha = RING_INK)
 
     Canvas(Modifier.fillMaxSize()) {
         val cx = size.width * RING_CX
@@ -140,7 +144,7 @@ private fun Ring() {
                     cx, cy,
                     w + w * HALO_SPREAD * step,
                     h + h * HALO_SPREAD * step,
-                    colors.accent.copy(alpha = RING_INK * HALO_FADE / step),
+                    hue.copy(alpha = RING_INK * HALO_FADE / step),
                     size.width * RING_STROKE,
                 )
             }
@@ -300,7 +304,8 @@ private fun Foot(unit: Dp, width: Float, height: Float) {
 
 /** The playlist itself, in front of the set: one file that holds the lot. */
 @Composable
-private fun PlaylistSheet(unit: Dp) {
+private fun PlaylistSheet(unit: Dp, front: ArtFront) {
+    val portal = front == ArtFront.Portal
     val shape = RoundedCornerShape(unit * SHEET_R)
     Box(
         modifier = Modifier
@@ -310,7 +315,11 @@ private fun PlaylistSheet(unit: Dp) {
             .rotate(SHEET_TILT)
             .clip(shape)
             .background(
-                Brush.linearGradient(listOf(Palette.Azure60, Palette.Violet50, Palette.Violet60)),
+                if (portal) {
+                    Brush.linearGradient(listOf(Palette.AmberLight, Palette.Amber, Palette.AmberDeep))
+                } else {
+                    Brush.linearGradient(listOf(Palette.Azure60, Palette.Violet50, Palette.Violet60))
+                },
             ),
         contentAlignment = Alignment.Center,
     ) {
@@ -334,16 +343,17 @@ private fun PlaylistSheet(unit: Dp) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.PlayArrow,
+                    imageVector = if (portal) Icons.Rounded.SettingsInputAntenna else Icons.Rounded.PlayArrow,
                     contentDescription = null,
                     tint = Palette.White,
                     modifier = Modifier.size(unit * SHEET_PLAY * DISC_ICON),
                 )
             }
             Text(
-                text = SHEET_MARK,
+                text = if (portal) PORTAL_MARK else SHEET_MARK,
                 style = CastivioType.titleLarge.copy(
-                    fontSize = (unit * SHEET_TYPE).value.sp,
+                    // The portal's word is seven letters to the playlist's three.
+                    fontSize = (unit * SHEET_TYPE * if (portal) PORTAL_TYPE_SHARE else 1f).value.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = Palette.White,
@@ -361,6 +371,17 @@ private fun PlaylistSheet(unit: Dp) {
  * invitations for one of them to be something else.
  */
 private const val SHEET_MARK = "M3U"
+
+/** The protocol's name, likewise never translated. */
+private const val PORTAL_MARK = "STALKER"
+private const val PORTAL_TYPE_SHARE = 0.78f
+
+/**
+ * What the drawing puts in front of the set: the playlist's sheet, or -- on the Stalker
+ * form, which is the M3U screen with its own picture (owner, 2026-12-08) -- an amber card
+ * with the chooser's antenna, on an amber ring.
+ */
+enum class ArtFront { Playlist, Portal }
 
 /** The four rows on the set's menu. The caller brings the words; these are the marks. */
 private val RAIL_ICONS: List<ImageVector> = listOf(

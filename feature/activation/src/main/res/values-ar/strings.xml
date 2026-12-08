@@ -65,6 +65,10 @@
 
     <string name="playlist_panel_title">إضافة قائمة M3U</string>
     <string name="playlist_panel_detail">الصق رابط قائمة التشغيل الذي أرسله إليك مزوّدك.</string>
+    <string name="portal_pitch_title">كل قنواتك من بوابة مزوّدك</string>
+    <string name="portal_pitch_detail">رابط البوابة وعنوان MAC هذا الجهاز يفتحان البث المباشر والأفلام والمسلسلات.</string>
+    <string name="portal_panel_title">إضافة بوابة Stalker</string>
+    <string name="portal_panel_detail">الصق رابط البوابة الذي أرسله إليك مزوّدك.</string>
 
 
 

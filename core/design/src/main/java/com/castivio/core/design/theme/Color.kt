@@ -64,6 +64,9 @@ object Palette {
     val Ember = Color(0xFFFF3B5C)
     val Aqua = Color(0xFF2FBF9F)
     val Amber = Color(0xFFFFB020)
+    /** The Stalker drawing's card, lit and deep: the amber Stalker's mark is drawn in, as a surface. */
+    val AmberLight = Color(0xFFFFD98A)
+    val AmberDeep = Color(0xFFF28C0F)
 
     // -- Neutrals: tinted toward the brand, never pure -----------------------
     val White = Color(0xFFFFFFFF)

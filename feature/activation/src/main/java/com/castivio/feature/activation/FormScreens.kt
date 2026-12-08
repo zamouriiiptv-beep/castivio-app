@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.SettingsInputAntenna
 import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
@@ -83,6 +84,7 @@ import com.castivio.core.design.components.CastivioButton
 import com.castivio.core.design.components.CastivioChip
 import com.castivio.core.design.components.CastivioDisc
 import com.castivio.core.design.components.CastivioPlaylistArt
+import com.castivio.core.design.components.ArtFront
 import com.castivio.core.design.components.CastivioTextField
 import com.castivio.core.design.components.GlassCard
 import com.castivio.core.design.components.castivioDescriptionColor
@@ -489,7 +491,25 @@ internal fun M3uFormScreen(
             M3uSpread(
                 metrics = metrics,
                 modifier = Modifier.align(Alignment.TopCenter).width(metrics.measure),
-                form = form,
+                words = SpreadWords(
+                    pitchTitle = stringResource(R.string.playlist_pitch_title),
+                    pitchDetail = stringResource(R.string.playlist_pitch_detail),
+                    panelTitle = stringResource(R.string.playlist_panel_title),
+                    panelDetail = stringResource(R.string.playlist_panel_detail),
+                    urlLabel = stringResource(R.string.field_playlist_url),
+                    urlPlaceholder = stringResource(R.string.field_playlist_url_placeholder),
+                    note = stringResource(if (canSubmit) R.string.playlist_note_ready else R.string.playlist_note_empty),
+                    front = ArtFront.Playlist,
+                    hue = CastivioTheme.colors.hueAzure,
+                    mark = Icons.Rounded.Link,
+                    nameTag = ActivationTags.PLAYLIST_NAME,
+                    urlTag = null,
+                    noteTag = ActivationTags.PLAYLIST_NOTE,
+                ),
+                name = form.name,
+                nameError = checked.name.problem.message(),
+                url = form.url,
+                urlError = form.url.problemOnceTyped(checked.url.problem),
                 enabled = enabled,
                 canSubmit = canSubmit,
                 onName = onName,
@@ -598,11 +618,39 @@ private fun SourceFormScreen(
 internal fun m3uBand(m: SourceMetrics, height: Dp): Dp =
     height - m.stageTop - m.stageBottom - m.header - m.bandTop
 
+/**
+ * What makes the spread one form's and not the other's: its words, its picture, its hue.
+ *
+ * The M3U and Stalker forms are the same screen (owner, 2026-12-08) -- a link and an
+ * optional name, Connect, one line under it -- and only the drawing and the sentences
+ * differ. One spread with these handed to it, rather than two that drift apart.
+ */
+private class SpreadWords(
+    val pitchTitle: String,
+    val pitchDetail: String,
+    val panelTitle: String,
+    val panelDetail: String,
+    val urlLabel: String,
+    val urlPlaceholder: String,
+    val note: String,
+    val front: ArtFront,
+    val hue: Color,
+    val mark: ImageVector,
+    val nameTag: String,
+    /** Null where the field had no tag before the spread was shared: the M3U link's. */
+    val urlTag: String?,
+    val noteTag: String,
+)
+
 /** The illustration and the claim on one side, the form on the other. */
 @Composable
 private fun M3uSpread(
     metrics: M3uMetrics,
-    form: ActivationForm.Playlist,
+    words: SpreadWords,
+    name: String,
+    nameError: String?,
+    url: String,
+    urlError: String?,
     enabled: Boolean,
     canSubmit: Boolean,
     onName: (String) -> Unit,
@@ -622,10 +670,14 @@ private fun M3uSpread(
         modifier.height(metrics.band),
         horizontalArrangement = Arrangement.spacedBy(metrics.gap),
     ) {
-        PlaylistPitch(metrics, Modifier.width(metrics.left))
+        PlaylistPitch(metrics, words, Modifier.width(metrics.left))
         PlaylistPanel(
             metrics = metrics,
-            form = form,
+            words = words,
+            name = name,
+            nameError = nameError,
+            url = url,
+            urlError = urlError,
             enabled = enabled,
             canSubmit = canSubmit,
             onName = onName,
@@ -639,7 +691,7 @@ private fun M3uSpread(
 
 /** The left half: what a playlist does, said once, with a picture of it. */
 @Composable
-private fun PlaylistPitch(metrics: M3uMetrics, modifier: Modifier = Modifier) {
+private fun PlaylistPitch(metrics: M3uMetrics, words: SpreadWords, modifier: Modifier = Modifier) {
     val colors = CastivioTheme.colors
     val chrome = metrics.chrome
 
@@ -651,6 +703,7 @@ private fun PlaylistPitch(metrics: M3uMetrics, modifier: Modifier = Modifier) {
                 stringResource(R.string.playlist_rail_series),
                 stringResource(R.string.playlist_rail_catchup),
             ),
+            front = words.front,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(metrics.art)
@@ -663,7 +716,7 @@ private fun PlaylistPitch(metrics: M3uMetrics, modifier: Modifier = Modifier) {
         // it rather than allowed to push the drawing off the bottom.
         Spacer(Modifier.height(PITCH_GAP))
         Text(
-            text = stringResource(R.string.playlist_pitch_title),
+            text = words.pitchTitle,
             style = CastivioType.headlineMedium,
             color = colors.onBackground,
             textAlign = TextAlign.Center,
@@ -672,7 +725,7 @@ private fun PlaylistPitch(metrics: M3uMetrics, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.height(TITLE_GAP))
         Text(
-            text = stringResource(R.string.playlist_pitch_detail),
+            text = words.pitchDetail,
             style = CastivioType.bodyMedium,
             color = castivioDescriptionColor,
             textAlign = TextAlign.Center,
@@ -790,7 +843,11 @@ private fun Fact(
 @Composable
 private fun PlaylistPanel(
     metrics: M3uMetrics,
-    form: ActivationForm.Playlist,
+    words: SpreadWords,
+    name: String,
+    nameError: String?,
+    url: String,
+    urlError: String?,
     enabled: Boolean,
     canSubmit: Boolean,
     onName: (String) -> Unit,
@@ -816,7 +873,6 @@ private fun PlaylistPanel(
 ) {
     val colors = CastivioTheme.colors
     val chrome = metrics.chrome
-    val checked = form.checked
 
     GlassCard(modifier) {
         Column(Modifier.padding(chrome.pad)) {
@@ -827,12 +883,12 @@ private fun PlaylistPanel(
             ) {
                 CastivioDisc(
                     size = if (chrome.full) metrics.panelDisc else chrome.disc,
-                    hue = colors.hueAzure,
-                    icon = Icons.Rounded.Link,
+                    hue = words.hue,
+                    icon = words.mark,
                 )
                 Column(Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.playlist_panel_title),
+                        text = words.panelTitle,
                         style = CastivioType.headlineMedium,
                         color = colors.onBackground,
                         maxLines = 1,
@@ -845,7 +901,7 @@ private fun PlaylistPanel(
                     if (chrome.blurb) {
                         Spacer(Modifier.height(Spacing.xs))
                         Text(
-                            text = stringResource(R.string.playlist_panel_detail),
+                            text = words.panelDetail,
                             style = CastivioType.bodyMedium,
                             color = castivioDescriptionColor,
                             maxLines = 2,
@@ -863,12 +919,12 @@ private fun PlaylistPanel(
             // move for it.
             if (chrome.name) {
                 CastivioTextField(
-                    value = form.name,
+                    value = name,
                     onValueChange = onName,
                     label = stringResource(R.string.field_playlist_name),
                     hint = stringResource(R.string.field_optional),
                     placeholder = stringResource(R.string.field_playlist_name_placeholder),
-                    error = checked.name.problem.message(),
+                    error = nameError,
                     enabled = enabled,
                     labelIconHue = colors.hueViolet,
                     labelIcon = Icons.Rounded.Home,
@@ -877,17 +933,17 @@ private fun PlaylistPanel(
                         .fillMaxWidth()
                         .wrapContentWidth(Alignment.CenterHorizontally)
                         .widthIn(max = fieldMeasure)
-                        .testTag(ActivationTags.PLAYLIST_NAME),
+                        .testTag(words.nameTag),
                 )
                 Spacer(Modifier.height(chrome.fieldGap))
             }
 
             CastivioTextField(
-                value = form.url,
+                value = url,
                 onValueChange = onUrl,
-                label = stringResource(R.string.field_playlist_url),
-                placeholder = stringResource(R.string.field_playlist_url_placeholder),
-                error = form.url.problemOnceTyped(checked.url.problem),
+                label = words.urlLabel,
+                placeholder = words.urlPlaceholder,
+                error = urlError,
                 enabled = enabled,
                 keyboardType = KeyboardType.Uri,
                 imeAction = ImeAction.Done,
@@ -899,7 +955,8 @@ private fun PlaylistPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentWidth(Alignment.CenterHorizontally)
-                    .widthIn(max = fieldMeasure),
+                    .widthIn(max = fieldMeasure)
+                    .then(words.urlTag?.let { Modifier.testTag(it) } ?: Modifier),
             )
 
             Spacer(Modifier.height(chrome.actionGap))
@@ -930,10 +987,8 @@ private fun PlaylistPanel(
             // What a *field* has wrong with it is still said by the field, under
             // itself, exactly as it is on the other two forms.
             PanelNote(
-                detail = stringResource(
-                    if (canSubmit) R.string.playlist_note_ready else R.string.playlist_note_empty,
-                ),
-                modifier = Modifier.fillMaxWidth().testTag(ActivationTags.PLAYLIST_NOTE),
+                detail = words.note,
+                modifier = Modifier.fillMaxWidth().testTag(words.noteTag),
             )
         }
     }
@@ -1180,27 +1235,62 @@ internal fun PortalFormScreen(
         onBack = onBack,
         modifier = modifier,
     ) { surface, surfaceHeight, m, band ->
-        val frame = formFrame(surface, surfaceHeight, band, m.bandTop, Sizing.minTarget(tv))
-        SourceFormFrame(
-            frame = frame,
-            fieldMeasure = formMeasure(m.frame),
-            name = form.name,
-            nameError = checked.name.problem.message(),
-            url = form.url,
-            urlError = form.url.problemOnceTyped(checked.url.problem),
-            urlLabel = stringResource(R.string.field_portal_url),
-            urlPlaceholder = stringResource(R.string.field_portal_url_placeholder),
-            note = stringResource(if (canSubmit) R.string.portal_note_ready else R.string.playlist_note_empty),
-            enabled = enabled,
-            canSubmit = canSubmit,
-            onName = onName,
-            onUrl = onUrl,
-            onSubmit = onSubmit,
-            nameTag = ActivationTags.PORTAL_NAME,
-            urlTag = ActivationTags.PORTAL_URL,
-            noteTag = ActivationTags.PORTAL_NOTE,
-            modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(frame.height),
-        )
+        // The M3U screen with its own picture (owner, 2026-12-08): the same spread where it
+        // fits, the same plain frame where it does not.
+        if (fitsSpread(surface, band)) {
+            val metrics = m3uSpread(maxWidth, band, tv)
+            M3uSpread(
+                metrics = metrics,
+                modifier = Modifier.align(Alignment.TopCenter).width(metrics.measure),
+                words = SpreadWords(
+                    pitchTitle = stringResource(R.string.portal_pitch_title),
+                    pitchDetail = stringResource(R.string.portal_pitch_detail),
+                    panelTitle = stringResource(R.string.portal_panel_title),
+                    panelDetail = stringResource(R.string.portal_panel_detail),
+                    urlLabel = stringResource(R.string.field_portal_url),
+                    urlPlaceholder = stringResource(R.string.field_portal_url_placeholder),
+                    note = stringResource(if (canSubmit) R.string.portal_note_ready else R.string.playlist_note_empty),
+                    front = ArtFront.Portal,
+                    hue = CastivioTheme.colors.hueAmber,
+                    mark = Icons.Rounded.SettingsInputAntenna,
+                    nameTag = ActivationTags.PORTAL_NAME,
+                    urlTag = ActivationTags.PORTAL_URL,
+                    noteTag = ActivationTags.PORTAL_NOTE,
+                ),
+                name = form.name,
+                nameError = checked.name.problem.message(),
+                url = form.url,
+                urlError = form.url.problemOnceTyped(checked.url.problem),
+                enabled = enabled,
+                canSubmit = canSubmit,
+                onName = onName,
+                onUrl = onUrl,
+                onSubmit = onSubmit,
+                fieldMeasure = formMeasure(m.frame),
+            )
+        } else {
+            val frame = formFrame(surface, surfaceHeight, band, m.bandTop, Sizing.minTarget(tv))
+            SourceFormFrame(
+                frame = frame,
+                fieldMeasure = formMeasure(m.frame),
+                name = form.name,
+                nameError = checked.name.problem.message(),
+                url = form.url,
+                urlError = form.url.problemOnceTyped(checked.url.problem),
+                urlLabel = stringResource(R.string.field_portal_url),
+                urlPlaceholder = stringResource(R.string.field_portal_url_placeholder),
+                note = stringResource(if (canSubmit) R.string.portal_note_ready else R.string.playlist_note_empty),
+                enabled = enabled,
+                canSubmit = canSubmit,
+                onName = onName,
+                onUrl = onUrl,
+                onSubmit = onSubmit,
+                nameTag = ActivationTags.PORTAL_NAME,
+                urlTag = ActivationTags.PORTAL_URL,
+                noteTag = ActivationTags.PORTAL_NOTE,
+                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(frame.height),
+            )
+        }
     }
 }
 

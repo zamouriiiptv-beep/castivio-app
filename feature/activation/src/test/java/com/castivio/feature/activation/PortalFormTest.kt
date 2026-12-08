@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -19,6 +20,9 @@ import com.castivio.core.design.theme.LocalDeviceClass
 import com.castivio.domain.activation.ActivationForm
 import com.castivio.domain.activation.ActivationUiState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.semantics.getOrElse
+import androidx.compose.ui.semantics.SemanticsProperties
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,17 +59,23 @@ class PortalFormTest {
     }
 
     /**
-     * No MAC anywhere on it, by any of the words it could be called.
+     * No MAC asked for, by any of the words it could be called.
      *
      * Stated against the rendered text rather than against the fields, because the way
      * this comes back is somebody adding a label or a hint that asks for one rather
-     * than a whole field.
+     * than a whole field. The one sentence allowed to name it is the drawing's, which
+     * *tells* the user the device's own address is used (owner, 2026-12-08).
      */
     @Test
-    fun `the word MAC does not appear on the portal form`() {
+    fun `the word MAC appears only where it says the device's own is used`() {
         compose.show(ActivationForm.Portal())
 
-        compose.onNodeWithText("MAC", substring = true, ignoreCase = true).assertDoesNotExist()
+        val pitch = "The portal link and this device's MAC address open live channels, films and series."
+        val named = compose.onAllNodesWithText("MAC", substring = true, ignoreCase = true, useUnmergedTree = true)
+            .fetchSemanticsNodes()
+            .flatMap { node -> node.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { it.text } }
+            .filter { it.contains("MAC", ignoreCase = true) }
+        assertTrue("MAC is named somewhere it could be read as asked for: $named", named.all { it == pitch })
     }
 
     /** Connect is offered only once there is something to connect to. */
