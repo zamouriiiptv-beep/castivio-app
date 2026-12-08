@@ -19,6 +19,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
@@ -52,7 +53,8 @@ fun GlassCard(
     val colors = CastivioTheme.colors
     Box(
         modifier
-            .shadow(elevation, shape, ambientColor = Elevation.ambient, spotColor = Elevation.spot)
+            // No shadow: the surface is see-through, and a television draws the shadow
+            // through it as a dark block inside the frame (owner, 2026-12-08).
             .clip(shape)
             .background(colors.cardSurface)
             .border(BorderStroke(1.dp, colors.cardSurfaceEdge), shape),
@@ -129,8 +131,9 @@ fun InteractiveGlassCard(
         label = "border",
     )
     val glow = if (focused) colors.focusGlow else restGlow ?: Elevation.spot
-    // Home's card, wherever it is drawn: a gradient compares by its colours.
-    val seeThrough = fill == colors.homeCardSurface
+    // Only a solid fill hides a shadow. Every glass and Home surface is a few percent of a
+    // colour, and the shadow under it shows through as a dark block on a television.
+    val seeThrough = !(fill == colors.primaryBrush || (fill is SolidColor && fill.value.alpha >= 1f))
 
     Box(
         modifier

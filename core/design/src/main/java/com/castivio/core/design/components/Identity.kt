@@ -320,7 +320,8 @@ private fun IdentityCard(
     Row(
         modifier
             .height(metrics.height)
-            .shadow(CARD_LIFT, shape)
+            // No shadow: the pane is see-through, and a television draws the shadow
+            // through it as a dark block inside the frame (owner, 2026-12-08).
             .clip(shape)
             .background(colors.paneBrush)
             .border(BorderStroke(1.dp, CastivioTheme.colors.edgeCard), shape)

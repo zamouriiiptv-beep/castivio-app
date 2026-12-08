@@ -74,15 +74,4 @@ class PlanCardFocusTest {
             FOCUSED_STROKE > RESTING_STROKE,
         )
     }
-
-    /**
-     * And casts a glow, which an unfocused card does not.
-     *
-     * Zero at rest matters as much as non-zero focused: a row of cards all
-     * casting a shadow is a row of cards that all look focused.
-     */
-    @Test
-    fun `focus lifts the card off the background`() {
-        assertTrue("a focused card casts no glow", FOCUSED_LIFT.value > 0f)
-    }
 }

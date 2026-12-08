@@ -58,7 +58,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -91,7 +90,6 @@ import com.castivio.core.design.components.castivioFocusScale
 import com.castivio.core.design.components.castivioGlyphGlow
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.CastivioType
-import com.castivio.core.design.theme.Elevation
 import com.castivio.core.design.theme.Motion
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
@@ -1114,7 +1112,7 @@ private fun SourceFormFrame(
 }
 
 /**
- * The frame itself, which the three source forms draw: GlassCard's own shadow, fill and
+ * The frame itself, which the three source forms draw: GlassCard's own fill and
  * clip, plus the one thing it has no parameter for -- a border in the brand's two hues.
  * [content] is centred in it, [padH] in from either side.
  */
@@ -1129,7 +1127,8 @@ private fun SourceFrameBox(
 
     Box(
         modifier
-            .shadow(Elevation.level2, shape, ambientColor = Elevation.ambient, spotColor = Elevation.spot)
+            // No shadow: Home's surface is see-through, and a television draws the
+            // shadow through it as a dark block inside the frame (owner, 2026-12-08).
             .clip(shape)
             .background(colors.homeCardSurface)
             .border(BorderStroke(1.dp, colors.brandBrush), shape)

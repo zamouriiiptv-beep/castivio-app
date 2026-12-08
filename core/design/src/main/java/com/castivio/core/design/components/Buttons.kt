@@ -189,7 +189,15 @@ fun CastivioButton(
                     minHeight ?: 0.dp,
                 ),
             )
-            .shadow(elevation, shape, ambientColor = Elevation.ambient, spotColor = glow)
+            // Only under the solid fill. A glass button is see-through, and a television
+            // draws the shadow through it as a dark block (owner, 2026-12-08).
+            .then(
+                if (weight == ButtonWeight.Primary) {
+                    Modifier.shadow(elevation, shape, ambientColor = Elevation.ambient, spotColor = glow)
+                } else {
+                    Modifier
+                },
+            )
             .clip(shape)
             .then(
                 when (weight) {

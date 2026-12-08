@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -48,7 +47,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.castivio.core.design.theme.CastivioTheme
-import com.castivio.core.design.theme.Elevation
 import com.castivio.core.design.theme.Motion
 import com.castivio.core.design.theme.MotionLevel
 
@@ -147,15 +145,6 @@ fun PlanCard(
         if (focused) maxOf(metrics.stroke * 2, FOCUSED_STROKE) else maxOf(metrics.stroke, RESTING_STROKE),
         sizeSpec, label = "planStroke",
     )
-    // The glow: the lit card always casts a little, a focused one more.
-    val lift by animateDpAsState(
-        when {
-            focused -> FOCUSED_LIFT
-            lit -> LIT_LIFT
-            else -> Elevation.level0
-        },
-        sizeSpec, label = "planLift",
-    )
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
         when {
@@ -178,7 +167,8 @@ fun PlanCard(
                 .heightIn(min = metrics.minHeight)
                 .focusProperties { canFocus = !working }
                 .onFocusChanged { focused = it.isFocused || it.hasFocus }
-                .shadow(lift, shape, ambientColor = Elevation.ambient, spotColor = colors.selectedGlow)
+                // No shadow: Home's surface is see-through, and a television draws the
+                // shadow through it as a dark block inside the frame (owner, 2026-12-08).
                 .clip(shape)
                 .background(colors.homeCardSurface)
                 .then(if (lit) Modifier.background(colors.primaryBrush, alpha = LIT_TINT) else Modifier)
@@ -247,11 +237,6 @@ internal const val FOCUSED_SCALE = 1.03f
 /** The floors under the frame's own edge, resting and focused. */
 internal val RESTING_STROKE = 1.dp
 internal val FOCUSED_STROKE = 2.dp
-
-internal val FOCUSED_LIFT = Elevation.level2
-
-/** The lit card's standing glow, under the focused one. */
-private val LIT_LIFT = Elevation.level1
 
 /** The brand gradient laid over the lit card's surface: a violet wash, not a fill. */
 private const val LIT_TINT = 0.26f
