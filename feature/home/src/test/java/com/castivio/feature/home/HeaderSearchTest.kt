@@ -7,13 +7,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusManager
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsFocused
@@ -164,53 +161,6 @@ class HeaderSearchTest {
         field.assertIsFocused()
         compose.onNodeWithTag(ROW).assertIsNotFocused()
         assertEquals("bein", text)
-    }
-
-    /** The list's first-focus rule, with the field's focus as the one thing that changes. */
-    private fun showList(fieldHasIt: () -> Boolean, rows: () -> Boolean) {
-        compose.setContent {
-            CastivioTheme {
-                val first = remember { FocusRequester() }
-                val m = channelsMetricsFor(tv = true, width = 960.dp, height = 540.dp)
-                focus = LocalFocusManager.current
-                Column {
-                    HeaderSearchField(text = "", m = m, onType = {})
-                    if (rows()) {
-                        Box(Modifier.size(40.dp).testTag(ROW).focusRequester(first).focusable())
-                        FirstRowFocus(hasContent = true, fieldHasIt = fieldHasIt(), first = first)
-                    }
-                }
-            }
-        }
-        compose.waitForIdle()
-    }
-
-    @Test
-    fun `the list takes the remote when it first has rows`() {
-        var rows by mutableStateOf(false)
-        showList(fieldHasIt = { false }, rows = { rows })
-
-        rows = true
-        compose.waitForIdle()
-
-        compose.onNodeWithTag(ROW).assertIsFocused()
-    }
-
-    @Test
-    fun `the list does not take the remote from a field being typed in when rows come back`() {
-        var rows by mutableStateOf(false)
-        var typing by mutableStateOf(false)
-        showList(fieldHasIt = { typing }, rows = { rows })
-        compose.onNode(hasSetTextAction()).requestFocus()
-        typing = true
-        compose.waitForIdle()
-
-        // A word with no match and then one with: the list is empty, and then it is not.
-        rows = true
-        compose.waitForIdle()
-
-        compose.onNodeWithTag(ROW).assertIsNotFocused()
-        compose.onNode(hasSetTextAction()).assertIsFocused()
     }
 
     @Test

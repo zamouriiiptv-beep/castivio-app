@@ -84,6 +84,19 @@ class CategoryRailFocusTest {
         compose.onNodeWithText("Sport").assertIsFocused()
     }
 
+    /**
+     * **The remote starts on "All"** (owner, 2026-12-08): the whole section, the first
+     * time the board opens -- not the rail's field, where a remote with nowhere to be
+     * used to land.
+     */
+    @Test
+    fun `the remote starts on All, not on the field`() {
+        show(sport, news)
+        compose.waitForIdle()
+
+        compose.onNodeWithText("All Channels").assertIsFocused()
+    }
+
     @Test
     fun `focus stays on the category when others arrive below it`() {
         show(sport, news)

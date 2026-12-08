@@ -1,5 +1,6 @@
 package com.castivio.feature.home
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.os.SystemClock
 import android.view.View
 import androidx.activity.compose.BackHandler
@@ -293,10 +294,6 @@ fun ChannelsScreen(
     val searchText by model.searchText.collectAsStateWithLifecycle()
     // Leaving the board ends its searches (owner, 2026-12-05): coming back finds empty fields, not the last thing looked for.
     DisposableEffect(model) { onDispose { model.clearSearches() } }
-    // Whether the header's field has the remote. The list takes the first focus when it first has
-    // rows; it must not take it back from a field somebody is typing into when the results come
-    // and go under their keys.
-    var searchFocused by remember { mutableStateOf(false) }
     val tv = CastivioTheme.device.isTv
 
     // Back, in reorder mode, puts down what is held, and when nothing is held leaves the mode as
@@ -462,7 +459,7 @@ fun ChannelsScreen(
                 onOrder = model::nextOrder,
                 // Reorder mode is of the lists as they are: nothing to narrow while it is on.
                 searchEnabled = state.arranging == null,
-                onSearchFocus = { searchFocused = it },
+                onSearchFocus = {},
                 // The channels' band keeps the geometry it had: the field starts after the breadcrumb's cell, not at a pane's edge.
                 alignSearchToPane = false,
             )
@@ -483,7 +480,6 @@ fun ChannelsScreen(
                 lock = lock,
                 favorites = favorites,
                 hider = hider,
-                typing = searchFocused,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -1101,8 +1097,6 @@ private fun Board(
     lock: LockUi,
     favorites: FavoritesUi,
     hider: HidingUi,
-    /** The header's field has the remote: see [ChannelList]. */
-    typing: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(m.panelRadius)
@@ -1179,7 +1173,6 @@ private fun Board(
                     lock = lock,
                     favorites = favorites,
                     hider = hider,
-                    typing = typing,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -1308,7 +1301,6 @@ private fun Columns(
     lock: LockUi,
     favorites: FavoritesUi,
     hider: HidingUi,
-    typing: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val rows = model.items.collectAsLazyPagingItems()
@@ -1380,7 +1372,6 @@ private fun Columns(
                     favorites = favorites,
                     hider = hider,
                     onExpand = onExpand,
-                    typing = typing,
                     onClearSearch = { model.search("") },
                     onPress = model::press,
                     onMove = model::moveHeld,
@@ -1549,6 +1540,18 @@ internal fun CategoryRail(
             railState.keepInView(railState.layoutInfo.totalItemsCount - latestShown.size + at)
         }
 
+        // **The remote starts on "All", the first time the board opens** (owner, 2026-12-08):
+        // "All channels", "All movies", "All series", "All stations" -- the whole section, and
+        // not the rail's field, which is where a remote with nowhere to be used to land. Once
+        // per visit: a return from the player keeps whatever it was on.
+        val allFocus = remember { FocusRequester() }
+        var placed by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(modal) {
+            if (placed || modal) return@LaunchedEffect
+            withFrameNanos { }
+            if (runCatching { allFocus.requestFocus() }.isSuccess) placed = true
+        }
+
         LazyColumn(
             state = railState,
             modifier = Modifier.weight(1f),
@@ -1556,6 +1559,7 @@ internal fun CategoryRail(
         ) {
             if (!modal) item(key = RAIL_ALL) {
                 RailEntry(
+                    modifier = Modifier.focusRequester(allFocus),
                     label = allLabel,
                     // **No total here.** The line under the name said how many channels the
                     // subscription carries, which Home's Live TV card already says -- the
@@ -1692,6 +1696,7 @@ internal fun RailEntry(
     pick: RowPick? = null,
     /** The category has not arrived: its count is not known yet, and its second line says so. */
     pending: Boolean = false,
+    modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
     val (focused, focusModifier) = rememberFocusFlag()
@@ -1716,7 +1721,7 @@ internal fun RailEntry(
     // read as two words a long way apart. A bouquet's rhythm is not theirs; theirs is a line
     // and its breathing room, and it is the same for all of them.
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .heightIn(min = if (count != null || pending) m.railMin else m.railMin * SINGLE_OF_RAIL)
             .clip(shape)
@@ -1858,12 +1863,6 @@ private fun ChannelList(
     hider: HidingUi,
     /** Make the picture that is playing the large one: the second press on its channel. */
     onExpand: () -> Unit,
-    /**
-     * The header's field has the remote. Rows come and go under a viewer's keys as the search
-     * narrows, and the list's first-focus rule must not answer by taking the remote from the
-     * field they are typing in.
-     */
-    typing: Boolean,
     onClearSearch: () -> Unit,
     /** OK on a row in reorder mode: pick it up, or put it down. */
     onPress: (Held) -> Unit,
@@ -1919,11 +1918,8 @@ private fun ChannelList(
             return@Box
         }
 
-        // Focus lands on the first row when the board opens, so a remote has somewhere
-        // to be. Without it the first press of any arrow key goes nowhere, which on a
-        // television reads as the screen having hung.
-        val first = remember { FocusRequester() }
-        FirstRowFocus(hasContent = hasContent, fieldHasIt = typing, first = first)
+        // Where the remote starts is the rail's: its first entry, "All channels" (owner,
+        // 2026-12-08). See `CategoryRail`.
 
         // The held channel, kept on screen by the list as the rows come back from a move -- read
         // from the rows the list has, off composition, each time they change.
@@ -2060,7 +2056,6 @@ private fun ChannelList(
                         mode.channelsOf != null -> ({ onPress(Held.Channel(channel.id)) })
                         else -> ({ })
                     },
-                    modifier = if (index == 0) Modifier.focusRequester(first) else Modifier,
                 )
             }
         }
@@ -2121,19 +2116,6 @@ internal fun ChannelListEmpty(
     }
 }
 
-/**
- * Focus lands on the first row when the list first has rows, so a remote has somewhere to be.
- * Without it the first press of any arrow key goes nowhere, which on a television reads as the
- * screen having hung.
- *
- * Not when the header's field has the remote. Rows come and go under a viewer's keys as the
- * search narrows -- a word with no match and then one with, an emptied field -- and each time
- * the list has rows again this would take the remote out of the field in the middle of a word.
- */
-@Composable
-internal fun FirstRowFocus(hasContent: Boolean, fieldHasIt: Boolean, first: FocusRequester) {
-    val held by rememberUpdatedState(fieldHasIt)
-    LaunchedEffect(hasContent) { if (hasContent && !held) runCatching { first.requestFocus() } }
 }
 
 // `basicMarquee` is stable from Compose Foundation 1.7, which is the line this BOM
