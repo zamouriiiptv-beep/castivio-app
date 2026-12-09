@@ -388,16 +388,14 @@ private fun ActionCluster(state: PlayerState, actions: PlayerActions, modifier: 
                 tint = if (favorite) CastivioTheme.colors.secondary else null,
             )
         }
-        // **The sound, where there is something to choose.** A channel with one track has nothing for the button to open, and a
-        // control that cannot act is not drawn; a film's sheet has always listed what there is, and keeps its button.
-        if (!live || state.audioTracks.size > 1) {
-            PlayerButton(
-                icon = CastivioIcons.Volume,
-                label = stringResource(R.string.player_sheet_audio),
-                tag = PlayerTags.AUDIO,
-                onClick = { actions.onSheet(Sheet.Audio) },
-            )
-        }
+        // **The sound, in every player** (owner, 2026-12-09, design/mockups/player-live-sound-button-ar.png): its panel holds
+        // the tracks where there is more than one and the sound's delay always, so a channel with one track has it to open too.
+        PlayerButton(
+            icon = CastivioIcons.Volume,
+            label = stringResource(R.string.player_sheet_audio),
+            tag = PlayerTags.AUDIO,
+            onClick = { actions.onSheet(Sheet.Audio) },
+        )
         if (!live) {
             PlayerButton(
                 icon = CastivioIcons.Subtitles,

@@ -425,12 +425,12 @@ class PlayerLayoutTest {
     private fun audio(id: String, language: String) =
         Track(id, TrackType.AUDIO, language, language = language, channels = 2, selected = id == "a1")
 
-    /** A channel with one track has nothing for the sound button to open, and a control that cannot act is not drawn. */
+    /** A channel with one track still has the sound's delay to set: the button is drawn (player-live-sound-button-ar.png). */
     @Test
-    fun `a channel with one audio track has no sound button`() {
+    fun `a channel with one audio track has a sound button`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingLive().copy(audioTracks = listOf(audio("a1", "fr"))))
 
-        compose.onAllNodesWithTag(PlayerTags.AUDIO).assertCountEquals(0)
+        compose.onNodeWithTag(PlayerTags.AUDIO).assertIsDisplayed()
     }
 
     @Test
@@ -716,21 +716,16 @@ class PlayerLayoutTest {
     }
 
     /**
-     * A channel's settings are the rows it can act on: the shape of the picture always, the quality where the stream declared more than
-     * one to choose from, and the sound after the picture, for its delay (owner, 2026-12-08), even with one track.
+     * A channel's settings are the rows it can act on: the shape of the picture always and the quality where the stream declared more
+     * than one to choose from. No sound row: the sound button in the top bar opens that panel (player-live-sound-button-ar.png).
      */
     @Test
-    fun `a channel's settings are its shape, its sound, and its quality where there is a choice`() {
+    fun `a channel's settings are its shape and its quality where there is a choice`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingLive().copy(sheet = Sheet.Settings, audioDelayMs = 120))
 
         compose.onNodeWithTag(PlayerTags.popoverRow("aspect")).assertIsDisplayed()
         compose.onAllNodesWithTag(PlayerTags.popoverRow("quality")).assertCountEquals(0)
-        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(1)
-        compose.onNodeWithText("+120 ms").assertExists()
-        assertTrue(
-            "the sound is not after the picture",
-            compose.bounds(PlayerTags.popoverRow("audio")).top > compose.bounds(PlayerTags.popoverRow("picture")).top,
-        )
+        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(0)
     }
 
     @Test
@@ -746,7 +741,7 @@ class PlayerLayoutTest {
 
         compose.onNodeWithTag(PlayerTags.popoverRow("quality")).assertIsDisplayed()
         compose.onNodeWithTag(PlayerTags.popoverRow("aspect")).assertIsDisplayed()
-        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(1)
+        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(0)
     }
 
     @Test

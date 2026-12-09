@@ -38,7 +38,6 @@ import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
-import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PicturePreset
 import com.castivio.playback.api.Track
@@ -255,20 +254,8 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 onPick = { actions.onSheet(Sheet.Picture) },
             ),
         )
-        // **The sound, on a channel too** (owner, 2026-12-08): its panel holds the sound's delay under its tracks, and a
-        // channel with one track has no sound button in the top bar to reach it by. Said as the delay, the one thing on that
-        // panel a channel always has. A film's row is above, in the reference's place, and says its track.
-        if (live) {
-            add(
-                SettingRow(
-                    key = "audio",
-                    icon = CastivioIcons.AudioTrack,
-                    name = stringResource(R.string.player_sheet_audio),
-                    value = AudioDelay.label(state.audioDelayMs),
-                    onPick = { actions.onSheet(Sheet.Audio) },
-                ),
-            )
-        }
+        // No sound row for a channel (owner, 2026-12-09, design/mockups/player-live-sound-button-ar.png): the sound button in
+        // the top bar is drawn on every channel now and opens the same panel. A film's row is above, in the reference's place.
         // **Nearer the broadcast** (owner, 2026-12-03, `design/mockups/live-edge-ar.png`): as it comes, or nearer the moment,
         // for this channel alone. A live channel only, and not while it plays from its archive.
         if (live && !state.timeShift.shifted) {
