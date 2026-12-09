@@ -748,13 +748,15 @@ class PlayerLayoutTest {
     fun `a film's settings are the reference's rows but subtitles, in its order`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Settings))
 
-        val tops = listOf("quality", "audio", "aspect", "speed")
+        val tops = listOf("quality", "aspect", "speed")
             .map { compose.bounds(PlayerTags.popoverRow(it)).top }
 
         assertEquals("the rows are not in the reference's order: $tops", tops.sorted(), tops)
-        assertEquals("a row repeats a place", 4, tops.distinct().size)
-        // The CC button in the top bar is the one way to the subtitles (design/mockups/player-settings-no-subtitles-ar.png).
+        assertEquals("a row repeats a place", 3, tops.distinct().size)
+        // The CC button in the top bar is the one way to the subtitles (design/mockups/player-settings-no-subtitles-ar.png),
+        // and the sound button the one way to the sound.
         compose.onAllNodesWithTag(PlayerTags.popoverRow("subtitles")).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.popoverRow("audio")).assertCountEquals(0)
     }
 
     /**
@@ -964,7 +966,7 @@ class PlayerLayoutTest {
     }
 
     @Test
-    fun `the quality and sound rows open their sheets`() {
+    fun `the quality row opens its sheet`() {
         val opened = mutableListOf<Sheet?>()
         compose.show(
             HANDSET,
@@ -975,9 +977,8 @@ class PlayerLayoutTest {
         )
 
         compose.onNodeWithTag(PlayerTags.popoverRow("quality")).performClick()
-        compose.onNodeWithTag(PlayerTags.popoverRow("audio")).performClick()
 
-        assertEquals(listOf<Sheet?>(Sheet.Quality, Sheet.Audio), opened)
+        assertEquals(listOf<Sheet?>(Sheet.Quality), opened)
     }
 
     /** The rows say what each setting is now, in the words the reference uses. */

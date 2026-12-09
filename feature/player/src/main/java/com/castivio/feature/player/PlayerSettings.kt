@@ -40,8 +40,6 @@ import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PicturePreset
-import com.castivio.playback.api.Track
-import java.util.Locale
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 
@@ -185,15 +183,12 @@ private fun SettingLine(row: SettingRow, modifier: Modifier) {
 private fun settingRows(state: PlayerState, actions: PlayerActions): List<SettingRow> {
     val live = state.request.isLive
     val quality = stringResource(R.string.player_quality_auto)
-    // Worked out when the tracks change and not on every tick of the clock the state also carries.
-    val locale = Locale.getDefault()
-    val soundValue = remember(state.audioTracks, locale) { soundValue(state.audioTracks, locale) }
     val aspectValue = aspectLabel(state.aspect)
     val speedValue = speedLabel(state.speed)
 
     return buildList {
         // **A channel's rows are the ones it can act on.** The picture's quality where the stream declared more than one to choose
-        // from, and its shape; its sound comes after the picture -- see below -- for the delay. A film keeps all five.
+        // from, and its shape. A film adds its speed; the sound and the subtitles have their own buttons in the top bar.
         if (!live || state.videoTracks.size > 1) {
             add(
                 SettingRow(
@@ -205,17 +200,8 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 ),
             )
         }
-        if (!live) {
-            add(
-                SettingRow(
-                    key = "audio",
-                    icon = CastivioIcons.AudioTrack,
-                    name = stringResource(R.string.player_sheet_audio),
-                    value = soundValue,
-                    onPick = { actions.onSheet(Sheet.Audio) },
-                ),
-            )
-        }
+        // No sound row (owner, 2026-12-09): the sound button in every player's top bar opens that panel, and the room is kept
+        // for what comes next.
         // No subtitles row (owner, 2026-12-09, design/mockups/player-settings-no-subtitles-ar.png): a film's CC button in the
         // top bar opens their panel, and the same choice twice on one screen is one too many.
         add(
@@ -289,35 +275,6 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
             ),
         )
     }
-}
-
-/**
- * A sound or a subtitle as a person would name it: the container's label when it says more than the
- * language code, otherwise the language written out in the viewer's own language.
- *
- * `fr` becomes `French`, or `Français` for a viewer who reads French; a label the container wrote --
- * `Director's commentary` -- is kept as written. A track that names neither is shown under whatever
- * label it has, which is the engine's own word for it.
- */
-internal fun soundName(track: Track, locale: Locale): String {
-    val language = track.language?.trim().orEmpty()
-    val label = track.label.trim()
-    if (label.isNotEmpty() && !label.equals(language, ignoreCase = true)) return label
-    val written = language
-        .takeIf { it.isNotEmpty() && !it.equals("und", ignoreCase = true) }
-        ?.let { Locale.forLanguageTag(it).getDisplayLanguage(locale) }
-        ?.takeIf { it.isNotBlank() && !it.equals(language, ignoreCase = true) }
-    return written?.replaceFirstChar { it.titlecase(locale) } ?: label.ifEmpty { language }
-}
-
-/**
- * The selected sound as the row shows it: its name, as the reference draws `English`. Its layout is under
- * the title, in the chips, and is not said twice. Null when the engine has reported no sound at all, which
- * leaves the row with its name alone.
- */
-internal fun soundValue(tracks: List<Track>, locale: Locale): String? {
-    val track = tracks.firstOrNull { it.selected } ?: tracks.firstOrNull() ?: return null
-    return soundName(track, locale).ifEmpty { null }
 }
 
 /** The line round the row the remote is on, the same weight the top bar's controls take. */
