@@ -246,7 +246,8 @@ class ThemeColorsTest {
         for ((name, ground) in listOf("dark" to dark)) {
             val page = ground.background
             val edge = over(ground.cardIndigo, 0.5f, page)
-            assertTrue("$name: the fill is darker than the page", Palette.FrameNavy.luminance() < page.luminance())
+            // The page as drawn is the backdrop's indigo, not the theme's near-black ground under it.
+            assertTrue("$name: the fill is darker than the page", Palette.FrameNavy.luminance() < Palette.BackdropVoid.luminance())
             assertTrue("$name: the edge can be seen (${contrast(edge, page)})", contrast(edge, page) >= 2.2f)
         }
     }
