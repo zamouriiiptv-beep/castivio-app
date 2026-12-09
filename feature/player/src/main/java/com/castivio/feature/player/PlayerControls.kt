@@ -61,7 +61,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -498,7 +497,6 @@ private fun TransportRow(state: PlayerState, actions: PlayerActions, room: Dp) {
     // The glyph grows with the circle it is in: the arrows are what the viewer reads, and a 20dp one in
     // an 80dp circle is a speck.
     val glyph = if (circle >= BIG_CIRCLE) Sizing.iconLg else Sizing.iconMd
-    val arc = if (circle >= BIG_CIRCLE) BIG_ARC else Sizing.iconXl
     // What each group holds, from the sizes the controls are declared at, and the row's plan from that.
     val circles = (if (step != null) 2 else 0) + (if (jumps) 2 else 0)
     // The end of the row: back to the edge while behind it, the rewind where the archive offers one, the fill, and the lock -- which a
@@ -562,27 +560,25 @@ private fun TransportRow(state: PlayerState, actions: PlayerActions, room: Dp) {
             }
             if (jumps) {
                 PlayerButton(
-                    icon = CastivioIcons.ReplayArc,
+                    icon = CastivioIcons.RewindSolid,
                     label = stringResource(R.string.player_replay_10),
                     tag = PlayerTags.REPLAY,
                     onClick = { actions.onSeekBy(-JUMP_MS) },
                     shape = ControlShape.Round,
                     size = circle,
-                    iconSize = arc,
-                    inside = JUMP_WORD,
+                    iconSize = glyph,
                 )
             }
             PlayControl(state, actions)
             if (jumps) {
                 PlayerButton(
-                    icon = CastivioIcons.ForwardArc,
+                    icon = CastivioIcons.FastForwardSolid,
                     label = stringResource(R.string.player_forward_10),
                     tag = PlayerTags.FORWARD,
                     onClick = { actions.onSeekBy(JUMP_MS) },
                     shape = ControlShape.Round,
                     size = circle,
-                    iconSize = arc,
-                    inside = JUMP_WORD,
+                    iconSize = glyph,
                 )
             }
             if (step != null) {
@@ -1034,8 +1030,7 @@ internal enum class ControlShape { Round, Square, Pill }
  * product's one answer to "where am I", and the player had none.
  *
  * [shrinkable] is the pill concession: the *label* may be squeezed and ellipsised, the target may
- * not. `defaultMinSize` rather than `width`, so the minimum survives the squeeze. [inside] is the
- * short figure set over the icon, for the two arrows that carry "10".
+ * not. `defaultMinSize` rather than `width`, so the minimum survives the squeeze.
  */
 @Composable
 internal fun RowScope.PlayerButton(
@@ -1048,7 +1043,6 @@ internal fun RowScope.PlayerButton(
     shrinkable: Boolean = false,
     active: Boolean = false,
     tint: Color? = null,
-    inside: String? = null,
     size: Dp? = null,
     iconSize: Dp? = null,
 ) {
@@ -1097,7 +1091,6 @@ internal fun RowScope.PlayerButton(
                     modifier = Modifier.size(
                         minOf(
                             iconSize ?: when {
-                                inside != null -> Sizing.iconXl
                                 // A remote is read from across a room: the glyph of an icon-only control grows with it.
                                 tv && text == null -> Sizing.iconLg
                                 else -> Sizing.iconMd
@@ -1107,15 +1100,6 @@ internal fun RowScope.PlayerButton(
                         ),
                     ),
                 )
-                if (inside != null) {
-                    Text(
-                        text = inside,
-                        style = (if (tv) CastivioType.labelMedium else CastivioType.labelSmall).ltr()
-                            .copy(fontWeight = FontWeight.Bold),
-                        color = ink,
-                        maxLines = 1,
-                    )
-                }
             }
             if (text != null) {
                 Text(
@@ -1167,9 +1151,6 @@ private val THUMB_RING = 3.dp
 /** Ten seconds, in both directions. */
 private const val JUMP_MS = 10_000L
 
-/** The figure inside the two jump arrows. A figure, so it is not translated. */
-private const val JUMP_WORD = "10"
-
 /**
  * What a pill's label asks for beyond its target: the longest of the words, at the size they are set.
  *
@@ -1195,9 +1176,6 @@ private const val GLYPH_IN_FACE = 0.62f
 
 /** The transport's circles are drawn with the larger glyph from this size up. */
 private val BIG_CIRCLE = 64.dp
-
-/** The jump arrows in those circles: the reference draws them about half the circle across, with the figure inside. */
-private val BIG_ARC = 40.dp
 
 @Composable
 @ReadOnlyComposable

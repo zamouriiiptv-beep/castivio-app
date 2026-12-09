@@ -28,7 +28,6 @@
     <string name="player_previous">القناة السابقة</string>
     <string name="player_next">القناة التالية</string>
     <string name="player_fill">ملء الشاشة</string>
-    <string name="player_setting_off">مغلقة</string>
 
     <string name="player_live">مباشر</string>
     <string name="player_to_live">العودة إلى المباشر</string>

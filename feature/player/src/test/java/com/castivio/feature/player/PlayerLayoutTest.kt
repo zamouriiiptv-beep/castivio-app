@@ -750,14 +750,16 @@ class PlayerLayoutTest {
     }
 
     @Test
-    fun `a film's settings are the five rows of the reference, in its order`() {
+    fun `a film's settings are the reference's rows but subtitles, in its order`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Settings))
 
-        val tops = listOf("quality", "audio", "subtitles", "aspect", "speed")
+        val tops = listOf("quality", "audio", "aspect", "speed")
             .map { compose.bounds(PlayerTags.popoverRow(it)).top }
 
         assertEquals("the rows are not in the reference's order: $tops", tops.sorted(), tops)
-        assertEquals("a row repeats a place", 5, tops.distinct().size)
+        assertEquals("a row repeats a place", 4, tops.distinct().size)
+        // The CC button in the top bar is the one way to the subtitles (design/mockups/player-settings-no-subtitles-ar.png).
+        compose.onAllNodesWithTag(PlayerTags.popoverRow("subtitles")).assertCountEquals(0)
     }
 
     /**
@@ -967,7 +969,7 @@ class PlayerLayoutTest {
     }
 
     @Test
-    fun `the quality, sound and subtitle rows open their sheets`() {
+    fun `the quality and sound rows open their sheets`() {
         val opened = mutableListOf<Sheet?>()
         compose.show(
             HANDSET,
@@ -979,9 +981,8 @@ class PlayerLayoutTest {
 
         compose.onNodeWithTag(PlayerTags.popoverRow("quality")).performClick()
         compose.onNodeWithTag(PlayerTags.popoverRow("audio")).performClick()
-        compose.onNodeWithTag(PlayerTags.popoverRow("subtitles")).performClick()
 
-        assertEquals(listOf<Sheet?>(Sheet.Quality, Sheet.Audio, Sheet.Subtitles), opened)
+        assertEquals(listOf<Sheet?>(Sheet.Quality, Sheet.Audio), opened)
     }
 
     /** The rows say what each setting is now, in the words the reference uses. */
@@ -990,7 +991,6 @@ class PlayerLayoutTest {
         compose.show(HANDSET, DeviceClass.Expanded, playingFilm().copy(sheet = Sheet.Settings))
 
         compose.onNodeWithText(text(R.string.player_quality_auto)).assertIsDisplayed()
-        compose.onNodeWithText(text(R.string.player_setting_off)).assertIsDisplayed()
         compose.onNodeWithText(text(R.string.player_aspect_fit)).assertIsDisplayed()
         compose.onNodeWithText(speedLabel(1f)).assertIsDisplayed()
     }

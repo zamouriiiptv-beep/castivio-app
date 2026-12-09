@@ -153,6 +153,17 @@ object CastivioIcons {
         "NextSolid", "M6 5.5v13L16 12z", "M18 5.5v13", size = Sizing.iconMd, filled = true,
     )
 
+    /**
+     * A film's ten seconds back and forward, drawn as the channel's previous and next are -- filled, at their size -- so the
+     * transport reads as one row on every screen (owner, 2026-12-09, `design/mockups/player-jump-icons-ar.png`).
+     */
+    val RewindSolid: ImageVector = strokeIcon(
+        "RewindSolid", "M11.5 6v12L3 12z", "M21 6v12l-8.5-6z", size = Sizing.iconMd, filled = true,
+    )
+    val FastForwardSolid: ImageVector = strokeIcon(
+        "FastForwardSolid", "M12.5 6v12L21 12z", "M3 6v12l8.5-6z", size = Sizing.iconMd, filled = true,
+    )
+
     val Previous: ImageVector = strokeIcon(
         "Previous", "M18 5.5v13L8 12z", "M6 5.5v13", size = Sizing.iconMd,
     )

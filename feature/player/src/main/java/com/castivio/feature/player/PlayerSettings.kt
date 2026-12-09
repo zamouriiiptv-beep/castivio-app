@@ -98,7 +98,7 @@ internal fun BoxScope.SettingsPopover(state: PlayerState, actions: PlayerActions
             .background(colors.chromePlate)
             .border(HAIRLINE, colors.chromePlateEdge, shape)
             .keepsFocus()
-            // Seven rows for a film: on the shortest phone they scroll rather than run off the screen.
+            // Six rows for a film: on the shortest phone they scroll rather than run off the screen.
             .verticalScroll(rememberScrollState())
             .padding(Spacing.xs)
             .testTag(PlayerTags.POPOVER),
@@ -179,23 +179,16 @@ private fun SettingLine(row: SettingRow, modifier: Modifier) {
 /**
  * The rows, in the reference's order, for this stream.
  *
- * **Speed and subtitles are a film's.** A channel has no length to play faster across and plays with its
- * subtitles off in both engines, so the rows are not drawn rather than drawn and refused -- the same rule
- * the top bar applies to the same two controls.
+ * **Speed is a film's.** A channel has no length to play faster across, so the row is not drawn rather than drawn
+ * and refused -- the same rule the top bar applies. The subtitles have no row at all: the CC button opens them.
  */
 @Composable
 private fun settingRows(state: PlayerState, actions: PlayerActions): List<SettingRow> {
     val live = state.request.isLive
     val quality = stringResource(R.string.player_quality_auto)
-    val off = stringResource(R.string.player_setting_off)
     // Worked out when the tracks change and not on every tick of the clock the state also carries.
     val locale = Locale.getDefault()
     val soundValue = remember(state.audioTracks, locale) { soundValue(state.audioTracks, locale) }
-    val subtitleValue = state.downloadedSubtitle
-        ?: remember(state.subtitleTracks, locale) {
-            state.subtitleTracks.firstOrNull { it.selected }?.let { soundName(it, locale) }
-        }
-        ?: off
     val aspectValue = aspectLabel(state.aspect)
     val speedValue = speedLabel(state.speed)
 
@@ -224,17 +217,8 @@ private fun settingRows(state: PlayerState, actions: PlayerActions): List<Settin
                 ),
             )
         }
-        if (!live) {
-            add(
-                SettingRow(
-                    key = "subtitles",
-                    icon = CastivioIcons.Subtitles,
-                    name = stringResource(R.string.player_sheet_subtitles),
-                    value = subtitleValue,
-                    onPick = { actions.onSheet(Sheet.Subtitles) },
-                ),
-            )
-        }
+        // No subtitles row (owner, 2026-12-09, design/mockups/player-settings-no-subtitles-ar.png): a film's CC button in the
+        // top bar opens their panel, and the same choice twice on one screen is one too many.
         add(
             SettingRow(
                 key = "aspect",

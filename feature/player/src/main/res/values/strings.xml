@@ -34,7 +34,6 @@
     <string name="player_previous">Previous channel</string>
     <string name="player_next">Next channel</string>
     <string name="player_fill">Fill the screen</string>
-    <string name="player_setting_off">Off</string>
 
     <!-- Live -->
     <string name="player_live">LIVE</string>
