@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio শুধু http এবং https লিঙ্ক খুলতে পারে।</string>
     <string name="problem_incomplete_host">এটি সম্পূর্ণ ঠিকানা বলে মনে হচ্ছে না।</string>
     <string name="problem_invalid_port">পোর্ট নম্বরটি সঠিক নয়।</string>
+    <string name="portal_device_address">এই ডিভাইসের MAC ঠিকানা</string>
+    <string name="portal_device_mag">এই MAG বক্সে পাওয়া গেছে</string>
+    <string name="portal_device_hint">এই ঠিকানাটি আপনার প্রদানকারীকে পাঠান, তিনি আপনাকে পোর্টালের লিংক পাঠাবেন।</string>
 </resources>

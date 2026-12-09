@@ -356,4 +356,36 @@ class M3uSpreadTest {
         /** A floor reached by subtracting `Float` dp cannot be asserted to the last bit. */
         const val TOLERANCE = 0.01f
     }
+
+    /**
+     * The portal's device address is counted before the density is chosen, so it never
+     * pushes Connect off a spread: the full block where the band holds it, one line
+     * where it does not, and the spread is not drawn where even the line would not fit.
+     */
+    @Test
+    fun `the portal's device address never pushes Connect off the spread`() {
+        var height = 300.dp
+        while (height <= 2160.dp) {
+            for (aspect in listOf(16f / 9f, 1.6f, 2f, 2.17f, 2.4f)) {
+                val width = height * aspect
+                for (tv in listOf(false, true)) {
+                    val m = metrics(width, height, tv)
+                    val b = m3uBand(m, height)
+                    if (!fitsSpread(width, b, device = true)) continue
+                    val s = m3uSpread(width - m.edge * 2, b, tv, device = true)
+                    val where = "${width.value.toInt()}x${height.value.toInt()} tv=$tv"
+                    assertTrue("$where: the address is counted", s.chrome.device > 0.dp)
+                    assertTrue("$where: the panel needs ${panelNeeds(s.chrome, s.button)} of $b", fits(panelNeeds(s.chrome, s.button), b))
+                }
+            }
+            height += 20.dp
+        }
+    }
+
+    @Test
+    fun `a 720p television draws the device address as the full block`() {
+        val s = m3uSpread(1157.dp, 560.dp, tv = true, device = true)
+        assertTrue(s.chrome.full)
+        assertEquals(DEVICE_BLOCK.value, s.chrome.device.value, 0.01f)
+    }
 }

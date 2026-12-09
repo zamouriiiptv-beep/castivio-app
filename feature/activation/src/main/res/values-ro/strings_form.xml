@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio poate deschide doar linkuri http și https.</string>
     <string name="problem_incomplete_host">Nu pare o adresă completă.</string>
     <string name="problem_invalid_port">Numărul portului nu este valid.</string>
+    <string name="portal_device_address">Adresa MAC a acestui dispozitiv</string>
+    <string name="portal_device_mag">Găsită în acest box MAG</string>
+    <string name="portal_device_hint">Trimite această adresă furnizorului tău, iar el îți va trimite adresa portalului.</string>
 </resources>

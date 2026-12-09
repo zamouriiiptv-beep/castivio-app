@@ -6,6 +6,7 @@ import com.castivio.domain.identity.DeviceIdentityAlgorithm
 import com.castivio.domain.identity.DeviceIdentityV1
 import com.castivio.domain.identity.IdentityProvenance
 import com.castivio.domain.identity.IdentitySeed
+import com.castivio.domain.identity.MacAddress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -48,7 +49,31 @@ class AndroidDeviceIdentityTest {
             .edit().clear().commit()
     }
 
-    private fun identity() = AndroidDeviceIdentity(context, sha256)
+    /** What the box under test reports: no MAG address unless a test says otherwise. */
+    private var boxAddress: MacAddress? = null
+
+    private fun identity() = AndroidDeviceIdentity(context, sha256, object : MagBoxAddress() {
+        override fun address(): MacAddress? = boxAddress
+    })
+
+    // ------------------------------------------------------------- a MAG box
+
+    @Test
+    fun `a new install on a MAG box is the box's own address`() {
+        boxAddress = MacAddress.parse("00:1A:79:4C:21:9E")
+
+        assertEquals("00:1A:79:4C:21:9E", identity().current().macAddress.value)
+        boxAddress = null
+        assertEquals("the address is kept, not read again", "00:1A:79:4C:21:9E", identity().current().macAddress.value)
+    }
+
+    @Test
+    fun `an install that already has an address keeps it on a MAG box`() {
+        val before = identity().current().macAddress
+        boxAddress = MacAddress.parse("00:1A:79:4C:21:9E")
+
+        assertEquals("a paid licence never moves", before, identity().current().macAddress)
+    }
 
     // ------------------------------------------------------------- determinism
 

@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio صرف http اور https لنکس کھول سکتا ہے۔</string>
     <string name="problem_incomplete_host">یہ مکمل پتا نہیں لگتا۔</string>
     <string name="problem_invalid_port">پورٹ نمبر درست نہیں ہے۔</string>
+    <string name="portal_device_address">اس آلے کا MAC پتہ</string>
+    <string name="portal_device_mag">اس MAG باکس میں ملا</string>
+    <string name="portal_device_hint">یہ پتہ اپنے فراہم کنندہ کو بھیجیں، وہ آپ کو پورٹل کا لنک بھیجیں گے۔</string>
 </resources>

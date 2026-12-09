@@ -98,6 +98,9 @@ import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
 import com.castivio.core.design.theme.boundedFraction
 import com.castivio.domain.activation.ActivationForm
+import com.castivio.domain.identity.MacAddress
+import com.castivio.domain.identity.MagAddress
+import com.castivio.core.design.components.ltrIsolate
 
 /**
  * The Xtream form: a name the user may give it, the server, the username and the
@@ -658,6 +661,8 @@ private fun M3uSpread(
     onSubmit: () -> Unit,
     /** See [PlaylistPanel]'s own parameter of the same name. */
     fieldMeasure: Dp,
+    /** See [PlaylistPanel]'s own parameter of the same name. */
+    deviceAddress: String? = null,
     modifier: Modifier = Modifier,
 ) {
     // **The band is the whole budget.** Nothing here scrolls and nothing may exceed
@@ -684,6 +689,7 @@ private fun M3uSpread(
             onUrl = onUrl,
             onSubmit = onSubmit,
             fieldMeasure = fieldMeasure,
+            deviceAddress = deviceAddress,
             modifier = Modifier.weight(1f),
         )
     }
@@ -869,6 +875,12 @@ private fun PlaylistPanel(
      * Connect and the note under it are untouched -- only the two inputs narrow.
      */
     fieldMeasure: Dp,
+    /**
+     * The portal's only: this device's address, shown and never typed. The user sends
+     * it to their provider, who answers with the portal URL. Its height is in
+     * [M3uChrome.device], which [m3uSpread] counted before choosing the density.
+     */
+    deviceAddress: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
@@ -958,6 +970,18 @@ private fun PlaylistPanel(
                     .widthIn(max = fieldMeasure)
                     .then(words.urlTag?.let { Modifier.testTag(it) } ?: Modifier),
             )
+
+            if (deviceAddress != null) {
+                DeviceAddressBlock(
+                    address = deviceAddress,
+                    full = chrome.full,
+                    modifier = Modifier
+                        .padding(top = if (chrome.full) chrome.fieldGap else Spacing.sm)
+                        .fillMaxWidth()
+                        .wrapContentWidth(Alignment.CenterHorizontally)
+                        .widthIn(max = fieldMeasure),
+                )
+            }
 
             Spacer(Modifier.height(chrome.actionGap))
             ConnectButton(
@@ -1113,6 +1137,8 @@ private fun SourceFormFrame(
     nameTag: String,
     urlTag: String,
     noteTag: String,
+    /** See [PlaylistPanel]'s; here always the one line, which [formFrame] counted. */
+    deviceAddress: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
@@ -1149,6 +1175,14 @@ private fun SourceFormFrame(
                 trailing = { PasteChip(enabled = enabled, onPaste = onUrl) },
                 modifier = Modifier.fillMaxWidth().testTag(urlTag),
             )
+
+            if (deviceAddress != null) {
+                DeviceAddressBlock(
+                    address = deviceAddress,
+                    full = false,
+                    modifier = Modifier.padding(top = Spacing.sm).fillMaxWidth(),
+                )
+            }
 
             Spacer(Modifier.height(frame.actionGap))
             ConnectButton(
@@ -1196,13 +1230,14 @@ private fun SourceFrameBox(
 /**
  * The Stalker portal form: a name the user may give it, and the address.
  *
- * ## Why there is no MAC on it
+ * ## Why the MAC is shown and never typed
  *
- * A portal does bind a subscription to a set-top box, and the handshake does carry an
- * address — but the user has already given their provider that address, off the
- * activation screen, which is how they got a portal URL in the first place. Castivio
- * holds it, so `StalkerHttpApi` sends it. Asking for it here would be asking somebody
- * to copy a number out of one screen of this application and into another.
+ * A portal binds a subscription to a set-top box, and the handshake carries an address.
+ * The user sends this device's address to their provider and gets the portal URL back,
+ * so the form shows it -- read-only, under the URL -- and `StalkerHttpApi` sends it.
+ * On a MAG box it is the box's own address (`MagBoxAddress`), the one a provider
+ * already knows; asking for it in a field would be asking somebody to copy a number
+ * out of this application and back into it (owner, 2026-12-09).
  *
  * ## Why it is this file and not a screen of its own
  *
@@ -1221,10 +1256,13 @@ internal fun PortalFormScreen(
     onSubmit: () -> Unit,
     /** The route's one answer to Back, raised by the header's chip. */
     onBack: () -> Unit,
+    /** This device's address, as the activation screen shows it. Null until it is read. */
+    deviceAddress: String? = null,
     modifier: Modifier = Modifier,
 ) {
     val tv = CastivioTheme.device.isTv
     val checked = form.checked
+    val shown = deviceAddress != null
 
     SourceFormScreen(
         title = stringResource(R.string.source_portal_title),
@@ -1237,8 +1275,8 @@ internal fun PortalFormScreen(
     ) { surface, surfaceHeight, m, band ->
         // The M3U screen with its own picture (owner, 2026-12-08): the same spread where it
         // fits, the same plain frame where it does not.
-        if (fitsSpread(surface, band)) {
-            val metrics = m3uSpread(maxWidth, band, tv)
+        if (fitsSpread(surface, band, device = shown)) {
+            val metrics = m3uSpread(maxWidth, band, tv, device = shown)
             M3uSpread(
                 metrics = metrics,
                 modifier = Modifier.align(Alignment.TopCenter).width(metrics.measure),
@@ -1267,9 +1305,13 @@ internal fun PortalFormScreen(
                 onUrl = onUrl,
                 onSubmit = onSubmit,
                 fieldMeasure = formMeasure(m.frame),
+                deviceAddress = deviceAddress,
             )
         } else {
-            val frame = formFrame(surface, surfaceHeight, band, m.bandTop, Sizing.minTarget(tv))
+            val frame = formFrame(
+                surface, surfaceHeight, band, m.bandTop, Sizing.minTarget(tv),
+                extra = if (shown) DEVICE_LINE else 0.dp,
+            )
             SourceFormFrame(
                 frame = frame,
                 fieldMeasure = formMeasure(m.frame),
@@ -1288,11 +1330,93 @@ internal fun PortalFormScreen(
                 nameTag = ActivationTags.PORTAL_NAME,
                 urlTag = ActivationTags.PORTAL_URL,
                 noteTag = ActivationTags.PORTAL_NOTE,
+                deviceAddress = deviceAddress,
                 modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(frame.height),
             )
         }
     }
 }
+
+/**
+ * This device's address on the portal form: read, never typed.
+ *
+ * A provider binds a Stalker subscription to an address, so the user sends this one
+ * to them and gets the portal URL back -- the field above. On a MAG box it is the
+ * box's own address, and the line says so; anywhere else it is Castivio's.
+ *
+ * [full] is the block in the approved drawing: a label, the address in a read-only
+ * box, and the sentence that says what to do with it. Where the band is short it is
+ * one line of the same facts, so Connect never moves below the screen for it.
+ */
+@Composable
+private fun DeviceAddressBlock(address: String, full: Boolean, modifier: Modifier = Modifier) {
+    val colors = CastivioTheme.colors
+    val mag = MacAddress.parse(address)?.let(MagAddress::isMag) == true
+    val label = stringResource(R.string.portal_device_address)
+    val found = stringResource(R.string.portal_device_mag)
+
+    if (!full) {
+        Text(
+            text = "$label: ${ltrIsolate(address)}" + if (mag) " · $found" else "",
+            style = CastivioType.bodySmall,
+            color = castivioDescriptionColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier.testTag(ActivationTags.PORTAL_DEVICE),
+        )
+        return
+    }
+
+    Column(modifier.testTag(ActivationTags.PORTAL_DEVICE)) {
+        Text(
+            text = label,
+            style = CastivioType.labelMedium,
+            color = colors.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(Spacing.xs))
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .height(DEVICE_BOX)
+                .clip(RoundedCornerShape(Radius.md))
+                .background(colors.homeCardSurface)
+                .border(BorderStroke(1.dp, colors.edgeCard), RoundedCornerShape(Radius.md))
+                .padding(horizontal = Spacing.lg),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = ltrIsolate(address),
+                // The drawing's 20px mono, not the activation screen's 28sp: this is a
+                // line in a form, and the panel's 420dp floor has the MAG note beside it.
+                style = CastivioType.titleMedium.copy(fontFamily = CastivioType.Mono),
+                color = colors.hueGreen,
+                maxLines = 1,
+            )
+            if (mag) {
+                Spacer(Modifier.weight(1f).padding(horizontal = Spacing.sm))
+                Text(
+                    text = found,
+                    style = CastivioType.bodySmall,
+                    color = castivioDescriptionColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        Spacer(Modifier.height(Spacing.xs))
+        Text(
+            text = stringResource(R.string.portal_device_hint),
+            style = CastivioType.bodySmall,
+            color = castivioDescriptionColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+private val DEVICE_BOX: Dp = 48.dp
 
 /**
  * The one action all three forms end on.
@@ -1371,7 +1495,7 @@ private fun ConnectButton(
  * Every figure is read off the approved 1280x720 drawing, whose stage is 1157.4 wide,
  * and every one of them is bounded — the rule `boundedFraction` exists for.
  */
-internal fun m3uSpread(width: Dp, band: Dp, tv: Boolean): M3uMetrics {
+internal fun m3uSpread(width: Dp, band: Dp, tv: Boolean, device: Boolean = false): M3uMetrics {
     // A ceiling on the drawing itself, not only on its parts. A 1920dp set reports a
     // stage of 1776, and two columns stretched across it are a television's worth of
     // air between a picture and the field it explains -- `Sizing.maxContentWidth`'s
@@ -1394,7 +1518,13 @@ internal fun m3uSpread(width: Dp, band: Dp, tv: Boolean): M3uMetrics {
     // The panel at full dress is 368dp of fixed parts plus its button. Where the band
     // cannot hold that, drawing it anyway would put Connect below the bottom of the
     // screen with no way to reach it -- which is the defect this replaced.
-    val chrome = m3uChrome(full = band >= PANEL_FIXED + button)
+    //
+    // The portal's device address is part of that sum where it is drawn: the full
+    // block where the band holds it, the one line where it does not.
+    val full = band >= PANEL_FIXED + (if (device) DEVICE_BLOCK else 0.dp) + button
+    val chrome = m3uChrome(full = full).let { base ->
+        if (device) base.copy(device = if (full) DEVICE_BLOCK else DEVICE_LINE) else base
+    }
 
     // The three cards only where the column can draw them properly. Three names at
     // 94dp are three names cut off; see [Facts].
@@ -1432,7 +1562,7 @@ internal fun pitchNeeds(chrome: M3uChrome): Dp =
 
 /** What the panel costs: its fixed parts at this density, plus the button it ends on. */
 internal fun panelNeeds(chrome: M3uChrome, button: Dp): Dp =
-    (if (chrome.full) PANEL_FIXED else PANEL_FIXED_COMPACT) + button
+    (if (chrome.full) PANEL_FIXED else PANEL_FIXED_COMPACT) + chrome.device + button
 
 /**
  * The source form's frame, from the surface and the band it is given.
@@ -1443,8 +1573,8 @@ internal fun panelNeeds(chrome: M3uChrome, button: Dp): Dp =
  * yields: the frame keeps a bottom margin equal to [bandTop] above it, and the gaps
  * shrink together where that frame is too short for them at full size.
  */
-internal fun formFrame(width: Dp, height: Dp, band: Dp, bandTop: Dp, button: Dp): FormFrameMetrics {
-    val floor = formFrameFloor(button)
+internal fun formFrame(width: Dp, height: Dp, band: Dp, bandTop: Dp, button: Dp, extra: Dp = 0.dp): FormFrameMetrics {
+    val floor = formFrameFloor(button) + extra
     val frame = (band - bandTop).coerceAtLeast(floor).coerceAtMost(band)
     val pad = height.boundedFraction(FRAME_PAD, Spacing.sm, Spacing.xl)
     val fieldGap = height.boundedFraction(FRAME_FIELD_GAP, Spacing.sm, Spacing.xl)
@@ -1621,6 +1751,8 @@ internal data class M3uChrome(
     val blurb: Boolean,
     val pitchTitleLines: Int,
     val pitchBodyLines: Int,
+    /** The portal's device address, where it is drawn; nothing on the other forms. */
+    val device: Dp = 0.dp,
 )
 
 internal fun m3uChrome(full: Boolean): M3uChrome =
@@ -1681,8 +1813,8 @@ internal fun m3uChrome(full: Boolean): M3uChrome =
  * @param width the surface, not the stage. The stage's own margins scale with it.
  * @param band [m3uBand].
  */
-internal fun fitsSpread(width: Dp, band: Dp): Boolean =
-    width >= SPREAD_MIN_WIDTH && band >= SPREAD_BAND_MIN
+internal fun fitsSpread(width: Dp, band: Dp, device: Boolean = false): Boolean =
+    width >= SPREAD_MIN_WIDTH && band >= SPREAD_BAND_MIN + if (device) DEVICE_LINE else 0.dp
 
 /**
  * The narrowest surface that holds two columns.
@@ -1751,6 +1883,12 @@ private val ART_MAX: Dp = 360.dp
  * + 16 pad. Compact: 12 + 40 head + 12 + 76 url + 12 + [button] + 4 + 20 + 12.
  */
 private val PANEL_FIXED: Dp = 354.dp
+
+/** The device address at full dress: its gap, label, read-only box and the hint under it. */
+internal val DEVICE_BLOCK: Dp = 112.dp
+
+/** The device address as one line, where the band or the frame is short. */
+internal val DEVICE_LINE: Dp = 28.dp
 private val PANEL_FIXED_COMPACT: Dp = 188.dp
 
 /** Label row 18 (`labelSmall` carries "optional"), `Spacing.xs`, a box at the touch floor. */

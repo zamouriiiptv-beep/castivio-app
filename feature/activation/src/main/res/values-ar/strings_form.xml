@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio يفتح روابط http و https فقط.</string>
     <string name="problem_incomplete_host">هذا لا يبدو عنوانًا كاملًا.</string>
     <string name="problem_invalid_port">رقم المنفذ غير صالح.</string>
+    <string name="portal_device_address">عنوان MAC هذا الجهاز</string>
+    <string name="portal_device_mag">وُجد في جهاز MAG هذا</string>
+    <string name="portal_device_hint">أرسل هذا العنوان إلى مزوّدك، وهو يرسل لك رابط البوابة.</string>
 </resources>

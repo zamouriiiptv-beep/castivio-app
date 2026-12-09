@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Το Castivio ανοίγει μόνο συνδέσμους http και https.</string>
     <string name="problem_incomplete_host">Δεν μοιάζει με πλήρη διεύθυνση.</string>
     <string name="problem_invalid_port">Ο αριθμός θύρας δεν είναι έγκυρος.</string>
+    <string name="portal_device_address">Διεύθυνση MAC αυτής της συσκευής</string>
+    <string name="portal_device_mag">Βρέθηκε σε αυτό το MAG</string>
+    <string name="portal_device_hint">Στείλτε αυτή τη διεύθυνση στον πάροχό σας και θα σας στείλει τη διεύθυνση της πύλης.</string>
 </resources>

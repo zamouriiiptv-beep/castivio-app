@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">A Castivio csak http és https hivatkozásokat tud megnyitni.</string>
     <string name="problem_incomplete_host">Ez nem tűnik teljes címnek.</string>
     <string name="problem_invalid_port">A portszám érvénytelen.</string>
+    <string name="portal_device_address">Az eszköz MAC-címe</string>
+    <string name="portal_device_mag">Ebben a MAG-boxban található</string>
+    <string name="portal_device_hint">Küldd el ezt a címet a szolgáltatódnak, és ő elküldi a portál címét.</string>
 </resources>

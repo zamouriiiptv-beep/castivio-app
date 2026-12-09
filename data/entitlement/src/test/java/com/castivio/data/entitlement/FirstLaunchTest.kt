@@ -186,7 +186,7 @@ private class Startup(
 
     val store = SealedEntitlementStore(sealed, dispatchers)
     val clockStore: ClockStore = SealedClockStore(sealed)
-    val identity: DeviceIdentity = AndroidDeviceIdentity(context, JvmSha256())
+    val identity: DeviceIdentity = AndroidDeviceIdentity(context, JvmSha256(), object : com.castivio.data.activation.MagBoxAddress() { override fun address() = null })
 
     val repository: EntitlementRepository = DefaultEntitlementRepository(
         store = store,

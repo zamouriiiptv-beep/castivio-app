@@ -115,6 +115,7 @@ internal object ActivationTags {
     const val PORTAL_HEADING = "activation.portalHeading"
     const val PORTAL_BACK = "activation.portalBack"
     const val PORTAL_NOTE = "activation.portalNote"
+    const val PORTAL_DEVICE = "activation.portalDevice"
 
     /**
      * The playlist screen's own header and its way back.

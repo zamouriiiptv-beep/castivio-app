@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio chỉ mở được liên kết http và https.</string>
     <string name="problem_incomplete_host">Đây có vẻ không phải là địa chỉ đầy đủ.</string>
     <string name="problem_invalid_port">Số cổng không hợp lệ.</string>
+    <string name="portal_device_address">Địa chỉ MAC của thiết bị này</string>
+    <string name="portal_device_mag">Tìm thấy trong hộp MAG này</string>
+    <string name="portal_device_hint">Gửi địa chỉ này cho nhà cung cấp, họ sẽ gửi cho bạn URL của cổng.</string>
 </resources>

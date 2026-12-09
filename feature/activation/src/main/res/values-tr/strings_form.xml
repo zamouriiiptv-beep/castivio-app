@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio yalnızca http ve https bağlantılarını açabilir.</string>
     <string name="problem_incomplete_host">Bu tam bir adres gibi görünmüyor.</string>
     <string name="problem_invalid_port">Bağlantı noktası numarası geçerli değil.</string>
+    <string name="portal_device_address">Bu cihazın MAC adresi</string>
+    <string name="portal_device_mag">Bu MAG kutusunda bulundu</string>
+    <string name="portal_device_hint">Bu adresi sağlayıcınıza gönderin, o da size portal adresini gönderir.</string>
 </resources>

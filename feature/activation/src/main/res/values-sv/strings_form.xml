@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio kan bara öppna http- och https-länkar.</string>
     <string name="problem_incomplete_host">Det ser inte ut som en fullständig adress.</string>
     <string name="problem_invalid_port">Portnumret är ogiltigt.</string>
+    <string name="portal_device_address">Enhetens MAC-adress</string>
+    <string name="portal_device_mag">Hittades i denna MAG-box</string>
+    <string name="portal_device_hint">Skicka den här adressen till din leverantör, så skickar de portalens URL.</string>
 </resources>

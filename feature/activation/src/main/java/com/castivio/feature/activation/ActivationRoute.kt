@@ -545,6 +545,7 @@ private fun Steps(
                 onUrl = activation::portalUrl,
                 onSubmit = activation::submit,
                 onBack = onBack,
+                deviceAddress = identity.address,
             )
 
             ActivationStep.SavedSources -> {

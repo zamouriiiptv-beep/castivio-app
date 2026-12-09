@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio 只能打开 http 和 https 链接。</string>
     <string name="problem_incomplete_host">这看起来不是完整的地址。</string>
     <string name="problem_invalid_port">端口号无效。</string>
+    <string name="portal_device_address">本设备的 MAC 地址</string>
+    <string name="portal_device_mag">在此 MAG 机顶盒中找到</string>
+    <string name="portal_device_hint">将此地址发送给您的服务商，对方会发给您门户网址。</string>
 </resources>

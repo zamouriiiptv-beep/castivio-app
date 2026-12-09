@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">http at https na link lang ang kayang buksan ng Castivio.</string>
     <string name="problem_incomplete_host">Mukhang hindi ito kumpletong address.</string>
     <string name="problem_invalid_port">Hindi wasto ang numero ng port.</string>
+    <string name="portal_device_address">MAC address ng device na ito</string>
+    <string name="portal_device_mag">Nakita sa MAG box na ito</string>
+    <string name="portal_device_hint">Ipadala ang address na ito sa iyong provider, at ipapadala niya sa iyo ang portal URL.</string>
 </resources>

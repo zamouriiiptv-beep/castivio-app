@@ -31,10 +31,11 @@ import javax.inject.Singleton
  *    exactly where it is, which is what [legacy] hands to the licence server so a paid
  *    entitlement can be moved across rather than stranded.
  *
- * No permission is declared for any of this, and no hardware address is read. Android
- * has not let an app read one since Marshmallow without privileged access, and it
- * would be the wrong input regardless: Wi-Fi addresses are randomised per network, and
- * a device on Ethernet or with no radio at all has nothing to read.
+ * No permission is declared for any of this, and a hardware address is read in one case
+ * only: a MAG box's, by [MagBoxAddress], because on a MAG box that address is the one the
+ * user's provider registers. Anywhere else it would be the wrong input: Android has not
+ * let an app read one since Marshmallow, Wi-Fi addresses are randomised per network, and
+ * a device with no radio at all has nothing to read.
  *
  * `Settings.Secure.ANDROID_ID` is not treated as a secret. It is scoped per signing
  * key on Android 8 and later, which is a stability property rather than a
@@ -46,6 +47,7 @@ import javax.inject.Singleton
 class AndroidDeviceIdentity @Inject constructor(
     @ApplicationContext private val context: Context,
     private val sha256: Sha256,
+    private val magBox: MagBoxAddress,
 ) : DeviceIdentity {
 
     private val prefs: SharedPreferences by lazy {
@@ -110,7 +112,10 @@ class AndroidDeviceIdentity @Inject constructor(
             return DeviceIdentityRecord(stored, version, seed.provenance)
         }
 
-        val mac = DeviceIdentityAlgorithm.derive(seed, sha256, version)
+        // **A MAG box is its own address** (owner, 2026-12-09, design/mockups/stalker-mac-field-ar.png): the one on its
+        // label, which its provider registers. Read once, on the first launch of a new install, and then stored like a
+        // derived one -- an install that already has an address keeps it, so no paid licence moves.
+        val mac = magBox.address() ?: DeviceIdentityAlgorithm.derive(seed, sha256, version)
         prefs.edit().putString(macKey(version), mac.value).apply()
         return DeviceIdentityRecord(mac, version, seed.provenance)
     }

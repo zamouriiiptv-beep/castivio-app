@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio može otvoriti samo http i https poveznice.</string>
     <string name="problem_incomplete_host">Ovo ne izgleda kao potpuna adresa.</string>
     <string name="problem_invalid_port">Broj porta nije valjan.</string>
+    <string name="portal_device_address">MAC adresa ovog uređaja</string>
+    <string name="portal_device_mag">Pronađeno u ovom MAG uređaju</string>
+    <string name="portal_device_hint">Pošaljite ovu adresu svom pružatelju usluge, a on će vam poslati adresu portala.</string>
 </resources>

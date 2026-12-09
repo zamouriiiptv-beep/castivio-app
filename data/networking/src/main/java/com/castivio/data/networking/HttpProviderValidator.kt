@@ -92,7 +92,9 @@ class HttpProviderValidator(
      */
     private fun validatePortal(source: PlaylistSource.Portal): Outcome<ProviderStatus> {
         val mac = deviceMac() ?: return Outcome.Failure(AppError.NOT_CONFIGURED)
-        val api = StalkerHttpApi(client, source.url, mac, userAgent)
+        // As a MAG box, as the import does: a portal that refuses anything else would otherwise accept the catalogue and
+        // refuse the check before it, which is the one step a user sees.
+        val api = StalkerHttpApi(client, source.url, mac)
 
         val session = when (val handshake = api.handshake()) {
             is Outcome.Failure -> return handshake

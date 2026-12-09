@@ -31,4 +31,7 @@
     <string name="problem_unsupported_scheme">Castivio で開けるのは http と https のリンクだけです。</string>
     <string name="problem_incomplete_host">完全なアドレスではないようです。</string>
     <string name="problem_invalid_port">ポート番号が無効です。</string>
+    <string name="portal_device_address">このデバイスの MAC アドレス</string>
+    <string name="portal_device_mag">この MAG ボックスで検出</string>
+    <string name="portal_device_hint">このアドレスをプロバイダーに送ると、ポータルの URL が届きます。</string>
 </resources>
