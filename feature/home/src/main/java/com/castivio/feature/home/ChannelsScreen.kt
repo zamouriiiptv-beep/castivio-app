@@ -1073,6 +1073,8 @@ internal fun HeaderSearchField(
         )
         // At the field's end, a stop of its own for the remote (owner, 2026-12-08, `design/mockups/voice-search-ar.png`).
         if (onVoice != null) {
+            // Room between the hint and the microphone, which an Arabic hint otherwise runs right up to (owner, 2026-12-09).
+            Spacer(Modifier.width(FIELD_INSET))
             VoiceButton(onClick = onVoice, size = m.header * FIELD_OF_HEADER * scale * MARK_OF_FIELD)
         }
     }
