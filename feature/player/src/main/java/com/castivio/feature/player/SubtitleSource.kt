@@ -10,12 +10,14 @@ import com.castivio.data.subtitles.SubtitleQuery
 import com.castivio.data.subtitles.SubtitleResult
 import com.castivio.data.subtitles.SubtitleTrack
 import com.castivio.domain.identity.DeviceIdentity
+import com.castivio.playback.api.FileEnds
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import java.io.ByteArrayInputStream
 import java.io.FileInputStream
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -56,11 +58,16 @@ interface SubtitleSource {
      *
      * [query] is what is being looked for, and it comes from the title the player was
      * opened with, or from what the viewer typed over it.
+     *
+     * [fileHash] is the hash of a streamed film, taken from the bytes the player already read
+     * of it (owner, 2026-12-09, `design/mockups/subtitle-auto-sync-ar.png`) -- see `FileEnds`.
+     * Null where the player did not read both ends, and the search goes by the name.
      */
     suspend fun search(
         url: String,
         query: SubtitleQuery,
         languages: List<String>,
+        fileHash: Long? = null,
     ): SubtitleResult<List<SubtitleOffer>>
 
     /** One of them, downloaded and parsed. Nothing is written to disk. */
@@ -97,8 +104,10 @@ class OpenSubtitles @Inject constructor(
         url: String,
         query: SubtitleQuery,
         languages: List<String>,
+        fileHash: Long?,
     ): SubtitleResult<List<SubtitleOffer>> = api.search(
-        hash = hash(url),
+        // A streamed film's hash, from the bytes the player read of it; a file on the device is hashed here.
+        hash = fileHash ?: hash(url),
         query = query,
         languages = languages,
     )
@@ -141,6 +150,17 @@ class OpenSubtitles @Inject constructor(
         const val CONTENT_SCHEME = "content://"
         const val READ = "r"
     }
+}
+
+/**
+ * OpenSubtitles' hash of a streamed film, from the first and last bytes the player kept of it -- see [FileEnds]. Null until
+ * both are whole: the search then goes by the name, as it always did for a stream.
+ */
+internal fun hashOf(ends: FileEnds): Long? {
+    val size = ends.size ?: return null
+    val head = ends.head() ?: return null
+    val tail = ends.tail() ?: return null
+    return runCatching { SubtitleHash.of(size) { at -> ByteArrayInputStream(if (at == 0L) head else tail) } }.getOrNull()
 }
 
 @Module

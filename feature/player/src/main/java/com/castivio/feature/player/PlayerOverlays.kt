@@ -1162,6 +1162,17 @@ private fun sheetRows(sheet: Sheet, state: PlayerState): List<SheetRow> = when (
         // before there is a downloaded track would be a control that does nothing.
         if (state.downloadedSubtitle != null) {
             add(heading(R.string.player_subtitle_sync))
+            // Stretched to the film's speed, where the subtitle was timed to a copy at another (owner, 2026-12-09,
+            // design/mockups/subtitle-auto-sync-ar.png). Said, not offered: the half-second rows below stay the correction.
+            state.subtitleSpeed?.let { speed ->
+                add(
+                    SheetRow(
+                        icon = CastivioIcons.Speed,
+                        name = stringResource(R.string.player_subtitle_speed),
+                        detail = stringResource(R.string.player_subtitle_speed_fixed, speed.subtitleRate, speed.filmRate),
+                    ),
+                )
+            }
             add(
                 SheetRow(
                     icon = CastivioIcons.Replay10,

@@ -8,10 +8,11 @@ import com.castivio.domain.PulsePhase
 import com.castivio.domain.TimeShiftChoice
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
-import com.castivio.playback.api.PlaybackError
-import com.castivio.playback.api.PlaybackDiagnosis
 import com.castivio.playback.api.PictureLevels
+import com.castivio.playback.api.PlaybackDiagnosis
+import com.castivio.playback.api.PlaybackError
 import com.castivio.playback.api.PlaybackSample
+import com.castivio.playback.api.SubtitleSpeed
 import com.castivio.playback.api.Track
 
 /**
@@ -138,6 +139,11 @@ data class PlayerState(
      * the downloaded track and not before it.
      */
     val subtitleOffsetMs: Long = 0,
+    /**
+     * The downloaded subtitle was timed to a copy at another speed, and is stretched to this film's: the subtitle sheet says so
+     * under its sync heading (owner, 2026-12-09, `design/mockups/subtitle-auto-sync-ar.png`). Null where no correction is due.
+     */
+    val subtitleSpeed: SubtitleSpeed? = null,
     val sheet: Sheet? = null,
     /**
      * Only ever true because the user asked. Nothing samples the engine until it is.

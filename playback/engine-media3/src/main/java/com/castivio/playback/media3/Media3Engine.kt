@@ -15,10 +15,10 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
-import androidx.media3.common.text.CueGroup
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
+import androidx.media3.common.text.CueGroup
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.container.NalUnitUtil
 import androidx.media3.datasource.DataSink
@@ -29,8 +29,8 @@ import androidx.media3.datasource.TeeDataSource
 import androidx.media3.datasource.TransferListener
 import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.DefaultLoadControl
-import androidx.media3.exoplayer.ExoPlaybackException
 import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlaybackException
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
@@ -45,31 +45,30 @@ import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
 import com.castivio.core.common.FrameSize
 import com.castivio.core.platform.DevDiagnostics
-import com.castivio.playback.api.FinalAddresses
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
+import com.castivio.playback.api.DecoderReport
+import com.castivio.playback.api.EngineId
+import com.castivio.playback.api.FileEnds
+import com.castivio.playback.api.FinalAddresses
+import com.castivio.playback.api.FormatReport
 import com.castivio.playback.api.HlsVerdicts
+import com.castivio.playback.api.HopLog
+import com.castivio.playback.api.HttpHops
 import com.castivio.playback.api.LiveCatchUp
 import com.castivio.playback.api.LiveCushion
 import com.castivio.playback.api.MeasuredRate
-import com.castivio.playback.api.NalStart
-import com.castivio.playback.api.bytesPerMsToBps
-import com.castivio.playback.api.perSecond
-import com.castivio.playback.api.DecoderReport
-import com.castivio.playback.api.FormatReport
-import com.castivio.playback.api.EngineId
-import com.castivio.playback.api.HopLog
-import com.castivio.playback.api.HttpHops
 import com.castivio.playback.api.MediaKind
-import com.castivio.playback.api.NearLiveHls
 import com.castivio.playback.api.MediaRequest
+import com.castivio.playback.api.NalStart
+import com.castivio.playback.api.NearLiveHls
 import com.castivio.playback.api.OpenAttemptLog
 import com.castivio.playback.api.OpenAttempts
 import com.castivio.playback.api.OpeningMarks
-import com.castivio.playback.api.PlaybackDiagnosis
 import com.castivio.playback.api.PictureLevels
+import com.castivio.playback.api.PlaybackDiagnosis
 import com.castivio.playback.api.PlaybackEngine
 import com.castivio.playback.api.PlaybackError
 import com.castivio.playback.api.PlaybackSample
@@ -83,12 +82,17 @@ import com.castivio.playback.api.TrackSet
 import com.castivio.playback.api.TrackType
 import com.castivio.playback.api.TsScanner
 import com.castivio.playback.api.VideoOutput
+import com.castivio.playback.api.bytesPerMsToBps
+import com.castivio.playback.api.perSecond
 import java.io.IOException
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import okhttp3.Call
 import okhttp3.Connection
 import okhttp3.ConnectionPool
@@ -98,9 +102,6 @@ import okhttp3.Handshake
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * ExoPlayer, behind Castivio's engine contract.
@@ -239,6 +240,16 @@ class Media3Engine(
     /** Where the film open now was redirected to, for its later requests; null for a channel. See [FinalAddresses]. */
     @Volatile
     private var finalAddresses: FinalAddresses? = null
+
+    /** The film open now's first and last bytes, kept from its own reads for the subtitle hash; null for a channel. */
+    @Volatile
+    private var ends: FileEnds? = null
+
+    /** The address [ends] watches: the film's own, as the player asks for it. */
+    @Volatile
+    private var endsUrl: String? = null
+
+    override val fileEnds: FileEnds? get() = ends
 
     /** The address of the live channel opened nearer the broadcast, or null: see [BurstSkippingDataSource]. */
     @Volatile
@@ -444,7 +455,11 @@ class Media3Engine(
      */
     private val probedHttp = DataSource.Factory {
         // A film's requests after its first go to where the first was redirected: see [FinalAddressDataSource].
-        val plain = http.createDataSource().let { source -> finalAddresses?.let { FinalAddressDataSource(source, it) } ?: source }
+        val redirected = http.createDataSource().let { source -> finalAddresses?.let { FinalAddressDataSource(source, it) } ?: source }
+        // Outside the redirect, so it sees the film's own address: its ends are kept for the subtitle hash -- see [FileEnds].
+        val watched = ends
+        val watchedUrl = endsUrl
+        val plain = if (watched != null && watchedUrl != null) FileEndsDataSource(redirected, watched, watchedUrl) else redirected
         val marks = transferMarks
         // The channel asked for nearer the broadcast: its held seconds are read and not shown. See [BurstSkip].
         val source = nearLiveTarget?.let { target ->
@@ -675,6 +690,9 @@ class Media3Engine(
         liveRequest = media.kind == MediaKind.LIVE
         // A film's own, for its later requests. Never a channel's: its server refuses a final address asked again.
         finalAddresses = if (liveRequest) null else FinalAddresses(SystemClock::elapsedRealtime)
+        // A film's ends, kept from the reads it makes anyway; a channel has no file to hash.
+        ends = if (liveRequest) null else FileEnds()
+        endsUrl = if (liveRequest) null else address
         // The seconds this channel holds against the network, starting where this kind of network last needed: see [LiveCushion].
         cushion = if (liveRequest) LiveCushion(networkKind(), SystemClock.elapsedRealtime()) else null
         // A playlist of segments (HLS) has no held seconds to skip: its own live offset already places it.

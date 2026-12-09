@@ -133,6 +133,8 @@
     <string name="player_subtitle_downloads_today">نُزّل اليوم: %1$d من %2$d</string>
     <string name="player_subtitle_unreadable">تعذّرت قراءة هذه الترجمة.</string>
     <string name="player_subtitle_sync">التزامن</string>
+    <string name="player_subtitle_speed">السرعة</string>
+    <string name="player_subtitle_speed_fixed">صُحّحت تلقائيًا · %1$s ← %2$s</string>
     <string name="player_subtitle_earlier">نصف ثانية أبكر</string>
     <string name="player_subtitle_later">نصف ثانية متأخر</string>
     <string name="player_subtitle_shift">%1$+.1f ث</string>

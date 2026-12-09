@@ -148,6 +148,8 @@
     <string name="player_subtitle_downloads_today">Downloaded today: %1$d of %2$d</string>
     <string name="player_subtitle_unreadable">That subtitle could not be read.</string>
     <string name="player_subtitle_sync">Timing</string>
+    <string name="player_subtitle_speed">Speed</string>
+    <string name="player_subtitle_speed_fixed">Corrected automatically · %1$s → %2$s</string>
     <string name="player_subtitle_earlier">Half a second earlier</string>
     <string name="player_subtitle_later">Half a second later</string>
     <!-- %1$.1f is the shift in seconds, signed: "+1.5 s". -->

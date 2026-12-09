@@ -6,45 +6,46 @@ import androidx.lifecycle.viewModelScope
 import com.castivio.core.common.AppError
 import com.castivio.core.common.Outcome
 import com.castivio.core.common.StreamQuality
-import com.castivio.domain.PlayerPulse
-import com.castivio.domain.TimeShiftAddress
-import com.castivio.domain.TimeShiftChoice
-import com.castivio.domain.TimeShiftSource
-import com.castivio.domain.TrackLanguage
-import com.castivio.domain.TrackLanguagePreferences
-import com.castivio.domain.PictureAdjustments
-import com.castivio.domain.PictureChoice
-import com.castivio.domain.AudioDelayPreference
-import com.castivio.domain.ScreenRateMatching
-import com.castivio.domain.TunnelingVerdict
-import com.castivio.playback.api.AspectMode
-import com.castivio.playback.api.EngineId
-import com.castivio.playback.api.EngineMemory
-import com.castivio.playback.api.FallbackPolicy
-import com.castivio.playback.api.MediaRequest
-import com.castivio.playback.api.OpeningMarks
-import com.castivio.playback.api.PictureLevels
-import com.castivio.playback.api.PlaybackEngine
-import com.castivio.playback.api.PlaybackDiagnosis
-import com.castivio.playback.api.PlaybackError
-import com.castivio.playback.api.PlayEvidence
-import com.castivio.playback.api.MediaKind
-import com.castivio.playback.api.PlaybackState
-import com.castivio.playback.api.PrimaryVerdict
-import com.castivio.playback.api.StreamQualityMonitor
-import com.castivio.playback.api.Track
-import com.castivio.playback.api.TrackType
-import com.castivio.playback.api.VideoOutput
-import com.castivio.playback.api.EngineFactory
-import com.castivio.playback.api.LiveCatchUp
-import com.castivio.playback.api.AudioDelay
-import com.castivio.playback.api.RefreshMatch
 import com.castivio.data.subtitles.SubtitleAllowance
 import com.castivio.data.subtitles.SubtitleFailure
 import com.castivio.data.subtitles.SubtitleOffer
 import com.castivio.data.subtitles.SubtitleQuery
 import com.castivio.data.subtitles.SubtitleResult
 import com.castivio.data.subtitles.SubtitleTrack
+import com.castivio.domain.AudioDelayPreference
+import com.castivio.domain.PictureAdjustments
+import com.castivio.domain.PictureChoice
+import com.castivio.domain.PlayerPulse
+import com.castivio.domain.ScreenRateMatching
+import com.castivio.domain.TimeShiftAddress
+import com.castivio.domain.TimeShiftChoice
+import com.castivio.domain.TimeShiftSource
+import com.castivio.domain.TrackLanguage
+import com.castivio.domain.TrackLanguagePreferences
+import com.castivio.domain.TunnelingVerdict
+import com.castivio.playback.api.AspectMode
+import com.castivio.playback.api.AudioDelay
+import com.castivio.playback.api.EngineFactory
+import com.castivio.playback.api.EngineId
+import com.castivio.playback.api.EngineMemory
+import com.castivio.playback.api.FallbackPolicy
+import com.castivio.playback.api.LiveCatchUp
+import com.castivio.playback.api.MediaKind
+import com.castivio.playback.api.MediaRequest
+import com.castivio.playback.api.OpeningMarks
+import com.castivio.playback.api.PictureLevels
+import com.castivio.playback.api.PlayEvidence
+import com.castivio.playback.api.PlaybackDiagnosis
+import com.castivio.playback.api.PlaybackEngine
+import com.castivio.playback.api.PlaybackError
+import com.castivio.playback.api.PlaybackState
+import com.castivio.playback.api.PrimaryVerdict
+import com.castivio.playback.api.RefreshMatch
+import com.castivio.playback.api.StreamQualityMonitor
+import com.castivio.playback.api.SubtitleSpeed
+import com.castivio.playback.api.Track
+import com.castivio.playback.api.TrackType
+import com.castivio.playback.api.VideoOutput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -267,6 +268,9 @@ class PlayerViewModel @Inject constructor(
      * reaches the screen is the caption for this moment, like every other caption.
      */
     private var downloaded: SubtitleTrack? = null
+
+    /** How [downloaded] is stretched to this film's speed; null where it is not. */
+    private var speed: SubtitleSpeed? = null
 
     /** Where a jump was aimed, held until the engine's own clock gets there. */
     private var seekTarget: Long? = null
@@ -1624,6 +1628,8 @@ class PlayerViewModel @Inject constructor(
                 url = current.request.url,
                 query = query,
                 languages = search.codes,
+                // The film's own hash, from the bytes the player already read of it: what finds the subtitle timed to this copy.
+                fileHash = engine?.fileEnds?.let(::hashOf),
             )
             val stage = when (outcome) {
                 is SubtitleResult.Found -> SubtitleHunt.Offers(outcome.value)
@@ -1709,6 +1715,9 @@ class PlayerViewModel @Inject constructor(
 
                 is SubtitleResult.Found -> {
                     downloaded = outcome.value
+                    // A subtitle found by this copy's hash was timed to it; any other is stretched where its speed is
+                    // another's -- see [SubtitleSpeed].
+                    speed = if (offer.matchesThisFile) null else SubtitleSpeed.between(offer.fps, engine?.frameRate()?.toDouble())
                     // Counted here: the file arrived, parsed, and is now what the caption
                     // layer draws from. That assignment is this application's "saved", since
                     // a subtitle deliberately never reaches the disk.
@@ -1725,6 +1734,7 @@ class PlayerViewModel @Inject constructor(
                         // where it was uploaded. So does a name match — the offset is the
                         // viewer's correction, not a guess this class is entitled to make.
                         subtitleOffsetMs = 0,
+                        subtitleSpeed = speed,
                         cues = emptyList(),
                         sheet = null,
                         subtitleSearch = spending(),
@@ -1752,9 +1762,11 @@ class PlayerViewModel @Inject constructor(
         noteInteraction()
         captionJob?.cancel(); captionJob = null
         downloaded = null
+        speed = null
         _state.value = _state.value?.copy(
             downloadedSubtitle = null,
             subtitleOffsetMs = 0,
+            subtitleSpeed = null,
             cues = emptyList(),
         )
     }
@@ -1794,7 +1806,9 @@ class PlayerViewModel @Inject constructor(
                 val running = engine
                 val current = _state.value
                 if (track != null && running != null && current != null) {
-                    val at = running.positionMs - current.subtitleOffsetMs
+                    val film = running.positionMs - current.subtitleOffsetMs
+                    // In the subtitle's own time: stretched where it was timed to a copy at another speed.
+                    val at = speed?.subtitleTimeOf(film) ?: film
                     val lines = track.at(at)?.lines.orEmpty()
                     if (lines != current.cues) _state.value = current.copy(cues = lines)
                 }

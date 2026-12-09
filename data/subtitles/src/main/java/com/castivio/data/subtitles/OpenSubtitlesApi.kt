@@ -53,6 +53,11 @@ data class SubtitleOffer(
     val season: Int? = null,
     val episode: Int? = null,
     val year: Int? = null,
+    /**
+     * The frame rate the subtitle was timed to, as the service gives it; null where it gives none. What the player compares
+     * with the film's to stretch a subtitle timed to a faster or slower copy -- see `SubtitleSpeed`.
+     */
+    val fps: Double? = null,
 )
 
 /**
@@ -410,6 +415,7 @@ class OpenSubtitlesApi(
                 season = feature?.number("season_number"),
                 episode = feature?.number("episode_number"),
                 year = feature?.number("year"),
+                fps = attributes.optDouble("fps").takeIf { it.isFinite() && it > 0 },
             )
         }
         // Unordered on purpose. The ranking belongs with the filter that knows what was

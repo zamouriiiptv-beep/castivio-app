@@ -5767,11 +5767,16 @@ class PlayerPathTest {
         val asked = mutableListOf<SubtitleQuery>()
         var downloads = 0
 
+        /** The film's own hash each search was given, if any. */
+        val hashes = mutableListOf<Long?>()
+
         override suspend fun search(
             url: String,
             query: SubtitleQuery,
             languages: List<String>,
+            fileHash: Long?,
         ): SubtitleResult<List<SubtitleOffer>> {
+            hashes += fileHash
             searches += languages
             asked += query
             return offers

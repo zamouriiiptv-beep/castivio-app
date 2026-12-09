@@ -115,6 +115,9 @@ class OpenSubtitlesApiTest {
 
         val offers = result.found()
         assertEquals(2, offers.size)
+        // The rate each was timed to, where the service says it: what the player stretches a subtitle by.
+        assertEquals(25.0, offers.single { it.fileId == 22L }.fps!!, 0.0)
+        assertEquals(null, offers.single { it.fileId == 11L }.fps)
     }
 
     /**
@@ -556,7 +559,7 @@ class OpenSubtitlesApiTest {
          */
         val TWO_RESULTS = """
             {"data":[
-              {"attributes":{"language":"en","download_count":99999,"moviehash_match":false,
+              {"attributes":{"language":"en","download_count":99999,"moviehash_match":false,"fps":25.0,
                 "release":"The.Road.2009.BluRay","files":[{"file_id":22,"file_name":"road-en.srt"}]}},
               {"attributes":{"language":"ar","download_count":12,"moviehash_match":true,
                 "release":"The.Road.2009.WEB","files":[{"file_id":11,"file_name":"road-ar.srt"}]}}

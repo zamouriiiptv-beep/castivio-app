@@ -243,6 +243,12 @@ interface PlaybackEngine {
     fun frameRate(): Float? = null
 
     /**
+     * The film's first and last bytes as the player read them, for the subtitle search's file hash -- see [FileEnds]. Null
+     * for a channel, and for an engine that does not keep them.
+     */
+    val fileEnds: FileEnds? get() = null
+
+    /**
      * Keeps a live channel near the broadcast: called by the player about once a second while one plays, and the
      * engine decides its own speed -- see [LiveCatchUp]. An engine that cannot change speed does nothing.
      */
