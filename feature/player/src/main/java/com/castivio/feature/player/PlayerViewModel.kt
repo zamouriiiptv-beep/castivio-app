@@ -8,6 +8,7 @@ import com.castivio.core.common.Outcome
 import com.castivio.core.common.StreamQuality
 import com.castivio.data.subtitles.SubtitleAllowance
 import com.castivio.data.subtitles.SubtitleFailure
+import com.castivio.data.subtitles.SubtitleFit
 import com.castivio.data.subtitles.SubtitleOffer
 import com.castivio.data.subtitles.SubtitleQuery
 import com.castivio.data.subtitles.SubtitleResult
@@ -1632,7 +1633,10 @@ class PlayerViewModel @Inject constructor(
                 fileHash = engine?.fileEnds?.let(::hashOf),
             )
             val stage = when (outcome) {
-                is SubtitleResult.Found -> SubtitleHunt.Offers(outcome.value)
+                // Best guess first when nothing matched the hash: same rate, same resolution, an ordinary release (owner, 2026-12-09).
+                is SubtitleResult.Found -> SubtitleHunt.Offers(
+                    SubtitleFit.ranked(outcome.value, engine?.frameRate()?.toDouble(), _state.value?.videoSize?.width),
+                )
                 is SubtitleResult.Refused -> SubtitleHunt.Failed(outcome.reason)
             }
             _state.value = _state.value?.let { it.copy(subtitleSearch = it.subtitleSearch.copy(hunt = stage)) }
