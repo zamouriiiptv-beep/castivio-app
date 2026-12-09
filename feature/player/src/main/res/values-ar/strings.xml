@@ -90,6 +90,8 @@
     <string name="player_network_title">تعذّر الوصول إلى المصدر</string>
     <string name="player_network_detail">لم يردّ أحد على هذا العنوان. تحقّق من اتصالك.</string>
     <string name="player_not_found_title">لا شيء على هذا العنوان</string>
+    <string name="player_provider_busy_title">القناة غير متاحة عند المزوّد الآن</string>
+    <string name="player_provider_busy_detail">خادم مزوّدك ردّ بأنه لا يستطيع البث في هذه اللحظة. الرابط صحيح، جرّب بعد قليل.</string>
     <string name="player_not_found_detail">الرابط لم يؤدِّ إلى شيء. مزوّدك يستطيع إخبارك إن كان قد تغيّر.</string>
 
     <string name="player_source_title">تعذّر فتح هذا الملف</string>

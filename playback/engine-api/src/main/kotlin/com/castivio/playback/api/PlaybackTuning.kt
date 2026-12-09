@@ -120,5 +120,7 @@ data class RetryPolicy(
             PlaybackError.SOURCE -> false
             PlaybackError.DRM -> false
             PlaybackError.NOT_FOUND -> false
+            // A refusing provider is not ridden out with more requests.
+            PlaybackError.PROVIDER_UNAVAILABLE -> false
         }
 }

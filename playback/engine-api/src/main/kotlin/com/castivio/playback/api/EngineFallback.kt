@@ -364,6 +364,8 @@ object FallbackPolicy {
         PlaybackError.DRM -> false
         PlaybackError.NETWORK -> false
         PlaybackError.NOT_FOUND -> false
+        // The other engine would ask the same busy server again.
+        PlaybackError.PROVIDER_UNAVAILABLE -> false
         PlaybackError.PERMISSION -> false
         PlaybackError.SOURCE -> false
     }
@@ -424,6 +426,7 @@ object FallbackPolicy {
         PlaybackError.DRM -> false
         PlaybackError.NETWORK -> false
         PlaybackError.NOT_FOUND -> false
+        PlaybackError.PROVIDER_UNAVAILABLE -> false
         PlaybackError.PERMISSION -> false
         PlaybackError.SOURCE -> false
     }

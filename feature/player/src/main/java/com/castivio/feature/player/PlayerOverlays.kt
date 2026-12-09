@@ -505,6 +505,9 @@ private fun failureCopy(reason: PlaybackError, catchUp: Boolean = false): Failur
         } else {
             FailureCopy(R.string.player_not_found_title, R.string.player_not_found_detail)
         }
+    // The provider answered and cannot serve now: the link is right, and the move is to wait (owner, 2026-12-09).
+    PlaybackError.PROVIDER_UNAVAILABLE ->
+        FailureCopy(R.string.player_provider_busy_title, R.string.player_provider_busy_detail)
     PlaybackError.PERMISSION, PlaybackError.SOURCE ->
         FailureCopy(R.string.player_source_title, R.string.player_source_detail)
     PlaybackError.TIMEOUT ->

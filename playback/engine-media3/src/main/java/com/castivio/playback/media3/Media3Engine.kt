@@ -556,6 +556,8 @@ class Media3Engine(
             // Dolby Vision read as the picture under it where the device cannot decode Dolby Vision (owner, 2026-12-08).
             DolbyVisionBaseExtractors(extractors),
         )
+            // A provider that answers 5xx is asked once more, two seconds later, and then left alone (owner, 2026-12-09).
+            .setLoadErrorHandlingPolicy(ProviderBusyPolicy())
 
         return ExoPlayer.Builder(appContext)
             .setRenderersFactory(renderers)
@@ -1774,6 +1776,8 @@ class Media3Engine(
         decoderFailure: MediaCodecRenderer.DecoderInitializationException?,
     ): PlaybackError {
         if (decoderFailure != null) return PlaybackError.DECODER_INIT
+        // The provider answered and said it cannot serve now, which is not "nothing at that address" (owner, 2026-12-09).
+        if (ProviderBusy.isBusy(error)) return PlaybackError.PROVIDER_UNAVAILABLE
         return when (error.errorCode) {
             PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND,
             PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,

@@ -432,6 +432,7 @@ class StreamQualityMonitor(private val traceSink: ((QualityTraceLine) -> Unit)? 
         private val CONNECTION_FAILURES = setOf(
             PlaybackError.NETWORK,
             PlaybackError.NOT_FOUND,
+            PlaybackError.PROVIDER_UNAVAILABLE,
             PlaybackError.SOURCE,
             PlaybackError.TIMEOUT,
         )

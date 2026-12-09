@@ -39,6 +39,7 @@ class FallbackPolicyTest {
             PlaybackError.DRM,
             PlaybackError.NETWORK,
             PlaybackError.NOT_FOUND,
+            PlaybackError.PROVIDER_UNAVAILABLE,
             PlaybackError.PERMISSION,
             PlaybackError.SOURCE,
         )
@@ -550,6 +551,7 @@ class FallbackPolicyTest {
             PlaybackError.DRM,
             PlaybackError.NETWORK,
             PlaybackError.NOT_FOUND,
+            PlaybackError.PROVIDER_UNAVAILABLE,
             PlaybackError.PERMISSION,
             PlaybackError.SOURCE,
         )

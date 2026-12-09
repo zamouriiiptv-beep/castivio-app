@@ -439,6 +439,15 @@ enum class PlaybackError {
     NOT_FOUND,
 
     /**
+     * The provider's server answered, and said it cannot serve now: a 5xx, most often 503 (owner, 2026-12-09).
+     *
+     * Kept apart from [NOT_FOUND] because the link is right and the viewer's next move is to wait, not to doubt the
+     * address, and apart from [NETWORK] because the viewer's own connection worked. Asking again at once is what a provider
+     * that is refusing reads as a misbehaving client, so it is asked once more, later, and then left alone.
+     */
+    PROVIDER_UNAVAILABLE,
+
+    /**
      * The bytes could not be opened for reading — as distinct from not existing.
      *
      * A `content://` URI whose grant was revoked, a file the process may not read, a
