@@ -19,6 +19,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -57,6 +58,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -430,7 +432,7 @@ internal fun MacActivationScreen(
  * the browser.
  */
 @Composable
-private fun SiteLine(m: Metrics, kinds: Rect, footTop: Float, origin: Offset) {
+private fun BoxScope.SiteLine(m: Metrics, kinds: Rect, footTop: Float, origin: Offset) {
     val colors = CastivioTheme.colors
     val uri = LocalUriHandler.current
     val density = LocalDensity.current
@@ -441,6 +443,10 @@ private fun SiteLine(m: Metrics, kinds: Rect, footTop: Float, origin: Offset) {
             .copy(brush = colors.primaryBrush, letterSpacing = 0.04.em, textAlign = TextAlign.Center),
         maxLines = 1,
         modifier = Modifier
+            // Pinned to the box's left edge before the offset. In Arabic the box's start is its right edge, so a line
+            // left at the start was placed at the right and then pushed a whole column further right, off the screen
+            // (owner, 2026-12-09).
+            .align(AbsoluteAlignment.TopLeft)
             // Absolute on purpose: the place is read from the root's coordinates, which are left to right in every
             // language, so a mirrored offset would put the line under the QR's panel in Arabic.
             .absoluteOffset {
