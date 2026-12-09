@@ -230,37 +230,23 @@ class ThemeColorsTest {
     }
 
 
-    /**
-     * Home's card is the same indigo as every other card and, since the owner's television showed the backdrop through a
-     * thin fill (2026-12-08), the same weight from corner to corner: one colour inside every frame.
-     */
+    /** One colour inside every frame, Home's included: the dark navy the owner chose (2026-12-09), opaque so nothing shows through. */
     @Test
-    fun `Home's card is the card's indigo, one colour corner to corner`() {
-        for ((name, ground) in listOf("dark" to dark)) {
-            val indigo = ground.cardIndigo
-            for (fill in listOf(ground.homeCardLit, ground.homeCardFoot)) {
-                assertEquals("$name's Home card keeps the indigo's red", indigo.red, fill.red, 0.001f)
-                assertEquals("$name's Home card keeps the indigo's green", indigo.green, fill.green, 0.001f)
-                assertEquals("$name's Home card keeps the indigo's blue", indigo.blue, fill.blue, 0.001f)
-            }
-            // A colour keeps its alpha in eight bits, so the weights are compared as colours and not as floats against a tolerance.
-            assertEquals("$name's Home card at its lit corner", indigo.copy(alpha = 0.26f), ground.homeCardLit)
-            assertEquals("$name's Home card at its foot", indigo.copy(alpha = 0.26f), ground.homeCardFoot)
+    fun `every frame is filled with the dark navy`() {
+        for (ground in listOf(dark)) {
+            assertEquals(Palette.FrameNavy, ground.homeCardLit)
+            assertEquals(Palette.FrameNavy, ground.homeCardFoot)
+            assertEquals(1f, Palette.FrameNavy.alpha)
         }
     }
 
-    /**
-     * What the owner photographed was a card a hair's breadth from its page (1.0 to 1.45), so the property that matters is
-     * that the card is an object on **either** ground: lit at its head, the page again at its foot, and an edge that can be
-     * seen. Measured on the flat ground, which is the weakest case -- the backdrop's glows only add to it.
-     */
+    /** The fill sits below the page and the indigo edge still stands off it, so a frame is seen by its edge. */
     @Test
-    fun `a card is an object on either ground`() {
+    fun `a frame is seen against the page by its edge`() {
         for ((name, ground) in listOf("dark" to dark)) {
             val page = ground.background
-            val lit = over(ground.cardIndigo, 0.26f, page)
             val edge = over(ground.cardIndigo, 0.5f, page)
-            assertTrue("$name: the card stands off the page (${contrast(lit, page)})", contrast(lit, page) >= 1.35f)
+            assertTrue("$name: the fill is darker than the page", Palette.FrameNavy.luminance() < page.luminance())
             assertTrue("$name: the edge can be seen (${contrast(edge, page)})", contrast(edge, page) >= 2.2f)
         }
     }

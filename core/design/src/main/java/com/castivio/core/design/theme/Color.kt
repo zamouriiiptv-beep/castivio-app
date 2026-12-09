@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 
 /**
@@ -285,6 +286,13 @@ object Palette {
      */
     val BackdropVoid = Color(0xFF141638)
 
+    /**
+     * Inside every frame: a dark navy a step below the page (owner, 2026-12-09, `design/mockups/frame-fill-compare-ar.png`).
+     * The indigo fill made white logos read as bright boxes and the chosen row hard to tell from its panel; on this the
+     * pictures, the logos and the focus carry the colour, and the frame's indigo edge still says where a panel ends.
+     */
+    val FrameNavy = Color(0xFF0D0E26)
+
     /** The slate's page: the same shape, lifted clear of the void. */
 
     /** Where the slate lands. The brightest ground Castivio draws, and still dark. */
@@ -353,18 +361,6 @@ private const val WELL_LIT = 0.75f
  * wordmark ends on than the azure it starts from, and is neither of them.
  */
 private const val CARD_INDIGO_MIX = 0.6f
-
-/**
- * The card's fill, one colour from corner to corner (owner, 2026-12-08). It was lit at one corner and nearly the page at
- * the other, and a fill that thin let the backdrop's glows through: on a television the inside of a frame read as patches
- * of two colours. Uniform and heavy enough to hide what is behind it, the way a form's fields already are.
- */
-private const val CARD_TOP_ALPHA = 0.26f
-private const val CARD_FOOT_ALPHA = CARD_TOP_ALPHA
-
-/** Home's cards are the same fill now: one card surface in the whole application. */
-private const val HOME_CARD_TOP_ALPHA = CARD_TOP_ALPHA
-private const val HOME_CARD_FOOT_ALPHA = CARD_TOP_ALPHA
 
 /** The card's edge: seen on the page and not a colour -- 2.3:1 against it, on either ground. */
 private const val CARD_EDGE_ALPHA = 0.5f
@@ -813,15 +809,13 @@ class CastivioColors(
      * Drawn first in `design/mockups/home-dark-ar.html`.
      */
     val cardSurface: Brush
-        get() = cardIndigo.let { indigo ->
-            Brush.linearGradient(listOf(indigo.copy(alpha = CARD_TOP_ALPHA), indigo.copy(alpha = CARD_FOOT_ALPHA)))
-        }
+        get() = SolidColor(Palette.FrameNavy)
 
-    /** [homeCardSurface] at its lit corner and at its far one: [cardIndigo] at [HOME_CARD_TOP_ALPHA] and [HOME_CARD_FOOT_ALPHA]. */
+    /** [homeCardSurface] at its lit corner and at its far one: the same [Palette.FrameNavy], one colour inside every frame. */
     val homeCardLit: Color
-        get() = cardIndigo.copy(alpha = HOME_CARD_TOP_ALPHA)
+        get() = Palette.FrameNavy
     val homeCardFoot: Color
-        get() = cardIndigo.copy(alpha = HOME_CARD_FOOT_ALPHA)
+        get() = Palette.FrameNavy
 
     /**
      * What a card on Home is filled with: the indigo of [cardSurface], calmer. The lit hero, the three section cards, the five
