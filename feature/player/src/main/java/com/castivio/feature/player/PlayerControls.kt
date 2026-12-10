@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
@@ -139,14 +140,6 @@ internal fun TopBar(state: PlayerState, actions: PlayerActions) {
             horizontalArrangement = Arrangement.spacedBy(barGap()),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PlayerButton(
-                icon = CastivioIcons.ArrowBack,
-                label = stringResource(R.string.player_back),
-                tag = PlayerTags.BACK,
-                onClick = actions.onBack,
-                shape = ControlShape.Round,
-            )
-
             Column(
                 Modifier
                     .weight(1f, fill = false)
@@ -425,6 +418,16 @@ private fun ActionCluster(state: PlayerState, actions: PlayerActions, modifier: 
                 onClick = { actions.onSheet(Sheet.More) },
             )
         }
+        // **The way back, at the far right, as on every other screen** (owner, 2026-12-10,
+        // `design/mockups/player-back-right-ar.png`): the last control of the bar, its arrow pointing to the edge it is at.
+        PlayerButton(
+            icon = CastivioIcons.ArrowBack,
+            label = stringResource(R.string.player_back),
+            tag = PlayerTags.BACK,
+            onClick = actions.onBack,
+            shape = ControlShape.Round,
+            mirrored = true,
+        )
     }
 }
 
@@ -1043,6 +1046,8 @@ internal fun RowScope.PlayerButton(
     tint: Color? = null,
     size: Dp? = null,
     iconSize: Dp? = null,
+    /** The glyph turned round: the way back at the bar's end points to it, as on every other screen. */
+    mirrored: Boolean = false,
 ) {
     val colors = CastivioTheme.colors
     val tv = CastivioTheme.device.isTv
@@ -1086,7 +1091,7 @@ internal fun RowScope.PlayerButton(
                     imageVector = icon,
                     contentDescription = label,
                     tint = ink,
-                    modifier = Modifier.size(
+                    modifier = Modifier.scale(scaleX = if (mirrored) -1f else 1f, scaleY = 1f).size(
                         minOf(
                             iconSize ?: when {
                                 // A remote is read from across a room: the glyph of an icon-only control grows with it.

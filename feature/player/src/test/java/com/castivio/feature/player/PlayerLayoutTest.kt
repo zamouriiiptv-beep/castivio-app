@@ -1180,7 +1180,8 @@ class PlayerLayoutTest {
         assertEquals("the panel is not at the end edge", root.right.value, panel.right.value, 0.5f)
         assertEquals("the panel is not the width the design gives it", expected.value, panel.width.value, 0.5f)
         assertTrue("the pill ${pill.left}..${pill.right} is under the panel from ${panel.left}", pill.right <= panel.left + TOLERANCE)
-        assertTrue("the way back is under the panel", back.right <= panel.left + TOLERANCE)
+        // The way back is the top bar's last control, at the end edge the panel opens over; Back closes the panel first.
+        assertTrue("the way back is not at the end edge", back.left >= panel.left - TOLERANCE)
     }
 
     @Test
@@ -1623,7 +1624,10 @@ class PlayerLayoutTest {
         compose.onNodeWithContentDescription(text(R.string.player_favorite_add)).assertIsDisplayed()
     }
 
-    /** The reference is drawn left to right and so is the player, in Arabic too: the way back at the left, the gear at the right. */
+    /**
+     * The player is drawn left to right, in Arabic too: the title at the left, the controls at the right, and the way back the
+     * last of them, at the far right as on every other screen (owner, 2026-12-10).
+     */
     @Test
     fun `the top bar reads left to right in Arabic`() {
         compose.show(HANDSET, DeviceClass.Expanded, playingFilm(), LayoutDirection.Rtl)
@@ -1631,9 +1635,11 @@ class PlayerLayoutTest {
         val back = compose.bounds(PlayerTags.BACK)
         val title = compose.bounds(PlayerTags.TITLE)
         val more = compose.bounds(PlayerTags.MORE)
+        val gear = compose.bounds(PlayerTags.SETTINGS)
 
-        assertTrue("the way back is not at the left: ${back.left} against ${title.left}", back.right <= title.left + TOLERANCE)
         assertTrue("the rest is not at the right: ${more.left} against ${title.right}", more.left >= title.right - TOLERANCE)
+        assertTrue("the way back is not the last control: ${back.left} against ${more.right}", back.left >= more.right - TOLERANCE)
+        assertTrue("the way back is not after the gear: ${back.left} against ${gear.right}", back.left >= gear.right - TOLERANCE)
     }
 
     /**
