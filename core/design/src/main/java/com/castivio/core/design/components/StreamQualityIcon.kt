@@ -39,7 +39,7 @@ import com.castivio.core.design.theme.Sizing
  *
  * Not a control. It takes no focus and no press, so a remote never lands on it and a thumb never has to avoid it; it is
  * read by a screen reader as a sentence, through its description. The same sentence is the glyph's name in every language
- * the application has. Drawn only for a [quality]: with none the slot keeps its size and shows nothing, so the controls
+ * the application has. Drawn for a [quality], or all grey while [measuring]: with neither the slot keeps its size and shows nothing, so the controls
  * beside it do not move when a rating arrives or goes.
  *
  * Symmetric about its own vertical axis, so it reads the same in both directions and mirrors nothing.
@@ -48,6 +48,7 @@ import com.castivio.core.design.theme.Sizing
 fun StreamQualityIcon(
     quality: StreamQuality?,
     modifier: Modifier = Modifier,
+    measuring: Boolean = false,
     size: Dp = if (CastivioTheme.device.isTv) Sizing.iconLg else Sizing.iconMd,
 ) {
     val colors = CastivioTheme.colors
@@ -66,13 +67,15 @@ fun StreamQualityIcon(
         StreamQuality.GOOD -> colors.signalGood
         StreamQuality.POOR -> colors.signalPoor
         StreamQuality.BAD -> colors.signalBad
-        null -> Color.Transparent
+        null -> if (measuring) colors.onBackgroundMuted else Color.Transparent
     }
     val lit = when (quality) {
         StreamQuality.EXCELLENT -> ARCS
         StreamQuality.GOOD -> ARCS - 1
         StreamQuality.POOR -> ARCS - 2
-        StreamQuality.BAD, null -> 0
+        StreamQuality.BAD -> 0
+        // Measuring (owner, 2026-12-10): the whole mark in grey from the first second, coloured once the reading is sure.
+        null -> if (measuring) ARCS else 0
     }
     val slot = Modifier.size(size)
     Canvas(
@@ -80,7 +83,7 @@ fun StreamQualityIcon(
             .then(slot)
             .then(if (description != null) Modifier.semantics { contentDescription = description } else Modifier),
     ) {
-        if (quality == null) return@Canvas
+        if (quality == null && !measuring) return@Canvas
         val width = this.size.width
         val stroke = Stroke(width = width * STROKE_OF_SIZE, cap = StrokeCap.Round)
         val centre = Offset(width / 2f, this.size.height * CENTRE_Y)

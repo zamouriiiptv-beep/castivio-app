@@ -368,7 +368,11 @@ private fun ActionCluster(state: PlayerState, actions: PlayerActions, modifier: 
         // press -- and its slot keeps its size when there is no rating, so what is beside it does not move when one
         // arrives. Not drawn for a file on the device, which has no connection to rate.
         if (!isDeviceFile(state.request.url)) {
-            StreamQualityIcon(quality = state.quality, modifier = Modifier.testTag(PlayerTags.STREAM_QUALITY))
+            StreamQualityIcon(
+                quality = state.quality,
+                modifier = Modifier.testTag(PlayerTags.STREAM_QUALITY),
+                measuring = state.picture is Picture.Playing || state.picture is Picture.Buffering,
+            )
         }
         val favorite = state.favorite
         val onFavorite = actions.onFavorite
