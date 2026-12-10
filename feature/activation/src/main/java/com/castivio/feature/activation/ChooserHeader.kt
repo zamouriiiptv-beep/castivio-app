@@ -189,6 +189,9 @@ internal fun ChooserHeader(
                         // Drawn as Home draws its own, four fifths of the band (owner, 2026-12-10): at the touch target's
                         // size it was the largest thing in the header. Its hit area is still the target's.
                         drawnSize = m.header * BACK_DRAWN,
+                        // Pointing right in every language, as Home's does (owner, 2026-12-10): the way back sits at the
+                        // right of the band, beside the clock, on every screen, and points where it sits.
+                        atEnd = true,
                     )
                     CastivioHeaderRule(m.frame)
                     CastivioClock(
