@@ -1,5 +1,9 @@
 package com.castivio.feature.home
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.Modifier
 import androidx.compose.runtime.Composable
 import com.castivio.domain.SortOrder
 
@@ -41,7 +45,23 @@ internal fun BoardHeader(
     /** The field's listening window, made by the screen so its empty board can open it again: see [BoardBand]. */
     voice: VoiceSearch? = null,
 ) {
-    val control: (@Composable () -> Unit)? = if (order == null) null else ({ SortChip(order, m, onOrder) })
+    // A board with no order keeps the control's room, empty: the field, the clock and the way back then stand exactly where
+    // they do on the channels' band, instead of spreading over the space the control would have had (owner, 2026-12-10).
+    val control: @Composable () -> Unit = if (order == null) {
+        {
+            SortChip(
+                SortOrder.PROVIDER,
+                m,
+                onClick = {},
+                modifier = Modifier
+                    .focusProperties { canFocus = false }
+                    .clearAndSetSemantics {}
+                    .alpha(0f),
+            )
+        }
+    } else {
+        { SortChip(order, m, onOrder) }
+    }
     BoardBand(
         m = m,
         searchText = searchText,

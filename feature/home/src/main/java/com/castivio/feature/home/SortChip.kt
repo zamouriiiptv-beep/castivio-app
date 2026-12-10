@@ -1,5 +1,6 @@
 package com.castivio.feature.home
 
+import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Tune
@@ -16,7 +17,7 @@ import com.castivio.domain.SortOrder
  * the radio go round four orders of their rows, and the channels go between two orders of their bouquets.
  */
 @Composable
-internal fun SortChip(order: SortOrder, m: ChannelsMetrics, onClick: () -> Unit) {
+internal fun SortChip(order: SortOrder, m: ChannelsMetrics, onClick: () -> Unit, modifier: Modifier = Modifier) {
     CastivioChip(
         text = stringResource(R.string.browse_sort, stringResource(order.label)),
         onClick = onClick,
@@ -25,5 +26,6 @@ internal fun SortChip(order: SortOrder, m: ChannelsMetrics, onClick: () -> Unit)
         padH = m.controlPadH,
         padV = m.badgePadV,
         trailingIcon = Icons.Rounded.KeyboardArrowDown,
+        modifier = modifier,
     )
 }
