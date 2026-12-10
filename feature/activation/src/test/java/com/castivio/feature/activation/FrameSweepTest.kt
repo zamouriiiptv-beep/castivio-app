@@ -550,10 +550,12 @@ class FrameSweepTest {
                         "${panel.left}..${panel.right}",
                     box.left >= panel.left && box.right <= panel.right,
                 )
+                // Vertically the header may rise into the stage's top margin (owner, 2026-12-10): Home's header has its
+                // middle a little higher than this stage's band would put it. It stays on the display.
                 assertTrue(
                     "$pass: $what runs past the stage vertically — ${box.top}..${box.bottom} " +
                         "of ${panel.top}..${panel.bottom}",
-                    box.top >= panel.top && box.bottom <= panel.bottom,
+                    box.top >= panel.top - pass.frame.stageTop && box.bottom <= panel.bottom,
                 )
             }
         }

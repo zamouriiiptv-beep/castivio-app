@@ -345,6 +345,10 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
     fun byText(what: String, text: String, min: Dp = 1.dp) =
         placed(what, min) { onNodeWithText(text, substring = true) }
 
+    /** The whole text and nothing else: the welcome line on a television says "Add your playlist" inside a sentence. */
+    fun byWholeText(what: String, text: String, min: Dp = 1.dp) =
+        placed(what, min) { onNodeWithText(text) }
+
     fun byDescription(what: String, description: String, min: Dp = 1.dp) =
         placed(what, min) { onNodeWithContentDescription(description, substring = true) }
 
@@ -405,7 +409,7 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
     byTag("Language", ActivationTags.ACT_LANGUAGE, min = target)
     byTag("Exit", ActivationTags.ACT_EXIT, min = target)
 
-    byText("the heading", "Add your playlist")
+    byWholeText("the heading", "Add your playlist")
     byTag("the M3U kind", ActivationTags.ACT_M3U, min = target)
     byTag("the Xtream kind", ActivationTags.ACT_XTREAM, min = target)
     byTag("the Stalker kind", ActivationTags.ACT_STALKER, min = target)
