@@ -77,3 +77,17 @@ private fun Modifier.castivioStage(edge: Dp, top: Dp, bottom: Dp): Modifier = co
         bottom = bottom,
     )
 }
+
+/**
+ * Home's header inside a [castivioStage] (owner, 2026-12-10): Home keeps the display's cut-out *and* the frame's edge on
+ * each side, a stage keeps the larger of the two. Added inside a stage's header, the difference -- the smaller of the two
+ * on each side -- puts the logo and the clock where Home draws them. Only the header moves; what is under it does not.
+ */
+fun Modifier.castivioHomeHeaderInset(metrics: CastivioMetrics): Modifier = composed {
+    val insets = WindowInsets.safeDrawing.asPaddingValues()
+    val direction = LocalLayoutDirection.current
+    padding(
+        start = minOf(metrics.edge, insets.calculateStartPadding(direction)),
+        end = minOf(metrics.edge, insets.calculateEndPadding(direction)),
+    )
+}

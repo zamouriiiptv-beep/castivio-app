@@ -73,6 +73,7 @@ import com.castivio.core.design.components.ltrIsolate
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.Motion
 import com.castivio.core.design.theme.MotionLevel
+import com.castivio.core.design.theme.castivioHomeHeaderInset
 import com.castivio.core.design.theme.castivioStage
 import com.castivio.domain.entitlement.EntitlementState
 import com.castivio.domain.entitlement.Plan
@@ -188,11 +189,11 @@ private fun Header(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
             // The one header (owner, 2026-12-10): its middle where every screen's header has its middle.
-            modifier.offset(y = frame.bandShift(m.header)),
+            modifier.offset(y = frame.bandShift(m.header)).castivioHomeHeaderInset(frame),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
         ) {
-            CastivioLockup(markSize = frame.mark, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
+            CastivioLockup(markSize = frame.brand, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
             Spacer(Modifier.weight(1f))
             CastivioHeaderRule(frame)
             Row(
@@ -235,7 +236,7 @@ private fun Header(
                 )
             }
             CastivioHeaderRule(frame)
-            CastivioClock(fsTime = frame.clockTime, fsDate = frame.clockDate)
+            CastivioClock(fsTime = frame.fsTitle, fsDate = frame.fsChip)
         }
     }
 }

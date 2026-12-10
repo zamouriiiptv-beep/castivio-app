@@ -102,6 +102,7 @@ import com.castivio.core.design.components.CopyButton
 import com.castivio.core.design.components.QrPlate
 import com.castivio.core.design.components.castivioFocusScale
 import com.castivio.core.design.components.emphasiseNumber
+import com.castivio.core.design.theme.castivioHomeHeaderInset
 import com.castivio.core.design.theme.CastivioMetrics
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.design.theme.CastivioType
@@ -542,11 +543,12 @@ private fun Header(
                 // Nothing below moves.
                 Modifier
                     .fillMaxSize()
-                    .offset(y = frame.bandShift(m.header)),
+                    .offset(y = frame.bandShift(m.header))
+                    .castivioHomeHeaderInset(frame),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
             ) {
-                CastivioLockup(markSize = frame.mark, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
+                CastivioLockup(markSize = frame.brand, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
                 // The name, in the middle of the room the lockup and the buttons leave, and
                 // never across either: a longer language's name shrinks to fit rather than
                 // running into Refresh on a short phone (2026-12-01).
@@ -628,7 +630,7 @@ private fun Header(
                     )
                 }
                 CastivioHeaderRule(frame)
-                CastivioClock(fsTime = frame.clockTime, fsDate = frame.clockDate)
+                CastivioClock(fsTime = frame.fsTitle, fsDate = frame.fsChip)
             }
         }
     }

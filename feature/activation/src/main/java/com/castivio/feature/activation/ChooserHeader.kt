@@ -36,6 +36,7 @@ import com.castivio.core.design.components.castivioBodyStyle
 import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.components.castivioTitleStyle
 import com.castivio.core.design.theme.CastivioTheme
+import com.castivio.core.design.theme.castivioHomeHeaderInset
 
 /**
  * The header every step of this flow wears: mark, name, question, and the way back.
@@ -103,7 +104,7 @@ internal fun ChooserHeader(
         height = m.header,
         gap = m.headGap,
         // The one header (owner, 2026-12-10): its middle where every screen's header has its middle.
-        modifier = modifier.fillMaxWidth().offset(y = m.frame.bandShift(m.header)),
+        modifier = modifier.fillMaxWidth().offset(y = m.frame.bandShift(m.header)).castivioHomeHeaderInset(m.frame),
         subtitleHeight = m.subBand,
         subtitle = subtitle?.let { line ->
             {
@@ -119,7 +120,7 @@ internal fun ChooserHeader(
         },
         lockup = {
             CastivioLockup(
-                markSize = m.frame.mark,
+                markSize = m.frame.brand,
                 wordSize = (m.fsTitle.value * WORD_RATIO).sp,
                 modifier = Modifier.testTag(ActivationTags.HEADER_MARK),
             )
@@ -180,11 +181,11 @@ internal fun ChooserHeader(
                     horizontalArrangement = Arrangement.spacedBy(m.chipsGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // The clock, then the way back at the band's far end, at the sizes the channel board draws them
-                    // (owner, 2026-12-10): one header on every screen, less the search and the order.
+                    // The clock at Home's size, then the way back at the band's far end at the channel board's
+                    // (owner, 2026-12-10): Home's header, with the way back Home does not have.
                     CastivioClock(
-                        fsTime = m.frame.clockTime,
-                        fsDate = m.frame.clockDate,
+                        fsTime = m.frame.fsTitle,
+                        fsDate = m.frame.fsChip,
                         modifier = Modifier.testTag(ActivationTags.HEADER_CLOCK),
                     )
                     CastivioBackButton(
