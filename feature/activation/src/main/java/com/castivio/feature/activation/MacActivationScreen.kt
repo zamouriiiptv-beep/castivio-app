@@ -861,11 +861,9 @@ private fun Identifiers(
     val clipboard = LocalClipboardManager.current
     val address = identity.address
     val colors = CastivioTheme.colors
-    // The identifiers from the column's leading edge -- the edge "Add your playlist" and the
-    // first kind start from -- and the licence at the far end of the Mac's line, so neither
-    // side of the band is left empty (owner, 2026-12-10, `add-playlist-balance-en.png`). The
-    // band follows the reading direction; each identifier still reads left to right.
-    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+    // The identifiers on the right in every language, as they were, and the licence on the
+    // left, on the Mac's line, so that side of the band is not left empty (owner, 2026-12-10).
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -873,11 +871,17 @@ private fun Identifiers(
                 .testTag(ActivationTags.IDENTITY),
             verticalAlignment = Alignment.Top,
         ) {
+            identity.licenceBadge?.let { badge ->
+                // Centred on the Mac's line; its words in the reading direction.
+                CompositionLocalProvider(LocalLayoutDirection provides reading) {
+                    Box(Modifier.height(m.idRow), contentAlignment = Alignment.Center) { LicenceChip(m, badge) }
+                }
+            }
+            Spacer(Modifier.weight(1f))
             Column(
-                horizontalAlignment = Alignment.Start,
+                horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(m.idRowGap),
             ) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Identifier(
                     label = MAC_LABEL,
                     value = address ?: ADDRESS_PLACEHOLDER,
@@ -914,12 +918,6 @@ private fun Identifiers(
                         modifier = Modifier.testTag(ActivationTags.KEY_CAPSULE),
                     )
                 }
-                }
-            }
-            Spacer(Modifier.weight(1f))
-            identity.licenceBadge?.let { badge ->
-                // Centred on the Mac's line.
-                Box(Modifier.height(m.idRow), contentAlignment = Alignment.Center) { LicenceChip(m, badge) }
             }
         }
     }
