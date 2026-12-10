@@ -127,7 +127,8 @@ internal data class SourceMetrics(
     val edge get() = frame.edge
     val stageTop get() = frame.stageTop
     val stageBottom get() = frame.stageBottom
-    val header get() = frame.header
+    /** The first screen's band height, so the header does not jump between them (owner, 2026-12-10). */
+    val header get() = maxOf(frame.header, frame.touchTarget)
     val headGap get() = frame.headGap
     val brand get() = frame.brand
     val back get() = frame.chip

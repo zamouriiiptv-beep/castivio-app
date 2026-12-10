@@ -284,17 +284,17 @@ private fun GlyphTitle(
 }
 
 /** The wordmark against the question — the activation screen's figure, unchanged. */
-private const val WORD_RATIO = 0.80f
+private const val WORD_RATIO = 0.75f
 
 /* The mark beside the name, as multiples of the name's own type step, so it is the same
  * picture on a phone and on a television: the size, the air before the name, and how
  * far past a disc's own light the halo is pushed -- further than a field's glyph,
  * because this one is read from across the room. */
-private const val TITLE_GLYPH = 1.35f
-private const val TITLE_GLYPH_GAP = 0.5f
+private const val TITLE_GLYPH = 1.05f
+private const val TITLE_GLYPH_GAP = 0.4f
 
 /** The glyph against its disc. */
-private const val DISC_GLYPH = 0.55f
+private const val DISC_GLYPH = 0.6f
 
 /* The badge on the mark's corner, as fractions of the mark: its type, how far it
  * stands out past the mark's edge and below it, its corner and its side padding. */
