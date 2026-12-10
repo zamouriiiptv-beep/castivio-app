@@ -62,6 +62,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -286,6 +287,8 @@ private fun XtreamFrame(
     // Hidden each time the screen is opened. Saveable, so a configuration change in the
     // middle of typing does not hide it again under the user's thumb.
     var revealed by rememberSaveable { mutableStateOf(false) }
+    // Whether the remote is on the password field or its show and hide: see [RevealToggle]'s `reachable`.
+    var passwordFocused by remember { mutableStateOf(false) }
 
     // A flag rather than the inset itself, so the frame recomposes when the keyboard
     // comes and goes and not on every frame of the keys sliding in.
@@ -409,11 +412,18 @@ private fun XtreamFrame(
                 // theirs -- the same Paste at the same inset -- so the three are one
                 // height, and the show and hide is a target as tall as that Paste.
                 leading = {
-                    RevealToggle(revealed = revealed, enabled = enabled, onToggle = { revealed = !revealed })
+                    RevealToggle(
+                        revealed = revealed,
+                        enabled = enabled,
+                        onToggle = { revealed = !revealed },
+                        // On a television only from the password itself, by Left: it sits under the username's input,
+                        // and Down from there went to it rather than to the password (owner, 2026-12-10).
+                        reachable = !CastivioTheme.device.isTv || passwordFocused,
+                    )
                 },
                 trailing = { PasteChip(enabled = enabled, onPaste = onPassword) },
                 errorBelow = frame.scroll,
-                modifier = Modifier.fillMaxWidth().testTag(ActivationTags.XTREAM_PASSWORD),
+                modifier = Modifier.fillMaxWidth().onFocusChanged { passwordFocused = it.hasFocus }.testTag(ActivationTags.XTREAM_PASSWORD),
             )
 
             Spacer(Modifier.height(frame.actionGap))
@@ -454,6 +464,8 @@ private fun RevealToggle(
     enabled: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Whether the remote may stop on it: see the password field. */
+    reachable: Boolean = true,
 ) {
     val colors = CastivioTheme.colors
     val interaction = remember { MutableInteractionSource() }
@@ -468,6 +480,7 @@ private fun RevealToggle(
     Box(
         modifier
             .size(Sizing.minTarget(CastivioTheme.device.isTv))
+            .focusProperties { canFocus = reachable }
             .castivioFocusScale(Motion.focusScaleIcon, interaction)
             .onFocusChanged { focused = it.isFocused }
             .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onToggle)
