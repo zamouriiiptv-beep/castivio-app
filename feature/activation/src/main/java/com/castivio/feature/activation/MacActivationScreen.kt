@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -536,7 +537,14 @@ private fun Header(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(modifier) {
             Row(
-                Modifier.fillMaxSize(),
+                // The band is the touch target's height here, so its three controls keep their hit area; every other
+                // screen's band is the frame's own, shorter on a phone. Centred in the taller band, the logo, the title
+                // and the clock sat lower than on the next screen, and jumped on the way there (owner, 2026-12-10,
+                // video). Drawn up by half the difference, they sit where every other header draws them; nothing
+                // below moves.
+                Modifier
+                    .fillMaxSize()
+                    .offset(y = -(m.header - frame.header) / 2),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
             ) {
