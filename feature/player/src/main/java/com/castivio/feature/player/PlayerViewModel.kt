@@ -840,6 +840,21 @@ class PlayerViewModel @Inject constructor(
             is PlaybackState.Paused -> Picture.Paused
             is PlaybackState.Ended -> Picture.Ended
             is PlaybackState.Failed -> {
+                // A server that answered and sent nothing is the source's failure whatever the engine named it: no
+                // second engine and no second request to the provider (owner, 2026-12-10).
+                val silent = engineId == EngineId.PRIMARY &&
+                    engine?.openingMarks()?.let(FallbackPolicy::sourceSentNothing) == true
+                if (silent) {
+                    noteFailure(PlaybackError.SOURCE)
+                    _state.value = settled.copy(
+                        picture = Picture.Failed(reason = PlaybackError.SOURCE, canTryBackup = false),
+                        longWait = false,
+                        providerSlow = false,
+                        diagnosis = engine?.diagnosis?.value ?: settled.diagnosis,
+                    )
+                    publishEvidence()
+                    return
+                }
                 // Automatic only where the evidence is specific. `decideAutomatically`
                 // deliberately excludes UNKNOWN: spending the single fallback attempt on a
                 // failure that did not identify itself is a guess, and it was that guess

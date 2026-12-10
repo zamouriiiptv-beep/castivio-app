@@ -390,6 +390,14 @@ object FallbackPolicy {
      * spending the single fallback attempt on it is a guess. The card appears with the
      * backup offered and a person decides.
      */
+    /**
+     * The server answered and then closed without sending a single byte (owner, 2026-12-10). Whatever the primary
+     * called it -- usually "container not recognised", because it was handed nothing to recognise -- the backup would
+     * ask the same server for the same nothing: a second request to the provider for no gain. It is the source.
+     */
+    fun sourceSentNothing(marks: OpeningMarks): Boolean =
+        marks.serverAnsweredMs != null && marks.firstBytesMs == null && marks.bytesReceived == 0L
+
     fun decideAutomatically(error: PlaybackError): Boolean =
         canBackupHelp(error) && error != PlaybackError.UNKNOWN
 

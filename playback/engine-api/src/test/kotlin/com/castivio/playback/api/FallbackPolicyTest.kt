@@ -662,4 +662,12 @@ class FallbackPolicyTest {
             entries[sourceKey] = engine
         }
     }
+
+    @Test
+    fun `a server that answered and sent nothing is the source, not a second engine's chance`() {
+        assertTrue(FallbackPolicy.sourceSentNothing(OpeningMarks(serverAnsweredMs = 210)))
+        assertFalse(FallbackPolicy.sourceSentNothing(OpeningMarks()))
+        assertFalse(FallbackPolicy.sourceSentNothing(OpeningMarks(serverAnsweredMs = 210, firstBytesMs = 300, bytesReceived = 4096)))
+        assertFalse(FallbackPolicy.sourceSentNothing(OpeningMarks(serverAnsweredMs = 210, bytesReceived = 188)))
+    }
 }
