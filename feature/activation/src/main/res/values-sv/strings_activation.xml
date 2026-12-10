@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">sv</string>
     <string name="setup_title">Konfigurera en källa</string>
     <string name="activate_title">Aktivera från telefonen</string>
-    <string name="activate_step_scan">Skanna koden med telefonen</string>
-    <string name="activate_step_plan">Välj den licens du vill ha</string>
-    <string name="activate_step_auto">Appen aktiveras av sig själv</string>
+    <string name="activate_step_scan">Skanna QR-koden med din telefon</string>
+    <string name="activate_step_plan">Välj den licens som passar dig</string>
+    <string name="activate_step_auto">Appen aktiveras av sig själv direkt</string>
     <string name="add_heading">Lägg till spellistan</string>
     <string name="add_sub">Välj typ av källa och börja titta nu</string>
     <string name="activate_how">Så aktiverar du</string>

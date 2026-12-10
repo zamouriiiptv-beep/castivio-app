@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">ur</string>
     <string name="setup_title">دیکھنے کا ذریعہ ترتیب دیں</string>
     <string name="activate_title">فون سے فعال کریں</string>
-    <string name="activate_step_scan">فون سے کوڈ اسکین کریں</string>
-    <string name="activate_step_plan">اپنا لائسنس منتخب کریں</string>
-    <string name="activate_step_auto">ایپ خود بخود فعال ہو جائے گی</string>
+    <string name="activate_step_scan">فون کے کیمرے سے QR کوڈ اسکین کریں</string>
+    <string name="activate_step_plan">سائٹ پر اپنی پسند کا لائسنس منتخب کریں</string>
+    <string name="activate_step_auto">ایپ چند سیکنڈ میں خود فعال ہو جائے گی</string>
     <string name="add_heading">پلے لسٹ شامل کریں</string>
     <string name="add_sub">ذریعے کی قسم منتخب کریں اور ابھی دیکھنا شروع کریں</string>
     <string name="activate_how">فعال کرنے کا طریقہ</string>

@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">bn</string>
     <string name="setup_title">দেখার উৎস সেট করুন</string>
     <string name="activate_title">ফোন থেকে সক্রিয় করুন</string>
-    <string name="activate_step_scan">ফোন দিয়ে কোড স্ক্যান করুন</string>
-    <string name="activate_step_plan">পছন্দের লাইসেন্স বেছে নিন</string>
-    <string name="activate_step_auto">অ্যাপ নিজেই চালু হবে</string>
+    <string name="activate_step_scan">ফোনের ক্যামেরা দিয়ে QR কোড স্ক্যান করুন</string>
+    <string name="activate_step_plan">সাইটে আপনার পছন্দের লাইসেন্স বেছে নিন</string>
+    <string name="activate_step_auto">কয়েক সেকেন্ডের মধ্যে অ্যাপ নিজেই চালু হবে</string>
     <string name="add_heading">প্লেলিস্ট যোগ করুন</string>
     <string name="add_sub">উৎসের ধরন বেছে নিন এবং এখনই দেখা শুরু করুন</string>
     <string name="activate_how">কীভাবে চালু করবেন</string>

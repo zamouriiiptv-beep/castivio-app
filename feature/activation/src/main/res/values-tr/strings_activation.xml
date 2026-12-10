@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">tr</string>
     <string name="setup_title">İzleme kaynağını ayarla</string>
     <string name="activate_title">Telefonundan etkinleştir</string>
-    <string name="activate_step_scan">Kodu telefonla tara</string>
-    <string name="activate_step_plan">İstediğin lisansı seç</string>
-    <string name="activate_step_auto">Uygulama kendiliğinden açılır</string>
+    <string name="activate_step_scan">QR kodunu telefonunla tarat</string>
+    <string name="activate_step_plan">Sana en uygun olan lisansı seç</string>
+    <string name="activate_step_auto">Uygulama saniyeler içinde açılır</string>
     <string name="add_heading">Oynatma listeni ekle</string>
     <string name="add_sub">Kaynak türünü seç ve hemen izlemeye başla</string>
     <string name="activate_how">Nasıl etkinleştirilir</string>

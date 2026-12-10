@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">ms</string>
     <string name="setup_title">Sediakan sumber tontonan</string>
     <string name="activate_title">Aktifkan dari telefon</string>
-    <string name="activate_step_scan">Imbas kod dengan telefon</string>
-    <string name="activate_step_plan">Pilih lesen yang anda mahu</string>
-    <string name="activate_step_auto">Aplikasi aktif dengan sendiri</string>
+    <string name="activate_step_scan">Imbas kod QR dengan telefon anda</string>
+    <string name="activate_step_plan">Pilih lesen yang sesuai untuk anda</string>
+    <string name="activate_step_auto">Aplikasi aktif dengan sendirinya</string>
     <string name="add_heading">Tambah senarai main</string>
     <string name="add_sub">Pilih jenis sumber dan mula menonton sekarang</string>
     <string name="activate_how">Cara mengaktifkan</string>

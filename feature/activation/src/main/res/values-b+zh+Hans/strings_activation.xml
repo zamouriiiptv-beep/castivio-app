@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">zh-Hans</string>
     <string name="setup_title">设置观看来源</string>
     <string name="activate_title">用手机激活</string>
-    <string name="activate_step_scan">用手机扫描二维码</string>
-    <string name="activate_step_plan">选择您需要的许可证</string>
-    <string name="activate_step_auto">应用将自动激活</string>
+    <string name="activate_step_scan">用手机相机扫描页面上的二维码</string>
+    <string name="activate_step_plan">在网站上选择适合您的许可证</string>
+    <string name="activate_step_auto">几秒钟内应用将自动完成激活</string>
     <string name="add_heading">添加播放列表</string>
     <string name="add_sub">选择要添加的来源类型，立即开始观看</string>
     <string name="activate_how">激活方法</string>

@@ -44,8 +44,8 @@
     <string name="locale_sentinel" translatable="false">ja</string>
     <string name="setup_title">視聴ソースの設定</string>
     <string name="activate_title">スマホで有効化</string>
-    <string name="activate_step_scan">スマホでコードを読み取る</string>
-    <string name="activate_step_plan">ご希望のライセンスを選ぶ</string>
+    <string name="activate_step_scan">スマホでQRコードを読み取る</string>
+    <string name="activate_step_plan">サイトでご希望のライセンスを選ぶ</string>
     <string name="activate_step_auto">アプリが自動で有効になります</string>
     <string name="add_heading">プレイリストを追加</string>
     <string name="add_sub">ソースの種類を選んで、今すぐ視聴を始めましょう</string>

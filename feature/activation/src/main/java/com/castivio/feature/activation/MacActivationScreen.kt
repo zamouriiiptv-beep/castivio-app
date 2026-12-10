@@ -1255,10 +1255,11 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
             maxLines = 1,
             modifier = Modifier.padding(top = m.howPad),
         )
-        // The three steps as one block centred under the title, their numbers in one column
+        // The three steps from the card's start edge to its end edge, each one line, its words
+        // written long enough to fill the width rather than sitting as a centred block
         // (owner, 2026-12-10).
         Column(
-            Modifier.padding(top = m.stepGap / 2),
+            Modifier.fillMaxWidth().padding(top = m.stepGap / 2),
             verticalArrangement = Arrangement.spacedBy(m.stepGap),
         ) {
             Step(1, stringResource(R.string.activate_step_scan), m)
@@ -1279,7 +1280,7 @@ private val FRAME_LINE = 1.dp
 private fun Step(number: Int, words: String, m: Metrics) {
     val colors = CastivioTheme.colors
     Row(
-        Modifier.height(m.stepBadge),
+        Modifier.fillMaxWidth().height(m.stepBadge),
         horizontalArrangement = Arrangement.spacedBy(m.unit * STEP_GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1301,7 +1302,7 @@ private fun Step(number: Int, words: String, m: Metrics) {
             text = words,
             style = text(CastivioType.bodyLarge, m.stepSize, FontWeight.Normal),
             color = colors.onBackground,
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier.weight(1f),
         )
     }
 }

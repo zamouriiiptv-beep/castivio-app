@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">fi</string>
     <string name="setup_title">Määritä lähde</string>
     <string name="activate_title">Aktivoi puhelimesta</string>
-    <string name="activate_step_scan">Skannaa koodi puhelimella</string>
-    <string name="activate_step_plan">Valitse haluamasi lisenssi</string>
-    <string name="activate_step_auto">Sovellus aktivoituu itsestään</string>
+    <string name="activate_step_scan">Skannaa QR-koodi puhelimellasi</string>
+    <string name="activate_step_plan">Valitse itsellesi sopiva lisenssi</string>
+    <string name="activate_step_auto">Sovellus aktivoituu itsestään heti</string>
     <string name="add_heading">Lisää soittolista</string>
     <string name="add_sub">Valitse lähteen tyyppi ja aloita katselu heti</string>
     <string name="activate_how">Näin aktivoit</string>

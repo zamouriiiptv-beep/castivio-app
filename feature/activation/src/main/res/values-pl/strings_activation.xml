@@ -47,9 +47,9 @@
     <string name="locale_sentinel" translatable="false">pl</string>
     <string name="setup_title">Skonfiguruj źródło</string>
     <string name="activate_title">Aktywuj z telefonu</string>
-    <string name="activate_step_scan">Zeskanuj kod telefonem</string>
-    <string name="activate_step_plan">Wybierz odpowiednią licencję</string>
-    <string name="activate_step_auto">Aplikacja włączy się sama</string>
+    <string name="activate_step_scan">Zeskanuj kod QR swoim telefonem</string>
+    <string name="activate_step_plan">Wybierz licencję dla siebie</string>
+    <string name="activate_step_auto">Aplikacja włączy się sama po chwili</string>
     <string name="add_heading">Dodaj playlistę</string>
     <string name="add_sub">Wybierz rodzaj źródła i zacznij oglądać teraz</string>
     <string name="activate_how">Jak aktywować</string>

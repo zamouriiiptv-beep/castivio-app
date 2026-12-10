@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">hi</string>
     <string name="setup_title">देखने का स्रोत सेट करें</string>
     <string name="activate_title">फ़ोन से सक्रिय करें</string>
-    <string name="activate_step_scan">फ़ोन से कोड स्कैन करें</string>
-    <string name="activate_step_plan">अपना लाइसेंस चुनें</string>
-    <string name="activate_step_auto">ऐप अपने आप सक्रिय होगा</string>
+    <string name="activate_step_scan">फ़ोन के कैमरे से QR कोड स्कैन करें</string>
+    <string name="activate_step_plan">साइट पर अपनी पसंद का लाइसेंस चुनें</string>
+    <string name="activate_step_auto">ऐप कुछ ही सेकंड में अपने आप सक्रिय होगा</string>
     <string name="add_heading">प्लेलिस्ट जोड़ें</string>
     <string name="add_sub">स्रोत का प्रकार चुनें और अभी देखना शुरू करें</string>
     <string name="activate_how">सक्रिय कैसे करें</string>

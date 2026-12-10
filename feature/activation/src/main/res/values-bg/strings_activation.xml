@@ -45,8 +45,8 @@
     <string name="locale_sentinel" translatable="false">bg</string>
     <string name="setup_title">Настройка на източник</string>
     <string name="activate_title">Активирайте от телефона</string>
-    <string name="activate_step_scan">Сканирайте кода с телефона</string>
-    <string name="activate_step_plan">Изберете желания лиценз</string>
+    <string name="activate_step_scan">Сканирайте QR кода с телефона</string>
+    <string name="activate_step_plan">Изберете подходящия лиценз</string>
     <string name="activate_step_auto">Приложението се активира само</string>
     <string name="add_heading">Добавете плейлиста</string>
     <string name="add_sub">Изберете вида източник и започнете да гледате сега</string>
