@@ -817,8 +817,12 @@ private const val TRIAL_PAD = 20f
 private const val TRIAL_GAP = 12f
 private const val TRIAL_DOT = 12f
 
-/** The licence badge on a television, 40% larger: at the drawing's size it was too small from the sofa (owner, 2026-12-10). */
-private const val TV_BADGE = 1.4f
+/**
+ * The licence badge on a television, 20% larger: at the drawing's size it was too small from
+ * the sofa, and at 40% it competed with the Mac. Its text (31) stays under the Mac's label (40)
+ * and its height (67) under the Mac's line (76) (owner, 2026-12-10).
+ */
+private const val TV_BADGE = 1.2f
 
 /**
  * The MAC address above and the device key under it, at the right-hand edge with no
