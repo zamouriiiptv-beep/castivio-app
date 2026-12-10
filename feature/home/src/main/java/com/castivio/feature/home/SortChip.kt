@@ -17,7 +17,7 @@ import com.castivio.domain.SortOrder
  * the radio go round four orders of their rows, and the channels go between two orders of their bouquets.
  */
 @Composable
-internal fun SortChip(order: SortOrder, m: ChannelsMetrics, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun SortChip(order: SortOrder, m: ChannelsMetrics, modifier: Modifier = Modifier, onClick: () -> Unit) {
     CastivioChip(
         text = stringResource(R.string.browse_sort, stringResource(order.label)),
         onClick = onClick,
