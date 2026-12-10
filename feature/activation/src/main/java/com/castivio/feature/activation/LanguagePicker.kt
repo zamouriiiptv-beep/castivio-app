@@ -54,7 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.castivio.core.common.locale.CastivioLanguage
-import com.castivio.core.design.components.CastivioIconButton
+import com.castivio.core.design.components.CastivioBackButton
 import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.components.castivioFocusScale
 import com.castivio.core.design.components.castivioBodyStyle
@@ -244,10 +244,12 @@ private fun PickerHeader(frame: CastivioMetrics, tv: Boolean, onDismiss: () -> U
                     color = castivioDescriptionColor,
                 )
             } else {
-                CastivioIconButton(
-                    icon = Icons.Rounded.Close,
+                // The way out every screen has, a circle of the same size, with a cross: this closes a window.
+                CastivioBackButton(
                     contentDescription = stringResource(R.string.language_close),
                     onClick = onDismiss,
+                    drawnSize = frame.backCircle,
+                    icon = Icons.Rounded.Close,
                 )
             }
         }

@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -50,6 +51,11 @@ fun CastivioBackButton(
     // The circle drawn smaller than the control (owner, 2026-12-10): the touch target and the focus stay the floor's,
     // the circle is as large as the header around it asks. Unspecified draws it at the target's size, as before.
     drawnSize: Dp = Dp.Unspecified,
+    /**
+     * The mark in the circle: the arrow by default, a cross where the control closes a window rather than leaving a
+     * screen (the language picker, owner 2026-12-10). A cross is never mirrored.
+     */
+    icon: ImageVector? = null,
 ) {
     val colors = CastivioTheme.colors
     val interaction = remember { MutableInteractionSource() }
@@ -75,13 +81,13 @@ fun CastivioBackButton(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                CastivioIcons.ArrowBack,
+                icon ?: CastivioIcons.ArrowBack,
                 contentDescription,
                 tint = colors.onBackground,
                 // Drawn pointing at the leading edge of a left-to-right page; turned round for a right-to-left one.
                 modifier = Modifier
                     .size(Sizing.iconMd)
-                    .scale(scaleX = if (mirrored) -1f else 1f, scaleY = 1f),
+                    .scale(scaleX = if (mirrored && icon == null) -1f else 1f, scaleY = 1f),
             )
         }
     }
