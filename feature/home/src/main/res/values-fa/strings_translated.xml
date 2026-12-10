@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">همه ایستگاه‌ها</string>
+    <string name="radio_recent">اخیراً شنیده‌شده</string>
+    <string name="radio_search_hint">جستجوی ایستگاه‌ها</string>
+    <string name="radio_favorites_empty_title">هنوز ایستگاه مورد علاقه‌ای نیست</string>
+    <string name="radio_favorites_empty_detail">ایستگاهی را باز کنید و روی قلب ضربه بزنید تا اینجا ذخیره شود.</string>
+    <string name="radio_recent_empty_title">هنوز به ایستگاهی گوش نداده‌اید</string>
+    <string name="radio_recent_empty_detail">ایستگاه‌هایی که گوش می‌دهید اینجا می‌آیند، جدیدترین اول.</string>
+    <string name="radio_idle_title">یک ایستگاه انتخاب کنید</string>
+    <string name="radio_idle_detail">برای گوش دادن روی یک ایستگاه ضربه بزنید. صدا با خروج از رادیو قطع می‌شود.</string>
+    <string name="radio_live">زنده</string>
+    <string name="radio_connecting">در حال اتصال…</string>
+    <string name="radio_paused">متوقف</string>
+    <string name="radio_failed">این ایستگاه پخش نمی‌شود</string>
+    <string name="radio_play">پخش</string>
+    <string name="radio_pause">مکث</string>
+    <string name="radio_retry">تلاش دوباره</string>
+    <string name="radio_previous">ایستگاه قبلی</string>
+    <string name="radio_next">ایستگاه بعدی</string>
+    <string name="radio_favorite_add">افزودن به علاقه‌مندی‌ها</string>
+    <string name="radio_favorite_remove">حذف از علاقه‌مندی‌ها</string>
+    <string name="radio_sleep">زمان‌سنج خواب</string>
+    <string name="radio_sleep_off">خاموش</string>
+    <string name="radio_sleep_after">پس از %1$d دقیقه</string>
+    <string name="radio_sleep_left">%1$s باقی مانده</string>
+    <string name="radio_open_player">باز کردن پخش‌کننده</string>
+    <string name="radio_close">بستن</string>
+    <string name="series_favorites_empty_title">هنوز سریال مورد علاقه‌ای نیست</string>
+    <string name="series_favorites_empty_detail">در صفحه یک سریال روی «علاقه‌مندی» ضربه بزنید تا اینجا بیاید.</string>
+    <string name="series_recent_empty_title">هنوز سریالی تماشا نکرده‌اید</string>
+    <string name="series_recent_empty_detail">سریال‌هایی که می‌بینید اینجا می‌آیند، جدیدترین اول.</string>
+    <string name="series_all">همه سریال‌ها</string>
+    <string name="series_search_hint">جستجوی سریال‌ها</string>
+    <string name="home_resume_go">ادامه</string>
+    <string name="home_load_hero_title">کانال‌ها را بارگیری کنید</string>
+    <string name="home_load_hero_detail">از ارائه‌دهنده گرفته و روی این دستگاه نگه داشته می‌شوند</string>
+    <string name="home_load_hero_button">بارگیری کانال‌ها</string>
+    <string name="home_resume_number">کانال %1$s</string>
+    <string name="home_load_tile_button">بارگیری</string>
+</resources>

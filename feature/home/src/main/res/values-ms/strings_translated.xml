@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Semua stesen</string>
+    <string name="radio_recent">Didengar baru-baru ini</string>
+    <string name="radio_search_hint">Cari stesen</string>
+    <string name="radio_favorites_empty_title">Belum ada stesen kegemaran</string>
+    <string name="radio_favorites_empty_detail">Buka stesen dan ketik hati untuk menyimpannya di sini.</string>
+    <string name="radio_recent_empty_title">Anda belum mendengar sebarang stesen</string>
+    <string name="radio_recent_empty_detail">Stesen yang anda dengar muncul di sini, terbaharu dahulu.</string>
+    <string name="radio_idle_title">Pilih stesen</string>
+    <string name="radio_idle_detail">Ketik stesen untuk mendengar. Bunyi berhenti apabila anda keluar dari radio.</string>
+    <string name="radio_live">Langsung</string>
+    <string name="radio_connecting">Menyambung…</string>
+    <string name="radio_paused">Dijeda</string>
+    <string name="radio_failed">Stesen ini tidak dapat dimainkan</string>
+    <string name="radio_play">Main</string>
+    <string name="radio_pause">Jeda</string>
+    <string name="radio_retry">Cuba lagi</string>
+    <string name="radio_previous">Stesen sebelumnya</string>
+    <string name="radio_next">Stesen seterusnya</string>
+    <string name="radio_favorite_add">Tambah ke kegemaran</string>
+    <string name="radio_favorite_remove">Buang daripada kegemaran</string>
+    <string name="radio_sleep">Pemasa tidur</string>
+    <string name="radio_sleep_off">Mati</string>
+    <string name="radio_sleep_after">Dalam %1$d minit</string>
+    <string name="radio_sleep_left">Tinggal %1$s</string>
+    <string name="radio_open_player">Buka pemain</string>
+    <string name="radio_close">Tutup</string>
+    <string name="series_favorites_empty_title">Belum ada siri kegemaran</string>
+    <string name="series_favorites_empty_detail">Ketik «Kegemaran» pada halaman siri dan ia akan muncul di sini.</string>
+    <string name="series_recent_empty_title">Anda belum menonton sebarang siri</string>
+    <string name="series_recent_empty_detail">Siri yang anda tonton muncul di sini, terbaharu dahulu.</string>
+    <string name="series_all">Semua siri</string>
+    <string name="series_search_hint">Cari siri</string>
+    <string name="home_resume_go">Teruskan</string>
+    <string name="home_load_hero_title">Muatkan saluran</string>
+    <string name="home_load_hero_detail">Diambil daripada pembekal dan disimpan pada peranti ini</string>
+    <string name="home_load_hero_button">Muatkan saluran</string>
+    <string name="home_resume_number">Saluran %1$s</string>
+    <string name="home_load_tile_button">Muatkan</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Semua stasiun</string>
+    <string name="radio_recent">Baru didengarkan</string>
+    <string name="radio_search_hint">Cari stasiun</string>
+    <string name="radio_favorites_empty_title">Belum ada stasiun favorit</string>
+    <string name="radio_favorites_empty_detail">Buka stasiun dan ketuk hati untuk menyimpannya di sini.</string>
+    <string name="radio_recent_empty_title">Anda belum mendengarkan stasiun apa pun</string>
+    <string name="radio_recent_empty_detail">Stasiun yang Anda dengarkan muncul di sini, terbaru lebih dulu.</string>
+    <string name="radio_idle_title">Pilih stasiun</string>
+    <string name="radio_idle_detail">Ketuk stasiun untuk mendengarkan. Suara berhenti saat Anda keluar dari radio.</string>
+    <string name="radio_live">Langsung</string>
+    <string name="radio_connecting">Menghubungkan…</string>
+    <string name="radio_paused">Dijeda</string>
+    <string name="radio_failed">Stasiun ini tidak bisa diputar</string>
+    <string name="radio_play">Putar</string>
+    <string name="radio_pause">Jeda</string>
+    <string name="radio_retry">Coba lagi</string>
+    <string name="radio_previous">Stasiun sebelumnya</string>
+    <string name="radio_next">Stasiun berikutnya</string>
+    <string name="radio_favorite_add">Tambahkan ke favorit</string>
+    <string name="radio_favorite_remove">Hapus dari favorit</string>
+    <string name="radio_sleep">Pewaktu tidur</string>
+    <string name="radio_sleep_off">Mati</string>
+    <string name="radio_sleep_after">Dalam %1$d menit</string>
+    <string name="radio_sleep_left">Sisa %1$s</string>
+    <string name="radio_open_player">Buka pemutar</string>
+    <string name="radio_close">Tutup</string>
+    <string name="series_favorites_empty_title">Belum ada serial favorit</string>
+    <string name="series_favorites_empty_detail">Ketuk «Favorit» di halaman serial, dan serial itu muncul di sini.</string>
+    <string name="series_recent_empty_title">Anda belum menonton serial apa pun</string>
+    <string name="series_recent_empty_detail">Serial yang Anda tonton muncul di sini, terbaru lebih dulu.</string>
+    <string name="series_all">Semua serial</string>
+    <string name="series_search_hint">Cari serial</string>
+    <string name="home_resume_go">Lanjutkan</string>
+    <string name="home_load_hero_title">Muat saluran</string>
+    <string name="home_load_hero_detail">Diambil dari penyedia dan disimpan di perangkat ini</string>
+    <string name="home_load_hero_button">Muat saluran</string>
+    <string name="home_resume_number">Saluran %1$s</string>
+    <string name="home_load_tile_button">Muat</string>
+</resources>

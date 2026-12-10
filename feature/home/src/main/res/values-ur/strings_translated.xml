@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">تمام اسٹیشن</string>
+    <string name="radio_recent">حال ہی میں سنے گئے</string>
+    <string name="radio_search_hint">اسٹیشن تلاش کریں</string>
+    <string name="radio_favorites_empty_title">ابھی کوئی پسندیدہ اسٹیشن نہیں</string>
+    <string name="radio_favorites_empty_detail">کوئی اسٹیشن کھولیں اور دل پر ٹیپ کریں تاکہ یہاں محفوظ ہو۔</string>
+    <string name="radio_recent_empty_title">آپ نے ابھی تک کوئی اسٹیشن نہیں سنا</string>
+    <string name="radio_recent_empty_detail">جو اسٹیشن آپ سنتے ہیں یہاں آتے ہیں، تازہ ترین پہلے۔</string>
+    <string name="radio_idle_title">اسٹیشن چنیں</string>
+    <string name="radio_idle_detail">سننے کے لیے کسی اسٹیشن پر ٹیپ کریں۔ ریڈیو سے نکلنے پر آواز رک جاتی ہے۔</string>
+    <string name="radio_live">لائیو</string>
+    <string name="radio_connecting">جڑ رہا ہے…</string>
+    <string name="radio_paused">رکا ہوا</string>
+    <string name="radio_failed">یہ اسٹیشن چلایا نہیں جا سکتا</string>
+    <string name="radio_play">چلائیں</string>
+    <string name="radio_pause">روکیں</string>
+    <string name="radio_retry">دوبارہ کوشش کریں</string>
+    <string name="radio_previous">پچھلا اسٹیشن</string>
+    <string name="radio_next">اگلا اسٹیشن</string>
+    <string name="radio_favorite_add">پسندیدہ میں شامل کریں</string>
+    <string name="radio_favorite_remove">پسندیدہ سے ہٹائیں</string>
+    <string name="radio_sleep">سلیپ ٹائمر</string>
+    <string name="radio_sleep_off">بند</string>
+    <string name="radio_sleep_after">%1$d منٹ بعد</string>
+    <string name="radio_sleep_left">%1$s باقی</string>
+    <string name="radio_open_player">پلیئر کھولیں</string>
+    <string name="radio_close">بند کریں</string>
+    <string name="series_favorites_empty_title">ابھی کوئی پسندیدہ سیریز نہیں</string>
+    <string name="series_favorites_empty_detail">سیریز کے صفحے پر «پسندیدہ» پر ٹیپ کریں اور یہ یہاں آ جائے گی۔</string>
+    <string name="series_recent_empty_title">آپ نے ابھی تک کوئی سیریز نہیں دیکھی</string>
+    <string name="series_recent_empty_detail">جو سیریز آپ دیکھتے ہیں یہاں آتی ہیں، تازہ ترین پہلے۔</string>
+    <string name="series_all">تمام سیریز</string>
+    <string name="series_search_hint">سیریز تلاش کریں</string>
+    <string name="home_resume_go">جاری رکھیں</string>
+    <string name="home_load_hero_title">چینلز لوڈ کریں</string>
+    <string name="home_load_hero_detail">فراہم کنندہ سے لیے گئے اور اس ڈیوائس پر رکھے گئے</string>
+    <string name="home_load_hero_button">چینلز لوڈ کریں</string>
+    <string name="home_resume_number">چینل %1$s</string>
+    <string name="home_load_tile_button">لوڈ کریں</string>
+</resources>
