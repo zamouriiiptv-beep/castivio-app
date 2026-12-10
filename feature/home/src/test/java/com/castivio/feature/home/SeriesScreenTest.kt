@@ -168,4 +168,11 @@ class SeriesScreenTest {
 
         assertEquals(listOf(dark), opened)
     }
+
+    /** The remote opens on "All series" and the D-pad walks the rail and leaves it (owner, 2026-12-10). */
+    @Test
+    fun `the remote opens on All series and walks the rail`() {
+        show(holder(shows = listOf(summary("s1", "Dark"), summary("s2", "Chernobyl"))))
+        compose.walkTheRail("All series")
+    }
 }

@@ -333,4 +333,11 @@ class RadioScreenTest {
         assertNull(session.sleepMinutes)
         assertNull(session.sleepAtMs)
     }
+
+    /** The remote opens on "All stations" and the D-pad walks the rail and leaves it (owner, 2026-12-10). */
+    @Test
+    fun `the remote opens on All stations and walks the rail`() {
+        show()
+        compose.walkTheRail("All stations")
+    }
 }

@@ -1588,8 +1588,15 @@ internal fun CategoryRail(
         var placed by rememberSaveable { mutableStateOf(false) }
         LaunchedEffect(modal) {
             if (placed || modal) return@LaunchedEffect
-            withFrameNanos { }
-            if (runCatching { allFocus.requestFocus() }.isSuccess) placed = true
+            // A lazy column composes its rows during layout, after this frame's effects: asked once a frame until "All"
+            // is there to take it, and no more than a few times -- a slow television takes more than one (owner, 2026-12-10).
+            repeat(ALL_FOCUS_FRAMES) {
+                withFrameNanos { }
+                if (runCatching { allFocus.requestFocus() }.isSuccess) {
+                    placed = true
+                    return@LaunchedEffect
+                }
+            }
         }
 
         LazyColumn(
@@ -4186,3 +4193,6 @@ internal val HOME_CARD_EDGE = 1.dp
 
 /** How long the rail waits for the whole list after its search is cleared, before it places the chosen bouquet anyway. */
 private const val BACK_FROM_SEARCH_MS = 1_000L
+
+/** How many frames the rail asks for the remote to land on "All" before it leaves the remote where it is. */
+private const val ALL_FOCUS_FRAMES = 10

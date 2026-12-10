@@ -236,4 +236,11 @@ class MoviesScreenTest {
         compose.onNodeWithContentDescription("Unrated").assertIsDisplayed()
         compose.onNodeWithContentDescription("Zero").assertIsDisplayed()
     }
+
+    /** The remote opens on "All movies" and the D-pad walks the rail and leaves it (owner, 2026-12-10). */
+    @Test
+    fun `the remote opens on All movies and walks the rail`() {
+        show(holder(films = listOf(film("m1", "Dune"), film("m2", "Oppenheimer"))))
+        compose.walkTheRail("All movies")
+    }
 }

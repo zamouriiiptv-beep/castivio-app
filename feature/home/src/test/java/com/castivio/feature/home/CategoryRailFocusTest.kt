@@ -130,4 +130,11 @@ class CategoryRailFocusTest {
 
         compose.onNodeWithText("Kids").assertIsFocused()
     }
+
+    /** Live TV's rail, alone here: the remote opens on "All Channels" and walks down and back (owner, 2026-12-10). */
+    @Test
+    fun `the remote walks from All Channels down the rail and back`() {
+        show(sport, news)
+        compose.walkTheRail("All Channels", leaves = false)
+    }
 }
