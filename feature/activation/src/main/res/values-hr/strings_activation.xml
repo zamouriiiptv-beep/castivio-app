@@ -54,7 +54,8 @@
     <string name="activate_how">Kako aktivirati</string>
     <string name="kind_stalker_sub">Poveznica portala</string>
     <string name="kind_m3u_sub">Poveznica popisa</string>
-    <string name="kind_xtream_sub">Korisničko ime i lozinka</string>
+    <string name="kind_xtream_sub">Korisnik i lozinka</string>
+    <string name="id_key_name">Ključ uređaja</string>
     <string name="activation_exit">Izlaz</string>
     <string name="mac_installation_note">Adresa se mijenja ako se izbrišu podaci aplikacije.</string>
     <string name="activation_licence_active">Licenca aktivna · ističe %s</string>

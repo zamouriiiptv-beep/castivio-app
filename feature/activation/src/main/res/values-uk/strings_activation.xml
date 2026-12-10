@@ -56,6 +56,7 @@
     <string name="kind_stalker_sub">Посилання на портал</string>
     <string name="kind_m3u_sub">Посилання на плейлист</string>
     <string name="kind_xtream_sub">Логін і пароль</string>
+    <string name="id_key_name">Ключ пристрою</string>
     <string name="activation_exit">Вихід</string>
     <string name="mac_installation_note">Адреса зміниться, якщо очистити дані застосунку.</string>
     <string name="activation_licence_active">Ліцензія активна · до %s</string>

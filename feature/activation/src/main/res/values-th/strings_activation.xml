@@ -53,6 +53,7 @@
     <string name="kind_stalker_sub">ลิงก์พอร์ทัล</string>
     <string name="kind_m3u_sub">ลิงก์เพลย์ลิสต์</string>
     <string name="kind_xtream_sub">ชื่อผู้ใช้และรหัสผ่าน</string>
+    <string name="id_key_name">คีย์อุปกรณ์</string>
     <string name="activation_exit">ออก</string>
     <string name="mac_installation_note">ที่อยู่นี้จะเปลี่ยนหากล้างข้อมูลแอป</string>
     <string name="activation_licence_active">ไลเซนส์ใช้งานได้ · หมดอายุ %s</string>

@@ -68,6 +68,7 @@
     <string name="kind_stalker_sub">Portal link</string>
     <string name="kind_m3u_sub">Playlist link</string>
     <string name="kind_xtream_sub">Username and password</string>
+    <string name="id_key_name">Device key</string>
     <string name="activation_exit">Exit</string>
     <string name="activation_licence_active">Licence active · ends on %s</string>
     <string name="activation_licence_lifetime">Licence active for life</string>

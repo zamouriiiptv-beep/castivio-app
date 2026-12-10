@@ -56,6 +56,7 @@
     <string name="kind_stalker_sub">Ссылка на портал</string>
     <string name="kind_m3u_sub">Ссылка на плейлист</string>
     <string name="kind_xtream_sub">Логин и пароль</string>
+    <string name="id_key_name">Ключ устройства</string>
     <string name="activation_exit">Выход</string>
     <string name="mac_installation_note">Адрес изменится, если очистить данные приложения.</string>
     <string name="activation_licence_active">Лицензия активна · до %s</string>

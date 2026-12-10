@@ -53,6 +53,7 @@
     <string name="kind_stalker_sub">门户链接</string>
     <string name="kind_m3u_sub">播放列表链接</string>
     <string name="kind_xtream_sub">用户名和密码</string>
+    <string name="id_key_name">设备密钥</string>
     <string name="activation_exit">退出</string>
     <string name="mac_installation_note">清除应用数据后此地址会改变。</string>
     <string name="activation_licence_active">许可证有效 · %s 到期</string>

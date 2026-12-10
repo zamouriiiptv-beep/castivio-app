@@ -53,6 +53,7 @@
     <string name="kind_stalker_sub">ポータルのリンク</string>
     <string name="kind_m3u_sub">プレイリストのリンク</string>
     <string name="kind_xtream_sub">ユーザー名とパスワード</string>
+    <string name="id_key_name">デバイスキー</string>
     <string name="activation_exit">終了</string>
     <string name="mac_installation_note">アプリのデータを消去するとこのアドレスは変わります。</string>
     <string name="activation_licence_active">ライセンス有効 · %s まで</string>

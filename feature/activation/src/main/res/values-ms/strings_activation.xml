@@ -52,7 +52,8 @@
     <string name="activate_how">Cara mengaktifkan</string>
     <string name="kind_stalker_sub">Pautan portal</string>
     <string name="kind_m3u_sub">Pautan senarai main</string>
-    <string name="kind_xtream_sub">Nama pengguna dan kata laluan</string>
+    <string name="kind_xtream_sub">ID dan kata laluan</string>
+    <string name="id_key_name">Kunci peranti</string>
     <string name="activation_exit">Keluar</string>
     <string name="mac_installation_note">Alamat ini berubah jika data aplikasi dikosongkan.</string>
     <string name="activation_licence_active">Lesen aktif · tamat pada %s</string>

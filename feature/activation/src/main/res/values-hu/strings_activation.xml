@@ -53,7 +53,8 @@
     <string name="activate_how">Az aktiválás módja</string>
     <string name="kind_stalker_sub">Portál hivatkozás</string>
     <string name="kind_m3u_sub">Lejátszási lista linkje</string>
-    <string name="kind_xtream_sub">Felhasználónév és jelszó</string>
+    <string name="kind_xtream_sub">Felhasználó és jelszó</string>
+    <string name="id_key_name">Eszközkulcs</string>
     <string name="activation_exit">Kilépés</string>
     <string name="mac_installation_note">A cím megváltozik, ha törlöd az alkalmazás adatait.</string>
     <string name="activation_licence_active">A licenc aktív · lejár: %s</string>

@@ -53,7 +53,8 @@
     <string name="activate_how">Como ativar</string>
     <string name="kind_stalker_sub">Ligação do portal</string>
     <string name="kind_m3u_sub">Ligação da lista</string>
-    <string name="kind_xtream_sub">Utilizador e palavra-passe</string>
+    <string name="kind_xtream_sub">Login e palavra-passe</string>
+    <string name="id_key_name">Chave do dispositivo</string>
     <string name="activation_exit">Sair</string>
     <string name="mac_installation_note">Este endereço muda se os dados da aplicação forem apagados.</string>
     <string name="activation_licence_active">Licença ativa · termina a %s</string>

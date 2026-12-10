@@ -54,6 +54,7 @@
     <string name="kind_stalker_sub">Link del portale</string>
     <string name="kind_m3u_sub">Link della playlist</string>
     <string name="kind_xtream_sub">Nome utente e password</string>
+    <string name="id_key_name">Chiave del dispositivo</string>
     <string name="activation_exit">Esci</string>
     <string name="mac_installation_note">Questo indirizzo cambia se si cancellano i dati dell\'app.</string>
     <string name="activation_licence_active">Licenza attiva · scade il %s</string>

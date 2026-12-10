@@ -53,7 +53,8 @@
     <string name="activate_how">So aktivierst du</string>
     <string name="kind_stalker_sub">Portal-Link</string>
     <string name="kind_m3u_sub">Playlist-Link</string>
-    <string name="kind_xtream_sub">Benutzername und Passwort</string>
+    <string name="kind_xtream_sub">Benutzer und Passwort</string>
+    <string name="id_key_name">Geräteschlüssel</string>
     <string name="activation_exit">Beenden</string>
     <string name="mac_installation_note">Diese Adresse ändert sich, wenn die App-Daten gelöscht werden.</string>
     <string name="activation_licence_active">Lizenz aktiv · endet am %s</string>

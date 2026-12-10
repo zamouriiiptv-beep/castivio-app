@@ -54,6 +54,7 @@
     <string name="kind_stalker_sub">Portallenke</string>
     <string name="kind_m3u_sub">Lenke til spilleliste</string>
     <string name="kind_xtream_sub">Brukernavn og passord</string>
+    <string name="id_key_name">Enhetsnøkkel</string>
     <string name="activation_exit">Avslutt</string>
     <string name="mac_installation_note">Adressen endres hvis appdataene slettes.</string>
     <string name="activation_licence_active">Lisens aktiv · utløper %s</string>

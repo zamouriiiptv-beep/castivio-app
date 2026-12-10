@@ -870,7 +870,7 @@ private fun Identifiers(
                 )
                 identity.deviceKey?.let { key ->
                     Identifier(
-                        label = KEY_LABEL,
+                        label = stringResource(R.string.id_key_name),
                         value = key,
                         valueTint = colors.hueAmber,
                         icon = Icons.Rounded.VpnKey,
@@ -892,9 +892,8 @@ private fun Identifiers(
     }
 }
 
-/** The names the portal's form gives the two, the same in every language. */
+/** "Mac" is the same word in every language; the key's name is translated, as on the portal's form. */
 private const val MAC_LABEL = "Mac"
-private const val KEY_LABEL = "Device key"
 
 @Composable
 private fun Identifier(

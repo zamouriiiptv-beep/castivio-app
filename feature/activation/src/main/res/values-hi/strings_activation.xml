@@ -54,6 +54,7 @@
     <string name="kind_stalker_sub">पोर्टल लिंक</string>
     <string name="kind_m3u_sub">प्लेलिस्ट लिंक</string>
     <string name="kind_xtream_sub">यूज़रनेम और पासवर्ड</string>
+    <string name="id_key_name">डिवाइस की</string>
     <string name="activation_exit">बाहर निकलें</string>
     <string name="mac_installation_note">ऐप का डेटा मिटाने पर यह पता बदल जाएगा।</string>
     <string name="activation_licence_active">लाइसेंस सक्रिय · %s को समाप्त</string>

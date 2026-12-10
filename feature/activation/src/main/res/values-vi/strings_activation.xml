@@ -52,7 +52,8 @@
     <string name="activate_how">Cách kích hoạt</string>
     <string name="kind_stalker_sub">Liên kết cổng</string>
     <string name="kind_m3u_sub">Liên kết danh sách phát</string>
-    <string name="kind_xtream_sub">Tên người dùng và mật khẩu</string>
+    <string name="kind_xtream_sub">Tài khoản và mật khẩu</string>
+    <string name="id_key_name">Khóa thiết bị</string>
     <string name="activation_exit">Thoát</string>
     <string name="mac_installation_note">Địa chỉ này sẽ đổi nếu xóa dữ liệu ứng dụng.</string>
     <string name="activation_licence_active">Giấy phép còn hiệu lực · hết hạn %s</string>

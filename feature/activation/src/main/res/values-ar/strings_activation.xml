@@ -58,6 +58,7 @@
     <string name="kind_stalker_sub">رابط البوابة</string>
     <string name="kind_m3u_sub">رابط قائمة التشغيل</string>
     <string name="kind_xtream_sub">اسم المستخدم وكلمة المرور</string>
+    <string name="id_key_name">مفتاح الجهاز</string>
     <string name="activation_exit">خروج</string>
     <string name="activation_licence_active">الترخيص مفعّل · ينتهي في %s</string>
     <string name="activation_licence_lifetime">الترخيص مفعّل مدى الحياة</string>

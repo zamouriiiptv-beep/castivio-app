@@ -55,7 +55,8 @@
     <string name="activate_how">Jak aktywować</string>
     <string name="kind_stalker_sub">Link do portalu</string>
     <string name="kind_m3u_sub">Link do playlisty</string>
-    <string name="kind_xtream_sub">Nazwa użytkownika i hasło</string>
+    <string name="kind_xtream_sub">Login i hasło</string>
+    <string name="id_key_name">Klucz urządzenia</string>
     <string name="activation_exit">Wyjdź</string>
     <string name="mac_installation_note">Adres zmieni się po wyczyszczeniu danych aplikacji.</string>
     <string name="activation_licence_active">Licencja aktywna · wygasa %s</string>

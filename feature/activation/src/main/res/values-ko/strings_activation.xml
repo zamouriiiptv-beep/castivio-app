@@ -53,6 +53,7 @@
     <string name="kind_stalker_sub">포털 링크</string>
     <string name="kind_m3u_sub">재생목록 링크</string>
     <string name="kind_xtream_sub">사용자 이름과 비밀번호</string>
+    <string name="id_key_name">기기 키</string>
     <string name="activation_exit">나가기</string>
     <string name="mac_installation_note">앱 데이터를 지우면 이 주소가 바뀝니다.</string>
     <string name="activation_licence_active">라이선스 활성 · %s 만료</string>
