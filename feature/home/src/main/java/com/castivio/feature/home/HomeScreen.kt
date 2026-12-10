@@ -1649,9 +1649,10 @@ internal fun PlaylistPicker(
                     // and the mesh, so the panel came out darker and its gradient ran
                     // the other way from the board's. This is the one system, and the
                     // day those four layers change the menu changes with them.
-                    .castivioBackdrop()
-                    .background(colors.cardSurface)
-                    .border(BorderStroke(1.dp, colors.cardSurfaceEdge), shape),
+                    // The dialogs' own ground and edge (owner, 2026-12-10): the lock, the language and the account
+                    // windows and this menu are one surface, so they are one colour.
+                    .background(colors.backgroundElevated)
+                    .border(BorderStroke(1.dp, colors.glassBorderSoft), shape),
             ) {
 
                 // Handed back what the popup's own window took away. See above.
