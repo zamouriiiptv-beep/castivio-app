@@ -312,12 +312,7 @@ fun HomeScreen(
                 onSettings = onSettings,
                 onLanguage = onLanguage,
                 onExit = onExit,
-                // The one header (owner, 2026-12-10): its middle where every screen's header has its middle. This band
-                // starts at the surface's top, not under the stage's margin.
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(plan.headerHeight + rhythm.stage)
-                    .offset(y = frame.bandShift(plan.headerHeight + rhythm.stage, top = 0.dp)),
+                modifier = Modifier.fillMaxWidth().height(plan.headerHeight + rhythm.stage),
             )
 
             Column(
