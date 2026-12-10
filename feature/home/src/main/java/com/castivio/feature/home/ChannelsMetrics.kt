@@ -306,14 +306,13 @@ internal data class ChannelsMetrics(
 internal fun channelsMetricsFor(tv: Boolean, width: Dp, height: Dp): ChannelsMetrics {
     val frame = castivioMetrics(width, height, tv)
 
-    // The one header every screen draws (owner, 2026-12-10): the band is the frame's, and its middle is where every
-    // other screen's header has its middle, so the logo, the clock and the way back never move between screens.
+    // The band and its distance from the top are the frame's (`band`, `bandInset`). The board's header stays where it
+    // was drawn, against the top (owner, 2026-12-10): it is not moved to the other screens' middle.
     val boardPad = frame.bandInset
     val header = frame.band
-    val boardTop = frame.bandCentre - header / 2
     val headerGap = height.boundedFraction(HEADER_GAP, 4.dp, 12.dp)
     val panelPad = width.boundedFraction(PANEL_PAD, 4.dp, 12.dp)
-    val column = height - (boardTop + boardPad + header + headerGap + panelPad * 2)
+    val column = height - (boardPad * 2 + header + headerGap + panelPad * 2)
     val strip = height.boundedFraction(STRIP, Sizing.minTarget(tv), 110.dp)
     val guideGap = height.boundedFraction(GUIDE_GAP, 4.dp, 11.dp)
     val factGap = width.boundedFraction(FACT_GAP, 4.dp, 12.dp)
@@ -323,7 +322,7 @@ internal fun channelsMetricsFor(tv: Boolean, width: Dp, height: Dp): ChannelsMet
         frame = frame,
 
         edge = width.boundedFraction(EDGE, 8.dp, 24.dp),
-        boardTop = boardTop,
+        boardTop = boardPad,
         boardBottom = boardPad,
 
         header = header,
