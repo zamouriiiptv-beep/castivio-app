@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Tất cả đài</string>
+    <string name="radio_recent">Nghe gần đây</string>
+    <string name="radio_search_hint">Tìm đài</string>
+    <string name="radio_favorites_empty_title">Chưa có đài yêu thích</string>
+    <string name="radio_favorites_empty_detail">Mở một đài và chạm vào trái tim để lưu tại đây.</string>
+    <string name="radio_recent_empty_title">Bạn chưa nghe đài nào</string>
+    <string name="radio_recent_empty_detail">Các đài bạn nghe sẽ hiện ở đây, mới nhất trước.</string>
+    <string name="radio_idle_title">Chọn một đài</string>
+    <string name="radio_idle_detail">Chạm vào một đài để nghe. Âm thanh dừng khi bạn rời radio.</string>
+    <string name="radio_live">Trực tiếp</string>
+    <string name="radio_connecting">Đang kết nối…</string>
+    <string name="radio_paused">Đã tạm dừng</string>
+    <string name="radio_failed">Không thể phát đài này</string>
+    <string name="radio_play">Phát</string>
+    <string name="radio_pause">Tạm dừng</string>
+    <string name="radio_retry">Thử lại</string>
+    <string name="radio_previous">Đài trước</string>
+    <string name="radio_next">Đài tiếp theo</string>
+    <string name="radio_favorite_add">Thêm vào yêu thích</string>
+    <string name="radio_favorite_remove">Xóa khỏi yêu thích</string>
+    <string name="radio_sleep">Hẹn giờ tắt</string>
+    <string name="radio_sleep_off">Tắt</string>
+    <string name="radio_sleep_after">Sau %1$d phút</string>
+    <string name="radio_sleep_left">Còn %1$s</string>
+    <string name="radio_open_player">Mở trình phát</string>
+    <string name="radio_close">Đóng</string>
+    <string name="series_favorites_empty_title">Chưa có phim bộ yêu thích</string>
+    <string name="series_favorites_empty_detail">Chạm «Yêu thích» trên trang phim bộ và nó sẽ hiện ở đây.</string>
+    <string name="series_recent_empty_title">Bạn chưa xem phim bộ nào</string>
+    <string name="series_recent_empty_detail">Các phim bộ bạn xem sẽ hiện ở đây, mới nhất trước.</string>
+    <string name="series_all">Tất cả phim bộ</string>
+    <string name="series_search_hint">Tìm phim bộ</string>
+    <string name="home_resume_go">Tiếp tục</string>
+    <string name="home_load_hero_title">Tải các kênh</string>
+    <string name="home_load_hero_detail">Lấy từ nhà cung cấp và lưu trên thiết bị này</string>
+    <string name="home_load_hero_button">Tải các kênh</string>
+    <string name="home_resume_number">Kênh %1$s</string>
+    <string name="home_load_tile_button">Tải</string>
+</resources>

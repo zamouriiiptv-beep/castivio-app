@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">所有電台</string>
+    <string name="radio_recent">最近收聽</string>
+    <string name="radio_search_hint">搜尋電台</string>
+    <string name="radio_favorites_empty_title">還沒有收藏的電台</string>
+    <string name="radio_favorites_empty_detail">開啟電台並輕觸愛心即可儲存到這裡。</string>
+    <string name="radio_recent_empty_title">您還沒有收聽過電台</string>
+    <string name="radio_recent_empty_detail">您收聽的電台會顯示在這裡，最新的在前。</string>
+    <string name="radio_idle_title">選擇電台</string>
+    <string name="radio_idle_detail">輕觸電台即可收聽。離開收音機後聲音會停止。</string>
+    <string name="radio_live">直播</string>
+    <string name="radio_connecting">正在連線…</string>
+    <string name="radio_paused">已暫停</string>
+    <string name="radio_failed">此電台無法播放</string>
+    <string name="radio_play">播放</string>
+    <string name="radio_pause">暫停</string>
+    <string name="radio_retry">重試</string>
+    <string name="radio_previous">上一個電台</string>
+    <string name="radio_next">下一個電台</string>
+    <string name="radio_favorite_add">加入收藏</string>
+    <string name="radio_favorite_remove">從收藏中移除</string>
+    <string name="radio_sleep">睡眠定時器</string>
+    <string name="radio_sleep_off">關閉</string>
+    <string name="radio_sleep_after">%1$d 分鐘後</string>
+    <string name="radio_sleep_left">剩餘 %1$s</string>
+    <string name="radio_open_player">開啟播放器</string>
+    <string name="radio_close">關閉</string>
+    <string name="series_favorites_empty_title">還沒有收藏的影集</string>
+    <string name="series_favorites_empty_detail">在影集頁面輕觸「收藏」，它就會顯示在這裡。</string>
+    <string name="series_recent_empty_title">您還沒有看過影集</string>
+    <string name="series_recent_empty_detail">您觀看的影集會顯示在這裡，最新的在前。</string>
+    <string name="series_all">所有影集</string>
+    <string name="series_search_hint">搜尋影集</string>
+    <string name="home_resume_go">繼續觀看</string>
+    <string name="home_load_hero_title">載入頻道</string>
+    <string name="home_load_hero_detail">從供應商取得並儲存在此裝置上</string>
+    <string name="home_load_hero_button">載入頻道</string>
+    <string name="home_resume_number">頻道 %1$s</string>
+    <string name="home_load_tile_button">載入</string>
+</resources>

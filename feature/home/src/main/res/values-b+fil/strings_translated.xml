@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Lahat ng istasyon</string>
+    <string name="radio_recent">Kamakailang pinakinggan</string>
+    <string name="radio_search_hint">Maghanap ng istasyon</string>
+    <string name="radio_favorites_empty_title">Wala pang paboritong istasyon</string>
+    <string name="radio_favorites_empty_detail">Buksan ang isang istasyon at i-tap ang puso para i-save ito rito.</string>
+    <string name="radio_recent_empty_title">Wala ka pang napakinggang istasyon</string>
+    <string name="radio_recent_empty_detail">Lumalabas dito ang mga istasyong pinakikinggan mo, pinakabago muna.</string>
+    <string name="radio_idle_title">Pumili ng istasyon</string>
+    <string name="radio_idle_detail">I-tap ang istasyon para makinig. Titigil ang tunog kapag umalis ka sa radyo.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Kumokonekta…</string>
+    <string name="radio_paused">Naka-pause</string>
+    <string name="radio_failed">Hindi ma-play ang istasyong ito</string>
+    <string name="radio_play">I-play</string>
+    <string name="radio_pause">I-pause</string>
+    <string name="radio_retry">Subukang muli</string>
+    <string name="radio_previous">Nakaraang istasyon</string>
+    <string name="radio_next">Susunod na istasyon</string>
+    <string name="radio_favorite_add">Idagdag sa mga paborito</string>
+    <string name="radio_favorite_remove">Alisin sa mga paborito</string>
+    <string name="radio_sleep">Sleep timer</string>
+    <string name="radio_sleep_off">Naka-off</string>
+    <string name="radio_sleep_after">Sa loob ng %1$d min</string>
+    <string name="radio_sleep_left">%1$s na lang</string>
+    <string name="radio_open_player">Buksan ang player</string>
+    <string name="radio_close">Isara</string>
+    <string name="series_favorites_empty_title">Wala pang paboritong serye</string>
+    <string name="series_favorites_empty_detail">I-tap ang «Paborito» sa pahina ng serye at lalabas ito rito.</string>
+    <string name="series_recent_empty_title">Wala ka pang napanood na serye</string>
+    <string name="series_recent_empty_detail">Lumalabas dito ang mga seryeng pinanonood mo, pinakabago muna.</string>
+    <string name="series_all">Lahat ng serye</string>
+    <string name="series_search_hint">Maghanap ng serye</string>
+    <string name="home_resume_go">Magpatuloy</string>
+    <string name="home_load_hero_title">I-load ang mga channel</string>
+    <string name="home_load_hero_detail">Kinuha mula sa provider at itinago sa device na ito</string>
+    <string name="home_load_hero_button">I-load ang mga channel</string>
+    <string name="home_resume_number">Channel %1$s</string>
+    <string name="home_load_tile_button">I-load</string>
+</resources>

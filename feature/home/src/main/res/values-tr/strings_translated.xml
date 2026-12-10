@@ -1,4 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Translated from the English (owner, 2026-12-10). -->
 <resources>
+    <string name="radio_all">Tüm istasyonlar</string>
+    <string name="radio_recent">Son dinlenenler</string>
+    <string name="radio_search_hint">İstasyon ara</string>
+    <string name="radio_favorites_empty_title">Henüz favori istasyon yok</string>
+    <string name="radio_favorites_empty_detail">Bir istasyonu açıp kalbe basarak burada tutun.</string>
+    <string name="radio_recent_empty_title">Henüz istasyon dinlenmedi</string>
+    <string name="radio_recent_empty_detail">Dinlediğiniz istasyonlar burada, en yenisi önce görünür.</string>
+    <string name="radio_idle_title">Bir istasyon seçin</string>
+    <string name="radio_idle_detail">Dinlemek için bir istasyona basın. Radyodan çıkınca ses durur.</string>
+    <string name="radio_live">Canlı</string>
+    <string name="radio_connecting">Bağlanılıyor…</string>
+    <string name="radio_paused">Duraklatıldı</string>
+    <string name="radio_failed">Bu istasyon oynatılamıyor</string>
+    <string name="radio_play">Oynat</string>
+    <string name="radio_pause">Duraklat</string>
+    <string name="radio_retry">Tekrar dene</string>
+    <string name="radio_previous">Önceki istasyon</string>
+    <string name="radio_next">Sonraki istasyon</string>
+    <string name="radio_favorite_add">Favorilere ekle</string>
+    <string name="radio_favorite_remove">Favorilerden çıkar</string>
+    <string name="radio_sleep">Uyku zamanlayıcısı</string>
+    <string name="radio_sleep_off">Kapalı</string>
+    <string name="radio_sleep_after">%1$d dakika sonra</string>
+    <string name="radio_sleep_left">%1$s kaldı</string>
+    <string name="radio_open_player">Oynatıcıyı aç</string>
+    <string name="radio_close">Kapat</string>
+    <string name="series_favorites_empty_title">Henüz favori dizi yok</string>
+    <string name="series_favorites_empty_detail">Bir dizinin sayfasında Favorilere ekle\'ye basın, burada listelenir.</string>
+    <string name="series_recent_empty_title">Henüz dizi izlenmedi</string>
+    <string name="series_recent_empty_detail">İzlediğiniz diziler burada, en yenisi önce görünür.</string>
+    <string name="series_all">Tüm diziler</string>
+    <string name="series_search_hint">Dizi ara</string>
+    <string name="home_resume_go">Devam et</string>
+    <string name="home_load_hero_title">Kanallarınızı yükleyin</string>
+    <string name="home_load_hero_detail">Sağlayıcınızdan alınır ve bu cihazda saklanır</string>
+    <string name="home_load_hero_button">Kanalları yükle</string>
+    <string name="home_resume_number">Kanal %1$s</string>
+    <string name="home_load_tile_button">Yükle</string>
 </resources>

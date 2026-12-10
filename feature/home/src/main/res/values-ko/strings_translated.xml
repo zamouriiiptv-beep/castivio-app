@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">전체 방송국</string>
+    <string name="radio_recent">최근 들은 방송국</string>
+    <string name="radio_search_hint">방송국 검색</string>
+    <string name="radio_favorites_empty_title">아직 즐겨찾는 방송국이 없습니다</string>
+    <string name="radio_favorites_empty_detail">방송국을 열고 하트를 탭하면 여기에 저장됩니다.</string>
+    <string name="radio_recent_empty_title">아직 들은 방송국이 없습니다</string>
+    <string name="radio_recent_empty_detail">들은 방송국이 최신순으로 여기에 표시됩니다.</string>
+    <string name="radio_idle_title">방송국 선택</string>
+    <string name="radio_idle_detail">방송국을 탭하여 들어 보세요. 라디오를 나가면 소리가 멈춥니다.</string>
+    <string name="radio_live">라이브</string>
+    <string name="radio_connecting">연결 중…</string>
+    <string name="radio_paused">일시정지됨</string>
+    <string name="radio_failed">이 방송국은 재생할 수 없습니다</string>
+    <string name="radio_play">재생</string>
+    <string name="radio_pause">일시정지</string>
+    <string name="radio_retry">다시 시도</string>
+    <string name="radio_previous">이전 방송국</string>
+    <string name="radio_next">다음 방송국</string>
+    <string name="radio_favorite_add">즐겨찾기에 추가</string>
+    <string name="radio_favorite_remove">즐겨찾기에서 삭제</string>
+    <string name="radio_sleep">취침 타이머</string>
+    <string name="radio_sleep_off">끔</string>
+    <string name="radio_sleep_after">%1$d분 후</string>
+    <string name="radio_sleep_left">%1$s 남음</string>
+    <string name="radio_open_player">플레이어 열기</string>
+    <string name="radio_close">닫기</string>
+    <string name="series_favorites_empty_title">아직 즐겨찾는 시리즈가 없습니다</string>
+    <string name="series_favorites_empty_detail">시리즈 페이지에서 \'즐겨찾기\'를 탭하면 여기에 표시됩니다.</string>
+    <string name="series_recent_empty_title">아직 본 시리즈가 없습니다</string>
+    <string name="series_recent_empty_detail">본 시리즈가 최신순으로 여기에 표시됩니다.</string>
+    <string name="series_all">전체 시리즈</string>
+    <string name="series_search_hint">시리즈 검색</string>
+    <string name="home_resume_go">이어 보기</string>
+    <string name="home_load_hero_title">채널 불러오기</string>
+    <string name="home_load_hero_detail">제공업체에서 가져와 이 기기에 보관합니다</string>
+    <string name="home_load_hero_button">채널 불러오기</string>
+    <string name="home_resume_number">채널 %1$s</string>
+    <string name="home_load_tile_button">불러오기</string>
+</resources>

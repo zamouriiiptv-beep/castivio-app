@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">ทุกสถานี</string>
+    <string name="radio_recent">ฟังล่าสุด</string>
+    <string name="radio_search_hint">ค้นหาสถานี</string>
+    <string name="radio_favorites_empty_title">ยังไม่มีสถานีโปรด</string>
+    <string name="radio_favorites_empty_detail">เปิดสถานีแล้วแตะรูปหัวใจเพื่อบันทึกไว้ที่นี่</string>
+    <string name="radio_recent_empty_title">คุณยังไม่ได้ฟังสถานีใด</string>
+    <string name="radio_recent_empty_detail">สถานีที่คุณฟังจะแสดงที่นี่ ล่าสุดก่อน</string>
+    <string name="radio_idle_title">เลือกสถานี</string>
+    <string name="radio_idle_detail">แตะสถานีเพื่อฟัง เสียงจะหยุดเมื่อคุณออกจากวิทยุ</string>
+    <string name="radio_live">สด</string>
+    <string name="radio_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="radio_paused">หยุดชั่วคราว</string>
+    <string name="radio_failed">เล่นสถานีนี้ไม่ได้</string>
+    <string name="radio_play">เล่น</string>
+    <string name="radio_pause">หยุดชั่วคราว</string>
+    <string name="radio_retry">ลองอีกครั้ง</string>
+    <string name="radio_previous">สถานีก่อนหน้า</string>
+    <string name="radio_next">สถานีถัดไป</string>
+    <string name="radio_favorite_add">เพิ่มในรายการโปรด</string>
+    <string name="radio_favorite_remove">นำออกจากรายการโปรด</string>
+    <string name="radio_sleep">ตั้งเวลาปิด</string>
+    <string name="radio_sleep_off">ปิด</string>
+    <string name="radio_sleep_after">ใน %1$d นาที</string>
+    <string name="radio_sleep_left">เหลือ %1$s</string>
+    <string name="radio_open_player">เปิดเครื่องเล่น</string>
+    <string name="radio_close">ปิด</string>
+    <string name="series_favorites_empty_title">ยังไม่มีซีรีส์โปรด</string>
+    <string name="series_favorites_empty_detail">แตะ «รายการโปรด» ในหน้าซีรีส์ แล้วจะแสดงที่นี่</string>
+    <string name="series_recent_empty_title">คุณยังไม่ได้ดูซีรีส์ใด</string>
+    <string name="series_recent_empty_detail">ซีรีส์ที่คุณดูจะแสดงที่นี่ ล่าสุดก่อน</string>
+    <string name="series_all">ซีรีส์ทั้งหมด</string>
+    <string name="series_search_hint">ค้นหาซีรีส์</string>
+    <string name="home_resume_go">ดูต่อ</string>
+    <string name="home_load_hero_title">โหลดช่อง</string>
+    <string name="home_load_hero_detail">ดึงมาจากผู้ให้บริการและเก็บไว้ในอุปกรณ์นี้</string>
+    <string name="home_load_hero_button">โหลดช่อง</string>
+    <string name="home_resume_number">ช่อง %1$s</string>
+    <string name="home_load_tile_button">โหลด</string>
+</resources>
