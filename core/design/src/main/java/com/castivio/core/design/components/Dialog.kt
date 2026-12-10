@@ -210,9 +210,14 @@ fun CastivioDialog(
         ) {
             CastivioButton(
                 text = dismissLabel,
-                weight = ButtonWeight.Secondary,
+                // Ghost, like the confirm beside it: at rest neither is framed, so the
+                // one under the remote is the only one lit. A Secondary kept its grey
+                // rim when the remote moved to Exit, and both read as chosen (owner,
+                // 2026-12-10). The requester goes on the button's own focus target --
+                // a `.focusable()` added here was a second, invisible stop in front of it.
+                weight = ButtonWeight.Ghost,
                 onClick = onDismiss,
-                modifier = Modifier.focusRequester(safe).focusable(),
+                modifier = Modifier.focusRequester(safe),
             )
             CastivioButton(
                 text = confirmLabel,
@@ -315,7 +320,7 @@ fun CastivioNoticeDialog(
                 text = closeLabel,
                 weight = ButtonWeight.Secondary,
                 onClick = onClose,
-                modifier = Modifier.focusRequester(close).focusable(),
+                modifier = Modifier.focusRequester(close),
             )
         }
     }
@@ -352,7 +357,7 @@ fun CastivioInfoDialog(
                 onClick = onClose,
                 // The short button (owner, 2026-11-25): closing is not the thing to read here.
                 compact = true,
-                modifier = Modifier.focusRequester(close).focusable(),
+                modifier = Modifier.focusRequester(close),
             )
         }
     }
