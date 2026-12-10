@@ -980,9 +980,9 @@ private fun PlaylistPanel(
             if (deviceAddress != null) {
                 DeviceAddressBlock(
                     address = deviceAddress,
-                    full = chrome.full,
+                    full = chrome.device == DEVICE_BLOCK,
                     modifier = Modifier
-                        .padding(top = if (chrome.full) chrome.fieldGap else Spacing.sm)
+                        .padding(top = if (chrome.device == DEVICE_BLOCK) chrome.fieldGap else Spacing.sm)
                         .fillMaxWidth()
                         .wrapContentWidth(Alignment.CenterHorizontally)
                         .widthIn(max = fieldMeasure),
@@ -1531,9 +1531,14 @@ internal fun m3uSpread(width: Dp, band: Dp, tv: Boolean, device: Boolean = false
     //
     // The portal's device address is part of that sum where it is drawn: the full
     // block where the band holds it, the one line where it does not.
-    val full = band >= PANEL_FIXED + (if (device) DEVICE_BLOCK else 0.dp) + button
+    //
+    // Where the full block does not fit, the address yields first and becomes one line,
+    // so the portal keeps its name field as the M3U form does (owner, 2026-12-10); only
+    // a band too short even for that drops to the compact panel.
+    val block = device && band >= PANEL_FIXED + DEVICE_BLOCK + button
+    val full = band >= PANEL_FIXED + (if (device) (if (block) DEVICE_BLOCK else DEVICE_LINE) else 0.dp) + button
     val chrome = m3uChrome(full = full).let { base ->
-        if (device) base.copy(device = if (full) DEVICE_BLOCK else DEVICE_LINE) else base
+        if (device) base.copy(device = if (block) DEVICE_BLOCK else DEVICE_LINE) else base
     }
 
     // The three cards only where the column can draw them properly. Three names at

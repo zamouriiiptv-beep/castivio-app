@@ -388,4 +388,16 @@ class M3uSpreadTest {
         assertTrue(s.chrome.full)
         assertEquals(DEVICE_BLOCK.value, s.chrome.device.value, 0.01f)
     }
+
+    /**
+     * Where the full block does not fit, the portal keeps its name field and draws the
+     * address as one line (owner, 2026-12-10): the name is what the M3U form has too.
+     */
+    @Test
+    fun `a short band keeps the name and draws the address as one line`() {
+        val s = m3uSpread(1157.dp, 470.dp, tv = true, device = true)
+        assertTrue("the name is kept", s.chrome.full && s.chrome.name)
+        assertEquals(DEVICE_LINE.value, s.chrome.device.value, 0.01f)
+        assertTrue("it fits", panelNeeds(s.chrome, s.button) <= 470.dp)
+    }
 }
