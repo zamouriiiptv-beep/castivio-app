@@ -70,7 +70,7 @@ private class TypingHold {
  * The keyboard goes when the viewer is done with it, however they say so (owner, 2026-12-05):
  *
  *  - **a touch anywhere but the field** on a phone or a tablet: the keyboard is put away and the field lets go of the focus,
- *    and the touch goes on to do what it does there -- a row pressed is still pressed;
+ *    and that is all the touch does -- a row under it is not pressed (owner, 2026-12-10);
  *  - **OK anywhere but the field** on a television: the keyboard is put away, and the press is still the press it was;
  *  - **Back, or Exit**, on a remote whose keyboard hands the key on to the application: the keyboard is put away and the key
  *    is taken, so the screen is not left with it. A keyboard that answers Back itself does so before this sees it.
@@ -92,7 +92,9 @@ fun KeyboardDismissal(modifier: Modifier = Modifier, content: @Composable () -> 
         Box(
             modifier
                 .fillMaxSize()
-                // Watched on the way in, before anything under it, and never consumed: the touch is still the touch.
+                // Watched on the way in, before anything under it. A touch that puts the keyboard away does only that
+                // (owner, 2026-12-10): it is taken, down to its last finger lifted, so a channel under it does not open
+                // and a list under it does not scroll. Every other touch is left as it was.
                 .pointerInput(area) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
@@ -101,6 +103,11 @@ fun KeyboardDismissal(modifier: Modifier = Modifier, content: @Composable () -> 
                         if (typing?.contains(down.position) == true) return@awaitEachGesture
                         keyboard?.hide()
                         focus.clearFocus(force = true)
+                        down.consume()
+                        do {
+                            val event = awaitPointerEvent(PointerEventPass.Initial)
+                            event.changes.forEach { it.consume() }
+                        } while (event.changes.any { it.pressed })
                     }
                 }
                 .onPreviewKeyEvent { event ->
