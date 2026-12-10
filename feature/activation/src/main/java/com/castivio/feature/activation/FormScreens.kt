@@ -1206,8 +1206,10 @@ private fun PanelNote(
 private fun PasteChip(enabled: Boolean, onPaste: (String) -> Unit) {
     // A television has no clipboard a user fills, so no Paste there (owner, 2026-12-10). The field keeps the
     // height Paste gave it, so every field on the form is still one height and the band's arithmetic holds.
+    // As wide as the password's show and hide, too: a field whose input ran to the edge sat over that button as well
+    // as the password's input, and Down from it went to the button rather than to the next field.
     if (CastivioTheme.device.isTv) {
-        Spacer(Modifier.height(Sizing.minTarget(true)))
+        Spacer(Modifier.size(Sizing.minTarget(true)))
         return
     }
     val clipboard = LocalClipboardManager.current

@@ -12,7 +12,6 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.onAllNodes
 
 /**
  * The remote on a section's board (owner, 2026-12-10): it opens on the section's "All" entry, and the D-pad walks
