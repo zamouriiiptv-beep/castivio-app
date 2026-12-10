@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Všetky stanice</string>
+    <string name="radio_recent">Nedávno počúvané</string>
+    <string name="radio_search_hint">Hľadať stanice</string>
+    <string name="radio_favorites_empty_title">Zatiaľ žiadne obľúbené stanice</string>
+    <string name="radio_favorites_empty_detail">Otvorte stanicu a ťuknite na srdce, aby ste ju sem uložili.</string>
+    <string name="radio_recent_empty_title">Zatiaľ ste nepočúvali žiadnu stanicu</string>
+    <string name="radio_recent_empty_detail">Tu sa zobrazia stanice, ktoré počúvate, najnovšie prvé.</string>
+    <string name="radio_idle_title">Vyberte stanicu</string>
+    <string name="radio_idle_detail">Ťuknite na stanicu a počúvajte. Zvuk sa zastaví, keď rádio opustíte.</string>
+    <string name="radio_live">Naživo</string>
+    <string name="radio_connecting">Pripájanie…</string>
+    <string name="radio_paused">Pozastavené</string>
+    <string name="radio_failed">Túto stanicu nemožno prehrať</string>
+    <string name="radio_play">Prehrať</string>
+    <string name="radio_pause">Pozastaviť</string>
+    <string name="radio_retry">Skúsiť znova</string>
+    <string name="radio_previous">Predchádzajúca stanica</string>
+    <string name="radio_next">Ďalšia stanica</string>
+    <string name="radio_favorite_add">Pridať do obľúbených</string>
+    <string name="radio_favorite_remove">Odstrániť z obľúbených</string>
+    <string name="radio_sleep">Časovač vypnutia</string>
+    <string name="radio_sleep_off">Vyp.</string>
+    <string name="radio_sleep_after">O %1$d min</string>
+    <string name="radio_sleep_left">Zostáva %1$s</string>
+    <string name="radio_open_player">Otvoriť prehrávač</string>
+    <string name="radio_close">Zavrieť</string>
+    <string name="series_favorites_empty_title">Zatiaľ žiadne obľúbené seriály</string>
+    <string name="series_favorites_empty_detail">Ťuknite na „Obľúbené“ na stránke seriálu a zobrazí sa tu.</string>
+    <string name="series_recent_empty_title">Zatiaľ ste nepozerali žiadny seriál</string>
+    <string name="series_recent_empty_detail">Tu sa zobrazia seriály, ktoré pozeráte, najnovšie prvé.</string>
+    <string name="series_all">Všetky seriály</string>
+    <string name="series_search_hint">Hľadať seriály</string>
+    <string name="home_resume_go">Pokračovať</string>
+    <string name="home_load_hero_title">Načítajte kanály</string>
+    <string name="home_load_hero_detail">Získané od poskytovateľa a uložené v tomto zariadení</string>
+    <string name="home_load_hero_button">Načítať kanály</string>
+    <string name="home_resume_number">Kanál %1$s</string>
+    <string name="home_load_tile_button">Načítať</string>
+</resources>

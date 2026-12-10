@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Toate posturile</string>
+    <string name="radio_recent">Ascultate recent</string>
+    <string name="radio_search_hint">Caută posturi</string>
+    <string name="radio_favorites_empty_title">Niciun post favorit încă</string>
+    <string name="radio_favorites_empty_detail">Deschide un post și atinge inima pentru a-l salva aici.</string>
+    <string name="radio_recent_empty_title">Nu ai ascultat încă niciun post</string>
+    <string name="radio_recent_empty_detail">Aici apar posturile pe care le asculți, cele mai recente primele.</string>
+    <string name="radio_idle_title">Alege un post</string>
+    <string name="radio_idle_detail">Atinge un post pentru a asculta. Sunetul se oprește când ieși din radio.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Conectare…</string>
+    <string name="radio_paused">În pauză</string>
+    <string name="radio_failed">Acest post nu poate fi redat</string>
+    <string name="radio_play">Redă</string>
+    <string name="radio_pause">Pauză</string>
+    <string name="radio_retry">Reîncearcă</string>
+    <string name="radio_previous">Postul anterior</string>
+    <string name="radio_next">Postul următor</string>
+    <string name="radio_favorite_add">Adaugă la favorite</string>
+    <string name="radio_favorite_remove">Elimină din favorite</string>
+    <string name="radio_sleep">Temporizator de oprire</string>
+    <string name="radio_sleep_off">Oprit</string>
+    <string name="radio_sleep_after">Peste %1$d min</string>
+    <string name="radio_sleep_left">Au rămas %1$s</string>
+    <string name="radio_open_player">Deschide playerul</string>
+    <string name="radio_close">Închide</string>
+    <string name="series_favorites_empty_title">Niciun serial favorit încă</string>
+    <string name="series_favorites_empty_detail">Atinge „Favorit” pe pagina unui serial și va apărea aici.</string>
+    <string name="series_recent_empty_title">Nu ai urmărit încă niciun serial</string>
+    <string name="series_recent_empty_detail">Aici apar serialele pe care le urmărești, cele mai recente primele.</string>
+    <string name="series_all">Toate serialele</string>
+    <string name="series_search_hint">Caută seriale</string>
+    <string name="home_resume_go">Continuă</string>
+    <string name="home_load_hero_title">Încarcă canalele</string>
+    <string name="home_load_hero_detail">Preluate de la furnizor și păstrate pe acest dispozitiv</string>
+    <string name="home_load_hero_button">Încarcă canalele</string>
+    <string name="home_resume_number">Canalul %1$s</string>
+    <string name="home_load_tile_button">Încarcă</string>
+</resources>

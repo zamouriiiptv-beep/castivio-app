@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Összes állomás</string>
+    <string name="radio_recent">Nemrég hallgatott</string>
+    <string name="radio_search_hint">Állomások keresése</string>
+    <string name="radio_favorites_empty_title">Még nincsenek kedvenc állomások</string>
+    <string name="radio_favorites_empty_detail">Nyisson meg egy állomást, és koppintson a szívre, hogy ide mentse.</string>
+    <string name="radio_recent_empty_title">Még nem hallgatott állomást</string>
+    <string name="radio_recent_empty_detail">Itt jelennek meg a hallgatott állomások, a legutóbbi elöl.</string>
+    <string name="radio_idle_title">Válasszon állomást</string>
+    <string name="radio_idle_detail">Koppintson egy állomásra a hallgatáshoz. A hang leáll, amikor kilép a rádióból.</string>
+    <string name="radio_live">Élő</string>
+    <string name="radio_connecting">Csatlakozás…</string>
+    <string name="radio_paused">Szüneteltetve</string>
+    <string name="radio_failed">Ez az állomás nem játszható le</string>
+    <string name="radio_play">Lejátszás</string>
+    <string name="radio_pause">Szünet</string>
+    <string name="radio_retry">Újra</string>
+    <string name="radio_previous">Előző állomás</string>
+    <string name="radio_next">Következő állomás</string>
+    <string name="radio_favorite_add">Hozzáadás a kedvencekhez</string>
+    <string name="radio_favorite_remove">Eltávolítás a kedvencekből</string>
+    <string name="radio_sleep">Elalvási időzítő</string>
+    <string name="radio_sleep_off">Ki</string>
+    <string name="radio_sleep_after">%1$d perc múlva</string>
+    <string name="radio_sleep_left">Hátralévő: %1$s</string>
+    <string name="radio_open_player">Lejátszó megnyitása</string>
+    <string name="radio_close">Bezárás</string>
+    <string name="series_favorites_empty_title">Még nincsenek kedvenc sorozatok</string>
+    <string name="series_favorites_empty_detail">Koppintson a „Kedvenc” gombra a sorozat oldalán, és itt megjelenik.</string>
+    <string name="series_recent_empty_title">Még nem nézett sorozatot</string>
+    <string name="series_recent_empty_detail">Itt jelennek meg a nézett sorozatok, a legutóbbi elöl.</string>
+    <string name="series_all">Összes sorozat</string>
+    <string name="series_search_hint">Sorozatok keresése</string>
+    <string name="home_resume_go">Folytatás</string>
+    <string name="home_load_hero_title">Töltse be a csatornákat</string>
+    <string name="home_load_hero_detail">A szolgáltatótól lekérve és ezen az eszközön tárolva</string>
+    <string name="home_load_hero_button">Csatornák betöltése</string>
+    <string name="home_resume_number">%1$s. csatorna</string>
+    <string name="home_load_tile_button">Betöltés</string>
+</resources>

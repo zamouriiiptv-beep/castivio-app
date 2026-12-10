@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Sve postaje</string>
+    <string name="radio_recent">Nedavno slušano</string>
+    <string name="radio_search_hint">Traži postaje</string>
+    <string name="radio_favorites_empty_title">Još nema omiljenih postaja</string>
+    <string name="radio_favorites_empty_detail">Otvorite postaju i dodirnite srce da je spremite ovdje.</string>
+    <string name="radio_recent_empty_title">Još niste slušali nijednu postaju</string>
+    <string name="radio_recent_empty_detail">Ovdje se pojavljuju postaje koje slušate, najnovije prve.</string>
+    <string name="radio_idle_title">Odaberite postaju</string>
+    <string name="radio_idle_detail">Dodirnite postaju za slušanje. Zvuk staje kad izađete iz radija.</string>
+    <string name="radio_live">Uživo</string>
+    <string name="radio_connecting">Povezivanje…</string>
+    <string name="radio_paused">Pauzirano</string>
+    <string name="radio_failed">Ovu postaju nije moguće reproducirati</string>
+    <string name="radio_play">Reproduciraj</string>
+    <string name="radio_pause">Pauza</string>
+    <string name="radio_retry">Pokušaj ponovno</string>
+    <string name="radio_previous">Prethodna postaja</string>
+    <string name="radio_next">Sljedeća postaja</string>
+    <string name="radio_favorite_add">Dodaj u favorite</string>
+    <string name="radio_favorite_remove">Ukloni iz favorita</string>
+    <string name="radio_sleep">Mjerač vremena za spavanje</string>
+    <string name="radio_sleep_off">Isključeno</string>
+    <string name="radio_sleep_after">Za %1$d min</string>
+    <string name="radio_sleep_left">Preostalo %1$s</string>
+    <string name="radio_open_player">Otvori player</string>
+    <string name="radio_close">Zatvori</string>
+    <string name="series_favorites_empty_title">Još nema omiljenih serija</string>
+    <string name="series_favorites_empty_detail">Dodirnite „Favorit” na stranici serije i pojavit će se ovdje.</string>
+    <string name="series_recent_empty_title">Još niste gledali nijednu seriju</string>
+    <string name="series_recent_empty_detail">Ovdje se pojavljuju serije koje gledate, najnovije prve.</string>
+    <string name="series_all">Sve serije</string>
+    <string name="series_search_hint">Traži serije</string>
+    <string name="home_resume_go">Nastavi</string>
+    <string name="home_load_hero_title">Učitajte kanale</string>
+    <string name="home_load_hero_detail">Dohvaćeno od pružatelja i spremljeno na ovom uređaju</string>
+    <string name="home_load_hero_button">Učitaj kanale</string>
+    <string name="home_resume_number">Kanal %1$s</string>
+    <string name="home_load_tile_button">Učitaj</string>
+</resources>

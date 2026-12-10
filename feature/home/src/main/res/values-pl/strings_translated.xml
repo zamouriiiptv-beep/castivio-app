@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Wszystkie stacje</string>
+    <string name="radio_recent">Ostatnio słuchane</string>
+    <string name="radio_search_hint">Szukaj stacji</string>
+    <string name="radio_favorites_empty_title">Brak ulubionych stacji</string>
+    <string name="radio_favorites_empty_detail">Otwórz stację i dotknij serca, aby ją tu zapisać.</string>
+    <string name="radio_recent_empty_title">Jeszcze nie słuchałeś żadnej stacji</string>
+    <string name="radio_recent_empty_detail">Tu pojawią się słuchane stacje, najnowsze najpierw.</string>
+    <string name="radio_idle_title">Wybierz stację</string>
+    <string name="radio_idle_detail">Dotknij stacji, aby słuchać. Dźwięk zatrzyma się po wyjściu z radia.</string>
+    <string name="radio_live">Na żywo</string>
+    <string name="radio_connecting">Łączenie…</string>
+    <string name="radio_paused">Pauza</string>
+    <string name="radio_failed">Tej stacji nie można odtworzyć</string>
+    <string name="radio_play">Odtwórz</string>
+    <string name="radio_pause">Pauza</string>
+    <string name="radio_retry">Spróbuj ponownie</string>
+    <string name="radio_previous">Poprzednia stacja</string>
+    <string name="radio_next">Następna stacja</string>
+    <string name="radio_favorite_add">Dodaj do ulubionych</string>
+    <string name="radio_favorite_remove">Usuń z ulubionych</string>
+    <string name="radio_sleep">Wyłącznik czasowy</string>
+    <string name="radio_sleep_off">Wył.</string>
+    <string name="radio_sleep_after">Za %1$d min</string>
+    <string name="radio_sleep_left">Pozostało %1$s</string>
+    <string name="radio_open_player">Otwórz odtwarzacz</string>
+    <string name="radio_close">Zamknij</string>
+    <string name="series_favorites_empty_title">Brak ulubionych seriali</string>
+    <string name="series_favorites_empty_detail">Dotknij „Ulubione” na stronie serialu, a pojawi się tutaj.</string>
+    <string name="series_recent_empty_title">Jeszcze nie oglądałeś żadnego serialu</string>
+    <string name="series_recent_empty_detail">Tu pojawią się oglądane seriale, najnowsze najpierw.</string>
+    <string name="series_all">Wszystkie seriale</string>
+    <string name="series_search_hint">Szukaj seriali</string>
+    <string name="home_resume_go">Kontynuuj</string>
+    <string name="home_load_hero_title">Załaduj kanały</string>
+    <string name="home_load_hero_detail">Pobrane od dostawcy i zapisane na tym urządzeniu</string>
+    <string name="home_load_hero_button">Załaduj kanały</string>
+    <string name="home_resume_number">Kanał %1$s</string>
+    <string name="home_load_tile_button">Załaduj</string>
+</resources>
