@@ -24,7 +24,6 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollAction
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -467,9 +466,12 @@ class XtreamFormTest {
         }
     }
 
-    /** The field's own input, inside the tagged field: the node that takes focus and text. */
+    /**
+     * The field's own input, inside the tagged field: the node that takes focus and text. Matched on its editable
+     * text rather than on SetText, because a television's field is read-only until OK is pressed (owner, 2026-12-10).
+     */
     private fun ComposeContentTestRule.textField(tag: String): SemanticsNodeInteraction =
-        onNode(hasSetTextAction() and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
+        onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText) and hasAnyAncestor(hasTestTag(tag)), useUnmergedTree = true)
 
     /** The Paste inside the tagged field. */
     private fun ComposeContentTestRule.paste(tag: String): SemanticsNodeInteraction =
