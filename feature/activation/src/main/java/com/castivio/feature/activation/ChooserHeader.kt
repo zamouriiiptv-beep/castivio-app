@@ -186,6 +186,9 @@ internal fun ChooserHeader(
                         contentDescription = stringResource(R.string.action_back),
                         onClick = onBack,
                         modifier = Modifier.testTag(backTag),
+                        // Drawn as Home draws its own, four fifths of the band (owner, 2026-12-10): at the touch target's
+                        // size it was the largest thing in the header. Its hit area is still the target's.
+                        drawnSize = m.header * BACK_DRAWN,
                     )
                     CastivioHeaderRule(m.frame)
                     CastivioClock(
@@ -303,3 +306,6 @@ private const val BADGE_OUT = 0.14f
 private const val BADGE_DROP = 0.04f
 private const val BADGE_CORNER = 0.1f
 private const val BADGE_PAD = 0.05f
+
+/** The back circle's share of the band: Home's own (`BACK_OF_HEADER`). */
+private const val BACK_DRAWN = 0.8f

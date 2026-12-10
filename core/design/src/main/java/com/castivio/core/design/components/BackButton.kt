@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -22,6 +23,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.castivio.core.design.icons.CastivioIcons
@@ -45,6 +47,9 @@ fun CastivioBackButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     atEnd: Boolean = false,
+    // The circle drawn smaller than the control (owner, 2026-12-10): the touch target and the focus stay the floor's,
+    // the circle is as large as the header around it asks. Unspecified draws it at the target's size, as before.
+    drawnSize: Dp = Dp.Unspecified,
 ) {
     val colors = CastivioTheme.colors
     val interaction = remember { MutableInteractionSource() }
@@ -58,20 +63,26 @@ fun CastivioBackButton(
             .castivioFocusScale(Motion.focusScaleIcon, interaction)
             .onFocusChanged { focused = it.isFocused || it.hasFocus }
             .size(Sizing.minTarget(CastivioTheme.device.isTv))
-            .clip(CircleShape)
-            .background(colors.glassFill)
-            .border(BorderStroke(1.dp, border), CircleShape)
             .clickable(interaction, indication = null, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            CastivioIcons.ArrowBack,
-            contentDescription,
-            tint = colors.onBackground,
-            // Drawn pointing at the leading edge of a left-to-right page; turned round for a right-to-left one.
-            modifier = Modifier
-                .size(Sizing.iconMd)
-                .scale(scaleX = if (mirrored) -1f else 1f, scaleY = 1f),
-        )
+        Box(
+            Modifier
+                .then(if (drawnSize == Dp.Unspecified) Modifier.fillMaxSize() else Modifier.size(drawnSize))
+                .clip(CircleShape)
+                .background(colors.glassFill)
+                .border(BorderStroke(1.dp, border), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                CastivioIcons.ArrowBack,
+                contentDescription,
+                tint = colors.onBackground,
+                // Drawn pointing at the leading edge of a left-to-right page; turned round for a right-to-left one.
+                modifier = Modifier
+                    .size(Sizing.iconMd)
+                    .scale(scaleX = if (mirrored) -1f else 1f, scaleY = 1f),
+            )
+        }
     }
 }
