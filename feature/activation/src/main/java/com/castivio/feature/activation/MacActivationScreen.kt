@@ -389,9 +389,10 @@ internal fun MacActivationScreen(
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Row(
                         Modifier
-                            // Half the gap above and half below, so the band sits in the
-                            // middle of the space between header and note (owner, 2026-12-10).
-                            .padding(vertical = m.cardsTop / 2)
+                            // The gap above the band is the note's gap below it (CARDS_TOP ==
+                            // NOTE_TOP), so in this centred box the band sits exactly midway
+                            // between the header and the note (owner, 2026-12-10).
+                            .padding(top = m.cardsTop)
                             .fillMaxWidth()
                             .height(m.cardHeight)
                             .testTag(ActivationTags.FIELD),
