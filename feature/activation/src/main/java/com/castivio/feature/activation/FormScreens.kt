@@ -1235,8 +1235,10 @@ private fun PasteChip(enabled: Boolean, onPaste: (String) -> Unit) {
                 if (!pasted.isNullOrEmpty()) onPaste(pasted)
             }
         },
-        labelStyle = CastivioType.labelMedium,
-        padH = Spacing.md,
+        // Narrower and in a smaller label than the other chips (owner, 2026-12-10): it sits inside the field, and at their
+        // size it looked like a second control beside it. Its height stays the touch target's floor, which is the field's.
+        labelStyle = CastivioType.labelSmall,
+        padH = Spacing.sm,
         padV = Spacing.xs,
     )
 }
