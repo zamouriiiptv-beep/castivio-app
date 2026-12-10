@@ -52,7 +52,7 @@
     <string name="add_sub">Kaynak türünü seç ve hemen izlemeye başla</string>
     <string name="activate_how">Nasıl etkinleştirilir</string>
     <string name="kind_stalker_sub">Portal bağlantısı</string>
-    <string name="kind_m3u_sub">Oynatma listesi bağlantısı</string>
+    <string name="kind_m3u_sub">Liste bağlantısı</string>
     <string name="kind_xtream_sub">Kullanıcı adı ve şifre</string>
     <string name="id_key_name">Cihaz anahtarı</string>
     <string name="activation_exit">Çıkış</string>
