@@ -897,7 +897,7 @@ internal fun RailSearch(
             .height(m.railMin * FIELD_OF_ROW)
             .clip(shape)
             .background(colors.glassFill)
-            .border(1.dp, if (focused) colors.focusRing else colors.glassBorderSoft, shape)
+            .border(1.dp, if (focused) colors.focusRing else colors.glassBorder, shape)
             .padding(horizontal = FIELD_INSET),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(m.factGap),
@@ -999,7 +999,7 @@ internal fun HeaderSearchField(
             .height(m.header * FIELD_OF_HEADER * scale)
             .clip(shape)
             .background(colors.glassFill)
-            .border(1.dp, if (focused) colors.focusRing else colors.glassBorderSoft, shape)
+            .border(1.dp, if (focused) colors.focusRing else colors.glassBorder, shape)
             .padding(
                 start = if (markAsButton) MARK_PLATE_INSET else FIELD_INSET,
                 end = if (onVoice != null) MARK_PLATE_INSET else FIELD_INSET,
