@@ -165,7 +165,9 @@ import com.castivio.domain.SortOrder
 import com.castivio.domain.isProviderHeading
 import java.util.Calendar
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
@@ -1556,6 +1558,26 @@ internal fun CategoryRail(
             val at = latestShown.indexOfFirst { it.id == opened }
             if (at < 0) return@LaunchedEffect
             railState.keepInView(railState.layoutInfo.totalItemsCount - latestShown.size + at)
+        }
+        // **A bouquet chosen from the search is the column's first row once the search is cleared** (owner, 2026-12-10):
+        // the whole list comes back, and the bouquet whose channels are on the right is the first thing under the field,
+        // not somewhere below the fold. Waited for: the holder hands back the whole list a moment after the field empties.
+        var wasFiltering by remember { mutableStateOf(false) }
+        LaunchedEffect(railState, state.groupFilter, modal) {
+            val filtering = state.groupFilter.isNotBlank()
+            val cleared = wasFiltering && !filtering
+            wasFiltering = filtering
+            if (!cleared || modal) return@LaunchedEffect
+            val opened = state.selectedGroup ?: return@LaunchedEffect
+            val filtered = latestShown.size
+            withTimeoutOrNull(BACK_FROM_SEARCH_MS) { snapshotFlow { latestShown.size }.first { it != filtered } }
+            val at = latestShown.indexOfFirst { it.id == opened }
+            if (at < 0) return@LaunchedEffect
+            // "All", the favourites, the recent, the divider and the empty line stand above the bouquets.
+            val above = 1 + (if (showFavorites) 1 else 0) + (if (showRecent) 1 else 0) + 1 +
+                (if (state.noCategories) 1 else 0)
+            withFrameNanos { }
+            railState.scrollToItem(above + at)
         }
 
         // **The remote starts on "All", the first time the board opens** (owner, 2026-12-08):
@@ -4161,3 +4183,6 @@ internal fun Modifier.homeCard(m: ChannelsMetrics): Modifier = composed {
 
 /** The edge of Home's cards, which the board's columns now share. */
 internal val HOME_CARD_EDGE = 1.dp
+
+/** How long the rail waits for the whole list after its search is cleared, before it places the chosen bouquet anyway. */
+private const val BACK_FROM_SEARCH_MS = 1_000L
