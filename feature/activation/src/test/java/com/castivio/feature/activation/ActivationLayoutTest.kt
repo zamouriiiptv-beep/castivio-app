@@ -287,7 +287,7 @@ private fun restingIdentity() = ActivationIdentityState(
     // one -- and this file's job is to check that everything §14 requires is
     // placed, which means handing it a state where all of it exists.
     trialDaysRemaining = 7,
-    licenceBadge = LicenceBadge.Trial(7),
+    licenceBadge = LicenceBadge.Trial(7, endsAtMs = 1_827_000_000_000L),
 )
 
 /**

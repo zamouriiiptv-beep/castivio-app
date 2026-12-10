@@ -18,6 +18,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -797,15 +798,12 @@ private fun secondWordEnd(layout: TextLayoutResult, heading: String): Float {
 }
 
 /**
- * The device's licence, on the identifiers' line at the far side from them (owner,
- * 2026-12-08), small: a trial's days in the brand's blue, an active licence and the day
- * it ends in green, one that has ended and when in red. The fact a reader needs -- the
- * count or the date -- is the coloured part.
+ * The device's licence, beside the identifiers: a trial in amber, an active licence in
+ * green, one that has ended in red. The days left are the largest thing on it.
  */
 @Composable
 private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
     val colors = CastivioTheme.colors
-    val shape = RoundedCornerShape(m.unit * CARD_RADIUS * m.trialScale)
     val tone = when (badge) {
         is LicenceBadge.Trial -> colors.hueAmber
         is LicenceBadge.Active, LicenceBadge.Lifetime -> colors.success
@@ -819,13 +817,26 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
         },
     )
     val strong = colors.onBackgroundStrong
-    val detail: AnnotatedString? = when (badge) {
-        is LicenceBadge.Trial -> emphasiseNumber(
-            pluralStringResource(R.plurals.licence_card_days_left, badge.days, badge.days),
-            badge.days,
-            strong,
+    val dayCount = when (badge) {
+        is LicenceBadge.Trial -> badge.days
+        is LicenceBadge.Active -> badge.days
+        else -> null
+    }
+    val bigNumber = with(LocalDensity.current) { (m.trialSize * CARD_DAYS).toSp() }
+    val days: AnnotatedString? = dayCount?.let { count ->
+        val plain = emphasiseNumber(
+            pluralStringResource(R.plurals.licence_card_days_left, count, count),
+            count,
+            tone,
             FontWeight.Bold,
         )
+        buildAnnotatedString {
+            append(plain)
+            plain.spanStyles.forEach { addStyle(SpanStyle(fontSize = bigNumber), it.start, it.end) }
+        }
+    }
+    val date: AnnotatedString? = when (badge) {
+        is LicenceBadge.Trial -> badge.endsAtMs?.let { datedLine(R.string.licence_card_until, it, strong) }
         is LicenceBadge.Active -> datedLine(R.string.licence_card_until, badge.endsAtMs, strong)
         LicenceBadge.Lifetime -> AnnotatedString(
             stringResource(R.string.licence_card_lifetime),
@@ -833,15 +844,17 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
         )
         is LicenceBadge.Ended -> badge.endedAtMs?.let { datedLine(R.string.licence_card_ended_on, it, strong) }
     }
+    val lineStyle = text(CastivioType.bodyMedium, m.trialSize, FontWeight.Normal)
+    // No frame and no wash (owner, 2026-12-10, `design/mockups/licence-card-days-ar.png`): the
+    // state, the days left, the day it ends and a bar of what is left, centred in the space
+    // between the activation card and the Mac. The bar is as wide as the widest line.
     Column(
         Modifier
             .height(height)
-            .clip(shape)
-            .background(tone.copy(alpha = BADGE_WASH))
-            .border(BorderStroke(1.dp, tone.copy(alpha = BADGE_EDGE)), shape)
-            .padding(horizontal = m.unit * TRIAL_PAD * m.trialScale)
+            .width(IntrinsicSize.Max)
             .testTag(ActivationTags.TRIAL),
         verticalArrangement = Arrangement.spacedBy(m.unit * CARD_LINE_GAP * m.trialScale, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP * m.trialScale),
@@ -860,12 +873,26 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
                 maxLines = 1,
             )
         }
-        detail?.let {
-            Text(
-                text = it,
-                style = text(CastivioType.bodyMedium, m.trialSize, FontWeight.Normal),
-                color = colors.onBackgroundVariant,
-                maxLines = 1,
+        days?.let {
+            Text(text = it, style = lineStyle, color = colors.onBackgroundVariant, maxLines = 1)
+        }
+        date?.let {
+            Text(text = it, style = lineStyle, color = colors.onBackgroundVariant, maxLines = 1)
+        }
+        val bar = m.unit * CARD_BAR * m.trialScale
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(bar)
+                .clip(RoundedCornerShape(bar))
+                .background(colors.onBackgroundStrong.copy(alpha = BAR_TRACK)),
+        ) {
+            Box(
+                Modifier
+                    .fillMaxWidth(badge.left)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(bar))
+                    .background(tone),
             )
         }
     }
@@ -928,13 +955,14 @@ private fun datedLine(sentence: Int, atMs: Long, tone: androidx.compose.ui.graph
     }
 }
 
-private const val BADGE_WASH = 0.14f
-private const val BADGE_EDGE = 0.45f
-private const val TRIAL_PAD = 20f
 private const val TRIAL_GAP = 12f
 private const val TRIAL_DOT = 12f
 private const val CARD_RADIUS = 22f
-private const val CARD_LINE_GAP = 8f
+private const val CARD_LINE_GAP = 5f
+/** The days left against the line around it: the number a reader looks for. */
+private const val CARD_DAYS = 1.35f
+private const val CARD_BAR = 6f
+private const val BAR_TRACK = 0.12f
 /** The card's first line against its second: the state, read first. */
 private const val CARD_TITLE = 1.15f
 
@@ -973,16 +1001,20 @@ private fun Identifiers(
                 .testTag(ActivationTags.IDENTITY),
             verticalAlignment = Alignment.Top,
         ) {
-            identity.licenceBadge?.let { badge ->
-                // Centred on the Mac's line; its words in the reading direction.
-                CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                    // As tall as the Mac's line and the key's together, so the side across from the key is not left
-                    // empty (owner, 2026-12-10, `design/mockups/setup-licence-card-ar.png`).
-                    val span = if (identity.deviceKey != null) m.idRow * 2 + m.idRowGap else m.idRow
-                    LicenceChip(m, badge, span)
+            val badge = identity.licenceBadge
+            if (badge != null) {
+                // In the middle of the space left of the Mac, its words in the reading direction.
+                Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
+                        // As tall as the Mac's line and the key's together, so the side across from the key is not
+                        // left empty (owner, 2026-12-10, `design/mockups/licence-card-days-ar.png`).
+                        val span = if (identity.deviceKey != null) m.idRow * 2 + m.idRowGap else m.idRow
+                        LicenceChip(m, badge, span)
+                    }
                 }
+            } else {
+                Spacer(Modifier.weight(1f))
             }
-            Spacer(Modifier.weight(1f))
             Column(
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(m.idRowGap),

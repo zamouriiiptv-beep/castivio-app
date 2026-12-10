@@ -95,13 +95,36 @@ internal data class ActivationIdentityState(
     val licenceBadge: LicenceBadge? = null,
 )
 
-/** The first screen's licence line: one of four, each with the one fact it needs. */
+/**
+ * The first screen's licence card: one of four, each with the facts it shows, and how much of
+ * its time is left for the bar under it (owner, 2026-12-10, `design/mockups/licence-card-days-ar.png`).
+ */
 internal sealed interface LicenceBadge {
-    data class Trial(val days: Int) : LicenceBadge
-    data class Active(val endsAtMs: Long) : LicenceBadge
-    data object Lifetime : LicenceBadge
-    data class Ended(val endedAtMs: Long?) : LicenceBadge
+    /** From full to empty; decided here so the screen only draws it. */
+    val left: Float
+
+    data class Trial(val days: Int, val endsAtMs: Long? = null) : LicenceBadge {
+        override val left: Float get() = share(days, maxOf(days, TRIAL_BAR_DAYS))
+    }
+    data class Active(val endsAtMs: Long, val days: Int? = null) : LicenceBadge {
+        override val left: Float get() = days?.let { share(it, maxOf(it, YEAR_DAYS)) } ?: 1f
+    }
+    data object Lifetime : LicenceBadge {
+        override val left: Float get() = 1f
+    }
+    data class Ended(val endedAtMs: Long?) : LicenceBadge {
+        override val left: Float get() = 0f
+    }
 }
+
+private fun share(days: Int, of: Int): Float = if (of <= 0) 0f else (days.toFloat() / of).coerceIn(0f, 1f)
+
+/**
+ * The bar's lengths. A trial's is the week it is sold as; a longer one, such as a launch
+ * offer, starts full and empties over its own last week. A year for an annual licence.
+ */
+private const val TRIAL_BAR_DAYS = 7
+private const val YEAR_DAYS = 365
 
 /**
  * The line for a licence, decided once and testable without a screen. A date of zero
@@ -109,9 +132,10 @@ internal sealed interface LicenceBadge {
  * and "ends on 1-1-1970" is worse than no date at all.
  */
 internal fun licenceBadge(licence: EntitlementState): LicenceBadge? = when (licence) {
-    is EntitlementState.TrialActive -> LicenceBadge.Trial(licence.daysRemaining.coerceAtLeast(0))
+    is EntitlementState.TrialActive ->
+        LicenceBadge.Trial(licence.daysRemaining.coerceAtLeast(0), licence.expiresAtMs.takeIf { it > 0L })
     is EntitlementState.AnnualActive ->
-        licence.expiresAtMs.takeIf { it > 0L }?.let { LicenceBadge.Active(it) }
+        licence.expiresAtMs.takeIf { it > 0L }?.let { LicenceBadge.Active(it, licence.daysRemaining.coerceAtLeast(0)) }
     EntitlementState.Lifetime -> LicenceBadge.Lifetime
     is EntitlementState.AnnualExpired -> LicenceBadge.Ended(licence.expiredAtMs?.takeIf { it > 0L })
     EntitlementState.TrialExpired -> LicenceBadge.Ended(null)
