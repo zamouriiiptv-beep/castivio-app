@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Të gjitha stacionet</string>
+    <string name="radio_recent">Dëgjuar së fundmi</string>
+    <string name="radio_search_hint">Kërko stacione</string>
+    <string name="radio_favorites_empty_title">Ende pa stacione të preferuara</string>
+    <string name="radio_favorites_empty_detail">Hapni një stacion dhe prekni zemrën për ta ruajtur këtu.</string>
+    <string name="radio_recent_empty_title">Ende nuk keni dëgjuar asnjë stacion</string>
+    <string name="radio_recent_empty_detail">Këtu shfaqen stacionet që dëgjoni, më të rejat të parat.</string>
+    <string name="radio_idle_title">Zgjidhni një stacion</string>
+    <string name="radio_idle_detail">Prekni një stacion për ta dëgjuar. Zëri ndalet kur dilni nga radio.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Po lidhet…</string>
+    <string name="radio_paused">Në pauzë</string>
+    <string name="radio_failed">Ky stacion nuk mund të luhet</string>
+    <string name="radio_play">Luaj</string>
+    <string name="radio_pause">Pauzë</string>
+    <string name="radio_retry">Riprovo</string>
+    <string name="radio_previous">Stacioni i mëparshëm</string>
+    <string name="radio_next">Stacioni tjetër</string>
+    <string name="radio_favorite_add">Shto te të preferuarat</string>
+    <string name="radio_favorite_remove">Hiq nga të preferuarat</string>
+    <string name="radio_sleep">Kohëmatësi i gjumit</string>
+    <string name="radio_sleep_off">Joaktiv</string>
+    <string name="radio_sleep_after">Pas %1$d min</string>
+    <string name="radio_sleep_left">Kanë mbetur %1$s</string>
+    <string name="radio_open_player">Hap luajtësin</string>
+    <string name="radio_close">Mbyll</string>
+    <string name="series_favorites_empty_title">Ende pa seriale të preferuara</string>
+    <string name="series_favorites_empty_detail">Prekni «I preferuar» në faqen e një seriali dhe do të shfaqet këtu.</string>
+    <string name="series_recent_empty_title">Ende nuk keni parë asnjë serial</string>
+    <string name="series_recent_empty_detail">Këtu shfaqen serialet që shikoni, më të rejat të parat.</string>
+    <string name="series_all">Të gjitha serialet</string>
+    <string name="series_search_hint">Kërko seriale</string>
+    <string name="home_resume_go">Vazhdo</string>
+    <string name="home_load_hero_title">Ngarkoni kanalet</string>
+    <string name="home_load_hero_detail">Marrë nga ofruesi dhe ruajtur në këtë pajisje</string>
+    <string name="home_load_hero_button">Ngarko kanalet</string>
+    <string name="home_resume_number">Kanali %1$s</string>
+    <string name="home_load_tile_button">Ngarko</string>
+</resources>

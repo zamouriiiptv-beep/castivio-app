@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Alla stationer</string>
+    <string name="radio_recent">Nyligen lyssnade</string>
+    <string name="radio_search_hint">Sök stationer</string>
+    <string name="radio_favorites_empty_title">Inga favoritstationer än</string>
+    <string name="radio_favorites_empty_detail">Öppna en station och tryck på hjärtat för att spara den här.</string>
+    <string name="radio_recent_empty_title">Du har inte lyssnat på någon station än</string>
+    <string name="radio_recent_empty_detail">Stationer du lyssnar på visas här, senaste först.</string>
+    <string name="radio_idle_title">Välj en station</string>
+    <string name="radio_idle_detail">Tryck på en station för att lyssna. Ljudet stannar när du lämnar radion.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Ansluter…</string>
+    <string name="radio_paused">Pausad</string>
+    <string name="radio_failed">Den här stationen kan inte spelas</string>
+    <string name="radio_play">Spela</string>
+    <string name="radio_pause">Pausa</string>
+    <string name="radio_retry">Försök igen</string>
+    <string name="radio_previous">Föregående station</string>
+    <string name="radio_next">Nästa station</string>
+    <string name="radio_favorite_add">Lägg till i favoriter</string>
+    <string name="radio_favorite_remove">Ta bort från favoriter</string>
+    <string name="radio_sleep">Insomningstimer</string>
+    <string name="radio_sleep_off">Av</string>
+    <string name="radio_sleep_after">Om %1$d min</string>
+    <string name="radio_sleep_left">%1$s kvar</string>
+    <string name="radio_open_player">Öppna spelaren</string>
+    <string name="radio_close">Stäng</string>
+    <string name="series_favorites_empty_title">Inga favoritserier än</string>
+    <string name="series_favorites_empty_detail">Tryck på ”Favorit” på en series sida så visas den här.</string>
+    <string name="series_recent_empty_title">Du har inte tittat på någon serie än</string>
+    <string name="series_recent_empty_detail">Serier du tittar på visas här, senaste först.</string>
+    <string name="series_all">Alla serier</string>
+    <string name="series_search_hint">Sök serier</string>
+    <string name="home_resume_go">Fortsätt</string>
+    <string name="home_load_hero_title">Ladda kanalerna</string>
+    <string name="home_load_hero_detail">Hämtade från leverantören och sparade på den här enheten</string>
+    <string name="home_load_hero_button">Ladda kanalerna</string>
+    <string name="home_resume_number">Kanal %1$s</string>
+    <string name="home_load_tile_button">Ladda</string>
+</resources>

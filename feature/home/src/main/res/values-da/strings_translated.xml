@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Alle stationer</string>
+    <string name="radio_recent">Lyttet til for nylig</string>
+    <string name="radio_search_hint">Søg stationer</string>
+    <string name="radio_favorites_empty_title">Ingen favoritstationer endnu</string>
+    <string name="radio_favorites_empty_detail">Åbn en station, og tryk på hjertet for at gemme den her.</string>
+    <string name="radio_recent_empty_title">Du har ikke lyttet til nogen station endnu</string>
+    <string name="radio_recent_empty_detail">Stationer, du lytter til, vises her, nyeste først.</string>
+    <string name="radio_idle_title">Vælg en station</string>
+    <string name="radio_idle_detail">Tryk på en station for at lytte. Lyden stopper, når du forlader radioen.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Opretter forbindelse…</string>
+    <string name="radio_paused">Sat på pause</string>
+    <string name="radio_failed">Denne station kan ikke afspilles</string>
+    <string name="radio_play">Afspil</string>
+    <string name="radio_pause">Pause</string>
+    <string name="radio_retry">Prøv igen</string>
+    <string name="radio_previous">Forrige station</string>
+    <string name="radio_next">Næste station</string>
+    <string name="radio_favorite_add">Føj til favoritter</string>
+    <string name="radio_favorite_remove">Fjern fra favoritter</string>
+    <string name="radio_sleep">Sleep-timer</string>
+    <string name="radio_sleep_off">Fra</string>
+    <string name="radio_sleep_after">Om %1$d min</string>
+    <string name="radio_sleep_left">%1$s tilbage</string>
+    <string name="radio_open_player">Åbn afspilleren</string>
+    <string name="radio_close">Luk</string>
+    <string name="series_favorites_empty_title">Ingen favoritserier endnu</string>
+    <string name="series_favorites_empty_detail">Tryk på “Favorit” på en series side, så vises den her.</string>
+    <string name="series_recent_empty_title">Du har ikke set nogen serie endnu</string>
+    <string name="series_recent_empty_detail">Serier, du ser, vises her, nyeste først.</string>
+    <string name="series_all">Alle serier</string>
+    <string name="series_search_hint">Søg serier</string>
+    <string name="home_resume_go">Fortsæt</string>
+    <string name="home_load_hero_title">Indlæs kanalerne</string>
+    <string name="home_load_hero_detail">Hentet fra udbyderen og gemt på denne enhed</string>
+    <string name="home_load_hero_button">Indlæs kanalerne</string>
+    <string name="home_resume_number">Kanal %1$s</string>
+    <string name="home_load_tile_button">Indlæs</string>
+</resources>

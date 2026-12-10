@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Kaikki asemat</string>
+    <string name="radio_recent">Äskettäin kuunnellut</string>
+    <string name="radio_search_hint">Hae asemia</string>
+    <string name="radio_favorites_empty_title">Ei vielä suosikkiasemia</string>
+    <string name="radio_favorites_empty_detail">Avaa asema ja tallenna se tänne napauttamalla sydäntä.</string>
+    <string name="radio_recent_empty_title">Et ole vielä kuunnellut yhtään asemaa</string>
+    <string name="radio_recent_empty_detail">Kuuntelemasi asemat näkyvät täällä, uusimmat ensin.</string>
+    <string name="radio_idle_title">Valitse asema</string>
+    <string name="radio_idle_detail">Kuuntele napauttamalla asemaa. Ääni pysähtyy, kun poistut radiosta.</string>
+    <string name="radio_live">Suora</string>
+    <string name="radio_connecting">Yhdistetään…</string>
+    <string name="radio_paused">Tauolla</string>
+    <string name="radio_failed">Tätä asemaa ei voi toistaa</string>
+    <string name="radio_play">Toista</string>
+    <string name="radio_pause">Tauko</string>
+    <string name="radio_retry">Yritä uudelleen</string>
+    <string name="radio_previous">Edellinen asema</string>
+    <string name="radio_next">Seuraava asema</string>
+    <string name="radio_favorite_add">Lisää suosikkeihin</string>
+    <string name="radio_favorite_remove">Poista suosikeista</string>
+    <string name="radio_sleep">Uniajastin</string>
+    <string name="radio_sleep_off">Pois</string>
+    <string name="radio_sleep_after">%1$d min päästä</string>
+    <string name="radio_sleep_left">%1$s jäljellä</string>
+    <string name="radio_open_player">Avaa soitin</string>
+    <string name="radio_close">Sulje</string>
+    <string name="series_favorites_empty_title">Ei vielä suosikkisarjoja</string>
+    <string name="series_favorites_empty_detail">Napauta ”Suosikki” sarjan sivulla, niin se näkyy täällä.</string>
+    <string name="series_recent_empty_title">Et ole vielä katsonut yhtään sarjaa</string>
+    <string name="series_recent_empty_detail">Katsomasi sarjat näkyvät täällä, uusimmat ensin.</string>
+    <string name="series_all">Kaikki sarjat</string>
+    <string name="series_search_hint">Hae sarjoja</string>
+    <string name="home_resume_go">Jatka</string>
+    <string name="home_load_hero_title">Lataa kanavat</string>
+    <string name="home_load_hero_detail">Haettu palveluntarjoajalta ja tallennettu tähän laitteeseen</string>
+    <string name="home_load_hero_button">Lataa kanavat</string>
+    <string name="home_resume_number">Kanava %1$s</string>
+    <string name="home_load_tile_button">Lataa</string>
+</resources>

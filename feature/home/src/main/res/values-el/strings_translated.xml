@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Όλοι οι σταθμοί</string>
+    <string name="radio_recent">Πρόσφατα ακουσμένοι</string>
+    <string name="radio_search_hint">Αναζήτηση σταθμών</string>
+    <string name="radio_favorites_empty_title">Δεν υπάρχουν ακόμα αγαπημένοι σταθμοί</string>
+    <string name="radio_favorites_empty_detail">Ανοίξτε έναν σταθμό και πατήστε την καρδιά για να τον αποθηκεύσετε εδώ.</string>
+    <string name="radio_recent_empty_title">Δεν έχετε ακούσει ακόμα κανέναν σταθμό</string>
+    <string name="radio_recent_empty_detail">Εδώ εμφανίζονται οι σταθμοί που ακούτε, οι πιο πρόσφατοι πρώτοι.</string>
+    <string name="radio_idle_title">Επιλέξτε σταθμό</string>
+    <string name="radio_idle_detail">Πατήστε έναν σταθμό για να ακούσετε. Ο ήχος σταματά όταν βγείτε από το ραδιόφωνο.</string>
+    <string name="radio_live">Ζωντανά</string>
+    <string name="radio_connecting">Σύνδεση…</string>
+    <string name="radio_paused">Σε παύση</string>
+    <string name="radio_failed">Αυτός ο σταθμός δεν αναπαράγεται</string>
+    <string name="radio_play">Αναπαραγωγή</string>
+    <string name="radio_pause">Παύση</string>
+    <string name="radio_retry">Δοκιμή ξανά</string>
+    <string name="radio_previous">Προηγούμενος σταθμός</string>
+    <string name="radio_next">Επόμενος σταθμός</string>
+    <string name="radio_favorite_add">Προσθήκη στα αγαπημένα</string>
+    <string name="radio_favorite_remove">Αφαίρεση από τα αγαπημένα</string>
+    <string name="radio_sleep">Χρονόμετρος ύπνου</string>
+    <string name="radio_sleep_off">Ανενεργό</string>
+    <string name="radio_sleep_after">Σε %1$d λεπτά</string>
+    <string name="radio_sleep_left">Απομένουν %1$s</string>
+    <string name="radio_open_player">Άνοιγμα προγράμματος</string>
+    <string name="radio_close">Κλείσιμο</string>
+    <string name="series_favorites_empty_title">Δεν υπάρχουν ακόμα αγαπημένες σειρές</string>
+    <string name="series_favorites_empty_detail">Πατήστε «Αγαπημένο» στη σελίδα μιας σειράς και θα εμφανιστεί εδώ.</string>
+    <string name="series_recent_empty_title">Δεν έχετε δει ακόμα καμία σειρά</string>
+    <string name="series_recent_empty_detail">Εδώ εμφανίζονται οι σειρές που βλέπετε, οι πιο πρόσφατες πρώτες.</string>
+    <string name="series_all">Όλες οι σειρές</string>
+    <string name="series_search_hint">Αναζήτηση σειρών</string>
+    <string name="home_resume_go">Συνέχεια</string>
+    <string name="home_load_hero_title">Φορτώστε τα κανάλια</string>
+    <string name="home_load_hero_detail">Λήφθηκαν από τον πάροχο και αποθηκεύονται σε αυτή τη συσκευή</string>
+    <string name="home_load_hero_button">Φόρτωση καναλιών</string>
+    <string name="home_resume_number">Κανάλι %1$s</string>
+    <string name="home_load_tile_button">Φόρτωση</string>
+</resources>
