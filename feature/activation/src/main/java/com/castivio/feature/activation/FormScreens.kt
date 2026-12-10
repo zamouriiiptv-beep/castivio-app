@@ -1204,8 +1204,12 @@ private fun PanelNote(
  */
 @Composable
 private fun PasteChip(enabled: Boolean, onPaste: (String) -> Unit) {
-    // A television has no clipboard a user fills, so no Paste there (owner, 2026-12-10).
-    if (CastivioTheme.device.isTv) return
+    // A television has no clipboard a user fills, so no Paste there (owner, 2026-12-10). The field keeps the
+    // height Paste gave it, so every field on the form is still one height and the band's arithmetic holds.
+    if (CastivioTheme.device.isTv) {
+        Spacer(Modifier.height(Sizing.minTarget(true)))
+        return
+    }
     val clipboard = LocalClipboardManager.current
     CastivioChip(
         text = stringResource(R.string.action_paste),
