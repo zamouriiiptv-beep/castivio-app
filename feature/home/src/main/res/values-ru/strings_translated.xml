@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Все станции</string>
+    <string name="radio_recent">Недавно слушали</string>
+    <string name="radio_search_hint">Поиск станций</string>
+    <string name="radio_favorites_empty_title">Пока нет избранных станций</string>
+    <string name="radio_favorites_empty_detail">Откройте станцию и нажмите сердечко, чтобы сохранить её здесь.</string>
+    <string name="radio_recent_empty_title">Вы ещё не слушали станции</string>
+    <string name="radio_recent_empty_detail">Здесь появятся станции, которые вы слушаете, сначала последние.</string>
+    <string name="radio_idle_title">Выберите станцию</string>
+    <string name="radio_idle_detail">Нажмите на станцию, чтобы слушать. Звук остановится, когда вы выйдете из радио.</string>
+    <string name="radio_live">Эфир</string>
+    <string name="radio_connecting">Подключение…</string>
+    <string name="radio_paused">Пауза</string>
+    <string name="radio_failed">Эту станцию нельзя воспроизвести</string>
+    <string name="radio_play">Воспроизвести</string>
+    <string name="radio_pause">Пауза</string>
+    <string name="radio_retry">Повторить</string>
+    <string name="radio_previous">Предыдущая станция</string>
+    <string name="radio_next">Следующая станция</string>
+    <string name="radio_favorite_add">Добавить в избранное</string>
+    <string name="radio_favorite_remove">Убрать из избранного</string>
+    <string name="radio_sleep">Таймер сна</string>
+    <string name="radio_sleep_off">Выкл.</string>
+    <string name="radio_sleep_after">Через %1$d мин</string>
+    <string name="radio_sleep_left">Осталось %1$s</string>
+    <string name="radio_open_player">Открыть плеер</string>
+    <string name="radio_close">Закрыть</string>
+    <string name="series_favorites_empty_title">Пока нет избранных сериалов</string>
+    <string name="series_favorites_empty_detail">Нажмите «В избранное» на странице сериала, и он появится здесь.</string>
+    <string name="series_recent_empty_title">Вы ещё не смотрели сериалы</string>
+    <string name="series_recent_empty_detail">Здесь появятся сериалы, которые вы смотрите, сначала последние.</string>
+    <string name="series_all">Все сериалы</string>
+    <string name="series_search_hint">Поиск сериалов</string>
+    <string name="home_resume_go">Продолжить</string>
+    <string name="home_load_hero_title">Загрузите каналы</string>
+    <string name="home_load_hero_detail">Получены от провайдера и хранятся на этом устройстве</string>
+    <string name="home_load_hero_button">Загрузить каналы</string>
+    <string name="home_resume_number">Канал %1$s</string>
+    <string name="home_load_tile_button">Загрузить</string>
+</resources>
