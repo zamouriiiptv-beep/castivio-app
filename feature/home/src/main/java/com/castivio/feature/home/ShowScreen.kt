@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.TheaterComedy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.withFrameNanos
@@ -204,6 +205,10 @@ fun ShowScreen(
     val stillsShown = remember(show.seriesId) { mutableStateMapOf<String, ArtworkShown>() }
     var backdropShown by remember(show.seriesId) { mutableStateOf<ArtworkShown?>(null) }
 
+    // Laid out as in every other language (owner, 2026-12-10): the poster at the left and the way back at the right, in
+    // Arabic too. The words keep their own direction, and the dialogs the reader's ([reading]).
+    val reading = LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     BoxWithConstraints(
         modifier
             .fillMaxSize()
@@ -356,6 +361,7 @@ fun ShowScreen(
         }
 
         if (infoOpen) {
+            CompositionLocalProvider(LocalLayoutDirection provides reading) {
             ShowInfo(
                 show = show,
                 state = state,
@@ -369,8 +375,10 @@ fun ShowScreen(
                     }
                 },
             )
+            }
         }
 
+    }
     }
 }
 

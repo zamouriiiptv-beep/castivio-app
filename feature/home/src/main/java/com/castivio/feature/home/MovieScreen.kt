@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.TheaterComedy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.withFrameNanos
@@ -250,6 +251,10 @@ fun MovieScreen(
     }
     LaunchedEffect(movie.id) { detailsModel.load(movie) }
 
+    // Laid out as in every other language (owner, 2026-12-10): the poster at the left and the way back at the right, in
+    // Arabic too. The words keep their own direction, and the dialogs the reader's ([reading]).
+    val reading = LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
     BoxWithConstraints(
         modifier
             .fillMaxSize()
@@ -496,6 +501,7 @@ fun MovieScreen(
         // The dialog is the application's own, and follows its language as the page does -- the plot inside it takes the
         // direction of its words and is set against the start edge.
         whole?.let { open ->
+            CompositionLocalProvider(LocalLayoutDirection provides reading) {
             CastivioNoticeDialog(
                 title = movie.title,
                 body = when (open) {
@@ -509,7 +515,9 @@ fun MovieScreen(
                 maxFraction = PLOT_DIALOG_FRACTION,
                 bodyIsLtr = open == WholeText.Plot,
             )
+            }
         }
+    }
     }
 }
 

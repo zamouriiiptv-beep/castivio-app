@@ -192,11 +192,11 @@ class ShowScreenTest {
     }
 
     @Test
-    fun `right to left the way back ends the name's row, at the left of the page`() {
+    fun `right to left the way back ends the name's row, at the right as in every other language`() {
         show(direction = LayoutDirection.Rtl)
 
         val (back, middle) = backAndMiddle()
-        assertTrue("the way back begins at $back, the middle is at $middle", back < middle)
+        assertTrue("the way back begins at $back, the middle is at $middle", back > middle)
     }
 
     @Test

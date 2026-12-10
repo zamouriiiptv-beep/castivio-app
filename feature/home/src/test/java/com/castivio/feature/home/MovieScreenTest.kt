@@ -278,17 +278,16 @@ class MovieScreenTest {
     }
 
     /**
-     * The page used to be drawn left to right in every language, inside a direction of its own. It follows the reader's now:
-     * turned round, the name begins at the right and the way back ends its row at the left, and Play -- the first button --
-     * is the one furthest to the right. Under the old forced direction every one of these would have read as left to right.
+     * In Arabic the page keeps the layout of every other language (owner, 2026-12-10): the poster at the left, the way
+     * back at the right, Play before the favourite from the left.
      */
     @Test
-    fun `right to left the page is turned round, the way back at the left and Play the furthest to the right`() {
+    fun `right to left the page keeps the layout of every other language`() {
         show(direction = LayoutDirection.Rtl)
 
         val at = lefts()
-        assertTrue("the way back is to the left of the name's start: $at", at.getValue("back") < at.getValue("name"))
-        assertTrue("Play comes before the favourite, from the right: $at", at.getValue("play") > at.getValue("favourite"))
+        assertTrue("the way back is to the right of the name's start: $at", at.getValue("back") > at.getValue("name"))
+        assertTrue("Play comes before the favourite, from the left: $at", at.getValue("play") < at.getValue("favourite"))
     }
 
     @Test
