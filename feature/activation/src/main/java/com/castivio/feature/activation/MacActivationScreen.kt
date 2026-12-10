@@ -286,8 +286,8 @@ private fun line(size: Dp): Dp = (size.value * LEADING).dp
 
 private const val DRAWING_HEIGHT = 1080f
 internal const val SEND_WIDTH = 580f
-internal const val ADD_WIDTH = 1332f
-private const val CARD_GAP = 212f
+internal const val ADD_WIDTH = 1432f
+private const val CARD_GAP = 112f
 private const val ROW_WIDTH = SEND_WIDTH + CARD_GAP + ADD_WIDTH
 private const val CARDS_TOP = 40f
 private const val CARD_HEIGHT = 756f
