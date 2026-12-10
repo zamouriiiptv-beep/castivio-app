@@ -46,9 +46,9 @@
     <string name="locale_sentinel" translatable="false">ro</string>
     <string name="setup_title">Configurează o sursă</string>
     <string name="activate_title">Activează de pe telefon</string>
-    <string name="activate_step_scan">Scanează codul</string>
-    <string name="activate_step_plan">Alege licența</string>
-    <string name="activate_step_auto">Activ imediat</string>
+    <string name="activate_step_scan">Scanează codul cu telefonul</string>
+    <string name="activate_step_plan">Alege licența dorită</string>
+    <string name="activate_step_auto">Aplicația se activează singură</string>
     <string name="add_heading">Adaugă lista</string>
     <string name="add_sub">Alege tipul sursei și începe să privești acum</string>
     <string name="activate_how">Cum activezi</string>

@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">fil</string>
     <string name="setup_title">I-set up ang source</string>
     <string name="activate_title">I-activate mula sa phone</string>
-    <string name="activate_step_scan">I-scan ang code</string>
-    <string name="activate_step_plan">Pumili ng lisensya</string>
-    <string name="activate_step_auto">Kusang gagana</string>
+    <string name="activate_step_scan">I-scan ang code gamit ang phone</string>
+    <string name="activate_step_plan">Piliin ang lisensyang gusto mo</string>
+    <string name="activate_step_auto">Kusang mag-a-activate ang app</string>
     <string name="add_heading">Idagdag ang playlist</string>
     <string name="add_sub">Piliin ang uri ng source at magsimulang manood ngayon</string>
     <string name="activate_how">Paano i-activate</string>

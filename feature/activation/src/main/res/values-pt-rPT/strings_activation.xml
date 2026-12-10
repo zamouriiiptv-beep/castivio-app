@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">pt-PT</string>
     <string name="setup_title">Configurar uma fonte</string>
     <string name="activate_title">Ative a partir do telemóvel</string>
-    <string name="activate_step_scan">Leia o código</string>
-    <string name="activate_step_plan">Escolha a licença</string>
-    <string name="activate_step_auto">Ativa-se sozinha</string>
+    <string name="activate_step_scan">Leia o código com o telemóvel</string>
+    <string name="activate_step_plan">Escolha a licença pretendida</string>
+    <string name="activate_step_auto">A app ativa-se sozinha</string>
     <string name="add_heading">Adicione a sua lista</string>
     <string name="add_sub">Escolha o tipo de fonte e comece a ver agora</string>
     <string name="activate_how">Como ativar</string>

@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">it</string>
     <string name="setup_title">Configura una sorgente</string>
     <string name="activate_title">Attivala dal telefono</string>
-    <string name="activate_step_scan">Inquadra il codice</string>
-    <string name="activate_step_plan">Scegli la licenza</string>
-    <string name="activate_step_auto">Si attiva da sola</string>
+    <string name="activate_step_scan">Inquadra il codice col telefono</string>
+    <string name="activate_step_plan">Scegli la licenza che vuoi</string>
+    <string name="activate_step_auto">L\'app si attiva da sola</string>
     <string name="add_heading">Aggiungi la playlist</string>
     <string name="add_sub">Scegli il tipo di sorgente e inizia a guardare subito</string>
     <string name="activate_how">Come attivare</string>

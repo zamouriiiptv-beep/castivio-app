@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">hu</string>
     <string name="setup_title">Forrás beállítása</string>
     <string name="activate_title">Aktiváld a telefonról</string>
-    <string name="activate_step_scan">Olvasd be a kódot</string>
-    <string name="activate_step_plan">Válassz licencet</string>
-    <string name="activate_step_auto">Magától aktív</string>
+    <string name="activate_step_scan">Olvasd be a kódot telefonnal</string>
+    <string name="activate_step_plan">Válaszd ki a kívánt licencet</string>
+    <string name="activate_step_auto">Az app magától aktiválódik</string>
     <string name="add_heading">Add hozzá a lejátszási listát</string>
     <string name="add_sub">Válaszd ki a forrás típusát, és kezdd a nézést most</string>
     <string name="activate_how">Az aktiválás módja</string>

@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">es</string>
     <string name="setup_title">Configurar una fuente</string>
     <string name="activate_title">Actívala desde tu teléfono</string>
-    <string name="activate_step_scan">Escanea el código</string>
-    <string name="activate_step_plan">Elige la licencia</string>
-    <string name="activate_step_auto">Se activa sola</string>
+    <string name="activate_step_scan">Escanea el código con el móvil</string>
+    <string name="activate_step_plan">Elige la licencia que quieras</string>
+    <string name="activate_step_auto">La app se activa sola</string>
     <string name="add_heading">Añade tu lista</string>
     <string name="add_sub">Elige el tipo de fuente y empieza a ver ahora</string>
     <string name="activate_how">Cómo activar</string>

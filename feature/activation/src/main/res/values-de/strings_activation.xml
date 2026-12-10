@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">de</string>
     <string name="setup_title">Quelle einrichten</string>
     <string name="activate_title">Vom Handy aktivieren</string>
-    <string name="activate_step_scan">Code scannen</string>
-    <string name="activate_step_plan">Lizenz wählen</string>
-    <string name="activate_step_auto">Wird selbst aktiviert</string>
+    <string name="activate_step_scan">Code mit dem Handy scannen</string>
+    <string name="activate_step_plan">Gewünschte Lizenz wählen</string>
+    <string name="activate_step_auto">Die App wird selbst aktiviert</string>
     <string name="add_heading">Playlist hinzufügen</string>
     <string name="add_sub">Wähle die Art der Quelle und schau sofort los</string>
     <string name="activate_how">So aktivierst du</string>

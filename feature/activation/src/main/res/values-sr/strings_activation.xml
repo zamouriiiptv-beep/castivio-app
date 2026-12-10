@@ -46,9 +46,9 @@
     <string name="locale_sentinel" translatable="false">sr</string>
     <string name="setup_title">Подеси извор</string>
     <string name="activate_title">Активирајте са телефона</string>
-    <string name="activate_step_scan">Скенирајте код</string>
-    <string name="activate_step_plan">Изаберите лиценцу</string>
-    <string name="activate_step_auto">Активира се сам</string>
+    <string name="activate_step_scan">Скенирајте код телефоном</string>
+    <string name="activate_step_plan">Изаберите жељену лиценцу</string>
+    <string name="activate_step_auto">Апликација се сама активира</string>
     <string name="add_heading">Додајте листу</string>
     <string name="add_sub">Изаберите врсту извора и почните да гледате одмах</string>
     <string name="activate_how">Како активирати</string>

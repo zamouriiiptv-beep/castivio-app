@@ -59,9 +59,9 @@
     <string name="locale_sentinel" translatable="false">en</string>
     <string name="setup_title">Set up a viewing source</string>
     <string name="activate_title">Activate it from your phone</string>
-    <string name="activate_step_scan">Scan the code</string>
-    <string name="activate_step_plan">Choose a licence</string>
-    <string name="activate_step_auto">Activates by itself</string>
+    <string name="activate_step_scan">Scan the code with your phone</string>
+    <string name="activate_step_plan">Choose the licence you want</string>
+    <string name="activate_step_auto">The app activates by itself</string>
     <string name="add_heading">Add your playlist</string>
     <string name="add_sub">Choose the kind of source to add and start watching now</string>
     <string name="activate_how">How to activate</string>

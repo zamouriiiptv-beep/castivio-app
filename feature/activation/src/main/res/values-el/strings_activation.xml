@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">el</string>
     <string name="setup_title">Ρύθμιση πηγής</string>
     <string name="activate_title">Ενεργοποίηση από το κινητό</string>
-    <string name="activate_step_scan">Σαρώστε τον κωδικό</string>
-    <string name="activate_step_plan">Επιλέξτε άδεια</string>
-    <string name="activate_step_auto">Ενεργή αμέσως</string>
+    <string name="activate_step_scan">Σαρώστε τον κωδικό με το κινητό</string>
+    <string name="activate_step_plan">Επιλέξτε την άδεια που θέλετε</string>
+    <string name="activate_step_auto">Η εφαρμογή ενεργοποιείται μόνη</string>
     <string name="add_heading">Προσθέστε τη λίστα</string>
     <string name="add_sub">Επιλέξτε το είδος της πηγής και ξεκινήστε να βλέπετε τώρα</string>
     <string name="activate_how">Τρόπος ενεργοποίησης</string>

@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">ko</string>
     <string name="setup_title">시청 소스 설정</string>
     <string name="activate_title">휴대폰으로 활성화</string>
-    <string name="activate_step_scan">코드 스캔</string>
-    <string name="activate_step_plan">라이선스 선택</string>
-    <string name="activate_step_auto">자동 활성화</string>
+    <string name="activate_step_scan">휴대폰으로 코드를 스캔하세요</string>
+    <string name="activate_step_plan">원하는 라이선스를 선택하세요</string>
+    <string name="activate_step_auto">앱이 자동으로 활성화됩니다</string>
     <string name="add_heading">재생목록 추가</string>
     <string name="add_sub">소스 유형을 선택하고 지금 바로 시청하세요</string>
     <string name="activate_how">활성화 방법</string>

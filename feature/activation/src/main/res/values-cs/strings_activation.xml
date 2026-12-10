@@ -47,9 +47,9 @@
     <string name="locale_sentinel" translatable="false">cs</string>
     <string name="setup_title">Nastavit zdroj</string>
     <string name="activate_title">Aktivujte z telefonu</string>
-    <string name="activate_step_scan">Naskenujte kód</string>
-    <string name="activate_step_plan">Vyberte licenci</string>
-    <string name="activate_step_auto">Aktivuje se sama</string>
+    <string name="activate_step_scan">Naskenujte kód telefonem</string>
+    <string name="activate_step_plan">Vyberte požadovanou licenci</string>
+    <string name="activate_step_auto">Aplikace se aktivuje sama</string>
     <string name="add_heading">Přidejte playlist</string>
     <string name="add_sub">Vyberte druh zdroje a začněte sledovat hned</string>
     <string name="activate_how">Jak aktivovat</string>

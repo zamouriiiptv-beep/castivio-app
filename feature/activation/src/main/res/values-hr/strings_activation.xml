@@ -46,9 +46,9 @@
     <string name="locale_sentinel" translatable="false">hr</string>
     <string name="setup_title">Postavi izvor</string>
     <string name="activate_title">Aktivirajte s telefona</string>
-    <string name="activate_step_scan">Skenirajte kod</string>
-    <string name="activate_step_plan">Odaberite licencu</string>
-    <string name="activate_step_auto">Aktivira se sam</string>
+    <string name="activate_step_scan">Skenirajte kod telefonom</string>
+    <string name="activate_step_plan">Odaberite željenu licencu</string>
+    <string name="activate_step_auto">Aplikacija se sama aktivira</string>
     <string name="add_heading">Dodajte popis</string>
     <string name="add_sub">Odaberite vrstu izvora i počnite gledati odmah</string>
     <string name="activate_how">Kako aktivirati</string>

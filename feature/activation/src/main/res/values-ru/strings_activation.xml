@@ -47,9 +47,9 @@
     <string name="locale_sentinel" translatable="false">ru</string>
     <string name="setup_title">Настройка источника</string>
     <string name="activate_title">Активируйте с телефона</string>
-    <string name="activate_step_scan">Сканируйте код</string>
-    <string name="activate_step_plan">Выберите лицензию</string>
-    <string name="activate_step_auto">Включится сам</string>
+    <string name="activate_step_scan">Сканируйте код телефоном</string>
+    <string name="activate_step_plan">Выберите нужную лицензию</string>
+    <string name="activate_step_auto">Приложение включится само</string>
     <string name="add_heading">Добавьте плейлист</string>
     <string name="add_sub">Выберите тип источника и начните смотреть прямо сейчас</string>
     <string name="activate_how">Как активировать</string>

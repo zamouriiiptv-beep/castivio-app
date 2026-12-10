@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">vi</string>
     <string name="setup_title">Thiết lập nguồn xem</string>
     <string name="activate_title">Kích hoạt từ điện thoại</string>
-    <string name="activate_step_scan">Quét mã</string>
-    <string name="activate_step_plan">Chọn giấy phép</string>
-    <string name="activate_step_auto">Kích hoạt tự động</string>
+    <string name="activate_step_scan">Quét mã bằng điện thoại</string>
+    <string name="activate_step_plan">Chọn giấy phép bạn muốn</string>
+    <string name="activate_step_auto">Ứng dụng tự động kích hoạt</string>
     <string name="add_heading">Thêm danh sách phát</string>
     <string name="add_sub">Chọn loại nguồn và bắt đầu xem ngay</string>
     <string name="activate_how">Cách kích hoạt</string>

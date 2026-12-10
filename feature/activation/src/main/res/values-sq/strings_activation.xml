@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">sq</string>
     <string name="setup_title">Cakto burimin</string>
     <string name="activate_title">Aktivizoje nga telefoni</string>
-    <string name="activate_step_scan">Skano kodin</string>
-    <string name="activate_step_plan">Zgjidh licencën</string>
-    <string name="activate_step_auto">Aktivizim automatik</string>
+    <string name="activate_step_scan">Skano kodin me telefonin</string>
+    <string name="activate_step_plan">Zgjidh licencën që dëshiron</string>
+    <string name="activate_step_auto">Aplikacioni aktivizohet vetë</string>
     <string name="add_heading">Shto listën</string>
     <string name="add_sub">Zgjidh llojin e burimit dhe fillo të shikosh tani</string>
     <string name="activate_how">Si të aktivizosh</string>

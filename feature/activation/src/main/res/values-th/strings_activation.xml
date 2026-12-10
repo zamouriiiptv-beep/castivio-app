@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">th</string>
     <string name="setup_title">ตั้งค่าแหล่งรับชม</string>
     <string name="activate_title">เปิดใช้งานจากโทรศัพท์</string>
-    <string name="activate_step_scan">สแกนโค้ด</string>
-    <string name="activate_step_plan">เลือกไลเซนส์</string>
-    <string name="activate_step_auto">เปิดใช้เอง</string>
+    <string name="activate_step_scan">สแกนโค้ดด้วยโทรศัพท์</string>
+    <string name="activate_step_plan">เลือกไลเซนส์ที่ต้องการ</string>
+    <string name="activate_step_auto">แอปจะเปิดใช้งานเอง</string>
     <string name="add_heading">เพิ่มเพลย์ลิสต์</string>
     <string name="add_sub">เลือกประเภทแหล่งแล้วเริ่มรับชมได้ทันที</string>
     <string name="activate_how">วิธีเปิดใช้งาน</string>

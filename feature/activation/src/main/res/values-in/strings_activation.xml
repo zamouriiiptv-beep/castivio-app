@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">id</string>
     <string name="setup_title">Atur sumber tontonan</string>
     <string name="activate_title">Aktifkan dari ponsel</string>
-    <string name="activate_step_scan">Pindai kode</string>
-    <string name="activate_step_plan">Pilih lisensi</string>
-    <string name="activate_step_auto">Aktif otomatis</string>
+    <string name="activate_step_scan">Pindai kode dengan ponsel</string>
+    <string name="activate_step_plan">Pilih lisensi yang diinginkan</string>
+    <string name="activate_step_auto">Aplikasi aktif dengan sendirinya</string>
     <string name="add_heading">Tambahkan playlist</string>
     <string name="add_sub">Pilih jenis sumber dan mulai menonton sekarang</string>
     <string name="activate_how">Cara mengaktifkan</string>

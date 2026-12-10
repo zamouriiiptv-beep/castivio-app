@@ -44,9 +44,9 @@
     <string name="locale_sentinel" translatable="false">zh-Hant</string>
     <string name="setup_title">設定觀看來源</string>
     <string name="activate_title">用手機啟用</string>
-    <string name="activate_step_scan">掃描條碼</string>
-    <string name="activate_step_plan">選擇授權</string>
-    <string name="activate_step_auto">自動啟用</string>
+    <string name="activate_step_scan">用手機掃描條碼</string>
+    <string name="activate_step_plan">選擇您需要的授權</string>
+    <string name="activate_step_auto">應用程式將自動啟用</string>
     <string name="add_heading">新增播放清單</string>
     <string name="add_sub">選擇要新增的來源類型，立即開始觀看</string>
     <string name="activate_how">啟用方法</string>

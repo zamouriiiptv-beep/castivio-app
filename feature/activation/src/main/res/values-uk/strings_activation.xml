@@ -47,9 +47,9 @@
     <string name="locale_sentinel" translatable="false">uk</string>
     <string name="setup_title">Налаштування джерела</string>
     <string name="activate_title">Активуйте з телефона</string>
-    <string name="activate_step_scan">Відскануйте код</string>
-    <string name="activate_step_plan">Виберіть ліцензію</string>
-    <string name="activate_step_auto">Одразу активна</string>
+    <string name="activate_step_scan">Відскануйте код телефоном</string>
+    <string name="activate_step_plan">Виберіть потрібну ліцензію</string>
+    <string name="activate_step_auto">Застосунок активується сам</string>
     <string name="add_heading">Додайте плейлист</string>
     <string name="add_sub">Виберіть тип джерела й почніть дивитися вже зараз</string>
     <string name="activate_how">Як активувати</string>

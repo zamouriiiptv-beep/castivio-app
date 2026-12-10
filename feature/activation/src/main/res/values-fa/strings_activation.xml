@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">fa</string>
     <string name="setup_title">تنظیم منبع تماشا</string>
     <string name="activate_title">از گوشی فعال کنید</string>
-    <string name="activate_step_scan">کد را اسکن کنید</string>
-    <string name="activate_step_plan">مجوز را انتخاب کنید</string>
-    <string name="activate_step_auto">فعال‌سازی خودکار</string>
+    <string name="activate_step_scan">کد را با گوشی اسکن کنید</string>
+    <string name="activate_step_plan">مجوز مورد نظر را انتخاب کنید</string>
+    <string name="activate_step_auto">برنامه خودکار فعال می‌شود</string>
     <string name="add_heading">فهرست پخش را اضافه کنید</string>
     <string name="add_sub">نوع منبع را انتخاب کنید و همین حالا تماشا را شروع کنید</string>
     <string name="activate_how">روش فعال‌سازی</string>

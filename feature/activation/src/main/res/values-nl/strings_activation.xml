@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">nl</string>
     <string name="setup_title">Bron instellen</string>
     <string name="activate_title">Activeer met je telefoon</string>
-    <string name="activate_step_scan">Scan de code</string>
-    <string name="activate_step_plan">Kies de licentie</string>
-    <string name="activate_step_auto">Vanzelf actief</string>
+    <string name="activate_step_scan">Scan de code met je telefoon</string>
+    <string name="activate_step_plan">Kies de gewenste licentie</string>
+    <string name="activate_step_auto">De app wordt vanzelf actief</string>
     <string name="add_heading">Voeg je playlist toe</string>
     <string name="add_sub">Kies het soort bron en begin nu met kijken</string>
     <string name="activate_how">Zo activeer je</string>

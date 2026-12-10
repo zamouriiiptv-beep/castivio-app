@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">fr</string>
     <string name="setup_title">Configurer une source</string>
     <string name="activate_title">Activez depuis le téléphone</string>
-    <string name="activate_step_scan">Scannez le code</string>
-    <string name="activate_step_plan">Choisissez la licence</string>
-    <string name="activate_step_auto">S\'active tout seul</string>
+    <string name="activate_step_scan">Scannez le code avec le téléphone</string>
+    <string name="activate_step_plan">Choisissez la licence voulue</string>
+    <string name="activate_step_auto">L\'appli s\'active toute seule</string>
     <string name="add_heading">Ajoutez votre playlist</string>
     <string name="add_sub">Choisissez le type de source et commencez à regarder</string>
     <string name="activate_how">Comment activer</string>

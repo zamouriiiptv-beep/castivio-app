@@ -45,9 +45,9 @@
     <string name="locale_sentinel" translatable="false">nb</string>
     <string name="setup_title">Sett opp en kilde</string>
     <string name="activate_title">Aktiver fra telefonen</string>
-    <string name="activate_step_scan">Skann koden</string>
-    <string name="activate_step_plan">Velg lisens</string>
-    <string name="activate_step_auto">Aktiveres selv</string>
+    <string name="activate_step_scan">Skann koden med telefonen</string>
+    <string name="activate_step_plan">Velg lisensen du ønsker</string>
+    <string name="activate_step_auto">Appen aktiveres av seg selv</string>
     <string name="add_heading">Legg til spillelisten</string>
     <string name="add_sub">Velg type kilde og begynn å se nå</string>
     <string name="activate_how">Slik aktiverer du</string>
