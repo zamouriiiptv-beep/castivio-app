@@ -1557,7 +1557,14 @@ internal fun CategoryRail(
             if (modal) return@LaunchedEffect
             val at = latestShown.indexOfFirst { it.id == opened }
             if (at < 0) return@LaunchedEffect
-            railState.keepInView(railState.layoutInfo.totalItemsCount - latestShown.size + at)
+            // Not in view: it becomes the first row, as after the rail's own search (owner, 2026-12-10) -- a channel
+            // found by voice or by the header's search opens its bouquet there, not at the column's foot.
+            val index = railState.layoutInfo.totalItemsCount - latestShown.size + at
+            withFrameNanos { }
+            val info = railState.layoutInfo
+            val row = info.visibleItemsInfo.firstOrNull { it.index == index }
+            val whole = row != null && row.offset >= 0 && row.offset + row.size <= info.viewportEndOffset
+            if (!whole) railState.scrollToItem(index)
         }
         // **A bouquet chosen from the search is the column's first row once the search is cleared** (owner, 2026-12-10):
         // the whole list comes back, and the bouquet whose channels are on the right is the first thing under the field,
