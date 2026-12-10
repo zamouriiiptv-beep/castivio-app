@@ -539,7 +539,10 @@ class BrowseViewModel @Inject constructor(
         // heard, and the field says so whatever the other readings turn out to find.
         val first = readings.first()
         search(first)
-        heardMiss.value = null
+        // The offer is there from the start (owner, 2026-12-10): the board shows it only where it found nothing, so it
+        // waits on no answer. A library slow to answer once let the try run out of time, and the viewer got a plain
+        // "nothing found" with no way to the other letters.
+        heardMiss.value = HeardMiss(first, script)
         val kind = section.value.kind
         viewModelScope.launch {
             val tried = withTimeoutOrNull(HEARD_TRY_MS) {
@@ -557,12 +560,12 @@ class BrowseViewModel @Inject constructor(
             }
             // Only over the reading it replaces: a word typed meanwhile is the viewer's, and stays.
             if (typed.value != first) return@launch
-            val found = tried?.found
-            when {
-                found != null -> if (found != first) search(found)
-                // Every reading asked and none found anything: the board may offer to listen in the other letters. A try
-                // that ran out of time says nothing either way, and offers nothing.
-                tried != null -> heardMiss.value = HeardMiss(first, script)
+            // Another reading found something: it replaces the first, and its search takes the offer back. The first found
+            // something: nothing to offer. Nothing found, or no answer in time: the offer stays for the empty board.
+            when (val found = tried?.found) {
+                null -> Unit
+                first -> heardMiss.value = null
+                else -> search(found)
             }
         }
     }
