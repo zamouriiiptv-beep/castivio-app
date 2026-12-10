@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Alle Sender</string>
+    <string name="radio_recent">Zuletzt gehört</string>
+    <string name="radio_search_hint">Sender suchen</string>
+    <string name="radio_favorites_empty_title">Noch keine Lieblingssender</string>
+    <string name="radio_favorites_empty_detail">Öffne einen Sender und tippe auf das Herz, um ihn hier zu behalten.</string>
+    <string name="radio_recent_empty_title">Noch keine Sender gehört</string>
+    <string name="radio_recent_empty_detail">Die gehörten Sender erscheinen hier, die neuesten zuerst.</string>
+    <string name="radio_idle_title">Sender wählen</string>
+    <string name="radio_idle_detail">Tippe auf einen Sender zum Hören. Der Ton stoppt, wenn du das Radio verlässt.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Verbindung…</string>
+    <string name="radio_paused">Pausiert</string>
+    <string name="radio_failed">Dieser Sender lässt sich nicht abspielen</string>
+    <string name="radio_play">Abspielen</string>
+    <string name="radio_pause">Pause</string>
+    <string name="radio_retry">Erneut versuchen</string>
+    <string name="radio_previous">Vorheriger Sender</string>
+    <string name="radio_next">Nächster Sender</string>
+    <string name="radio_favorite_add">Zu Favoriten hinzufügen</string>
+    <string name="radio_favorite_remove">Aus Favoriten entfernen</string>
+    <string name="radio_sleep">Sleep-Timer</string>
+    <string name="radio_sleep_off">Aus</string>
+    <string name="radio_sleep_after">Nach %1$d Minuten</string>
+    <string name="radio_sleep_left">Noch %1$s</string>
+    <string name="radio_open_player">Player öffnen</string>
+    <string name="radio_close">Schließen</string>
+    <string name="series_favorites_empty_title">Noch keine Lieblingsserien</string>
+    <string name="series_favorites_empty_detail">Tippe auf der Seite einer Serie auf „Zu Favoriten“, dann erscheint sie hier.</string>
+    <string name="series_recent_empty_title">Noch keine Serien geschaut</string>
+    <string name="series_recent_empty_detail">Die geschauten Serien erscheinen hier, die neuesten zuerst.</string>
+    <string name="series_all">Alle Serien</string>
+    <string name="series_search_hint">Serien suchen</string>
+    <string name="home_resume_go">Weiter</string>
+    <string name="home_load_hero_title">Sender laden</string>
+    <string name="home_load_hero_detail">Von deinem Anbieter geholt und auf diesem Gerät gespeichert</string>
+    <string name="home_load_hero_button">Sender laden</string>
+    <string name="home_resume_number">Sender %1$s</string>
+    <string name="home_load_tile_button">Laden</string>
+</resources>

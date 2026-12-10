@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Todas las emisoras</string>
+    <string name="radio_recent">Escuchadas recientemente</string>
+    <string name="radio_search_hint">Buscar emisoras</string>
+    <string name="radio_favorites_empty_title">Aún no hay emisoras favoritas</string>
+    <string name="radio_favorites_empty_detail">Abre una emisora y pulsa el corazón para guardarla aquí.</string>
+    <string name="radio_recent_empty_title">Aún no has escuchado emisoras</string>
+    <string name="radio_recent_empty_detail">Las emisoras que escuchas aparecen aquí, las más recientes primero.</string>
+    <string name="radio_idle_title">Elige una emisora</string>
+    <string name="radio_idle_detail">Pulsa una emisora para escucharla. El sonido se detiene al salir de la radio.</string>
+    <string name="radio_live">Directo</string>
+    <string name="radio_connecting">Conectando…</string>
+    <string name="radio_paused">En pausa</string>
+    <string name="radio_failed">Esta emisora no se puede reproducir</string>
+    <string name="radio_play">Reproducir</string>
+    <string name="radio_pause">Pausa</string>
+    <string name="radio_retry">Reintentar</string>
+    <string name="radio_previous">Emisora anterior</string>
+    <string name="radio_next">Emisora siguiente</string>
+    <string name="radio_favorite_add">Añadir a favoritos</string>
+    <string name="radio_favorite_remove">Quitar de favoritos</string>
+    <string name="radio_sleep">Temporizador</string>
+    <string name="radio_sleep_off">Desactivado</string>
+    <string name="radio_sleep_after">Tras %1$d minutos</string>
+    <string name="radio_sleep_left">Quedan %1$s</string>
+    <string name="radio_open_player">Abrir el reproductor</string>
+    <string name="radio_close">Cerrar</string>
+    <string name="series_favorites_empty_title">Aún no hay series favoritas</string>
+    <string name="series_favorites_empty_detail">Pulsa Añadir a favoritos en la página de una serie y aparecerá aquí.</string>
+    <string name="series_recent_empty_title">Aún no has visto series</string>
+    <string name="series_recent_empty_detail">Las series que ves aparecen aquí, las más recientes primero.</string>
+    <string name="series_all">Todas las series</string>
+    <string name="series_search_hint">Buscar series</string>
+    <string name="home_resume_go">Continuar</string>
+    <string name="home_load_hero_title">Carga tus canales</string>
+    <string name="home_load_hero_detail">Obtenidos de tu proveedor y guardados en este dispositivo</string>
+    <string name="home_load_hero_button">Cargar los canales</string>
+    <string name="home_resume_number">Canal %1$s</string>
+    <string name="home_load_tile_button">Cargar</string>
+</resources>
