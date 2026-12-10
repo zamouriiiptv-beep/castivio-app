@@ -21,6 +21,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,6 +30,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -154,10 +161,28 @@ fun CastivioTextField(
      * Null on every caller but those forms, which draws exactly what it drew.
      */
     labelIconHue: Color? = null,
+    /**
+     * On a television, open the keyboard on OK rather than when the remote lands on the
+     * field. The source forms ask for it (owner, 2026-12-10); a field whose whole purpose
+     * is to be typed into at once, such as search, does not.
+     */
+    keyboardOnPress: Boolean = false,
 ) {
     val colors = CastivioTheme.colors
     val interaction = remember { MutableInteractionSource() }
     var focused by remember { mutableStateOf(false) }
+
+    // **On a television the keyboard opens on OK, not on arrival.** A remote passes
+    // through a form field on its way to the next one, and a keyboard that rises every
+    // time it lands covers the screen it is moving across (owner, 2026-12-10). So the
+    // field is read-only while the remote is only resting on it -- which starts no input
+    // session, so no keyboard -- and becomes editable, with the keyboard raised, when OK
+    // is pressed. Leaving the field puts it back. A phone is unchanged: a touch is
+    // already the request to type.
+    val tv = CastivioTheme.device.isTv && keyboardOnPress
+    var typing by remember { mutableStateOf(!tv) }
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(typing, focused) { if (tv && typing && focused) keyboard?.show() }
 
     // **A URL is read left to right in every language, and the paragraph it sits in
     // has to say so.**
@@ -323,6 +348,7 @@ fun CastivioTextField(
                             value = value,
                             onValueChange = onValueChange,
                             enabled = enabled,
+                            readOnly = !typing,
                             singleLine = true,
                             textStyle = valueStyle.copy(
                                 color = if (enabled) colors.onBackground else colors.onBackgroundMuted,
@@ -343,7 +369,19 @@ fun CastivioTextField(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .typingArea()
-                                .onFocusChanged { focused = it.isFocused }
+                                .onFocusChanged {
+                                    focused = it.isFocused
+                                    if (tv && !it.isFocused) typing = false
+                                }
+                                .onPreviewKeyEvent { event ->
+                                    val ok = event.key == Key.DirectionCenter || event.key == Key.Enter ||
+                                        event.key == Key.NumPadEnter
+                                    if (!tv || typing || !ok || !enabled) return@onPreviewKeyEvent false
+                                    // Both halves of the press are this field's; the keyboard
+                                    // rises on the release, as a button acts.
+                                    if (event.type == KeyEventType.KeyUp) typing = true
+                                    true
+                                }
                                 .semantics {
                                     contentDescription = label
                                     if (error != null) this.error(error)

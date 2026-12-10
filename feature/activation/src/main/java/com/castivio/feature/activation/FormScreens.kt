@@ -279,6 +279,7 @@ private fun XtreamFrame(
                 .widthIn(max = fieldMeasure),
         ) {
             CastivioTextField(
+                keyboardOnPress = true,
                 value = form.name,
                 onValueChange = onName,
                 label = nameLabel,
@@ -296,6 +297,7 @@ private fun XtreamFrame(
 
             Spacer(Modifier.height(frame.fieldGap))
             CastivioTextField(
+                keyboardOnPress = true,
                 value = form.serverUrl,
                 onValueChange = onServerUrl,
                 label = serverLabel,
@@ -314,6 +316,7 @@ private fun XtreamFrame(
 
             Spacer(Modifier.height(frame.fieldGap))
             CastivioTextField(
+                keyboardOnPress = true,
                 value = form.username,
                 onValueChange = onUsername,
                 label = usernameLabel,
@@ -330,6 +333,7 @@ private fun XtreamFrame(
 
             Spacer(Modifier.height(frame.fieldGap))
             CastivioTextField(
+                keyboardOnPress = true,
                 value = form.password,
                 onValueChange = onPassword,
                 label = passwordLabel,
@@ -931,6 +935,7 @@ private fun PlaylistPanel(
             // move for it.
             if (chrome.name) {
                 CastivioTextField(
+                    keyboardOnPress = true,
                     value = name,
                     onValueChange = onName,
                     label = stringResource(R.string.field_playlist_name),
@@ -951,6 +956,7 @@ private fun PlaylistPanel(
             }
 
             CastivioTextField(
+                keyboardOnPress = true,
                 value = url,
                 onValueChange = onUrl,
                 label = words.urlLabel,
@@ -1145,6 +1151,7 @@ private fun SourceFormFrame(
     SourceFrameBox(padH = frame.padH, modifier = modifier) {
         Column(Modifier.widthIn(max = fieldMeasure).fillMaxWidth()) {
             CastivioTextField(
+                keyboardOnPress = true,
                 value = name,
                 onValueChange = onName,
                 label = stringResource(R.string.field_playlist_name),
@@ -1160,6 +1167,7 @@ private fun SourceFormFrame(
 
             Spacer(Modifier.height(frame.fieldGap))
             CastivioTextField(
+                keyboardOnPress = true,
                 value = url,
                 onValueChange = onUrl,
                 label = urlLabel,
