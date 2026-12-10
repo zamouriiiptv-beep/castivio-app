@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.sp
 import com.castivio.core.design.components.CastivioBackButton
 import com.castivio.core.design.components.CastivioClock
 import com.castivio.core.design.components.CastivioHeader
-import com.castivio.core.design.components.CastivioHeaderRule
 import com.castivio.core.design.components.CastivioHeaderTitle
 import com.castivio.core.design.components.CastivioLockup
 import com.castivio.core.design.components.castivioBodyStyle
@@ -180,24 +179,23 @@ internal fun ChooserHeader(
                     horizontalArrangement = Arrangement.spacedBy(m.chipsGap),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    // The application's one way back (owner, 2026-12-04, design/mockups/back-unified-ar.png), at the start
-                    // of a row pinned left to right, so its arrow points left in every language.
+                    // The clock, then the way back at the band's far end, at the sizes the channel board draws them
+                    // (owner, 2026-12-10): one header on every screen, less the search and the order.
+                    CastivioClock(
+                        fsTime = m.frame.fsLabel * CLOCK_OF_LABEL,
+                        fsDate = m.frame.fsBody * DATE_OF_BODY,
+                        modifier = Modifier.testTag(ActivationTags.HEADER_CLOCK),
+                    )
                     CastivioBackButton(
                         contentDescription = stringResource(R.string.action_back),
                         onClick = onBack,
                         modifier = Modifier.testTag(backTag),
                         // Drawn as Home draws its own, four fifths of the band (owner, 2026-12-10): at the touch target's
                         // size it was the largest thing in the header. Its hit area is still the target's.
-                        drawnSize = m.header * BACK_DRAWN,
+                        drawnSize = m.back,
                         // Pointing right in every language, as Home's does (owner, 2026-12-10): the way back sits at the
                         // right of the band, beside the clock, on every screen, and points where it sits.
                         atEnd = true,
-                    )
-                    CastivioHeaderRule(m.frame)
-                    CastivioClock(
-                        fsTime = m.fsTitle,
-                        fsDate = m.fsBadge,
-                        modifier = Modifier.testTag(ActivationTags.HEADER_CLOCK),
                     )
                 }
             }
@@ -310,5 +308,6 @@ private const val BADGE_DROP = 0.04f
 private const val BADGE_CORNER = 0.1f
 private const val BADGE_PAD = 0.05f
 
-/** The back circle's share of the band: Home's own (`BACK_OF_HEADER`). */
-private const val BACK_DRAWN = 0.8f
+/** The channel board's clock: its time and date steps (`CLOCK_OF_LABEL`, `LEGEND_OF_BODY` there). */
+private const val CLOCK_OF_LABEL = 1.32f
+private const val DATE_OF_BODY = 0.88f

@@ -300,17 +300,17 @@ class FrameSweepTest {
 
         passes.forEachIndexed { i, pass ->
             // The stage is untagged here, so the row's own span is the claim: the mark
-            // starts it, the clock ends it (Home's band, owner 2026-12-01: Back, a rule,
-            // then the clock), and the two are the frame's usable width apart.
-            val span = clocks[i].right - marks[i].left
+            // starts it, the clock ends it (the channel board's band, owner 2026-12-10: the
+            // clock, then Back at the far end), and the two are the frame's usable width apart.
+            val span = backs[i].right - marks[i].left
             val usable = pass.width - pass.frame.edge * 2
             assertTrue(
                 "$pass: the header spans $span, not the frame's usable $usable",
                 abs((span - usable).value) <= 1f,
             )
             assertTrue(
-                "$pass: the title is not between the mark and Back",
-                titles[i].left >= marks[i].right && titles[i].right <= backs[i].left,
+                "$pass: the title is not between the mark and the clock",
+                titles[i].left >= marks[i].right && titles[i].right <= clocks[i].left,
             )
             // The clock took the step between the title and the controls, and it took
             // it from the title rather than from them. Stated as an order on every
@@ -319,8 +319,8 @@ class FrameSweepTest {
             // above would then be the one that fails — which is the point of asserting
             // both rather than either.
             assertTrue(
-                "$pass: Back is not between the title and the clock",
-                backs[i].left >= titles[i].right && backs[i].right <= clocks[i].left,
+                "$pass: the clock is not between the title and Back",
+                clocks[i].left >= titles[i].right && clocks[i].right <= backs[i].left,
             )
             // The stage is untagged, so the row's own span stands in for it — the two
             // are the same span, which is what the assertion above this one just
@@ -330,12 +330,12 @@ class FrameSweepTest {
                 panel = DpRect(
                     left = marks[i].left,
                     top = marks[i].top,
-                    right = clocks[i].right,
+                    right = backs[i].right,
                     bottom = marks[i].bottom,
                 ),
                 mark = marks[i],
                 title = titles[i],
-                chips = backs[i],
+                chips = clocks[i],
             )
             assertTrue(
                 "$pass: Back's box is ${backs[i].height}, below the " +
@@ -466,19 +466,19 @@ class FrameSweepTest {
                 abs((mark.left - panel.left).value) <= 1f,
             )
             assertTrue(
-                "$pass: the clock ends at ${clocks[i].right}, the stage at ${panel.right}",
-                abs((clocks[i].right - panel.right).value) <= 1f,
+                "$pass: Back ends at ${backBox.right}, the stage at ${panel.right}",
+                abs((backBox.right - panel.right).value) <= 1f,
             )
             assertTrue(
-                "$pass: Back ${backBox.left}..${backBox.right} is not before the clock at ${clocks[i].left}",
-                backBox.right <= clocks[i].left,
+                "$pass: the clock ${clocks[i].left}..${clocks[i].right} is not before Back at ${backBox.left}",
+                clocks[i].right <= backBox.left,
             )
             assertTrue(
                 "$pass: the title ${title.left}..${title.right} is not between the mark " +
-                    "(${mark.right}) and Back (${backBox.left})",
-                title.left >= mark.right && title.right <= backBox.left,
+                    "(${mark.right}) and the clock (${clocks[i].left})",
+                title.left >= mark.right && title.right <= clocks[i].left,
             )
-            assertCentred(pass, panel, mark, title, chips = backBox)
+            assertCentred(pass, panel, mark, title, chips = clocks[i])
 
             // One row: the three share a band. A title pushed onto a second line, or a
             // chip fallen below the lockup, breaks this and nothing else.
