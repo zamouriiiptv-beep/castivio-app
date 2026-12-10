@@ -92,11 +92,12 @@ data class CastivioMetrics(
     val backCircle: Dp get() = band * BACK_OF_BAND
 
     /**
-     * Where every header's middle is, from the top of the surface: [bandInset], then half of the band or of a touch
-     * target, whichever is taller -- a header whose buttons carry their words is a target tall, and centred any higher its
-     * buttons would leave the screen.
+     * Where the headers' middle is, from the top of the surface: Home's (owner, 2026-12-10) -- its band, the frame's
+     * [header] and the small stage under it, centred, then drawn [HEADER_DROP] lower so it does not sit against the top.
+     * The first screen, the sources and the licence draw theirs here too, so moving between them and Home moves nothing.
+     * The channel boards keep their own thinner band against the top.
      */
-    val bandCentre: Dp get() = bandInset + maxOf(band, touchTarget) / 2
+    val bandCentre: Dp get() = (header + bandTop * HOME_STAGE_OF_BAND_TOP) / 2 + HEADER_DROP
 
     /**
      * How far a screen whose header band is [bandHeight] tall and starts [top] below the surface's top draws its contents
@@ -200,6 +201,8 @@ private const val BAND_INSET = 10f / 1080f
 private const val CLOCK_TIME_OF_LABEL = 1.32f
 private const val CLOCK_DATE_OF_BODY = 0.88f
 private const val BACK_OF_BAND = 0.8f
+/** Home's stage under its header, of [CastivioMetrics.bandTop] (its `ITEM_RATIO`). */
+private const val HOME_STAGE_OF_BAND_TOP = 0.764f
 
 /* ------------------------------------------------------------------ the bounds
  *
@@ -237,6 +240,7 @@ private val BAND_HEIGHT_MIN = 34.dp
 private val BAND_HEIGHT_MAX = 60.dp
 private val BAND_INSET_MIN = 4.dp
 private val BAND_INSET_MAX = 14.dp
+private val HEADER_DROP = 8.dp
 private val FS_CHIP_MIN = 11.dp
 private val FS_CHIP_MAX = 18.dp
 
