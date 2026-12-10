@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated from the English (owner, 2026-12-10). -->
+<resources>
+    <string name="radio_all">Alle zenders</string>
+    <string name="radio_recent">Recent beluisterd</string>
+    <string name="radio_search_hint">Zenders zoeken</string>
+    <string name="radio_favorites_empty_title">Nog geen favoriete zenders</string>
+    <string name="radio_favorites_empty_detail">Open een zender en tik op het hartje om hem hier te bewaren.</string>
+    <string name="radio_recent_empty_title">Nog geen zenders beluisterd</string>
+    <string name="radio_recent_empty_detail">De zenders die je beluistert verschijnen hier, de nieuwste eerst.</string>
+    <string name="radio_idle_title">Kies een zender</string>
+    <string name="radio_idle_detail">Tik op een zender om te luisteren. Het geluid stopt als je de radio verlaat.</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_connecting">Verbinden…</string>
+    <string name="radio_paused">Gepauzeerd</string>
+    <string name="radio_failed">Deze zender kan niet worden afgespeeld</string>
+    <string name="radio_play">Afspelen</string>
+    <string name="radio_pause">Pauze</string>
+    <string name="radio_retry">Opnieuw proberen</string>
+    <string name="radio_previous">Vorige zender</string>
+    <string name="radio_next">Volgende zender</string>
+    <string name="radio_favorite_add">Toevoegen aan favorieten</string>
+    <string name="radio_favorite_remove">Verwijderen uit favorieten</string>
+    <string name="radio_sleep">Slaaptimer</string>
+    <string name="radio_sleep_off">Uit</string>
+    <string name="radio_sleep_after">Na %1$d minuten</string>
+    <string name="radio_sleep_left">Nog %1$s</string>
+    <string name="radio_open_player">Speler openen</string>
+    <string name="radio_close">Sluiten</string>
+    <string name="series_favorites_empty_title">Nog geen favoriete series</string>
+    <string name="series_favorites_empty_detail">Tik op Toevoegen aan favorieten op de pagina van een serie en hij verschijnt hier.</string>
+    <string name="series_recent_empty_title">Nog geen series bekeken</string>
+    <string name="series_recent_empty_detail">De series die je kijkt verschijnen hier, de nieuwste eerst.</string>
+    <string name="series_all">Alle series</string>
+    <string name="series_search_hint">Series zoeken</string>
+    <string name="home_resume_go">Verder</string>
+    <string name="home_load_hero_title">Laad je zenders</string>
+    <string name="home_load_hero_detail">Opgehaald bij je provider en bewaard op dit apparaat</string>
+    <string name="home_load_hero_button">Zenders laden</string>
+    <string name="home_resume_number">Zender %1$s</string>
+    <string name="home_load_tile_button">Laden</string>
+</resources>
