@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- Licence card without a frame: thin progress bar on the first screen; the full card (shield, bar, days left, plan, expiry) in Home's Account dialog (owner, 2026-12-10). -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Licence card full</title><style>
+body{margin:0;background:#05040E;color:#F4F2FA;font-family:"Noto Sans Arabic","DejaVu Sans",sans-serif;padding:24px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.cap{font-size:20px;align-self:stretch}
+.s{width:1000px;height:462px;position:relative;overflow:hidden;border-radius:18px;background:#151838}
+.top{position:absolute;top:20px;left:48px;right:48px;height:60px;display:flex;align-items:center;direction:ltr}
+.brand{font-size:20px;font-weight:700;letter-spacing:6px;color:#b9a2ff}
+.title{position:absolute;left:315px;font-size:23px;font-weight:700;direction:rtl}
+.acts{margin-left:auto;display:flex;gap:28px;font-size:11px;color:#cfcde6;text-align:center;align-items:center}
+.acts i{display:block;width:22px;height:22px;border:2px solid #fff;border-radius:50%;margin:0 auto 4px}
+.clock{font-size:24px;font-weight:700;margin-left:30px;text-align:center}.clock small{display:block;font-size:12px;color:#aaa;font-weight:400}
+.qr{position:absolute;left:48px;top:95px;width:244px;height:316px;border:1.5px solid #6a5cff;border-radius:14px;background:#14194a;display:flex;flex-direction:column;align-items:center;font-size:13px}
+.qr h4{margin:10px 0 6px;font-size:15px}.qr .code{width:160px;height:158px;background:#fff;border-radius:12px;background-image:repeating-linear-gradient(90deg,#000 0 6px,#fff 6px 12px),repeating-linear-gradient(0deg,#000 0 6px,#fff 6px 12px);background-blend-mode:difference;border:12px solid #fff;box-sizing:border-box}
+.qr .u{margin:4px 0;color:#ddd}.qr ol{margin:6px 0;padding-right:20px;line-height:1.7;font-size:12px}
+.right{position:absolute;left:342px;right:48px;top:100px;direction:rtl}
+.row{display:flex;align-items:center;gap:14px;height:62px}
+.copy{width:40px;height:40px;border-radius:50%;border:1px solid #444a7a;background:#222647}
+.val{font-size:26px;font-weight:700;direction:ltr}.val.k{color:#ffb020}
+.lab{font-size:16px;color:#cfcde6}
+.badge{white-space:nowrap;font-size:11px;color:#5be08a;border:1px solid #2c8a52;background:#0f3a2a;border-radius:16px;padding:5px 12px;margin-right:auto;direction:rtl}
+.card{position:absolute;left:0;top:10px;height:104px;width:200px;border:1px solid #2c8a52;background:rgba(15,58,42,.75);border-radius:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 18px;box-sizing:border-box}
+.card b{color:#5be08a;font-size:16px}.card b:before{content:"● ";font-size:12px}
+.card span{color:#cfcde6;font-size:13px}.card span em{font-style:normal;color:#fff;font-weight:700;font-size:15px;direction:ltr;display:inline-block}
+.add{margin-top:22px;font-size:22px;font-weight:700;text-align:center}.sub{font-size:13px;color:#aaa;text-align:center;margin-top:4px}
+.tiles{display:flex;gap:11px;margin-top:16px}.tile{flex:1;height:56px;border:1.5px solid #4a55c8;border-radius:12px;background:#1a2156;display:flex;align-items:center;gap:10px;padding:0 12px;font-weight:700;font-size:14px}
+.tile i{width:30px;height:30px;border-radius:50%;background:#3d7bff}.tile small{display:block;font-weight:400;font-size:10px;color:#aaa}
+.link{text-align:center;color:#4a8bff;font-size:19px;font-weight:700;margin-top:18px;direction:ltr}
+.foot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:11px;color:#aaa}
+
+.card{gap:5px}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:2px}.bar i{display:block;height:100%;background:#3ddc84;border-radius:2px}
+.home{width:1000px;height:462px;position:relative;overflow:hidden;border-radius:18px;background:#0b0b22}
+.home .hd{position:absolute;top:18px;left:48px;right:48px;height:50px;display:flex;align-items:center;direction:ltr;opacity:.45}
+.home .bg{position:absolute;left:48px;right:48px;top:85px;bottom:20px;display:flex;gap:14px;opacity:.3}.home .bg div{flex:1;border:1px solid #444;border-radius:12px;background:#1a1d40}
+.dlg{position:absolute;left:250px;width:500px;top:46px;bottom:26px;background:#141238;border:1px solid #3a3570;border-radius:22px;padding:18px 30px;box-sizing:border-box;direction:rtl}
+.dlg h3{margin:0 0 10px;font-size:20px}
+.kv{display:flex;justify-content:space-between;font-size:14px;color:#cfcde6;height:30px;align-items:center}.kv b{color:#fff;font-size:16px;direction:ltr}
+.lc{margin-top:10px;border:1px solid #2c8a52;background:rgba(15,58,42,.55);border-radius:16px;padding:12px 16px}
+.lc .t{display:flex;align-items:center;gap:8px;font-weight:700;color:#5be08a;font-size:16px}
+.lc .t .sh{width:22px;height:24px;background:#3ddc84;clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%)}
+.lc .t .d{margin-right:auto;width:9px;height:9px;border-radius:50%;background:#3ddc84}
+.lc .big{height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin:10px 0 8px;overflow:hidden}.lc .big i{display:block;height:100%;width:96%;background:#3ddc84}
+.lc .left{font-size:13px;color:#cfcde6}.lc .left b{color:#fff;font-size:15px}
+.lc .r{display:flex;justify-content:space-between;font-size:13px;color:#cfcde6;margin-top:6px}.lc .r b{color:#fff}
+.close{position:absolute;left:30px;bottom:16px;background:#3d7bff;border-radius:18px;padding:8px 22px;font-weight:700;font-size:15px}
+.states{width:1000px;display:flex;gap:12px;direction:rtl}
+.states .lc{flex:1;margin:0}
+.lc.tr{border-color:#a86a12;background:rgba(80,50,8,.5)}.lc.tr .t{color:#ffb020}.lc.tr .t .sh,.lc.tr .t .d,.lc.tr .big i{background:#ffb020}
+.lc.en{border-color:#8a2c2c;background:rgba(70,15,15,.5)}.lc.en .t{color:#ff6b6b}.lc.en .t .sh,.lc.en .t .d,.lc.en .big i{background:#ff6b6b}
+
+.card{border:none;background:none;padding:0 4px}
+.lc{border:none!important;background:none!important;padding:6px 0}
+</style></head><body>
+<div class="cap">١) الشاشة الأولى: نفس البطاقة الصغيرة، ونضيف تحتها شريطًا رفيعًا للأيام المتبقية. لا يتغير طولها.</div><div class="s">
+<div class="top"><div class="brand">CASTIVIO</div><div class="title">◆ إعداد مصدر المشاهدة</div><div class="acts"><div><i></i>تحديث</div><div><i></i>اللغة</div><div><i></i>خروج</div></div><div class="clock">19:08<small>10-12-2026</small></div></div>
+<div class="qr"><h4>فعّل التطبيق من هاتفك</h4><div class="code"></div><div class="u">castivio.app/activate</div><b>طريقة التفعيل</b><ol><li>امسح رمز QR بهاتفك</li><li>اختر الترخيص المطلوب</li><li>يتم التفعيل تلقائيًا في التطبيق</li></ol></div>
+<div class="right"><div style="position:relative">
+<div class="row"><span class="copy"></span><span class="val">FE:F8:4D:83:78:9F</span><span class="lab">Mac</span></div>
+<div class="row"><span class="copy"></span><span class="val k">116822</span><span class="lab">🔑 مفتاح الجهاز</span></div>
+<div class="card"><b>الترخيص مفعّل</b><span>ينتهي في <em>27-11-2027</em></span><div class="bar"><i style="width:96%"></i></div></div></div>
+<div class="add">أضف قائمة التشغيل</div><div class="sub">اختر نوع المصدر الذي تريد إضافته لتبدأ المشاهدة الآن</div>
+<div class="tiles"><div class="tile"><i></i><div>M3U<small>رابط قائمة التشغيل</small></div></div><div class="tile"><i></i><div>Xtream<small>اسم المستخدم وكلمة المرور</small></div></div><div class="tile"><i></i><div>Stalker<small>رابط البوابة</small></div></div></div>
+<div class="link">https://castivio.app/connect</div></div>
+<div class="foot">Castivio هو مشغل وسائط متعدد الاستخدامات، ولا يوفر أي محتوى أو اشتراكات</div></div><div class="cap">٢) البطاقة الكاملة: في نافذة «الحساب» من الصفحة الرئيسية، مكان سطرَي «رخصة Castivio» و«الاشتراك».</div>
+<div class="home"><div class="hd"><div class="brand">CASTIVIO</div></div><div class="bg"><div></div><div></div><div></div><div></div></div>
+<div class="dlg"><h3>الحساب</h3>
+<div class="kv"><span>عنوان MAC</span><b>FE:F8:4D:83:78:9F</b></div>
+<div class="kv"><span>مفتاح الجهاز</span><b>116822</b></div>
+<div class="lc"><div class="t"><span class="sh"></span>الترخيص مفعّل<span class="d"></span></div>
+<div class="big"><i></i></div><div class="left">متبقٍّ <b>352</b> يومًا</div>
+<div class="r"><span>نوع الترخيص</span><b>سنوي</b></div>
+<div class="r"><span>📅 ينتهي في</span><b style="direction:ltr">27-11-2027</b></div></div>
+<div class="close">إغلاق</div></div></div>
+<div class="cap">حالات البطاقة الكاملة:</div>
+<div class="states">
+<div class="lc tr"><div class="t"><span class="sh"></span>نسخة تجريبية<span class="d"></span></div><div class="big"><i style="width:86%"></i></div><div class="left">متبقٍّ <b>6</b> أيام</div><div class="r"><span>نوع الترخيص</span><b>تجربة</b></div><div class="r"><span>📅 تنتهي في</span><b style="direction:ltr">16-12-2026</b></div></div>
+<div class="lc"><div class="t"><span class="sh"></span>الترخيص مفعّل<span class="d"></span></div><div class="big"><i style="width:100%"></i></div><div class="left"><b>بلا انتهاء</b></div><div class="r"><span>نوع الترخيص</span><b>مدى الحياة</b></div><div class="r"><span>📅 ينتهي في</span><b>—</b></div></div>
+<div class="lc en"><div class="t"><span class="sh"></span>انتهى الترخيص<span class="d"></span></div><div class="big"><i style="width:0"></i></div><div class="left">متبقٍّ <b>0</b> يوم</div><div class="r"><span>نوع الترخيص</span><b>سنوي</b></div><div class="r"><span>📅 انتهى في</span><b style="direction:ltr">27-11-2027</b></div></div>
+</div></body></html>
