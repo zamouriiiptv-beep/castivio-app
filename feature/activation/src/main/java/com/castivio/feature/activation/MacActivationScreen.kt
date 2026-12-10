@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -152,7 +151,6 @@ internal data class Metrics(
     val stepGap: Dp,
     val stepBadge: Dp,
     val stepNumber: Dp,
-    val stepIndent: Dp,
 
     /* the identifiers, right, top */
     val idsHeight: Dp,
@@ -237,7 +235,6 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         stepGap = px(8f),
         stepBadge = px(40f),
         stepNumber = px(23f),
-        stepIndent = px(18f),
         idsHeight = maxOf(px(232f), idRow * 2 + px(14f)),
         idRow = idRow,
         idRowGap = px(14f),
@@ -392,7 +389,9 @@ internal fun MacActivationScreen(
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     Row(
                         Modifier
-                            .padding(top = m.cardsTop)
+                            // Half the gap above and half below, so the band sits in the
+                            // middle of the space between header and note (owner, 2026-12-10).
+                            .padding(vertical = m.cardsTop / 2)
                             .fillMaxWidth()
                             .height(m.cardHeight)
                             .testTag(ActivationTags.FIELD),
@@ -861,27 +860,23 @@ private fun Identifiers(
     val clipboard = LocalClipboardManager.current
     val address = identity.address
     val colors = CastivioTheme.colors
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+    // The identifiers from the column's leading edge -- the edge "Add your playlist" and the
+    // first kind start from -- and the licence at the far end of the Mac's line, so neither
+    // side of the band is left empty (owner, 2026-12-10, `add-playlist-balance-en.png`). The
+    // band follows the reading direction; each identifier still reads left to right.
+    CompositionLocalProvider(LocalLayoutDirection provides reading) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .height(m.idsHeight)
                 .testTag(ActivationTags.IDENTITY),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
         ) {
-            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                identity.licenceBadge?.let { badge ->
-                    // On the key's line, beside what it licenses (owner, 2026-12-08).
-                    val onKeyLine = if (identity.deviceKey != null) (m.idRow + m.idRowGap) / 2 else 0.dp
-                    CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                        Box(Modifier.offset(y = onKeyLine)) { LicenceChip(m, badge) }
-                    }
-                }
-            }
             Column(
-                horizontalAlignment = Alignment.End,
+                horizontalAlignment = Alignment.Start,
                 verticalArrangement = Arrangement.spacedBy(m.idRowGap),
             ) {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Identifier(
                     label = MAC_LABEL,
                     value = address ?: ADDRESS_PLACEHOLDER,
@@ -918,6 +913,12 @@ private fun Identifiers(
                         modifier = Modifier.testTag(ActivationTags.KEY_CAPSULE),
                     )
                 }
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            identity.licenceBadge?.let { badge ->
+                // Centred on the Mac's line.
+                Box(Modifier.height(m.idRow), contentAlignment = Alignment.Center) { LicenceChip(m, badge) }
             }
         }
     }
@@ -1158,10 +1159,10 @@ private fun SendCard(identity: ActivationIdentityState, m: Metrics, reading: Lay
             maxLines = 1,
             modifier = Modifier.padding(top = m.howPad),
         )
+        // The three steps as one block centred under the title, their numbers in one column
+        // (owner, 2026-12-10).
         Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(top = m.stepGap / 2, start = m.stepIndent),
+            Modifier.padding(top = m.stepGap / 2),
             verticalArrangement = Arrangement.spacedBy(m.stepGap),
         ) {
             Step(1, stringResource(R.string.activate_step_scan), m)
