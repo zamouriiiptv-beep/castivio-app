@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.LiveTv
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SettingsInputAntenna
+import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -128,7 +129,11 @@ private fun Ring(front: ArtFront) {
     // the performance profile is the project's one answer to "how much may a
     // decoration cost here".
     val halo = LocalPerformanceProfile.current.animatedBackdrop
-    val hue = if (front == ArtFront.Portal) Palette.Amber else colors.accent
+    val hue = when (front) {
+        ArtFront.Portal -> Palette.Amber
+        ArtFront.Xtream -> Palette.Violet50
+        ArtFront.Playlist -> colors.accent
+    }
     val line = hue.copy(alpha = RING_INK)
 
     Canvas(Modifier.fillMaxSize()) {
@@ -306,6 +311,7 @@ private fun Foot(unit: Dp, width: Float, height: Float) {
 @Composable
 private fun PlaylistSheet(unit: Dp, front: ArtFront) {
     val portal = front == ArtFront.Portal
+    val xtream = front == ArtFront.Xtream
     val shape = RoundedCornerShape(unit * SHEET_R)
     Box(
         modifier = Modifier
@@ -317,6 +323,8 @@ private fun PlaylistSheet(unit: Dp, front: ArtFront) {
             .background(
                 if (portal) {
                     Brush.linearGradient(listOf(Palette.AmberLight, Palette.Amber, Palette.AmberDeep))
+                } else if (xtream) {
+                    Brush.linearGradient(listOf(Palette.Violet60, Palette.Violet50, Palette.Violet40))
                 } else {
                     Brush.linearGradient(listOf(Palette.Azure60, Palette.Violet50, Palette.Violet60))
                 },
@@ -343,17 +351,25 @@ private fun PlaylistSheet(unit: Dp, front: ArtFront) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = if (portal) Icons.Rounded.SettingsInputAntenna else Icons.Rounded.PlayArrow,
+                    imageVector = when (front) {
+                        ArtFront.Portal -> Icons.Rounded.SettingsInputAntenna
+                        ArtFront.Xtream -> Icons.Rounded.Storage
+                        ArtFront.Playlist -> Icons.Rounded.PlayArrow
+                    },
                     contentDescription = null,
                     tint = Palette.White,
                     modifier = Modifier.size(unit * SHEET_PLAY * DISC_ICON),
                 )
             }
             Text(
-                text = if (portal) PORTAL_MARK else SHEET_MARK,
+                text = when (front) {
+                    ArtFront.Portal -> PORTAL_MARK
+                    ArtFront.Xtream -> XTREAM_MARK
+                    ArtFront.Playlist -> SHEET_MARK
+                },
                 style = CastivioType.titleLarge.copy(
-                    // The portal's word is seven letters to the playlist's three.
-                    fontSize = (unit * SHEET_TYPE * if (portal) PORTAL_TYPE_SHARE else 1f).value.sp,
+                    // The portal's word is seven letters, Xtream's six, the playlist's three.
+                    fontSize = (unit * SHEET_TYPE * if (portal || xtream) PORTAL_TYPE_SHARE else 1f).value.sp,
                     fontWeight = FontWeight.Bold,
                 ),
                 color = Palette.White,
@@ -376,12 +392,16 @@ private const val SHEET_MARK = "M3U"
 private const val PORTAL_MARK = "STALKER"
 private const val PORTAL_TYPE_SHARE = 0.78f
 
+/** The Xtream form's word, likewise never translated. */
+private const val XTREAM_MARK = "XTREAM"
+
 /**
  * What the drawing puts in front of the set: the playlist's sheet, or -- on the Stalker
  * form, which is the M3U screen with its own picture (owner, 2026-12-08) -- an amber card
- * with the chooser's antenna, on an amber ring.
+ * with the chooser's antenna, on an amber ring; on the Xtream form (owner, 2026-12-10) a
+ * violet card with the chooser's server mark, on a violet ring.
  */
-enum class ArtFront { Playlist, Portal }
+enum class ArtFront { Playlist, Portal, Xtream }
 
 /** The four rows on the set's menu. The caller brings the words; these are the marks. */
 private val RAIL_ICONS: List<ImageVector> = listOf(

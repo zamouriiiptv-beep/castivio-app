@@ -130,6 +130,8 @@
     <string name="playlist_panel_detail">Paste the playlist link your provider sent you.</string>
     <string name="portal_pitch_title">All your channels from your provider\'s portal</string>
     <string name="portal_pitch_detail">The portal link and this device\'s MAC address open live channels, films and series.</string>
+    <string name="xtream_pitch_title">All your channels with one account</string>
+    <string name="xtream_pitch_detail">The server, username and password open live channels, films and series.</string>
     <string name="portal_panel_title">Add a Stalker portal</string>
     <string name="portal_panel_detail">Paste the portal link your provider sent you.</string>
 

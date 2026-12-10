@@ -167,6 +167,19 @@ class XtreamFormTest {
         }
     }
 
+    /**
+     * A television draws the M3U and Stalker screens' shape (owner, 2026-12-10): the
+     * picture beside the frame, and the frame at its side rather than across the band.
+     */
+    @Test
+    fun `a television draws the picture beside the frame`() {
+        compose.show(TV)
+        compose.onNodeWithTag(ActivationTags.PLAYLIST_ART).assertExists()
+        val art = compose.onNodeWithTag(ActivationTags.PLAYLIST_ART).getUnclippedBoundsInRoot()
+        val frame = bounds(ActivationTags.XTREAM_FRAME)
+        assertTrue("the picture and the frame overlap", art.right <= frame.left || frame.right <= art.left)
+    }
+
     /* ---------------------------------------------------------------- errors */
 
     /**

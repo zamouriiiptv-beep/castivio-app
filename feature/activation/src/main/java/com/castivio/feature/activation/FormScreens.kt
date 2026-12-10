@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.widthIn
@@ -181,25 +182,75 @@ internal fun XtreamFormScreen(
         onBack = onBack,
         modifier = modifier,
     ) { surface, surfaceHeight, m, band ->
-        val frame = xtreamFrame(surface, surfaceHeight, band, m.bandTop, Sizing.minTarget(tv))
+        val button = Sizing.minTarget(tv)
 
-        // On the room the frame is placed in rather than on the band, which the playlist
-        // and portal screens share and which does not answer the keyboard. The frame's
-        // own `height` is a preferred size, so with the keys up it is whatever is left.
-        Box(Modifier.fillMaxSize().imePadding()) {
-            XtreamFrame(
-                frame = frame,
-                fieldMeasure = formMeasure(m.frame),
-                form = form,
-                enabled = enabled,
-                canSubmit = canSubmit,
-                onName = onName,
-                onServerUrl = onServerUrl,
-                onUsername = onUsername,
-                onPassword = onPassword,
-                onSubmit = onSubmit,
-                modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(frame.height),
-            )
+        // **The M3U and Stalker screens' shape where it fits** (owner, 2026-12-10): the
+        // picture and its claim on one side, the four fields in their frame on the
+        // other. Only where the band holds the whole form without scrolling; anywhere
+        // shorter the frame alone, as before.
+        if (fitsSpread(surface, band) && band >= xtreamFloor(button)) {
+            val metrics = m3uSpread(maxWidth, band, tv)
+            val frame = xtreamFrame(metrics.measure - metrics.left - metrics.gap, surfaceHeight, band, m.bandTop, button)
+            Box(Modifier.fillMaxSize().imePadding()) {
+                Row(
+                    Modifier.align(Alignment.TopCenter).width(metrics.measure).height(metrics.band),
+                    horizontalArrangement = Arrangement.spacedBy(metrics.gap),
+                ) {
+                    PlaylistPitch(
+                        metrics = metrics,
+                        words = SpreadWords(
+                            pitchTitle = stringResource(R.string.xtream_pitch_title),
+                            pitchDetail = stringResource(R.string.xtream_pitch_detail),
+                            panelTitle = stringResource(R.string.source_xtream_title),
+                            panelDetail = stringResource(R.string.xtream_pitch_detail),
+                            urlLabel = stringResource(R.string.field_server_url),
+                            urlPlaceholder = stringResource(R.string.field_server_url_placeholder),
+                            note = stringResource(R.string.xtream_note_empty),
+                            front = ArtFront.Xtream,
+                            hue = CastivioTheme.colors.hueViolet,
+                            mark = Icons.Rounded.Storage,
+                            nameTag = ActivationTags.XTREAM_NAME,
+                            urlTag = ActivationTags.XTREAM_SERVER,
+                            noteTag = ActivationTags.XTREAM_NOTE,
+                        ),
+                        modifier = Modifier.width(metrics.left),
+                    )
+                    XtreamFrame(
+                        frame = frame,
+                        fieldMeasure = formMeasure(m.frame),
+                        form = form,
+                        enabled = enabled,
+                        canSubmit = canSubmit,
+                        onName = onName,
+                        onServerUrl = onServerUrl,
+                        onUsername = onUsername,
+                        onPassword = onPassword,
+                        onSubmit = onSubmit,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                }
+            }
+        } else {
+            val frame = xtreamFrame(surface, surfaceHeight, band, m.bandTop, button)
+
+            // On the room the frame is placed in rather than on the band, which the playlist
+            // and portal screens share and which does not answer the keyboard. The frame's
+            // own `height` is a preferred size, so with the keys up it is whatever is left.
+            Box(Modifier.fillMaxSize().imePadding()) {
+                XtreamFrame(
+                    frame = frame,
+                    fieldMeasure = formMeasure(m.frame),
+                    form = form,
+                    enabled = enabled,
+                    canSubmit = canSubmit,
+                    onName = onName,
+                    onServerUrl = onServerUrl,
+                    onUsername = onUsername,
+                    onPassword = onPassword,
+                    onSubmit = onSubmit,
+                    modifier = Modifier.align(Alignment.TopCenter).fillMaxWidth().height(frame.height),
+                )
+            }
         }
     }
 }
