@@ -36,4 +36,10 @@ body{margin:0;background:#05061a;font-family:I;color:#fff;width:2244px}
 <div class="h"><span class="pi"></span>Add your playlist</div><div class="s">Choose the kind of source to add and start watching now</div>
 <div class="ks"><div class="k"><div class="d"></div><div class="c"><div class="nm">Stalker</div><div class="x">Portal link</div></div></div><div class="k"><div class="d"></div><div class="c"><div class="nm">Xtream</div><div class="x">Username and password</div></div></div><div class="k"><div class="d"></div><div class="c"><div class="nm">M3U</div><div class="x">Playlist link</div></div></div></div>
 <div class="site">https://castivio.app/connect</div></div>
-<div class="foot">Castivio is a versatile media player and does not provide content or subscriptions</div></div></body></html>
+<div class="foot">Castivio is a versatile media player and does not provide content or subscriptions</div></div><script>
+const f=document.querySelector('.f'),ks=f.querySelector('.ks'),ft=f.querySelector('.foot'),st=f.querySelector('.site');
+const fr=f.getBoundingClientRect(),k=ks.getBoundingClientRect(),o=ft.getBoundingClientRect();
+st.style.position='absolute';st.style.left=(k.left-fr.left)+'px';st.style.width=k.width+'px';st.style.margin='0';
+const h=st.getBoundingClientRect().height;st.style.top=((k.bottom+o.top)/2-h/2-fr.top)+'px';
+document.querySelector('.r').after(st);
+</script></body></html>
