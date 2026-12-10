@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ContentPaste
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Devices
@@ -78,6 +79,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.castivio.core.design.components.ButtonWeight
@@ -212,8 +215,10 @@ internal fun XtreamFormScreen(
                             nameTag = ActivationTags.XTREAM_NAME,
                             urlTag = ActivationTags.XTREAM_SERVER,
                             noteTag = ActivationTags.XTREAM_NOTE,
+                            facts = xtreamFacts(),
                         ),
-                        modifier = Modifier.width(metrics.left),
+                        fill = true,
+                        modifier = Modifier.width(metrics.left).fillMaxHeight(),
                     )
                     XtreamFrame(
                         frame = frame,
@@ -563,6 +568,7 @@ internal fun M3uFormScreen(
                     nameTag = ActivationTags.PLAYLIST_NAME,
                     urlTag = null,
                     noteTag = ActivationTags.PLAYLIST_NOTE,
+                    facts = playlistFacts(),
                 ),
                 name = form.name,
                 nameError = checked.name.problem.message(),
@@ -698,7 +704,42 @@ private class SpreadWords(
     /** Null where the field had no tag before the spread was shared: the M3U link's. */
     val urlTag: String?,
     val noteTag: String,
+    /** The three cards under the claim: each source says what it is for (owner, 2026-12-10). */
+    val facts: List<FactWords>,
 )
+
+/** One card under the claim: a disc in its hue, a name and the line under it. */
+private class FactWords(val hue: Color, val icon: ImageVector, val title: String, val detail: String)
+
+@Composable
+private fun playlistFacts(): List<FactWords> {
+    val colors = CastivioTheme.colors
+    return listOf(
+        FactWords(colors.hueViolet, Icons.Rounded.Devices, stringResource(R.string.playlist_fact_devices_title), stringResource(R.string.playlist_fact_devices_detail)),
+        FactWords(colors.hueAzure, Icons.Rounded.Bolt, stringResource(R.string.playlist_fact_fast_title), stringResource(R.string.playlist_fact_fast_detail)),
+        FactWords(colors.hueGreen, Icons.Rounded.Shield, stringResource(R.string.playlist_fact_private_title), stringResource(R.string.playlist_fact_private_detail)),
+    )
+}
+
+@Composable
+private fun portalFacts(): List<FactWords> {
+    val colors = CastivioTheme.colors
+    return listOf(
+        FactWords(colors.hueAmber, Icons.Rounded.LiveTv, stringResource(R.string.portal_fact_all_title), stringResource(R.string.portal_fact_all_detail)),
+        FactWords(colors.hueAzure, Icons.Rounded.Link, stringResource(R.string.portal_fact_link_title), stringResource(R.string.portal_fact_link_detail)),
+        FactWords(colors.hueGreen, Icons.Rounded.Shield, stringResource(R.string.portal_fact_private_title), stringResource(R.string.portal_fact_private_detail)),
+    )
+}
+
+@Composable
+private fun xtreamFacts(): List<FactWords> {
+    val colors = CastivioTheme.colors
+    return listOf(
+        FactWords(colors.hueViolet, Icons.Rounded.LiveTv, stringResource(R.string.xtream_fact_all_title), stringResource(R.string.xtream_fact_all_detail)),
+        FactWords(colors.hueAzure, Icons.Rounded.CalendarMonth, stringResource(R.string.xtream_fact_guide_title), stringResource(R.string.xtream_fact_guide_detail)),
+        FactWords(colors.hueGreen, Icons.Rounded.Shield, stringResource(R.string.xtream_fact_private_title), stringResource(R.string.xtream_fact_private_detail)),
+    )
+}
 
 /** The illustration and the claim on one side, the form on the other. */
 @Composable
@@ -726,11 +767,16 @@ private fun M3uSpread(
     // parts are gone where the height could not hold them. Pinning the row to the
     // band is what makes that a guarantee rather than a hope -- an overflow is a
     // clipped Connect, and this is the one screen where that was shipped once.
-    Row(
-        modifier.height(metrics.band),
-        horizontalArrangement = Arrangement.spacedBy(metrics.gap),
-    ) {
-        PlaylistPitch(metrics, words, Modifier.width(metrics.left))
+    // **The cards end where the frame ends** (owner, 2026-12-10). The frame is as tall
+    // as its fields, not as the band, so it is measured first and the picture's column
+    // is given its height -- or what its own parts cost, where that is more -- and puts
+    // the cards at its foot. Placed relative, so Arabic mirrors as the Row did.
+    val pitchHeight = metrics.art + pitchNeeds(metrics.chrome) +
+        if (metrics.facts) FACTS_GAP + metrics.factHeight else 0.dp
+    Layout(
+        modifier = modifier.height(metrics.band),
+        content = {
+        PlaylistPitch(metrics, words, fill = true)
         PlaylistPanel(
             metrics = metrics,
             words = words,
@@ -745,14 +791,36 @@ private fun M3uSpread(
             onSubmit = onSubmit,
             fieldMeasure = fieldMeasure,
             deviceAddress = deviceAddress,
-            modifier = Modifier.weight(1f),
         )
+        },
+    ) { measurables, constraints ->
+        val gap = metrics.gap.roundToPx()
+        val left = metrics.left.roundToPx().coerceAtMost(constraints.maxWidth)
+        val band = constraints.maxHeight
+        val right = (constraints.maxWidth - left - gap).coerceAtLeast(0)
+        val panel = measurables[1].measure(Constraints(minWidth = right, maxWidth = right, maxHeight = band))
+        val tall = maxOf(panel.height, pitchHeight.roundToPx()).coerceAtMost(band)
+        val pitch = measurables[0].measure(Constraints.fixed(left, tall))
+        layout(constraints.maxWidth, band) {
+            pitch.placeRelative(0, 0)
+            panel.placeRelative(left + gap, 0)
+        }
     }
 }
 
 /** The left half: what a playlist does, said once, with a picture of it. */
 @Composable
-private fun PlaylistPitch(metrics: M3uMetrics, words: SpreadWords, modifier: Modifier = Modifier) {
+private fun PlaylistPitch(
+    metrics: M3uMetrics,
+    words: SpreadWords,
+    modifier: Modifier = Modifier,
+    /**
+     * The column is as tall as the frame beside it, and the cards end where that frame
+     * ends (owner, 2026-12-10): the space under the claim is taken up, not left at the
+     * bottom of one half.
+     */
+    fill: Boolean = false,
+) {
     val colors = CastivioTheme.colors
     val chrome = metrics.chrome
 
@@ -796,7 +864,8 @@ private fun PlaylistPitch(metrics: M3uMetrics, words: SpreadWords, modifier: Mod
 
         if (metrics.facts) {
             Spacer(Modifier.height(FACTS_GAP))
-            Facts(metrics)
+            if (fill) Spacer(Modifier.weight(1f))
+            Facts(metrics, words.facts)
         }
     }
 }
@@ -818,36 +887,21 @@ private fun PlaylistPitch(metrics: M3uMetrics, words: SpreadWords, modifier: Mod
  * and the illustration and its claim say the same thing in less room.
  */
 @Composable
-private fun Facts(metrics: M3uMetrics) {
-    val colors = CastivioTheme.colors
+private fun Facts(metrics: M3uMetrics, facts: List<FactWords>) {
     Row(
         Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(Spacing.lg),
     ) {
-        Fact(
-            metrics = metrics,
-            hue = colors.hueViolet,
-            icon = Icons.Rounded.Devices,
-            title = stringResource(R.string.playlist_fact_devices_title),
-            detail = stringResource(R.string.playlist_fact_devices_detail),
-            modifier = Modifier.weight(1f),
-        )
-        Fact(
-            metrics = metrics,
-            hue = colors.hueAzure,
-            icon = Icons.Rounded.Bolt,
-            title = stringResource(R.string.playlist_fact_fast_title),
-            detail = stringResource(R.string.playlist_fact_fast_detail),
-            modifier = Modifier.weight(1f),
-        )
-        Fact(
-            metrics = metrics,
-            hue = colors.hueGreen,
-            icon = Icons.Rounded.Shield,
-            title = stringResource(R.string.playlist_fact_private_title),
-            detail = stringResource(R.string.playlist_fact_private_detail),
-            modifier = Modifier.weight(1f),
-        )
+        facts.forEach { fact ->
+            Fact(
+                metrics = metrics,
+                hue = fact.hue,
+                icon = fact.icon,
+                title = fact.title,
+                detail = fact.detail,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 
@@ -1355,6 +1409,7 @@ internal fun PortalFormScreen(
                     nameTag = ActivationTags.PORTAL_NAME,
                     urlTag = ActivationTags.PORTAL_URL,
                     noteTag = ActivationTags.PORTAL_NOTE,
+                    facts = portalFacts(),
                 ),
                 name = form.name,
                 nameError = checked.name.problem.message(),
@@ -1594,7 +1649,13 @@ internal fun m3uSpread(width: Dp, band: Dp, tv: Boolean, device: Boolean = false
 
     // The three cards only where the column can draw them properly. Three names at
     // 94dp are three names cut off; see [Facts].
-    val facts = chrome.full && left >= FACTS_ROW_MIN
+    //
+    // On a television they also stand under a compact panel where the column has the
+    // room for them beside a drawing at its own size (owner, 2026-12-10): the panel
+    // being short says nothing about the space under the picture.
+    val natural = left.boundedFraction(ART_OF_COLUMN, ART_MIN, ART_MAX)
+    val facts = left >= FACTS_ROW_MIN &&
+        (chrome.full || (tv && band - pitchNeeds(chrome) - natural >= FACTS_GAP + factHeight))
 
     return M3uMetrics(
         measure = measure,

@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio nu are licență pe acest dispozitiv</string>
     <string name="licence_blocked_detail">Această versiune nu are serviciu de licență. Ecranul de licență vine într-o versiune ulterioară.</string>
     <string name="licence_blocked_action">Închide</string>
+    <string name="portal_fact_all_title">Live și filme</string>
+    <string name="portal_fact_all_detail">Toate secțiunile portalului</string>
+    <string name="portal_fact_link_title">Un singur link</string>
+    <string name="portal_fact_link_detail">Fără parolă</string>
+    <string name="portal_fact_private_title">Privat și sigur</string>
+    <string name="portal_fact_private_detail">Doar adresa dispozitivului</string>
+    <string name="xtream_fact_all_title">Toate secțiunile</string>
+    <string name="xtream_fact_all_detail">Filme și seriale</string>
+    <string name="xtream_fact_guide_title">Ghid TV</string>
+    <string name="xtream_fact_guide_detail">Acum și după</string>
+    <string name="xtream_fact_private_title">Privat și sigur</string>
+    <string name="xtream_fact_private_detail">Datele rămân aici</string>
 </resources>

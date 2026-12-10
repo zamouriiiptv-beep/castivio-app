@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio chưa có giấy phép trên thiết bị này</string>
     <string name="licence_blocked_detail">Phiên bản này không có dịch vụ giấy phép. Màn hình giấy phép sẽ có ở phiên bản sau.</string>
     <string name="licence_blocked_action">Đóng</string>
+    <string name="portal_fact_all_title">Trực tiếp và phim</string>
+    <string name="portal_fact_all_detail">Mọi mục của cổng</string>
+    <string name="portal_fact_link_title">Một liên kết</string>
+    <string name="portal_fact_link_detail">Không cần mật khẩu</string>
+    <string name="portal_fact_private_title">Riêng tư và an toàn</string>
+    <string name="portal_fact_private_detail">Chỉ địa chỉ thiết bị</string>
+    <string name="xtream_fact_all_title">Mọi mục</string>
+    <string name="xtream_fact_all_detail">Phim và phim bộ</string>
+    <string name="xtream_fact_guide_title">Lịch phát sóng</string>
+    <string name="xtream_fact_guide_detail">Bây giờ và tiếp theo</string>
+    <string name="xtream_fact_private_title">Riêng tư và an toàn</string>
+    <string name="xtream_fact_private_detail">Dữ liệu ở lại đây</string>
 </resources>

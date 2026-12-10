@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">O Castivio não está licenciado neste dispositivo</string>
     <string name="licence_blocked_detail">Esta versão não tem serviço de licença. A tela de licença chega numa versão futura.</string>
     <string name="licence_blocked_action">Fechar</string>
+    <string name="portal_fact_all_title">Direto e filmes</string>
+    <string name="portal_fact_all_detail">Todas as secções do portal</string>
+    <string name="portal_fact_link_title">Uma só ligação</string>
+    <string name="portal_fact_link_detail">Sem palavra-passe</string>
+    <string name="portal_fact_private_title">Privado e seguro</string>
+    <string name="portal_fact_private_detail">Só o endereço do dispositivo</string>
+    <string name="xtream_fact_all_title">Todas as secções</string>
+    <string name="xtream_fact_all_detail">Filmes e séries</string>
+    <string name="xtream_fact_guide_title">Guia de TV</string>
+    <string name="xtream_fact_guide_detail">Agora e a seguir</string>
+    <string name="xtream_fact_private_title">Privado e seguro</string>
+    <string name="xtream_fact_private_detail">Os seus dados ficam aqui</string>
 </resources>

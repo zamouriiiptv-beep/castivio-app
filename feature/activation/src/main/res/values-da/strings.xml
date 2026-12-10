@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio har ingen licens på denne enhed</string>
     <string name="licence_blocked_detail">Denne version har ingen licenstjeneste. Licensskærmen kommer i en senere version.</string>
     <string name="licence_blocked_action">Luk</string>
+    <string name="portal_fact_all_title">Live og film</string>
+    <string name="portal_fact_all_detail">Alle dele af portalen</string>
+    <string name="portal_fact_link_title">Ét link</string>
+    <string name="portal_fact_link_detail">Ingen adgangskode</string>
+    <string name="portal_fact_private_title">Privat og sikkert</string>
+    <string name="portal_fact_private_detail">Kun enhedens adresse</string>
+    <string name="xtream_fact_all_title">Alle dele</string>
+    <string name="xtream_fact_all_detail">Film og serier</string>
+    <string name="xtream_fact_guide_title">Tv-guide</string>
+    <string name="xtream_fact_guide_detail">Nu og bagefter</string>
+    <string name="xtream_fact_private_title">Privat og sikkert</string>
+    <string name="xtream_fact_private_detail">Dine data bliver her</string>
 </resources>

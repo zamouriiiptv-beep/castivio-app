@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castiviolla ei ole lisenssiä tällä laitteella</string>
     <string name="licence_blocked_detail">Tässä versiossa ei ole lisenssipalvelua. Lisenssinäkymä tulee myöhemmässä versiossa.</string>
     <string name="licence_blocked_action">Sulje</string>
+    <string name="portal_fact_all_title">Suorat ja elokuvat</string>
+    <string name="portal_fact_all_detail">Portaalin kaikki osiot</string>
+    <string name="portal_fact_link_title">Yksi linkki</string>
+    <string name="portal_fact_link_detail">Ei salasanaa</string>
+    <string name="portal_fact_private_title">Yksityinen ja turvallinen</string>
+    <string name="portal_fact_private_detail">Vain laitteen osoite</string>
+    <string name="xtream_fact_all_title">Kaikki osiot</string>
+    <string name="xtream_fact_all_detail">Elokuvat ja sarjat</string>
+    <string name="xtream_fact_guide_title">TV-opas</string>
+    <string name="xtream_fact_guide_detail">Nyt ja seuraavaksi</string>
+    <string name="xtream_fact_private_title">Yksityinen ja turvallinen</string>
+    <string name="xtream_fact_private_detail">Tietosi pysyvät täällä</string>
 </resources>

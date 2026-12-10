@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio 未在此裝置上取得授權</string>
     <string name="licence_blocked_detail">此版本沒有授權服務。授權畫面將在後續版本中提供。</string>
     <string name="licence_blocked_action">關閉</string>
+    <string name="portal_fact_all_title">直播和電影</string>
+    <string name="portal_fact_all_detail">入口網站的所有欄目</string>
+    <string name="portal_fact_link_title">一個連結</string>
+    <string name="portal_fact_link_detail">無需密碼</string>
+    <string name="portal_fact_private_title">私密安全</string>
+    <string name="portal_fact_private_detail">僅裝置位址</string>
+    <string name="xtream_fact_all_title">所有欄目</string>
+    <string name="xtream_fact_all_detail">電影和影集</string>
+    <string name="xtream_fact_guide_title">節目指南</string>
+    <string name="xtream_fact_guide_detail">現在和接下來</string>
+    <string name="xtream_fact_private_title">私密安全</string>
+    <string name="xtream_fact_private_detail">資料留在本機</string>
 </resources>

@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio har ingen lisens på denne enheten</string>
     <string name="licence_blocked_detail">Denne versjonen har ingen lisenstjeneste. Lisensskjermen kommer i en senere versjon.</string>
     <string name="licence_blocked_action">Lukk</string>
+    <string name="portal_fact_all_title">Direkte og filmer</string>
+    <string name="portal_fact_all_detail">Alle deler av portalen</string>
+    <string name="portal_fact_link_title">Én lenke</string>
+    <string name="portal_fact_link_detail">Uten passord</string>
+    <string name="portal_fact_private_title">Privat og trygt</string>
+    <string name="portal_fact_private_detail">Bare enhetens adresse</string>
+    <string name="xtream_fact_all_title">Alle deler</string>
+    <string name="xtream_fact_all_detail">Filmer og serier</string>
+    <string name="xtream_fact_guide_title">TV-guide</string>
+    <string name="xtream_fact_guide_detail">Nå og etterpå</string>
+    <string name="xtream_fact_private_title">Privat og trygt</string>
+    <string name="xtream_fact_private_detail">Dataene dine blir her</string>
 </resources>

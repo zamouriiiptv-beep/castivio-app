@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio nemá v tomto zařízení licenci</string>
     <string name="licence_blocked_detail">Tato verze nemá licenční službu. Obrazovka licence přijde v pozdější verzi.</string>
     <string name="licence_blocked_action">Zavřít</string>
+    <string name="portal_fact_all_title">Živě a filmy</string>
+    <string name="portal_fact_all_detail">Všechny sekce portálu</string>
+    <string name="portal_fact_link_title">Jeden odkaz</string>
+    <string name="portal_fact_link_detail">Bez hesla</string>
+    <string name="portal_fact_private_title">Soukromé a bezpečné</string>
+    <string name="portal_fact_private_detail">Jen adresa zařízení</string>
+    <string name="xtream_fact_all_title">Všechny sekce</string>
+    <string name="xtream_fact_all_detail">Filmy a seriály</string>
+    <string name="xtream_fact_guide_title">TV program</string>
+    <string name="xtream_fact_guide_detail">Teď a potom</string>
+    <string name="xtream_fact_private_title">Soukromé a bezpečné</string>
+    <string name="xtream_fact_private_detail">Data zůstávají tady</string>
 </resources>

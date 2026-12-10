@@ -400,4 +400,14 @@ class M3uSpreadTest {
         assertEquals(DEVICE_LINE.value, s.chrome.device.value, 0.01f)
         assertTrue("it fits", panelNeeds(s.chrome, s.button) <= 470.dp)
     }
+
+    /** The portal's television draws its three cards under the picture, inside the band. */
+    @Test
+    fun `a television draws the portal's cards and they stay in the band`() {
+        for (band in listOf(470.dp, 560.dp, 640.dp)) {
+            val s = m3uSpread(1157.dp, band, tv = true, device = true)
+            assertTrue("$band: the cards are drawn", s.facts)
+            assertTrue("$band: the column needs ${leftNeeds(s)}", fits(leftNeeds(s), band))
+        }
+    }
 }

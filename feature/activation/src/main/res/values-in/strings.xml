@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio tidak berlisensi di perangkat ini</string>
     <string name="licence_blocked_detail">Versi ini tidak punya layanan lisensi. Layar lisensi hadir di versi berikutnya.</string>
     <string name="licence_blocked_action">Tutup</string>
+    <string name="portal_fact_all_title">Langsung dan film</string>
+    <string name="portal_fact_all_detail">Semua bagian portal</string>
+    <string name="portal_fact_link_title">Satu tautan</string>
+    <string name="portal_fact_link_detail">Tanpa kata sandi</string>
+    <string name="portal_fact_private_title">Pribadi dan aman</string>
+    <string name="portal_fact_private_detail">Hanya alamat perangkat</string>
+    <string name="xtream_fact_all_title">Semua bagian</string>
+    <string name="xtream_fact_all_detail">Film dan serial</string>
+    <string name="xtream_fact_guide_title">Panduan TV</string>
+    <string name="xtream_fact_guide_detail">Sekarang dan berikutnya</string>
+    <string name="xtream_fact_private_title">Pribadi dan aman</string>
+    <string name="xtream_fact_private_detail">Data Anda tetap di sini</string>
 </resources>

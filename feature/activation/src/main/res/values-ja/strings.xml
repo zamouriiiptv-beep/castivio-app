@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">この端末のCastivioにはライセンスがありません</string>
     <string name="licence_blocked_detail">このバージョンにはライセンスサービスがありません。ライセンス画面は今後のバージョンで追加されます。</string>
     <string name="licence_blocked_action">閉じる</string>
+    <string name="portal_fact_all_title">ライブと映画</string>
+    <string name="portal_fact_all_detail">ポータルの全セクション</string>
+    <string name="portal_fact_link_title">リンクひとつ</string>
+    <string name="portal_fact_link_detail">パスワード不要</string>
+    <string name="portal_fact_private_title">プライベートで安全</string>
+    <string name="portal_fact_private_detail">デバイスのアドレスのみ</string>
+    <string name="xtream_fact_all_title">全セクション</string>
+    <string name="xtream_fact_all_detail">映画とシリーズ</string>
+    <string name="xtream_fact_guide_title">番組表</string>
+    <string name="xtream_fact_guide_detail">現在と次</string>
+    <string name="xtream_fact_private_title">プライベートで安全</string>
+    <string name="xtream_fact_private_detail">データはこの端末に</string>
 </resources>

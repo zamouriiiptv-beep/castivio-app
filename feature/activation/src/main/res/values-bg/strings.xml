@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio няма лиценз на това устройство</string>
     <string name="licence_blocked_detail">Тази версия няма лицензна услуга. Екранът за лиценз идва в следваща версия.</string>
     <string name="licence_blocked_action">Затваряне</string>
+    <string name="portal_fact_all_title">На живо и филми</string>
+    <string name="portal_fact_all_detail">Всички раздели на портала</string>
+    <string name="portal_fact_link_title">Една връзка</string>
+    <string name="portal_fact_link_detail">Без парола</string>
+    <string name="portal_fact_private_title">Лично и сигурно</string>
+    <string name="portal_fact_private_detail">Само адресът на устройството</string>
+    <string name="xtream_fact_all_title">Всички раздели</string>
+    <string name="xtream_fact_all_detail">Филми и сериали</string>
+    <string name="xtream_fact_guide_title">ТВ програма</string>
+    <string name="xtream_fact_guide_detail">Сега и после</string>
+    <string name="xtream_fact_private_title">Лично и сигурно</string>
+    <string name="xtream_fact_private_detail">Данните остават тук</string>
 </resources>

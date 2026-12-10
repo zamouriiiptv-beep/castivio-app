@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio nuk ka licencë në këtë pajisje</string>
     <string name="licence_blocked_detail">Ky version nuk ka shërbim licence. Ekrani i licencës vjen në një version të mëvonshëm.</string>
     <string name="licence_blocked_action">Mbyll</string>
+    <string name="portal_fact_all_title">Live dhe filma</string>
+    <string name="portal_fact_all_detail">Të gjitha seksionet e portalit</string>
+    <string name="portal_fact_link_title">Një lidhje</string>
+    <string name="portal_fact_link_detail">Pa fjalëkalim</string>
+    <string name="portal_fact_private_title">Privat dhe i sigurt</string>
+    <string name="portal_fact_private_detail">Vetëm adresa e pajisjes</string>
+    <string name="xtream_fact_all_title">Të gjitha seksionet</string>
+    <string name="xtream_fact_all_detail">Filma dhe seriale</string>
+    <string name="xtream_fact_guide_title">Udhëzuesi TV</string>
+    <string name="xtream_fact_guide_detail">Tani dhe më pas</string>
+    <string name="xtream_fact_private_title">Privat dhe i sigurt</string>
+    <string name="xtream_fact_private_detail">Të dhënat mbeten këtu</string>
 </resources>

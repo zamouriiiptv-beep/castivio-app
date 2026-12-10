@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">У Castivio нет лицензии на этом устройстве</string>
     <string name="licence_blocked_detail">В этой версии нет службы лицензий. Экран лицензии появится в следующей версии.</string>
     <string name="licence_blocked_action">Закрыть</string>
+    <string name="portal_fact_all_title">Эфир и фильмы</string>
+    <string name="portal_fact_all_detail">Все разделы портала</string>
+    <string name="portal_fact_link_title">Одна ссылка</string>
+    <string name="portal_fact_link_detail">Без пароля</string>
+    <string name="portal_fact_private_title">Приватно и безопасно</string>
+    <string name="portal_fact_private_detail">Только адрес устройства</string>
+    <string name="xtream_fact_all_title">Все разделы</string>
+    <string name="xtream_fact_all_detail">Фильмы и сериалы</string>
+    <string name="xtream_fact_guide_title">Телегид</string>
+    <string name="xtream_fact_guide_detail">Сейчас и далее</string>
+    <string name="xtream_fact_private_title">Приватно и безопасно</string>
+    <string name="xtream_fact_private_detail">Данные остаются здесь</string>
 </resources>

@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio در این دستگاه مجوز ندارد</string>
     <string name="licence_blocked_detail">این نسخه سرویس مجوز ندارد. صفحه مجوز در نسخه بعدی می‌آید.</string>
     <string name="licence_blocked_action">بستن</string>
+    <string name="portal_fact_all_title">زنده و فیلم</string>
+    <string name="portal_fact_all_detail">همه بخش‌های پورتال</string>
+    <string name="portal_fact_link_title">یک پیوند</string>
+    <string name="portal_fact_link_detail">بدون رمز عبور</string>
+    <string name="portal_fact_private_title">خصوصی و امن</string>
+    <string name="portal_fact_private_detail">فقط نشانی دستگاه</string>
+    <string name="xtream_fact_all_title">همه بخش‌ها</string>
+    <string name="xtream_fact_all_detail">فیلم و سریال</string>
+    <string name="xtream_fact_guide_title">راهنمای برنامه‌ها</string>
+    <string name="xtream_fact_guide_detail">اکنون و بعد</string>
+    <string name="xtream_fact_private_title">خصوصی و امن</string>
+    <string name="xtream_fact_private_detail">داده‌هایتان همین‌جا می‌ماند</string>
 </resources>

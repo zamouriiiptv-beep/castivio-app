@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">이 기기에서 Castivio 라이선스가 없습니다</string>
     <string name="licence_blocked_detail">이 버전에는 라이선스 서비스가 없습니다. 라이선스 화면은 이후 버전에 추가됩니다.</string>
     <string name="licence_blocked_action">닫기</string>
+    <string name="portal_fact_all_title">라이브와 영화</string>
+    <string name="portal_fact_all_detail">포털의 모든 섹션</string>
+    <string name="portal_fact_link_title">링크 하나</string>
+    <string name="portal_fact_link_detail">비밀번호 필요 없음</string>
+    <string name="portal_fact_private_title">비공개·안전</string>
+    <string name="portal_fact_private_detail">기기 주소만 사용</string>
+    <string name="xtream_fact_all_title">모든 섹션</string>
+    <string name="xtream_fact_all_detail">영화와 시리즈</string>
+    <string name="xtream_fact_guide_title">TV 편성표</string>
+    <string name="xtream_fact_guide_detail">지금과 다음</string>
+    <string name="xtream_fact_private_title">비공개·안전</string>
+    <string name="xtream_fact_private_detail">데이터는 이 기기에</string>
 </resources>

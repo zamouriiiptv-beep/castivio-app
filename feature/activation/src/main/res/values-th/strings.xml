@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio ไม่มีใบอนุญาตบนอุปกรณ์นี้</string>
     <string name="licence_blocked_detail">เวอร์ชันนี้ไม่มีบริการใบอนุญาต หน้าจอใบอนุญาตจะมาในเวอร์ชันถัดไป</string>
     <string name="licence_blocked_action">ปิด</string>
+    <string name="portal_fact_all_title">สดและภาพยนตร์</string>
+    <string name="portal_fact_all_detail">ทุกหมวดของพอร์ทัล</string>
+    <string name="portal_fact_link_title">ลิงก์เดียว</string>
+    <string name="portal_fact_link_detail">ไม่ต้องใช้รหัสผ่าน</string>
+    <string name="portal_fact_private_title">ส่วนตัวและปลอดภัย</string>
+    <string name="portal_fact_private_detail">เฉพาะที่อยู่อุปกรณ์</string>
+    <string name="xtream_fact_all_title">ทุกหมวด</string>
+    <string name="xtream_fact_all_detail">ภาพยนตร์และซีรีส์</string>
+    <string name="xtream_fact_guide_title">ผังรายการ</string>
+    <string name="xtream_fact_guide_detail">ตอนนี้และถัดไป</string>
+    <string name="xtream_fact_private_title">ส่วนตัวและปลอดภัย</string>
+    <string name="xtream_fact_private_detail">ข้อมูลอยู่ที่นี่</string>
 </resources>

@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio är inte licensierat på den här enheten</string>
     <string name="licence_blocked_detail">Den här versionen saknar licenstjänst. Licensskärmen kommer i en senare version.</string>
     <string name="licence_blocked_action">Stäng</string>
+    <string name="portal_fact_all_title">Live och filmer</string>
+    <string name="portal_fact_all_detail">Alla delar av portalen</string>
+    <string name="portal_fact_link_title">En länk</string>
+    <string name="portal_fact_link_detail">Inget lösenord</string>
+    <string name="portal_fact_private_title">Privat och säkert</string>
+    <string name="portal_fact_private_detail">Bara enhetens adress</string>
+    <string name="xtream_fact_all_title">Alla delar</string>
+    <string name="xtream_fact_all_detail">Filmer och serier</string>
+    <string name="xtream_fact_guide_title">Tv-guide</string>
+    <string name="xtream_fact_guide_detail">Nu och sedan</string>
+    <string name="xtream_fact_private_title">Privat och säkert</string>
+    <string name="xtream_fact_private_detail">Dina uppgifter stannar här</string>
 </resources>

@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio bu cihazda lisanslı değil</string>
     <string name="licence_blocked_detail">Bu sürümde sorulacak lisans hizmeti yok. Lisans ekranı sonraki bir sürümde gelecek.</string>
     <string name="licence_blocked_action">Kapat</string>
+    <string name="portal_fact_all_title">Canlı ve filmler</string>
+    <string name="portal_fact_all_detail">Portalın tüm bölümleri</string>
+    <string name="portal_fact_link_title">Tek bağlantı</string>
+    <string name="portal_fact_link_detail">Şifre gerekmez</string>
+    <string name="portal_fact_private_title">Özel ve güvenli</string>
+    <string name="portal_fact_private_detail">Yalnızca cihaz adresi</string>
+    <string name="xtream_fact_all_title">Tüm bölümler</string>
+    <string name="xtream_fact_all_detail">Filmler ve diziler</string>
+    <string name="xtream_fact_guide_title">TV rehberi</string>
+    <string name="xtream_fact_guide_detail">Şimdi ve sonra</string>
+    <string name="xtream_fact_private_title">Özel ve güvenli</string>
+    <string name="xtream_fact_private_detail">Verilerin burada kalır</string>
 </resources>

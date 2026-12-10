@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Το Castivio δεν έχει άδεια σε αυτή τη συσκευή</string>
     <string name="licence_blocked_detail">Αυτή η έκδοση δεν έχει υπηρεσία αδειών. Η οθόνη άδειας έρχεται σε επόμενη έκδοση.</string>
     <string name="licence_blocked_action">Κλείσιμο</string>
+    <string name="portal_fact_all_title">Ζωντανά και ταινίες</string>
+    <string name="portal_fact_all_detail">Όλες οι ενότητες της πύλης</string>
+    <string name="portal_fact_link_title">Ένας σύνδεσμος</string>
+    <string name="portal_fact_link_detail">Χωρίς κωδικό</string>
+    <string name="portal_fact_private_title">Ιδιωτικό και ασφαλές</string>
+    <string name="portal_fact_private_detail">Μόνο η διεύθυνση της συσκευής</string>
+    <string name="xtream_fact_all_title">Όλες οι ενότητες</string>
+    <string name="xtream_fact_all_detail">Ταινίες και σειρές</string>
+    <string name="xtream_fact_guide_title">Οδηγός TV</string>
+    <string name="xtream_fact_guide_detail">Τώρα και μετά</string>
+    <string name="xtream_fact_private_title">Ιδιωτικό και ασφαλές</string>
+    <string name="xtream_fact_private_detail">Τα δεδομένα μένουν εδώ</string>
 </resources>

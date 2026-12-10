@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio tidak berlesen di peranti ini</string>
     <string name="licence_blocked_detail">Versi ini tidak mempunyai layanan lesen. Layar lesen akan hadir dalam versi akan datang.</string>
     <string name="licence_blocked_action">Tutup</string>
+    <string name="portal_fact_all_title">Langsung dan filem</string>
+    <string name="portal_fact_all_detail">Semua bahagian portal</string>
+    <string name="portal_fact_link_title">Satu pautan</string>
+    <string name="portal_fact_link_detail">Tanpa kata laluan</string>
+    <string name="portal_fact_private_title">Peribadi dan selamat</string>
+    <string name="portal_fact_private_detail">Hanya alamat peranti</string>
+    <string name="xtream_fact_all_title">Semua bahagian</string>
+    <string name="xtream_fact_all_detail">Filem dan siri</string>
+    <string name="xtream_fact_guide_title">Panduan TV</string>
+    <string name="xtream_fact_guide_detail">Sekarang dan seterusnya</string>
+    <string name="xtream_fact_private_title">Peribadi dan selamat</string>
+    <string name="xtream_fact_private_detail">Data anda kekal di sini</string>
 </resources>

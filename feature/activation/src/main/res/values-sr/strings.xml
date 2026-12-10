@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio нема лиценцу на овом уређају</string>
     <string name="licence_blocked_detail">Ова верзија нема услугу лиценце. Екран лиценце стиже у каснијој верзији.</string>
     <string name="licence_blocked_action">Затвори</string>
+    <string name="portal_fact_all_title">Уживо и филмови</string>
+    <string name="portal_fact_all_detail">Сви делови портала</string>
+    <string name="portal_fact_link_title">Један линк</string>
+    <string name="portal_fact_link_detail">Без лозинке</string>
+    <string name="portal_fact_private_title">Приватно и безбедно</string>
+    <string name="portal_fact_private_detail">Само адреса уређаја</string>
+    <string name="xtream_fact_all_title">Сви делови</string>
+    <string name="xtream_fact_all_detail">Филмови и серије</string>
+    <string name="xtream_fact_guide_title">ТВ водич</string>
+    <string name="xtream_fact_guide_detail">Сада и после</string>
+    <string name="xtream_fact_private_title">Приватно и безбедно</string>
+    <string name="xtream_fact_private_detail">Подаци остају овде</string>
 </resources>

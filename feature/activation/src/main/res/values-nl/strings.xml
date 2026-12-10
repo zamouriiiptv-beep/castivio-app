@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio heeft geen licentie op dit apparaat</string>
     <string name="licence_blocked_detail">Deze versie heeft geen licentiedienst. Het licentiescherm komt in een latere versie.</string>
     <string name="licence_blocked_action">Sluiten</string>
+    <string name="portal_fact_all_title">Live en films</string>
+    <string name="portal_fact_all_detail">Alle onderdelen van het portaal</string>
+    <string name="portal_fact_link_title">Eén link</string>
+    <string name="portal_fact_link_detail">Geen wachtwoord nodig</string>
+    <string name="portal_fact_private_title">Privé en veilig</string>
+    <string name="portal_fact_private_detail">Alleen het apparaatadres</string>
+    <string name="xtream_fact_all_title">Alle onderdelen</string>
+    <string name="xtream_fact_all_detail">Films en series</string>
+    <string name="xtream_fact_guide_title">Tv-gids</string>
+    <string name="xtream_fact_guide_detail">Nu en straks</string>
+    <string name="xtream_fact_private_title">Privé en veilig</string>
+    <string name="xtream_fact_private_detail">Je gegevens blijven hier</string>
 </resources>

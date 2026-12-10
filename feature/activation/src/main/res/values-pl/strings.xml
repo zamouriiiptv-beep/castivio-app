@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio nie ma licencji na tym urządzeniu</string>
     <string name="licence_blocked_detail">Ta wersja nie ma usługi licencji. Ekran licencji pojawi się w późniejszej wersji.</string>
     <string name="licence_blocked_action">Zamknij</string>
+    <string name="portal_fact_all_title">Na żywo i filmy</string>
+    <string name="portal_fact_all_detail">Wszystkie sekcje portalu</string>
+    <string name="portal_fact_link_title">Jeden link</string>
+    <string name="portal_fact_link_detail">Bez hasła</string>
+    <string name="portal_fact_private_title">Prywatnie i bezpiecznie</string>
+    <string name="portal_fact_private_detail">Tylko adres urządzenia</string>
+    <string name="xtream_fact_all_title">Wszystkie sekcje</string>
+    <string name="xtream_fact_all_detail">Filmy i seriale</string>
+    <string name="xtream_fact_guide_title">Program TV</string>
+    <string name="xtream_fact_guide_detail">Teraz i później</string>
+    <string name="xtream_fact_private_title">Prywatnie i bezpiecznie</string>
+    <string name="xtream_fact_private_detail">Dane zostają tutaj</string>
 </resources>

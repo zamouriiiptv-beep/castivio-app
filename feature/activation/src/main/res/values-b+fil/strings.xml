@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Walang lisensya ang Castivio sa device na ito</string>
     <string name="licence_blocked_detail">Walang serbisyo ng lisensya ang bersyong ito. Darating ang screen ng lisensya sa susunod na bersyon.</string>
     <string name="licence_blocked_action">Isara</string>
+    <string name="portal_fact_all_title">Live at pelikula</string>
+    <string name="portal_fact_all_detail">Lahat ng bahagi ng portal</string>
+    <string name="portal_fact_link_title">Isang link</string>
+    <string name="portal_fact_link_detail">Walang password</string>
+    <string name="portal_fact_private_title">Pribado at ligtas</string>
+    <string name="portal_fact_private_detail">Address lang ng device</string>
+    <string name="xtream_fact_all_title">Lahat ng bahagi</string>
+    <string name="xtream_fact_all_detail">Pelikula at serye</string>
+    <string name="xtream_fact_guide_title">TV guide</string>
+    <string name="xtream_fact_guide_detail">Ngayon at susunod</string>
+    <string name="xtream_fact_private_title">Pribado at ligtas</string>
+    <string name="xtream_fact_private_detail">Nananatili rito ang data mo</string>
 </resources>

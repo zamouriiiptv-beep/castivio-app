@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">A Castivio nincs licencelve ezen az eszközön</string>
     <string name="licence_blocked_detail">Ebben a verzióban nincs licencszolgáltatás. A licencképernyő egy későbbi verzióban érkezik.</string>
     <string name="licence_blocked_action">Bezárás</string>
+    <string name="portal_fact_all_title">Élő és filmek</string>
+    <string name="portal_fact_all_detail">A portál minden része</string>
+    <string name="portal_fact_link_title">Egy link</string>
+    <string name="portal_fact_link_detail">Jelszó nélkül</string>
+    <string name="portal_fact_private_title">Privát és biztonságos</string>
+    <string name="portal_fact_private_detail">Csak az eszköz címe</string>
+    <string name="xtream_fact_all_title">Minden rész</string>
+    <string name="xtream_fact_all_detail">Filmek és sorozatok</string>
+    <string name="xtream_fact_guide_title">Műsorújság</string>
+    <string name="xtream_fact_guide_detail">Most és utána</string>
+    <string name="xtream_fact_private_title">Privát és biztonságos</string>
+    <string name="xtream_fact_private_detail">Az adatai itt maradnak</string>
 </resources>

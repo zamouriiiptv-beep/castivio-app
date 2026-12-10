@@ -193,4 +193,16 @@
     <!-- The theme control in every header. Named by what pressing it does. -->
     <!-- The local-media chooser: the line under its name, and its own footnote. -->
     <!-- The assurance strip under the four choices. -->
+    <string name="portal_fact_all_title">Live and films</string>
+    <string name="portal_fact_all_detail">Every section of the portal</string>
+    <string name="portal_fact_link_title">One link</string>
+    <string name="portal_fact_link_detail">No password needed</string>
+    <string name="portal_fact_private_title">Private and safe</string>
+    <string name="portal_fact_private_detail">Only your device address</string>
+    <string name="xtream_fact_all_title">Every section</string>
+    <string name="xtream_fact_all_detail">Films and series</string>
+    <string name="xtream_fact_guide_title">TV guide</string>
+    <string name="xtream_fact_guide_detail">Now and next</string>
+    <string name="xtream_fact_private_title">Private and safe</string>
+    <string name="xtream_fact_private_detail">Your details stay here</string>
 </resources>

@@ -117,4 +117,16 @@
     <!-- شاشة اختيار طريقة الإضافة. -->
     <string name="field_portal_url_placeholder">http://portal.example.com/c/</string>
     <string name="mac_installation_note">يتغير هذا العنوان إذا مُسحت بيانات التطبيق.</string>
+    <string name="portal_fact_all_title">مباشر وأفلام</string>
+    <string name="portal_fact_all_detail">كل أقسام البوابة</string>
+    <string name="portal_fact_link_title">رابط واحد</string>
+    <string name="portal_fact_link_detail">بلا كلمة مرور</string>
+    <string name="portal_fact_private_title">خاص وآمن</string>
+    <string name="portal_fact_private_detail">عنوان جهازك فقط</string>
+    <string name="xtream_fact_all_title">كل الأقسام</string>
+    <string name="xtream_fact_all_detail">أفلام ومسلسلات</string>
+    <string name="xtream_fact_guide_title">دليل البرامج</string>
+    <string name="xtream_fact_guide_detail">الآن وبعده</string>
+    <string name="xtream_fact_private_title">خاص وآمن</string>
+    <string name="xtream_fact_private_detail">بياناتك على جهازك</string>
 </resources>

@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">اس آلے پر Castivio کا لائسنس نہیں</string>
     <string name="licence_blocked_detail">اس ورژن میں لائسنس سروس نہیں۔ لائسنس اسکرین اگلے ورژن میں آئے گی۔</string>
     <string name="licence_blocked_action">بند کریں</string>
+    <string name="portal_fact_all_title">لائیو اور فلمیں</string>
+    <string name="portal_fact_all_detail">پورٹل کے تمام حصے</string>
+    <string name="portal_fact_link_title">ایک لنک</string>
+    <string name="portal_fact_link_detail">پاس ورڈ کی ضرورت نہیں</string>
+    <string name="portal_fact_private_title">نجی اور محفوظ</string>
+    <string name="portal_fact_private_detail">صرف ڈیوائس کا پتہ</string>
+    <string name="xtream_fact_all_title">تمام حصے</string>
+    <string name="xtream_fact_all_detail">فلمیں اور سیریز</string>
+    <string name="xtream_fact_guide_title">ٹی وی گائیڈ</string>
+    <string name="xtream_fact_guide_detail">ابھی اور بعد میں</string>
+    <string name="xtream_fact_private_title">نجی اور محفوظ</string>
+    <string name="xtream_fact_private_detail">آپ کا ڈیٹا یہیں رہتا ہے</string>
 </resources>

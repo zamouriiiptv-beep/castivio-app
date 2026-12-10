@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">Castivio не має ліцензії на цьому пристрої</string>
     <string name="licence_blocked_detail">У цій версії немає служби ліцензій. Екран ліцензії з\'явиться в наступній версії.</string>
     <string name="licence_blocked_action">Закрити</string>
+    <string name="portal_fact_all_title">Ефір і фільми</string>
+    <string name="portal_fact_all_detail">Усі розділи порталу</string>
+    <string name="portal_fact_link_title">Одне посилання</string>
+    <string name="portal_fact_link_detail">Без пароля</string>
+    <string name="portal_fact_private_title">Приватно й безпечно</string>
+    <string name="portal_fact_private_detail">Лише адреса пристрою</string>
+    <string name="xtream_fact_all_title">Усі розділи</string>
+    <string name="xtream_fact_all_detail">Фільми й серіали</string>
+    <string name="xtream_fact_guide_title">Телегід</string>
+    <string name="xtream_fact_guide_detail">Зараз і далі</string>
+    <string name="xtream_fact_private_title">Приватно й безпечно</string>
+    <string name="xtream_fact_private_detail">Дані залишаються тут</string>
 </resources>

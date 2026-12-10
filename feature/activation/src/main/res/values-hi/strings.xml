@@ -79,4 +79,16 @@
     <string name="licence_blocked_title">इस डिवाइस पर Castivio का लाइसेंस नहीं है</string>
     <string name="licence_blocked_detail">इस संस्करण में लाइसेंस सेवा नहीं है। लाइसेंस स्क्रीन अगले संस्करण में आएगी।</string>
     <string name="licence_blocked_action">बंद करें</string>
+    <string name="portal_fact_all_title">लाइव और फ़िल्में</string>
+    <string name="portal_fact_all_detail">पोर्टल के सभी सेक्शन</string>
+    <string name="portal_fact_link_title">एक लिंक</string>
+    <string name="portal_fact_link_detail">पासवर्ड नहीं चाहिए</string>
+    <string name="portal_fact_private_title">निजी और सुरक्षित</string>
+    <string name="portal_fact_private_detail">सिर्फ़ डिवाइस का पता</string>
+    <string name="xtream_fact_all_title">सभी सेक्शन</string>
+    <string name="xtream_fact_all_detail">फ़िल्में और सीरीज़</string>
+    <string name="xtream_fact_guide_title">टीवी गाइड</string>
+    <string name="xtream_fact_guide_detail">अभी और आगे</string>
+    <string name="xtream_fact_private_title">निजी और सुरक्षित</string>
+    <string name="xtream_fact_private_detail">आपका डेटा यहीं रहता है</string>
 </resources>
