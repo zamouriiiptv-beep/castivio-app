@@ -312,7 +312,12 @@ fun HomeScreen(
                 onSettings = onSettings,
                 onLanguage = onLanguage,
                 onExit = onExit,
-                modifier = Modifier.fillMaxWidth().height(plan.headerHeight + rhythm.stage),
+                // Drawn a little lower (owner, 2026-12-10): 12 from the top of the screen read as stuck to it. The drop is
+                // taken from the space under the band, so the cards below do not move.
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(plan.headerHeight + rhythm.stage)
+                    .offset(y = HEADER_DROP),
             )
 
             Column(
@@ -2289,3 +2294,6 @@ private const val CONTINUE_OF_CHIP = 2.3f
 
 /** The wordmark's share of the frame's title step, as the licence screen sets it. */
 private const val WORD_RATIO = 0.8f
+
+/** How far Home's header is drawn below where its band centres it. */
+private val HEADER_DROP = 8.dp
