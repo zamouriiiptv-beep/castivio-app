@@ -466,7 +466,8 @@ private fun ColumnScope.DiagnosisBlock(diagnosis: PlaybackDiagnosis?) {
             .verticalScroll(rememberScrollState())
             .testTag(PlayerTags.DIAGNOSIS),
     )
-    CardButton(
+    // No copying on a television: there is nowhere on it to paste (owner, 2026-12-10).
+    if (!CastivioTheme.device.isTv) CardButton(
         icon = CastivioIcons.Engine,
         text = stringResource(R.string.player_copy_report),
         tag = PlayerTags.DIAGNOSIS_COPY,

@@ -219,7 +219,8 @@ private fun OpenedCard(
                     horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
                 ) {
                     if (canRetry) PanelButton(RETRY_LABEL, onRetry)
-                    if (hasReport) PanelButton(if (copied) COPIED_LABEL else COPY_LABEL, onCopy)
+                    // No copying on a television: there is nowhere on it to paste (owner, 2026-12-10).
+                    if (hasReport && !CastivioTheme.device.isTv) PanelButton(if (copied) COPIED_LABEL else COPY_LABEL, onCopy)
                 }
             }
             lines.forEach { line ->

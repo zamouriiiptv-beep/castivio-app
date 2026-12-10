@@ -152,8 +152,9 @@ class XtreamFormTest {
         )) {
             onAllNodes(hasTestTag(tag), useUnmergedTree = true).assertCountEquals(1)
         }
-        onAllNodesWithText(PASTE).assertCountEquals(PASTED.size)
-        for (tag in PASTED) paste(tag).assertExists("$s: $tag has no Paste")
+        // A television has no Paste (owner, 2026-12-10); every other surface has all three.
+        onAllNodesWithText(PASTE).assertCountEquals(if (s.tv) 0 else PASTED.size)
+        if (!s.tv) for (tag in PASTED) paste(tag).assertExists("$s: $tag has no Paste")
         onNodeWithText(CONNECT).assertExists("$s: there is no Connect")
         onNodeWithText(NOTE_EMPTY).assertExists("$s: the note does not say what to fill in")
 
@@ -346,20 +347,19 @@ class XtreamFormTest {
     }
 
     @Test
-    fun `a remote reaches Paste and the show and hide from their fields, and presses them`() =
-        acrossByRemote(LayoutDirection.Ltr, toEnd = FocusDirection.Right, toStart = FocusDirection.Left)
+    fun `a remote reaches the show and hide from the password, and presses it`() =
+        acrossByRemote(LayoutDirection.Ltr, toStart = FocusDirection.Left)
 
     /** In Arabic a field's far end is its left one, and the lock's side its right. */
     @Test
-    fun `in Arabic Paste is to the left and the show and hide to the right`() =
-        acrossByRemote(LayoutDirection.Rtl, toEnd = FocusDirection.Left, toStart = FocusDirection.Right)
+    fun `in Arabic the show and hide is to the right`() =
+        acrossByRemote(LayoutDirection.Rtl, toStart = FocusDirection.Right)
 
     /**
-     * Toward the far end of the username is its Paste, and the centre button pastes into
-     * the username. Toward the far end of the password is its Paste, and toward the lock
-     * the show and hide, and each does what it says.
+     * A television has no Paste. Toward the lock of the password is the show and hide,
+     * and it does what it says.
      */
-    private fun acrossByRemote(direction: LayoutDirection, toEnd: FocusDirection, toStart: FocusDirection) {
+    private fun acrossByRemote(direction: LayoutDirection, toStart: FocusDirection) {
         val typed = mutableListOf<Pair<String, String>>()
         compose.show(
             SMALL_TV,
@@ -369,16 +369,9 @@ class XtreamFormTest {
             onField = { field, value -> typed += field to value },
         )
 
-        compose.textField(ActivationTags.XTREAM_USERNAME).performSemanticsAction(SemanticsActions.RequestFocus)
-        compose.runOnIdle { focus.moveFocus(toEnd) }
-        compose.paste(ActivationTags.XTREAM_USERNAME).assertIsFocused().pressCenter()
-        assertEquals("the username's Paste", listOf(ActivationTags.XTREAM_USERNAME to "copied"), typed)
-
-        typed.clear()
-        compose.textField(ActivationTags.XTREAM_PASSWORD).performSemanticsAction(SemanticsActions.RequestFocus)
-        compose.runOnIdle { focus.moveFocus(toEnd) }
-        compose.paste(ActivationTags.XTREAM_PASSWORD).assertIsFocused().pressCenter()
-        assertEquals("the password's Paste", listOf(ActivationTags.XTREAM_PASSWORD to "copied"), typed)
+        // A television has no Paste (owner, 2026-12-10), so nothing past a field's far end.
+        compose.onAllNodesWithText(PASTE).assertCountEquals(0)
+        assertTrue("nothing was pasted", typed.isEmpty())
 
         compose.textField(ActivationTags.XTREAM_PASSWORD).performSemanticsAction(SemanticsActions.RequestFocus)
         compose.runOnIdle { focus.moveFocus(toStart) }

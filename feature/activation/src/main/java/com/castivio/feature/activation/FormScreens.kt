@@ -1099,6 +1099,8 @@ private fun PanelNote(
  */
 @Composable
 private fun PasteChip(enabled: Boolean, onPaste: (String) -> Unit) {
+    // A television has no clipboard a user fills, so no Paste there (owner, 2026-12-10).
+    if (CastivioTheme.device.isTv) return
     val clipboard = LocalClipboardManager.current
     CastivioChip(
         text = stringResource(R.string.action_paste),

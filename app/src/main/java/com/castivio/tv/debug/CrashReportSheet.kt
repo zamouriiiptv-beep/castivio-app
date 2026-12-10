@@ -93,7 +93,8 @@ internal fun CrashReportSheet() {
                     .verticalScroll(rememberScrollState()),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                PlainButton(COPY) { clipboard.setText(AnnotatedString(text)) }
+                // No copying on a television: there is nowhere on it to paste (owner, 2026-12-10).
+                if (!CastivioTheme.device.isTv) PlainButton(COPY) { clipboard.setText(AnnotatedString(text)) }
                 PlainButton(DISMISS) {
                     CrashReport.clear(context)
                     report = null

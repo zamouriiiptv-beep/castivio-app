@@ -266,7 +266,8 @@ fun IdentityCapsule(
             },
         )
 
-        if (copyEnabled) {
+        // No copying on a television: there is nowhere on it to paste (owner, 2026-12-10).
+        if (copyEnabled && !CastivioTheme.device.isTv) {
             CopyButton(
                 size = metrics.target,
                 label = copyLabel,
@@ -375,7 +376,8 @@ private fun IdentityCard(
             )
         }
 
-        if (copyEnabled) {
+        // No copying on a television: there is nowhere on it to paste (owner, 2026-12-10).
+        if (copyEnabled && !CastivioTheme.device.isTv) {
             CopyButton(
                 size = metrics.target,
                 label = copyLabel,
