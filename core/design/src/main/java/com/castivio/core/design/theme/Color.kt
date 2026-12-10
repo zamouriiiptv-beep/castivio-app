@@ -87,6 +87,13 @@ object Palette {
     val Muted = Color(0xFFA6A6BF)
     val Faint = Color(0xFF6E6E8A)
 
+    /**
+     * A field's placeholder: dim, so the example never competes with what is typed.
+     * The portal's own `--cv-ph`, so a placeholder reads the same on the site and in
+     * the app (owner, 2026-12-10).
+     */
+    val Placeholder = Color(0xFF36374D)
+
     // -- Glass: translucent white layers used on top of the base -----------
     //
     // ## Three rungs, and the application has exactly three
@@ -406,6 +413,9 @@ class CastivioColors(
     val onBackground: Color,
     val onBackgroundVariant: Color,
     val onBackgroundMuted: Color,
+
+    /** The ink of a field's placeholder: see [Palette.Placeholder]. */
+    val placeholder: Color,
 
     /**
      * The ink for a description: the secondary prose that explains the thing beside
@@ -908,6 +918,7 @@ fun castivioDarkColors() = CastivioColors(
     onBackground = Palette.White,
     onBackgroundVariant = Palette.Silver,
     onBackgroundMuted = Palette.Muted,
+    placeholder = Palette.Placeholder,
     description = Palette.Quartz,
 
     primary = Palette.Azure50,

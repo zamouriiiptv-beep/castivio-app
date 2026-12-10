@@ -334,7 +334,7 @@ fun CastivioTextField(
                         Text(
                             text = placeholder,
                             style = valueStyle,
-                            color = colors.onBackgroundMuted,
+                            color = colors.placeholder,
                             // The whole width, so an LTR run inside an Arabic field has
                             // a line box to be aligned in. Without it the placeholder is
                             // as wide as its own text and the alignment has nothing to
