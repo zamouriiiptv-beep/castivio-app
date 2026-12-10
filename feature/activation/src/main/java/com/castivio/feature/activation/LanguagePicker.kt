@@ -216,7 +216,8 @@ private fun PickerHeader(frame: CastivioMetrics, tv: Boolean, onDismiss: () -> U
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = frame.headGap, vertical = frame.bandTop),
+                // Close above and below (owner, 2026-12-10): the bar is the close control's height and little more.
+                .padding(horizontal = frame.headGap, vertical = frame.bandInset),
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
