@@ -62,4 +62,16 @@
     <string name="activation_licence_lifetime">Licență activă pe viață</string>
     <string name="activation_licence_ended">Licență expirată pe %s</string>
     <string name="activation_licence_ended_undated">Licență expirată</string>
+    <string name="licence_card_trial">Versiune de probă</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">A mai rămas %d zi</item>
+        <item quantity="few">Au mai rămas %d zile</item>
+        <item quantity="other">Au mai rămas %d de zile</item>
+    </plurals>
+    <string name="licence_card_active">Licență activă</string>
+    <string name="licence_card_until">Expiră pe %s</string>
+    <string name="licence_card_lifetime">Pe viață</string>
+    <string name="licence_card_ended">Licență expirată</string>
+    <string name="licence_card_ended_on">Pe %s</string>
+    <string name="setup_welcome">Bine ai venit în Castivio 👋 Adaugă lista și începe să privești într-un minut.</string>
 </resources>

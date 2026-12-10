@@ -60,4 +60,14 @@
     <string name="activation_licence_lifetime">ライセンス永久有効</string>
     <string name="activation_licence_ended">ライセンスは %s に終了</string>
     <string name="activation_licence_ended_undated">ライセンス終了</string>
+    <string name="licence_card_trial">お試し版</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="other">残り %d 日</item>
+    </plurals>
+    <string name="licence_card_active">ライセンス有効</string>
+    <string name="licence_card_until">%s まで</string>
+    <string name="licence_card_lifetime">無期限</string>
+    <string name="licence_card_ended">ライセンス期限切れ</string>
+    <string name="licence_card_ended_on">%s</string>
+    <string name="setup_welcome">Castivio へようこそ 👋 リストを追加して、1分で視聴を始めましょう。</string>
 </resources>

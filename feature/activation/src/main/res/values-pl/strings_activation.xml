@@ -63,4 +63,17 @@
     <string name="activation_licence_lifetime">Licencja aktywna dożywotnio</string>
     <string name="activation_licence_ended">Licencja wygasła %s</string>
     <string name="activation_licence_ended_undated">Licencja wygasła</string>
+    <string name="licence_card_trial">Wersja próbna</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">Został %d dzień</item>
+        <item quantity="few">Zostały %d dni</item>
+        <item quantity="many">Zostało %d dni</item>
+        <item quantity="other">Zostało %d dnia</item>
+    </plurals>
+    <string name="licence_card_active">Licencja aktywna</string>
+    <string name="licence_card_until">Wygasa %s</string>
+    <string name="licence_card_lifetime">Dożywotnia</string>
+    <string name="licence_card_ended">Licencja wygasła</string>
+    <string name="licence_card_ended_on">Dnia %s</string>
+    <string name="setup_welcome">Witaj w Castivio 👋 Dodaj listę i zacznij oglądać w minutę.</string>
 </resources>

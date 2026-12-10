@@ -61,4 +61,15 @@
     <string name="activation_licence_lifetime">لائسنس تاحیات فعال</string>
     <string name="activation_licence_ended">لائسنس %s کو ختم ہوا</string>
     <string name="activation_licence_ended_undated">لائسنس ختم ہو گیا</string>
+    <string name="licence_card_trial">آزمائشی ورژن</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">%d دن باقی</item>
+        <item quantity="other">%d دن باقی</item>
+    </plurals>
+    <string name="licence_card_active">لائسنس فعال</string>
+    <string name="licence_card_until">%s کو ختم</string>
+    <string name="licence_card_lifetime">تاحیات</string>
+    <string name="licence_card_ended">لائسنس ختم ہو گیا</string>
+    <string name="licence_card_ended_on">%s کو</string>
+    <string name="setup_welcome">Castivio میں خوش آمدید 👋 اپنی فہرست شامل کریں اور ایک منٹ میں دیکھنا شروع کریں۔</string>
 </resources>

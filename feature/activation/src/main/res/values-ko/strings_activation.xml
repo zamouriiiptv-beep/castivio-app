@@ -60,4 +60,14 @@
     <string name="activation_licence_lifetime">라이선스 평생 활성</string>
     <string name="activation_licence_ended">라이선스가 %s에 만료됨</string>
     <string name="activation_licence_ended_undated">라이선스 만료됨</string>
+    <string name="licence_card_trial">체험판</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="other">%d일 남음</item>
+    </plurals>
+    <string name="licence_card_active">라이선스 활성</string>
+    <string name="licence_card_until">%s 만료</string>
+    <string name="licence_card_lifetime">평생</string>
+    <string name="licence_card_ended">라이선스 만료됨</string>
+    <string name="licence_card_ended_on">%s</string>
+    <string name="setup_welcome">Castivio에 오신 것을 환영합니다 👋 목록을 추가하고 1분 안에 시청을 시작하세요.</string>
 </resources>

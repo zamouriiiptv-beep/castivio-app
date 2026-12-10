@@ -60,4 +60,14 @@
     <string name="activation_licence_lifetime">Lisensi aktif seumur hidup</string>
     <string name="activation_licence_ended">Lisensi berakhir pada %s</string>
     <string name="activation_licence_ended_undated">Lisensi telah berakhir</string>
+    <string name="licence_card_trial">Versi uji coba</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="other">Sisa %d hari</item>
+    </plurals>
+    <string name="licence_card_active">Lisensi aktif</string>
+    <string name="licence_card_until">Berakhir %s</string>
+    <string name="licence_card_lifetime">Seumur hidup</string>
+    <string name="licence_card_ended">Lisensi berakhir</string>
+    <string name="licence_card_ended_on">Pada %s</string>
+    <string name="setup_welcome">Selamat datang di Castivio 👋 Tambahkan daftar Anda dan mulai menonton dalam semenit.</string>
 </resources>

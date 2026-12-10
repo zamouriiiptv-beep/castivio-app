@@ -61,4 +61,15 @@
     <string name="activation_licence_lifetime">Licenca aktive përgjithmonë</string>
     <string name="activation_licence_ended">Licenca mbaroi më %s</string>
     <string name="activation_licence_ended_undated">Licenca ka mbaruar</string>
+    <string name="licence_card_trial">Version prove</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">Ka mbetur %d ditë</item>
+        <item quantity="other">Kanë mbetur %d ditë</item>
+    </plurals>
+    <string name="licence_card_active">Licenca aktive</string>
+    <string name="licence_card_until">Skadon më %s</string>
+    <string name="licence_card_lifetime">Përjetë</string>
+    <string name="licence_card_ended">Licenca skadoi</string>
+    <string name="licence_card_ended_on">Më %s</string>
+    <string name="setup_welcome">Mirë se vini në Castivio 👋 Shtoni listën dhe filloni të shikoni brenda një minute.</string>
 </resources>

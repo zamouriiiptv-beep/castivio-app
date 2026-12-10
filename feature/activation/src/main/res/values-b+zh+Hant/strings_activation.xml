@@ -60,4 +60,14 @@
     <string name="activation_licence_lifetime">授權終身有效</string>
     <string name="activation_licence_ended">授權已於 %s 到期</string>
     <string name="activation_licence_ended_undated">授權已到期</string>
+    <string name="licence_card_trial">試用版</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="other">剩餘 %d 天</item>
+    </plurals>
+    <string name="licence_card_active">授權已啟用</string>
+    <string name="licence_card_until">到期日 %s</string>
+    <string name="licence_card_lifetime">終身</string>
+    <string name="licence_card_ended">授權已到期</string>
+    <string name="licence_card_ended_on">於 %s</string>
+    <string name="setup_welcome">歡迎使用 Castivio 👋 新增您的清單，一分鐘內開始觀看。</string>
 </resources>

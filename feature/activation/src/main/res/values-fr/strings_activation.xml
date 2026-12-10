@@ -61,4 +61,15 @@
     <string name="activation_licence_lifetime">Licence active à vie</string>
     <string name="activation_licence_ended">Licence expirée le %s</string>
     <string name="activation_licence_ended_undated">Licence expirée</string>
+    <string name="licence_card_trial">Version d\'essai</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">%d jour restant</item>
+        <item quantity="other">%d jours restants</item>
+    </plurals>
+    <string name="licence_card_active">Licence active</string>
+    <string name="licence_card_until">Expire le %s</string>
+    <string name="licence_card_lifetime">À vie</string>
+    <string name="licence_card_ended">Licence expirée</string>
+    <string name="licence_card_ended_on">Le %s</string>
+    <string name="setup_welcome">Bienvenue sur Castivio 👋 Ajoutez votre playlist et regardez en une minute.</string>
 </resources>

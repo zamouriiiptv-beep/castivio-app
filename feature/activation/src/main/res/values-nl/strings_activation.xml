@@ -61,4 +61,15 @@
     <string name="activation_licence_lifetime">Licentie levenslang actief</string>
     <string name="activation_licence_ended">Licentie verlopen op %s</string>
     <string name="activation_licence_ended_undated">Licentie verlopen</string>
+    <string name="licence_card_trial">Proefversie</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">Nog %d dag</item>
+        <item quantity="other">Nog %d dagen</item>
+    </plurals>
+    <string name="licence_card_active">Licentie actief</string>
+    <string name="licence_card_until">Verloopt op %s</string>
+    <string name="licence_card_lifetime">Levenslang</string>
+    <string name="licence_card_ended">Licentie verlopen</string>
+    <string name="licence_card_ended_on">Op %s</string>
+    <string name="setup_welcome">Welkom bij Castivio 👋 Voeg je playlist toe en kijk binnen een minuut.</string>
 </resources>

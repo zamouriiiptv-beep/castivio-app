@@ -410,8 +410,9 @@ private fun ComposeContentTestRule.assertActivationIsWhole(
     byTag("the Xtream kind", ActivationTags.ACT_XTREAM, min = target)
     byTag("the Stalker kind", ActivationTags.ACT_STALKER, min = target)
     byTag("the page a subscription is sent from", ActivationTags.SITE)
-    byTag("the trial's chip", ActivationTags.TRIAL)
-    byText("the trial's days", "7-day trial")
+    byTag("the licence card", ActivationTags.TRIAL)
+    byText("the licence card's state", "Trial")
+    byText("the trial's days", "7 days left")
 
     byText("the send card's title", "Activate it from your phone")
     byTag("the QR fixture", ActivationTags.QR, min = 100.dp)

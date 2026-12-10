@@ -61,4 +61,15 @@
     <string name="activation_licence_lifetime">Lisans ömür boyu etkin</string>
     <string name="activation_licence_ended">Lisans %s tarihinde sona erdi</string>
     <string name="activation_licence_ended_undated">Lisans sona erdi</string>
+    <string name="licence_card_trial">Deneme sürümü</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">%d gün kaldı</item>
+        <item quantity="other">%d gün kaldı</item>
+    </plurals>
+    <string name="licence_card_active">Lisans etkin</string>
+    <string name="licence_card_until">Bitiş: %s</string>
+    <string name="licence_card_lifetime">Ömür boyu</string>
+    <string name="licence_card_ended">Lisans sona erdi</string>
+    <string name="licence_card_ended_on">%s tarihinde</string>
+    <string name="setup_welcome">Castivio\'ya hoş geldiniz 👋 Listenizi ekleyin, bir dakikada izlemeye başlayın.</string>
 </resources>

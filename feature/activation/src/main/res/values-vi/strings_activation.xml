@@ -60,4 +60,14 @@
     <string name="activation_licence_lifetime">Giấy phép trọn đời</string>
     <string name="activation_licence_ended">Giấy phép đã hết hạn ngày %s</string>
     <string name="activation_licence_ended_undated">Giấy phép đã hết hạn</string>
+    <string name="licence_card_trial">Bản dùng thử</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="other">Còn %d ngày</item>
+    </plurals>
+    <string name="licence_card_active">Giấy phép đang hoạt động</string>
+    <string name="licence_card_until">Hết hạn ngày %s</string>
+    <string name="licence_card_lifetime">Trọn đời</string>
+    <string name="licence_card_ended">Giấy phép đã hết hạn</string>
+    <string name="licence_card_ended_on">Ngày %s</string>
+    <string name="setup_welcome">Chào mừng đến với Castivio 👋 Thêm danh sách và bắt đầu xem trong một phút.</string>
 </resources>

@@ -63,4 +63,17 @@
     <string name="activation_licence_lifetime">Ліцензія активна довічно</string>
     <string name="activation_licence_ended">Ліцензія закінчилася %s</string>
     <string name="activation_licence_ended_undated">Ліцензія закінчилася</string>
+    <string name="licence_card_trial">Пробна версія</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">Залишився %d день</item>
+        <item quantity="few">Залишилося %d дні</item>
+        <item quantity="many">Залишилося %d днів</item>
+        <item quantity="other">Залишилося %d дня</item>
+    </plurals>
+    <string name="licence_card_active">Ліцензія активна</string>
+    <string name="licence_card_until">Діє до %s</string>
+    <string name="licence_card_lifetime">Безстрокова</string>
+    <string name="licence_card_ended">Ліцензія закінчилася</string>
+    <string name="licence_card_ended_on">%s</string>
+    <string name="setup_welcome">Ласкаво просимо до Castivio 👋 Додайте плейлист і почніть дивитися за хвилину.</string>
 </resources>

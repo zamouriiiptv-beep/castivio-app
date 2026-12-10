@@ -61,4 +61,15 @@
     <string name="activation_licence_lifetime">مجوز مادام‌العمر فعال است</string>
     <string name="activation_licence_ended">مجوز در %s پایان یافت</string>
     <string name="activation_licence_ended_undated">مجوز پایان یافته است</string>
+    <string name="licence_card_trial">نسخه آزمایشی</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">%d روز مانده</item>
+        <item quantity="other">%d روز مانده</item>
+    </plurals>
+    <string name="licence_card_active">مجوز فعال است</string>
+    <string name="licence_card_until">پایان در %s</string>
+    <string name="licence_card_lifetime">مادام‌العمر</string>
+    <string name="licence_card_ended">مجوز به پایان رسید</string>
+    <string name="licence_card_ended_on">در %s</string>
+    <string name="setup_welcome">به Castivio خوش آمدید 👋 فهرست خود را اضافه کنید و در یک دقیقه تماشا کنید.</string>
 </resources>

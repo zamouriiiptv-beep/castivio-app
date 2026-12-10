@@ -64,4 +64,19 @@
     <string name="activation_licence_lifetime">الترخيص مفعّل مدى الحياة</string>
     <string name="activation_licence_ended">انتهى الترخيص في %s</string>
     <string name="activation_licence_ended_undated">انتهى الترخيص</string>
+    <string name="licence_card_trial">نسخة تجريبية</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="zero">بقي %d يوم</item>
+        <item quantity="one">بقي يوم واحد</item>
+        <item quantity="two">بقي يومان</item>
+        <item quantity="few">بقيت %d أيام</item>
+        <item quantity="many">بقي %d يومًا</item>
+        <item quantity="other">بقي %d يوم</item>
+    </plurals>
+    <string name="licence_card_active">الترخيص مفعّل</string>
+    <string name="licence_card_until">ينتهي في %s</string>
+    <string name="licence_card_lifetime">مدى الحياة</string>
+    <string name="licence_card_ended">انتهى الترخيص</string>
+    <string name="licence_card_ended_on">في %s</string>
+    <string name="setup_welcome">مرحبًا بك في Castivio 👋 أضف قائمتك وابدأ المشاهدة في دقيقة.</string>
 </resources>

@@ -51,6 +51,13 @@ class ActivationBudgetTest {
     }
 
     @Test
+    fun `the welcome is on a television, where the column has room for it, and never on a phone`() {
+        assertTrue("960x540 television", metricsFor(true, 960.dp, 540.dp).welcomeShown)
+        assertTrue("1920x1080 television", metricsFor(true, 1920.dp, 1080.dp).welcomeShown)
+        assertTrue("phone in landscape", !metricsFor(false, 914.dp, 412.dp).welcomeShown)
+    }
+
+    @Test
     fun `what is added here fits the card's height`() {
         for (s in frames) {
             val m = metrics(s)

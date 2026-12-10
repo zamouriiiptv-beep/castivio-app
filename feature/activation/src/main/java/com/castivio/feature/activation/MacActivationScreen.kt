@@ -79,12 +79,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import com.castivio.core.design.components.ltrIsolate
 import com.castivio.core.common.format.CastivioDates
-import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -174,6 +175,15 @@ internal data class Metrics(
     /** How much larger the licence badge is drawn: read from across a room on a television. */
     val trialScale: Float,
 
+    /**
+     * The welcome under the identifiers (owner, 2026-12-10, `design/mockups/setup-welcome-tv-ar.png`): on a television,
+     * where the column has room to spare at its foot, and only where it fits there. Nothing on a phone or a tablet.
+     */
+    val welcomeShown: Boolean,
+    val welcomeTop: Dp,
+    val welcomeSize: Dp,
+    val welcomePad: Dp,
+
     /* adding here, right, below */
     val headingTop: Dp,
     val headingInset: Dp,
@@ -209,7 +219,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
     val copy = maxOf(px(66f), frame.touchTarget)
     val idRow = if (tv) line(px(56f)) else copy
     val badge = if (tv) TV_BADGE else 1f
-    return Metrics(
+    val metrics = Metrics(
         frame = frame,
         unit = unit,
         header = header,
@@ -246,6 +256,10 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         trialHeight = px(56f) * badge,
         trialSize = px(26f) * badge,
         trialScale = badge,
+        welcomeShown = false,
+        welcomeTop = px(WELCOME_TOP),
+        welcomeSize = px(WELCOME_SIZE),
+        welcomePad = px(WELCOME_PAD),
         headingTop = px(36f),
         headingInset = px(150f),
         headingSize = px(52f),
@@ -266,7 +280,12 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         noteTop = px(NOTE_TOP),
         noteSize = px(26f),
     )
+    // The welcome where the column has the room for it under everything it already stacks.
+    return metrics.copy(welcomeShown = tv && metrics.rightColumnHeight() + metrics.welcomeHeight() <= metrics.cardHeight)
 }
+
+/** What the welcome adds to the right-hand column: its gap above, its band and its line. */
+internal fun Metrics.welcomeHeight(): Dp = welcomeTop + welcomePad * 2 + line(welcomeSize)
 
 /** What the content under the header stacks: the cards, the gap, the note's line. */
 internal fun Metrics.contentHeight(): Dp = cardsTop + cardHeight + noteTop + line(noteSize)
@@ -276,7 +295,7 @@ internal fun Metrics.rowWidth(): Dp = unit * ROW_WIDTH
 
 /** What the right-hand side stacks, which must fit the panel's height. */
 internal fun Metrics.rightColumnHeight(): Dp =
-    idsHeight + headingTop + line(headingSize) + subTop + line(subSize) +
+    idsHeight + (if (welcomeShown) welcomeHeight() else 0.dp) + headingTop + line(headingSize) + subTop + line(subSize) +
         kindsTop + kindHeight + siteTop + line(siteSize)
 
 /** What the QR's panel stacks inside its padding, which must fit its height. */
@@ -294,6 +313,9 @@ private const val ROW_WIDTH = SEND_WIDTH + CARD_GAP + ADD_WIDTH
 private const val CARDS_TOP = 40f
 private const val CARD_HEIGHT = 756f
 private const val NOTE_TOP = 40f
+private const val WELCOME_TOP = 14f
+private const val WELCOME_SIZE = 28f
+private const val WELCOME_PAD = 6f
 
 /**
  * The QR: the size a phone camera reads at the distance it always has, 380 drawing pixels
@@ -646,6 +668,8 @@ private fun AddHere(
             )
         }
 
+        if (m.welcomeShown) Welcome(m)
+
         Heading(m)
 
         // M3U on the right, then Xtream, then Stalker, in every language, as drawn.
@@ -771,51 +795,117 @@ private fun secondWordEnd(layout: TextLayoutResult, heading: String): Float {
  * count or the date -- is the coloured part.
  */
 @Composable
-private fun LicenceChip(m: Metrics, badge: LicenceBadge) {
+private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
     val colors = CastivioTheme.colors
-    val shape = RoundedCornerShape(percent = 50)
+    val shape = RoundedCornerShape(m.unit * CARD_RADIUS * m.trialScale)
     val tone = when (badge) {
-        is LicenceBadge.Trial -> colors.hueAzure
+        is LicenceBadge.Trial -> colors.hueAmber
         is LicenceBadge.Active, LicenceBadge.Lifetime -> colors.success
         is LicenceBadge.Ended -> colors.danger
     }
-    val words: AnnotatedString = when (badge) {
+    val title = stringResource(
+        when (badge) {
+            is LicenceBadge.Trial -> R.string.licence_card_trial
+            is LicenceBadge.Active, LicenceBadge.Lifetime -> R.string.licence_card_active
+            is LicenceBadge.Ended -> R.string.licence_card_ended
+        },
+    )
+    val strong = colors.onBackgroundStrong
+    val detail: AnnotatedString? = when (badge) {
         is LicenceBadge.Trial -> emphasiseNumber(
-            pluralStringResource(R.plurals.trial_badge, badge.days, badge.days),
+            pluralStringResource(R.plurals.licence_card_days_left, badge.days, badge.days),
             badge.days,
-            tone,
+            strong,
             FontWeight.Bold,
         )
-        is LicenceBadge.Active -> datedLine(R.string.activation_licence_active, badge.endsAtMs, tone)
-        LicenceBadge.Lifetime -> AnnotatedString(stringResource(R.string.activation_licence_lifetime))
-        is LicenceBadge.Ended -> badge.endedAtMs?.let { datedLine(R.string.activation_licence_ended, it, tone) }
-            ?: AnnotatedString(stringResource(R.string.activation_licence_ended_undated))
+        is LicenceBadge.Active -> datedLine(R.string.licence_card_until, badge.endsAtMs, strong)
+        LicenceBadge.Lifetime -> AnnotatedString(
+            stringResource(R.string.licence_card_lifetime),
+            SpanStyle(color = strong, fontWeight = FontWeight.Bold),
+        )
+        is LicenceBadge.Ended -> badge.endedAtMs?.let { datedLine(R.string.licence_card_ended_on, it, strong) }
     }
-    Row(
+    Column(
         Modifier
-            .height(m.trialHeight)
+            .height(height)
             .clip(shape)
-            .background(if (badge is LicenceBadge.Trial) colors.trialChipBrush else SolidColor(tone.copy(alpha = BADGE_WASH)))
-            .border(BorderStroke(1.dp, if (badge is LicenceBadge.Trial) colors.edgeCard else tone.copy(alpha = BADGE_EDGE)), shape)
+            .background(tone.copy(alpha = BADGE_WASH))
+            .border(BorderStroke(1.dp, tone.copy(alpha = BADGE_EDGE)), shape)
             .padding(horizontal = m.unit * TRIAL_PAD * m.trialScale)
             .testTag(ActivationTags.TRIAL),
-        horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP * m.trialScale),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(m.unit * CARD_LINE_GAP * m.trialScale, Alignment.CenterVertically),
     ) {
-        Box(
-            Modifier
-                .size(m.unit * TRIAL_DOT * m.trialScale)
-                .clip(CircleShape)
-                .background(tone),
-        )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP * m.trialScale),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                Modifier
+                    .size(m.unit * TRIAL_DOT * m.trialScale)
+                    .clip(CircleShape)
+                    .background(tone),
+            )
+            Text(
+                text = title,
+                style = text(CastivioType.bodyMedium, m.trialSize * CARD_TITLE, FontWeight.Bold),
+                color = tone,
+                maxLines = 1,
+            )
+        }
+        detail?.let {
+            Text(
+                text = it,
+                style = text(CastivioType.bodyMedium, m.trialSize, FontWeight.Normal),
+                color = colors.onBackgroundVariant,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+/**
+ * The welcome (owner, 2026-12-10, `design/mockups/setup-welcome-tv-ar.png`): one line on a band that fades in and out at
+ * its ends, the app's name in the accent. Only where [Metrics.welcomeShown].
+ */
+@Composable
+private fun Welcome(m: Metrics) {
+    val colors = CastivioTheme.colors
+    val line = stringResource(R.string.setup_welcome)
+    val accent = colors.primary
+    val words = remember(line, accent) {
+        buildAnnotatedString {
+            append(line)
+            val at = line.indexOf(APP_NAME)
+            if (at >= 0) addStyle(SpanStyle(color = accent, fontWeight = FontWeight.Bold), at, at + APP_NAME.length)
+        }
+    }
+    Box(
+        Modifier
+            .padding(top = m.welcomeTop)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(m.unit * CARD_RADIUS))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(accent.copy(alpha = 0f), accent.copy(alpha = WELCOME_WASH), accent.copy(alpha = 0f)),
+                ),
+            )
+            .padding(vertical = m.welcomePad)
+            .testTag(ActivationTags.WELCOME),
+        contentAlignment = Alignment.Center,
+    ) {
         Text(
             text = words,
-            style = text(CastivioType.bodyMedium, m.trialSize, FontWeight.SemiBold),
+            style = text(CastivioType.bodyMedium, m.welcomeSize, FontWeight.Normal),
             color = colors.onBackgroundStrong,
+            textAlign = TextAlign.Center,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
+
+private const val APP_NAME = "Castivio"
+private const val WELCOME_WASH = 0.16f
 
 /** A sentence with a date in it, the date in [tone] and bold, isolated left to right. */
 @Composable
@@ -835,6 +925,10 @@ private const val BADGE_EDGE = 0.45f
 private const val TRIAL_PAD = 20f
 private const val TRIAL_GAP = 12f
 private const val TRIAL_DOT = 12f
+private const val CARD_RADIUS = 22f
+private const val CARD_LINE_GAP = 8f
+/** The card's first line against its second: the state, read first. */
+private const val CARD_TITLE = 1.15f
 
 /**
  * The licence badge on a television, 20% larger: at the drawing's size it was too small from
@@ -874,7 +968,10 @@ private fun Identifiers(
             identity.licenceBadge?.let { badge ->
                 // Centred on the Mac's line; its words in the reading direction.
                 CompositionLocalProvider(LocalLayoutDirection provides reading) {
-                    Box(Modifier.height(m.idRow), contentAlignment = Alignment.Center) { LicenceChip(m, badge) }
+                    // As tall as the Mac's line and the key's together, so the side across from the key is not left
+                    // empty (owner, 2026-12-10, `design/mockups/setup-licence-card-ar.png`).
+                    val span = if (identity.deviceKey != null) m.idRow * 2 + m.idRowGap else m.idRow
+                    LicenceChip(m, badge, span)
                 }
             }
             Spacer(Modifier.weight(1f))

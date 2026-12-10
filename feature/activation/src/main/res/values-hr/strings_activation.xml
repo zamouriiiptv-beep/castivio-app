@@ -62,4 +62,16 @@
     <string name="activation_licence_lifetime">Licenca aktivna doživotno</string>
     <string name="activation_licence_ended">Licenca je istekla %s</string>
     <string name="activation_licence_ended_undated">Licenca je istekla</string>
+    <string name="licence_card_trial">Probna verzija</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">Preostao %d dan</item>
+        <item quantity="few">Preostala %d dana</item>
+        <item quantity="other">Preostalo %d dana</item>
+    </plurals>
+    <string name="licence_card_active">Licenca aktivna</string>
+    <string name="licence_card_until">Istječe %s</string>
+    <string name="licence_card_lifetime">Doživotna</string>
+    <string name="licence_card_ended">Licenca je istekla</string>
+    <string name="licence_card_ended_on">Dana %s</string>
+    <string name="setup_welcome">Dobro došli u Castivio 👋 Dodajte popis i počnite gledati za minutu.</string>
 </resources>

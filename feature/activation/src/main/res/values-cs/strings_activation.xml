@@ -63,4 +63,17 @@
     <string name="activation_licence_lifetime">Licence aktivní doživotně</string>
     <string name="activation_licence_ended">Licence vypršela %s</string>
     <string name="activation_licence_ended_undated">Licence vypršela</string>
+    <string name="licence_card_trial">Zkušební verze</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="one">Zbývá %d den</item>
+        <item quantity="few">Zbývají %d dny</item>
+        <item quantity="many">Zbývá %d dne</item>
+        <item quantity="other">Zbývá %d dní</item>
+    </plurals>
+    <string name="licence_card_active">Licence aktivní</string>
+    <string name="licence_card_until">Končí %s</string>
+    <string name="licence_card_lifetime">Doživotní</string>
+    <string name="licence_card_ended">Licence skončila</string>
+    <string name="licence_card_ended_on">Dne %s</string>
+    <string name="setup_welcome">Vítejte v Castivio 👋 Přidejte seznam a začněte sledovat za minutu.</string>
 </resources>

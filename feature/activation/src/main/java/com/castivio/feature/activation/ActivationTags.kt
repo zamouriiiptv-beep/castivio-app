@@ -54,6 +54,7 @@ internal object ActivationTags {
 
     /** The trial's chip under the first screen's button. */
     const val TRIAL = "activation.trial"
+    const val WELCOME = "activation.welcome"
 
     /**
      * The source choice: its two cards and its Back.

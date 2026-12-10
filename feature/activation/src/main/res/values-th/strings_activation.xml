@@ -60,4 +60,14 @@
     <string name="activation_licence_lifetime">ไลเซนส์ใช้งานได้ตลอดชีพ</string>
     <string name="activation_licence_ended">ไลเซนส์หมดอายุเมื่อ %s</string>
     <string name="activation_licence_ended_undated">ไลเซนส์หมดอายุแล้ว</string>
+    <string name="licence_card_trial">รุ่นทดลอง</string>
+    <plurals name="licence_card_days_left">
+        <item quantity="other">เหลือ %d วัน</item>
+    </plurals>
+    <string name="licence_card_active">ใบอนุญาตใช้งานได้</string>
+    <string name="licence_card_until">หมดอายุ %s</string>
+    <string name="licence_card_lifetime">ตลอดชีพ</string>
+    <string name="licence_card_ended">ใบอนุญาตหมดอายุ</string>
+    <string name="licence_card_ended_on">เมื่อ %s</string>
+    <string name="setup_welcome">ยินดีต้อนรับสู่ Castivio 👋 เพิ่มรายการของคุณแล้วเริ่มดูได้ในหนึ่งนาที</string>
 </resources>
