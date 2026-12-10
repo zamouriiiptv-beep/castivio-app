@@ -254,4 +254,8 @@
     <string name="home_load_retry_after_renew">Pulsa para reintentar después de renovar</string>
     <string name="voice_search">Buscar por voz</string>
     <string name="voice_search_prompt">Di un canal o una película</string>
+    <string name="voice_retry_latin">Reintentar en letras latinas</string>
+    <string name="voice_retry_latin_detail">Quizá dijiste un nombre extranjero. Reinténtalo en letras latinas.</string>
+    <string name="voice_retry_native">Reintentar en español</string>
+    <string name="voice_retry_native_detail">Quizá dijiste un nombre en español. Reinténtalo en español.</string>
 </resources>

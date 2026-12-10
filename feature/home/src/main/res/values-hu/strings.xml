@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Megújítás után nyomd meg az újrapróbáláshoz</string>
     <string name="voice_search">Hangalapú keresés</string>
     <string name="voice_search_prompt">Mondjon egy csatornát vagy filmet</string>
+    <string name="voice_retry_latin">Újra latin betűkkel</string>
+    <string name="voice_retry_latin_detail">Lehet, hogy idegen nevet mondott. Próbálja újra latin betűkkel.</string>
+    <string name="voice_retry_native">Újra magyarul</string>
+    <string name="voice_retry_native_detail">Lehet, hogy magyar nevet mondott. Próbálja újra magyarul.</string>
 </resources>

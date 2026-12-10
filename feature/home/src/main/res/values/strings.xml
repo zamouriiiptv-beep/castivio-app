@@ -461,4 +461,8 @@
     <string name="home_load_retry_after_renew">Press to try again after renewing</string>
     <string name="voice_search">Search by voice</string>
     <string name="voice_search_prompt">Say a channel or film</string>
+    <string name="voice_retry_latin">Try again in Latin letters</string>
+    <string name="voice_retry_latin_detail">You may have said a foreign name. Try again in Latin letters.</string>
+    <string name="voice_retry_native">Try again in English</string>
+    <string name="voice_retry_native_detail">You may have said a name in English. Try again in English.</string>
 </resources>

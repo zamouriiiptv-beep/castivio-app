@@ -250,4 +250,8 @@
     <string name="home_load_retry_after_renew">Tekan untuk cuba lagi selepas memperbaharui</string>
     <string name="voice_search">Cari dengan suara</string>
     <string name="voice_search_prompt">Sebut saluran atau filem</string>
+    <string name="voice_retry_latin">Cuba lagi dengan huruf Latin</string>
+    <string name="voice_retry_latin_detail">Mungkin anda menyebut nama asing. Cuba lagi dengan huruf Latin.</string>
+    <string name="voice_retry_native">Cuba lagi dalam bahasa Melayu</string>
+    <string name="voice_retry_native_detail">Mungkin anda menyebut nama dalam bahasa Melayu. Cuba lagi dalam bahasa Melayu.</string>
 </resources>

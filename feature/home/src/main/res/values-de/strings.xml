@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Nach der Verlängerung drücken, um es erneut zu versuchen</string>
     <string name="voice_search">Sprachsuche</string>
     <string name="voice_search_prompt">Sagen Sie einen Sender oder Film</string>
+    <string name="voice_retry_latin">Erneut in lateinischer Schrift</string>
+    <string name="voice_retry_latin_detail">Vielleicht haben Sie einen fremdsprachigen Namen gesagt. Versuchen Sie es in lateinischer Schrift erneut.</string>
+    <string name="voice_retry_native">Erneut auf Deutsch</string>
+    <string name="voice_retry_native_detail">Vielleicht haben Sie einen deutschen Namen gesagt. Versuchen Sie es auf Deutsch erneut.</string>
 </resources>

@@ -250,4 +250,8 @@
     <string name="home_load_retry_after_renew">續訂後按此重試</string>
     <string name="voice_search">語音搜尋</string>
     <string name="voice_search_prompt">說出頻道或電影名稱</string>
+    <string name="voice_retry_latin">用拉丁字母重試</string>
+    <string name="voice_retry_latin_detail">您可能說了外文名稱。請用拉丁字母重試。</string>
+    <string name="voice_retry_native">用中文重試</string>
+    <string name="voice_retry_native_detail">您可能說了中文名稱。請用中文重試。</string>
 </resources>

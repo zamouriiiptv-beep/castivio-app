@@ -595,6 +595,11 @@ private fun SectionEmpty(
 ) {
     // A search that matched nothing, and a favourites or recently-played list with nothing in it, are none of
     // them an empty provider: each says what it is, and offers the one way back to the list it narrowed.
+    val retry = LocalVoiceRetry.current
+    if (state.search.isNotEmpty() && retry != null) {
+        VoiceRetryEmpty(state.search, retry)
+        return
+    }
     if (state.search.isNotEmpty()) {
         EmptyState(
             title = stringResource(R.string.search_none_title, state.search),

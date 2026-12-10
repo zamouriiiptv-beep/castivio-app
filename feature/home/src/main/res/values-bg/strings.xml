@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Натиснете, за да опитате отново след подновяване</string>
     <string name="voice_search">Гласово търсене</string>
     <string name="voice_search_prompt">Кажете канал или филм</string>
+    <string name="voice_retry_latin">Отново на латиница</string>
+    <string name="voice_retry_latin_detail">Може би казахте чуждо име. Опитайте отново на латиница.</string>
+    <string name="voice_retry_native">Отново на български</string>
+    <string name="voice_retry_native_detail">Може би казахте българско име. Опитайте отново на български.</string>
 </resources>

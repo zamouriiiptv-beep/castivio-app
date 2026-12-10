@@ -254,4 +254,8 @@
     <string name="home_load_retry_after_renew">Premi per riprovare dopo il rinnovo</string>
     <string name="voice_search">Ricerca vocale</string>
     <string name="voice_search_prompt">Di\' un canale o un film</string>
+    <string name="voice_retry_latin">Riprova in caratteri latini</string>
+    <string name="voice_retry_latin_detail">Forse hai detto un nome straniero. Riprova in caratteri latini.</string>
+    <string name="voice_retry_native">Riprova in italiano</string>
+    <string name="voice_retry_native_detail">Forse hai detto un nome in italiano. Riprova in italiano.</string>
 </resources>

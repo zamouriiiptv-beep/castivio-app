@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Trykk for å prøve igjen etter fornyelse</string>
     <string name="voice_search">Søk med stemmen</string>
     <string name="voice_search_prompt">Si en kanal eller film</string>
+    <string name="voice_retry_latin">Prøv igjen med latinske bokstaver</string>
+    <string name="voice_retry_latin_detail">Kanskje du sa et utenlandsk navn. Prøv igjen med latinske bokstaver.</string>
+    <string name="voice_retry_native">Prøv igjen på norsk</string>
+    <string name="voice_retry_native_detail">Kanskje du sa et norsk navn. Prøv igjen på norsk.</string>
 </resources>

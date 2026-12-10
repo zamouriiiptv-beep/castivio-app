@@ -254,4 +254,8 @@
     <string name="home_load_retry_after_renew">Притисните за поновни покушај након обнове</string>
     <string name="voice_search">Гласовна претрага</string>
     <string name="voice_search_prompt">Реците канал или филм</string>
+    <string name="voice_retry_latin">Поново латиницом</string>
+    <string name="voice_retry_latin_detail">Можда сте изговорили страно име. Покушајте поново латиницом.</string>
+    <string name="voice_retry_native">Поново на српском</string>
+    <string name="voice_retry_native_detail">Можда сте изговорили српско име. Покушајте поново на српском.</string>
 </resources>

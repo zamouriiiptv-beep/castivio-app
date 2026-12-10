@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Πατήστε για νέα δοκιμή μετά την ανανέωση</string>
     <string name="voice_search">Φωνητική αναζήτηση</string>
     <string name="voice_search_prompt">Πείτε ένα κανάλι ή μια ταινία</string>
+    <string name="voice_retry_latin">Ξανά με λατινικούς χαρακτήρες</string>
+    <string name="voice_retry_latin_detail">Ίσως είπατε ξένο όνομα. Δοκιμάστε ξανά με λατινικούς χαρακτήρες.</string>
+    <string name="voice_retry_native">Ξανά στα ελληνικά</string>
+    <string name="voice_retry_native_detail">Ίσως είπατε ελληνικό όνομα. Δοκιμάστε ξανά στα ελληνικά.</string>
 </resources>

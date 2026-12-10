@@ -270,6 +270,8 @@ fun EmptyState(
     icon: ImageVector? = null,
     secondaryActionLabel: String? = null,
     onSecondaryAction: (() -> Unit)? = null,
+    /** The action's own modifier: a focus requester, where the screen sends the remote straight to it. */
+    actionModifier: Modifier = Modifier,
 ) {
     StateBlock(
         title = title,
@@ -279,7 +281,7 @@ fun EmptyState(
         modifier = modifier,
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
-            CastivioButton(text = actionLabel, onClick = onAction, weight = ButtonWeight.Primary)
+            CastivioButton(text = actionLabel, onClick = onAction, modifier = actionModifier, weight = ButtonWeight.Primary)
             if (secondaryActionLabel != null && onSecondaryAction != null) {
                 CastivioButton(
                     text = secondaryActionLabel,

@@ -256,4 +256,8 @@
     <string name="home_load_retry_after_renew">Po obnovení stlačte pre nový pokus</string>
     <string name="voice_search">Hľadať hlasom</string>
     <string name="voice_search_prompt">Povedzte kanál alebo film</string>
+    <string name="voice_retry_latin">Znova latinkou</string>
+    <string name="voice_retry_latin_detail">Možno ste povedali cudzí názov. Skúste to znova latinkou.</string>
+    <string name="voice_retry_native">Znova po slovensky</string>
+    <string name="voice_retry_native_detail">Možno ste povedali slovenský názov. Skúste to znova po slovensky.</string>
 </resources>

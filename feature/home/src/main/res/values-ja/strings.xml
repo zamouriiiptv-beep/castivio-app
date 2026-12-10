@@ -250,4 +250,8 @@
     <string name="home_load_retry_after_renew">更新後に押して再試行</string>
     <string name="voice_search">音声で検索</string>
     <string name="voice_search_prompt">チャンネル名や映画名を話してください</string>
+    <string name="voice_retry_latin">ローマ字でもう一度</string>
+    <string name="voice_retry_latin_detail">外国語の名前を言ったかもしれません。ローマ字でもう一度お試しください。</string>
+    <string name="voice_retry_native">日本語でもう一度</string>
+    <string name="voice_retry_native_detail">日本語の名前を言ったかもしれません。日本語でもう一度お試しください。</string>
 </resources>

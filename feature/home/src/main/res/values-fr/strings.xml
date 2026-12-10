@@ -254,4 +254,8 @@
     <string name="home_load_retry_after_renew">Appuyez pour réessayer après le renouvellement</string>
     <string name="voice_search">Recherche vocale</string>
     <string name="voice_search_prompt">Dites une chaîne ou un film</string>
+    <string name="voice_retry_latin">Réessayer en lettres latines</string>
+    <string name="voice_retry_latin_detail">Vous avez peut-être dit un nom étranger. Réessayez en lettres latines.</string>
+    <string name="voice_retry_native">Réessayer en français</string>
+    <string name="voice_retry_native_detail">Vous avez peut-être dit un nom en français. Réessayez en français.</string>
 </resources>

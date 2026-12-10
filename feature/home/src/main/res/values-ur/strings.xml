@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">تجدید کے بعد دوبارہ کوشش کے لیے دبائیں</string>
     <string name="voice_search">آواز سے تلاش</string>
     <string name="voice_search_prompt">کسی چینل یا فلم کا نام بولیں</string>
+    <string name="voice_retry_latin">لاطینی حروف میں دوبارہ</string>
+    <string name="voice_retry_latin_detail">شاید آپ نے کوئی غیر ملکی نام کہا۔ لاطینی حروف میں دوبارہ کوشش کریں۔</string>
+    <string name="voice_retry_native">اردو میں دوبارہ</string>
+    <string name="voice_retry_native_detail">شاید آپ نے اردو میں نام کہا۔ اردو میں دوبارہ کوشش کریں۔</string>
 </resources>

@@ -52,6 +52,7 @@ import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.platform.LoadTrace
 import com.castivio.core.platform.PerfSection
 import com.castivio.domain.MediaItem
+import com.castivio.domain.MediaKind
 import com.castivio.domain.Movie
 import com.castivio.domain.SectionLoad
 import com.castivio.domain.titleInBouquet
@@ -110,6 +111,11 @@ fun MoviesScreen(
     }
     val tv = CastivioTheme.device.isTv
 
+    // The field's listening window: films and shows listen in the app's own letters first, channels and radio in Latin
+    // ones (owner, 2026-12-10, `design/mockups/voice-retry-language-ar.png`).
+    val voice = rememberVoiceSearch(voiceScriptFor(MediaKind.MOVIE), model::searchHeard)
+    val voiceRetry = rememberVoiceRetry(model, voice)
+
     // Padded by the cutout and the status bar alone, as the channels' board is: the keyboard the field
     // brings up is drawn over the board and does not shrink it.
     BoxWithConstraints(
@@ -128,7 +134,7 @@ fun MoviesScreen(
                 m = m,
                 searchText = typed,
                 onSearch = model::search,
-                onHeard = model::searchHeard,
+                voice = voice,
                 hint = stringResource(R.string.movies_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,
@@ -136,15 +142,18 @@ fun MoviesScreen(
 
             Spacer(Modifier.height(m.headerGap))
 
-            MoviesBoard(
-                state = state,
-                m = m,
-                skeleton = skeleton,
-                model = model,
-                gridState = gridState,
-                onOpenMovie = onOpenMovie,
-                modifier = Modifier.weight(1f),
-            )
+            // The retry a voice search that found nothing offers, read by the board's empty state.
+            CompositionLocalProvider(LocalVoiceRetry provides voiceRetry) {
+                MoviesBoard(
+                    state = state,
+                    m = m,
+                    skeleton = skeleton,
+                    model = model,
+                    gridState = gridState,
+                    onOpenMovie = onOpenMovie,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
     }
 }

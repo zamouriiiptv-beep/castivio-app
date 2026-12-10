@@ -256,4 +256,8 @@
     <string name="home_load_retry_after_renew">Натисніть, щоб повторити після продовження</string>
     <string name="voice_search">Голосовий пошук</string>
     <string name="voice_search_prompt">Назвіть канал або фільм</string>
+    <string name="voice_retry_latin">Ще раз латиницею</string>
+    <string name="voice_retry_latin_detail">Можливо, ви назвали іноземну назву. Спробуйте ще раз латиницею.</string>
+    <string name="voice_retry_native">Ще раз українською</string>
+    <string name="voice_retry_native_detail">Можливо, ви назвали українську назву. Спробуйте ще раз українською.</string>
 </resources>

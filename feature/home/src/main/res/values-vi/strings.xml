@@ -250,4 +250,8 @@
     <string name="home_load_retry_after_renew">Nhấn để thử lại sau khi gia hạn</string>
     <string name="voice_search">Tìm bằng giọng nói</string>
     <string name="voice_search_prompt">Nói tên kênh hoặc phim</string>
+    <string name="voice_retry_latin">Thử lại bằng chữ Latinh</string>
+    <string name="voice_retry_latin_detail">Có thể bạn đã nói một tên nước ngoài. Hãy thử lại bằng chữ Latinh.</string>
+    <string name="voice_retry_native">Thử lại bằng tiếng Việt</string>
+    <string name="voice_retry_native_detail">Có thể bạn đã nói một tên tiếng Việt. Hãy thử lại bằng tiếng Việt.</string>
 </resources>

@@ -239,6 +239,19 @@ class MoviesScreenTest {
 
     /** The remote opens on "All movies" and the D-pad walks the rail and leaves it (owner, 2026-12-10). */
     @Test
+    fun `a voice search that found nothing offers the other letters, and anything typed takes the offer back`() {
+        val model = holder()
+        show(model)
+
+        compose.runOnIdle { model.searchHeard(listOf("إنسبشن"), VoiceScript.Native) }
+        compose.waitUntil(timeoutMillis = 3_000) { model.voiceRetry.value == VoiceScript.Latin }
+        assertEquals("إنسبشن", model.searchText.value)
+
+        compose.runOnIdle { model.search("dune") }
+        compose.waitUntil(timeoutMillis = 3_000) { model.voiceRetry.value == null }
+    }
+
+    @Test
     fun `the remote opens on All movies and walks the rail`() {
         show(holder(films = listOf(film("m1", "Dune"), film("m2", "Oppenheimer"))))
         compose.walkTheRail("All movies")

@@ -277,6 +277,18 @@ class BrowseViewModel @Inject constructor(
      */
     private val typed = MutableStateFlow("")
 
+    /**
+     * A voice search that found nothing (owner, 2026-12-10, `design/mockups/voice-retry-language-ar.png`): what it wrote
+     * in the field and the letters it listened in, so the board can offer to listen again in the other ones. Null once
+     * anything else is in the field.
+     */
+    private val heardMiss = MutableStateFlow<HeardMiss?>(null)
+
+    /** The letters a retry would listen in, where the last voice search found nothing and its words are still the field's. */
+    val voiceRetry: StateFlow<VoiceScript?> = heardMiss
+        .map { it?.script?.other }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     val searchText: StateFlow<String> = typed
 
     /**
@@ -513,6 +525,7 @@ class BrowseViewModel @Inject constructor(
         // Reorder mode is of the lists as they are: a search in it would show rows nobody can move.
         if (arrangement.value != null) return
         typed.value = text
+        if (heardMiss.value?.text != text) heardMiss.value = null
     }
 
     /**
@@ -520,28 +533,37 @@ class BrowseViewModel @Inject constructor(
      * in this section is what the field says, as if it had been typed; where none does, the first, so the field shows what
      * was heard and the board says it found nothing.
      */
-    fun searchHeard(readings: List<String>) {
+    fun searchHeard(readings: List<String>, script: VoiceScript = VoiceScript.Latin) {
         if (arrangement.value != null || readings.isEmpty()) return
         // The first reading is in the field at once, as a typed word is (owner, 2026-12-08): the window closed on what it
         // heard, and the field says so whatever the other readings turn out to find.
         val first = readings.first()
         search(first)
-        if (readings.size == 1) return
+        heardMiss.value = null
         val kind = section.value.kind
         viewModelScope.launch {
-            val found = withTimeoutOrNull(HEARD_TRY_MS) {
-                readings.firstOrNull { reading ->
-                    try {
-                        catalog.search(reading, kind, limit = 1).isNotEmpty()
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        false
-                    }
-                }
+            val tried = withTimeoutOrNull(HEARD_TRY_MS) {
+                HeardTry(
+                    readings.firstOrNull { reading ->
+                        try {
+                            catalog.search(reading, kind, limit = 1).isNotEmpty()
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            false
+                        }
+                    },
+                )
             }
             // Only over the reading it replaces: a word typed meanwhile is the viewer's, and stays.
-            if (found != null && found != first && typed.value == first) search(found)
+            if (typed.value != first) return@launch
+            val found = tried?.found
+            when {
+                found != null -> if (found != first) search(found)
+                // Every reading asked and none found anything: the board may offer to listen in the other letters. A try
+                // that ran out of time says nothing either way, and offers nothing.
+                tried != null -> heardMiss.value = HeardMiss(first, script)
+            }
         }
     }
 
@@ -551,6 +573,7 @@ class BrowseViewModel @Inject constructor(
      */
     fun clearSearches() {
         typed.value = ""
+        heardMiss.value = null
         railFilter.value = ""
     }
 
@@ -906,3 +929,9 @@ private data class Surroundings(
     val arranging: Arranging?,
     val bouquets: SortOrder,
 )
+
+/** A voice search that found nothing: what it wrote in the field, and the letters it listened in. */
+private data class HeardMiss(val text: String, val script: VoiceScript)
+
+/** The readings tried: the first that found anything, or null where none did. */
+private class HeardTry(val found: String?)

@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Yeniledikten sonra tekrar denemek için bas</string>
     <string name="voice_search">Sesle ara</string>
     <string name="voice_search_prompt">Bir kanal ya da film söyleyin</string>
+    <string name="voice_retry_latin">Latin harfleriyle tekrar</string>
+    <string name="voice_retry_latin_detail">Yabancı bir ad söylemiş olabilirsiniz. Latin harfleriyle tekrar deneyin.</string>
+    <string name="voice_retry_native">Türkçe tekrar</string>
+    <string name="voice_retry_native_detail">Türkçe bir ad söylemiş olabilirsiniz. Türkçe tekrar deneyin.</string>
 </resources>

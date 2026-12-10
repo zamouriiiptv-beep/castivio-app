@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Paina yrittääksesi uudelleen uusimisen jälkeen</string>
     <string name="voice_search">Puhehaku</string>
     <string name="voice_search_prompt">Sano kanava tai elokuva</string>
+    <string name="voice_retry_latin">Yritä uudelleen latinalaisin kirjaimin</string>
+    <string name="voice_retry_latin_detail">Sanoit ehkä vieraskielisen nimen. Yritä uudelleen latinalaisin kirjaimin.</string>
+    <string name="voice_retry_native">Yritä uudelleen suomeksi</string>
+    <string name="voice_retry_native_detail">Sanoit ehkä suomenkielisen nimen. Yritä uudelleen suomeksi.</string>
 </resources>

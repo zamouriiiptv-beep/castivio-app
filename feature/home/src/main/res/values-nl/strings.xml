@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Druk na verlengen om het opnieuw te proberen</string>
     <string name="voice_search">Zoeken met spraak</string>
     <string name="voice_search_prompt">Zeg een zender of film</string>
+    <string name="voice_retry_latin">Opnieuw in Latijnse letters</string>
+    <string name="voice_retry_latin_detail">Misschien zei je een buitenlandse naam. Probeer het opnieuw in Latijnse letters.</string>
+    <string name="voice_retry_native">Opnieuw in het Nederlands</string>
+    <string name="voice_retry_native_detail">Misschien zei je een Nederlandse naam. Probeer het opnieuw in het Nederlands.</string>
 </resources>

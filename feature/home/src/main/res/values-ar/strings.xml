@@ -352,4 +352,8 @@
     <string name="home_load_retry_after_renew">اضغط لإعادة المحاولة بعد التجديد</string>
     <string name="voice_search">البحث بالصوت</string>
     <string name="voice_search_prompt">قل اسم قناة أو فيلم</string>
+    <string name="voice_retry_latin">أعد بالحروف اللاتينية</string>
+    <string name="voice_retry_latin_detail">ربما نطقت اسمًا أجنبيًا. أعد المحاولة بالحروف اللاتينية.</string>
+    <string name="voice_retry_native">أعد بالعربية</string>
+    <string name="voice_retry_native_detail">ربما نطقت اسمًا عربيًا. أعد المحاولة بالعربية.</string>
 </resources>

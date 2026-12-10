@@ -254,4 +254,8 @@
     <string name="home_load_retry_after_renew">Apasă pentru a reîncerca după reînnoire</string>
     <string name="voice_search">Căutare vocală</string>
     <string name="voice_search_prompt">Spuneți un canal sau un film</string>
+    <string name="voice_retry_latin">Reîncearcă în litere latine</string>
+    <string name="voice_retry_latin_detail">Poate ai spus un nume străin. Reîncearcă în litere latine.</string>
+    <string name="voice_retry_native">Reîncearcă în română</string>
+    <string name="voice_retry_native_detail">Poate ai spus un nume în română. Reîncearcă în română.</string>
 </resources>

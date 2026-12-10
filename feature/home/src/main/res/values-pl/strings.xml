@@ -256,4 +256,8 @@
     <string name="home_load_retry_after_renew">Po odnowieniu naciśnij, aby spróbować ponownie</string>
     <string name="voice_search">Wyszukiwanie głosowe</string>
     <string name="voice_search_prompt">Powiedz nazwę kanału lub filmu</string>
+    <string name="voice_retry_latin">Ponów alfabetem łacińskim</string>
+    <string name="voice_retry_latin_detail">Być może podałeś obcą nazwę. Spróbuj ponownie alfabetem łacińskim.</string>
+    <string name="voice_retry_native">Ponów po polsku</string>
+    <string name="voice_retry_native_detail">Być może podałeś polską nazwę. Spróbuj ponownie po polsku.</string>
 </resources>

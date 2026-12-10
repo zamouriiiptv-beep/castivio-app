@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Pindutin para subukan muli pagkatapos mag-renew</string>
     <string name="voice_search">Maghanap gamit ang boses</string>
     <string name="voice_search_prompt">Sabihin ang channel o pelikula</string>
+    <string name="voice_retry_latin">Subukang muli sa letrang Latin</string>
+    <string name="voice_retry_latin_detail">Baka banyagang pangalan ang sinabi mo. Subukang muli sa letrang Latin.</string>
+    <string name="voice_retry_native">Subukang muli sa Filipino</string>
+    <string name="voice_retry_native_detail">Baka pangalang Filipino ang sinabi mo. Subukang muli sa Filipino.</string>
 </resources>

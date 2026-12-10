@@ -250,4 +250,8 @@
     <string name="home_load_retry_after_renew">กดเพื่อลองอีกครั้งหลังต่ออายุ</string>
     <string name="voice_search">ค้นหาด้วยเสียง</string>
     <string name="voice_search_prompt">พูดชื่อช่องหรือภาพยนตร์</string>
+    <string name="voice_retry_latin">ลองอีกครั้งด้วยอักษรละติน</string>
+    <string name="voice_retry_latin_detail">คุณอาจพูดชื่อภาษาต่างประเทศ ลองอีกครั้งด้วยอักษรละติน</string>
+    <string name="voice_retry_native">ลองอีกครั้งเป็นภาษาไทย</string>
+    <string name="voice_retry_native_detail">คุณอาจพูดชื่อภาษาไทย ลองอีกครั้งเป็นภาษาไทย</string>
 </resources>

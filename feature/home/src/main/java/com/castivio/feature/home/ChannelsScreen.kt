@@ -153,6 +153,7 @@ import com.castivio.core.platform.PerfSection
 import com.castivio.core.platform.PerformanceLog
 import com.castivio.domain.CatalogQuery
 import com.castivio.domain.Channel
+import com.castivio.domain.MediaKind
 import com.castivio.domain.PressVerdict
 import com.castivio.domain.pressVerdictFor
 import com.castivio.domain.MediaItem
@@ -428,6 +429,11 @@ fun ChannelsScreen(
         )
     }
 
+    // The field's listening window: films and shows listen in the app's own letters first, channels and radio in Latin
+    // ones (owner, 2026-12-10, `design/mockups/voice-retry-language-ar.png`).
+    val voice = rememberVoiceSearch(voiceScriptFor(MediaKind.LIVE), model::searchHeard)
+    val voiceRetry = rememberVoiceRetry(model, voice)
+
     // **The board does not move for the keyboard.**
     //
     // This was `safeDrawingPadding()`, and `safeDrawing` is the system bars, the cutout *and the IME*:
@@ -456,7 +462,7 @@ fun ChannelsScreen(
                 m = m,
                 searchText = searchText,
                 onSearch = model::search,
-                onHeard = model::searchHeard,
+                voice = voice,
                 hint = stringResource(R.string.channels_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,
@@ -469,22 +475,25 @@ fun ChannelsScreen(
 
             Spacer(Modifier.height(m.headerGap))
 
-            Board(
-                state = state,
-                shown = shown,
-                fullGuide = fullGuide,
-                m = m,
-                model = model,
-                previewModel = previewModel,
-                onExpand = onExpand,
-                pulse = pulse,
-                qualities = qualities,
-                preview = preview,
-                lock = lock,
-                favorites = favorites,
-                hider = hider,
-                modifier = Modifier.weight(1f),
-            )
+            // The retry a voice search that found nothing offers, read by the board's empty state.
+            CompositionLocalProvider(LocalVoiceRetry provides voiceRetry) {
+                Board(
+                    state = state,
+                    shown = shown,
+                    fullGuide = fullGuide,
+                    m = m,
+                    model = model,
+                    previewModel = previewModel,
+                    onExpand = onExpand,
+                    pulse = pulse,
+                    qualities = qualities,
+                    preview = preview,
+                    lock = lock,
+                    favorites = favorites,
+                    hider = hider,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
 
         asking?.let { ask ->
@@ -612,8 +621,8 @@ internal fun BoardBand(
     hideLeading: Boolean = false,
     /** Start search at the poster pane's leading edge, after the category rail and panel inset. */
     alignSearchToPane: Boolean = false,
-    /** What the listening window heard, its readings in order: tried by the holder. Null writes the first, as if typed. */
-    onHeard: ((List<String>) -> Unit)? = null,
+    /** The field's listening window, made by the screen -- see [rememberVoiceSearch]. Null writes the first reading, as if typed. */
+    voice: VoiceSearch? = null,
 ) {
     val colors = CastivioTheme.colors
 
@@ -668,7 +677,8 @@ internal fun BoardBand(
             }
 
             // What the system heard is written into the field as if it had been typed: see [rememberVoiceSearch].
-            val voice = rememberVoiceSearch(onHeard ?: { readings -> onSearch(readings.first()) })
+            val typedVoice = rememberVoiceSearch { readings, _ -> onSearch(readings.first()) }
+            val listening = voice ?: typedVoice
             val field: @Composable () -> Unit = {
                 HeaderSearchField(
                     text = searchText,
@@ -677,7 +687,7 @@ internal fun BoardBand(
                     onFocusChange = onSearchFocus,
                     enabled = searchEnabled,
                     hint = hint,
-                    onVoice = voice.takeIf { searchEnabled },
+                    onVoice = listening?.let { window -> { window.listen() } }.takeIf { searchEnabled },
                 )
             }
 
@@ -2150,8 +2160,10 @@ internal fun ChannelListEmpty(
     /** What the favourites' -- and the recent channels' -- empty state offers: the whole section. */
     onShowAll: () -> Unit = {},
 ) {
+    val retry = LocalVoiceRetry.current
     when {
         loading -> DelayedSpinner()
+        search.isNotEmpty() && retry != null -> VoiceRetryEmpty(search, retry)
         search.isNotEmpty() -> EmptyState(
             title = stringResource(R.string.search_none_title, search),
             detail = stringResource(R.string.search_none_detail),

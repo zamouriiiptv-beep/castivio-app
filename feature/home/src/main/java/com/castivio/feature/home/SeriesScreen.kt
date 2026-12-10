@@ -49,6 +49,7 @@ import com.castivio.core.design.components.castivioChipStyle
 import com.castivio.core.design.theme.CastivioTheme
 import com.castivio.core.platform.LoadTrace
 import com.castivio.core.platform.PerfSection
+import com.castivio.domain.MediaKind
 import com.castivio.domain.SectionLoad
 import com.castivio.domain.SeriesSummary
 import com.castivio.domain.titleInBouquet
@@ -117,6 +118,11 @@ fun SeriesScreen(
     }
     val tv = CastivioTheme.device.isTv
 
+    // The field's listening window: films and shows listen in the app's own letters first, channels and radio in Latin
+    // ones (owner, 2026-12-10, `design/mockups/voice-retry-language-ar.png`).
+    val voice = rememberVoiceSearch(voiceScriptFor(MediaKind.SERIES), model::searchHeard)
+    val voiceRetry = rememberVoiceRetry(model, voice)
+
     // Padded by the cutout and the status bar alone, as the channels' board is: the keyboard the field brings up is
     // drawn over the board and does not shrink it.
     BoxWithConstraints(
@@ -135,7 +141,7 @@ fun SeriesScreen(
                 m = m,
                 searchText = typed,
                 onSearch = model::search,
-                onHeard = model::searchHeard,
+                voice = voice,
                 hint = stringResource(R.string.series_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,
@@ -143,17 +149,20 @@ fun SeriesScreen(
 
             Spacer(Modifier.height(m.headerGap))
 
-            SeriesBoard(
-                state = state,
-                m = m,
-                skeleton = skeleton,
-                model = model,
-                shows = shows,
-                gridState = gridState,
-                onOpenShow = onOpenShow,
-                modifier = Modifier.weight(1f),
-                prefetch = prefetch,
-            )
+            // The retry a voice search that found nothing offers, read by the board's empty state.
+            CompositionLocalProvider(LocalVoiceRetry provides voiceRetry) {
+                SeriesBoard(
+                    state = state,
+                    m = m,
+                    skeleton = skeleton,
+                    model = model,
+                    shows = shows,
+                    gridState = gridState,
+                    onOpenShow = onOpenShow,
+                    modifier = Modifier.weight(1f),
+                    prefetch = prefetch,
+                )
+            }
         }
     }
 }

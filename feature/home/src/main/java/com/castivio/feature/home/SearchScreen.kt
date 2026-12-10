@@ -70,7 +70,7 @@ fun CatalogSearchScreen(
         Smoothness.opened(SMOOTHNESS_SEARCH, (SystemClock.elapsedRealtimeNanos() - typedAt) / 1_000_000L)
     }
 
-    val voice = rememberVoiceSearch(model::typeHeard)
+    val voice = rememberVoiceSearch { readings, _ -> model.typeHeard(readings) }
 
     BoxWithConstraints(modifier.fillMaxSize().statusBarsPadding()) {
     val m = catalogMetricsFor(tv = CastivioTheme.device.isTv, width = maxWidth, height = maxHeight)
@@ -89,7 +89,7 @@ fun CatalogSearchScreen(
             imeAction = ImeAction.Search,
             modifier = Modifier.fillMaxWidth(),
             // The microphone inside the field's end (owner, 2026-12-08, `design/mockups/voice-search-ar.png`).
-            trailing = voice?.let { listen -> { VoiceButton(onClick = listen, size = Sizing.minTarget(CastivioTheme.device.isTv)) } },
+            trailing = voice?.let { window -> { VoiceButton(onClick = { window.listen() }, size = Sizing.minTarget(CastivioTheme.device.isTv)) } },
         )
 
         when {

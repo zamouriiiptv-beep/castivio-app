@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">নবায়নের পর আবার চেষ্টা করতে চাপুন</string>
     <string name="voice_search">ভয়েস দিয়ে খুঁজুন</string>
     <string name="voice_search_prompt">একটি চ্যানেল বা সিনেমার নাম বলুন</string>
+    <string name="voice_retry_latin">লাতিন অক্ষরে আবার</string>
+    <string name="voice_retry_latin_detail">হয়তো আপনি কোনো বিদেশি নাম বলেছেন। লাতিন অক্ষরে আবার চেষ্টা করুন।</string>
+    <string name="voice_retry_native">বাংলায় আবার</string>
+    <string name="voice_retry_native_detail">হয়তো আপনি বাংলায় নাম বলেছেন। বাংলায় আবার চেষ্টা করুন।</string>
 </resources>

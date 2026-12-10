@@ -254,4 +254,8 @@
     <string name="home_load_retry_after_renew">Pressione para tentar de novo após renovar</string>
     <string name="voice_search">Pesquisa por voz</string>
     <string name="voice_search_prompt">Diga um canal ou filme</string>
+    <string name="voice_retry_latin">Tentar de novo em letras latinas</string>
+    <string name="voice_retry_latin_detail">Talvez você tenha dito um nome estrangeiro. Tente de novo em letras latinas.</string>
+    <string name="voice_retry_native">Tentar de novo em português</string>
+    <string name="voice_retry_native_detail">Talvez você tenha dito um nome em português. Tente de novo em português.</string>
 </resources>

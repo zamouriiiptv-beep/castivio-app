@@ -252,4 +252,8 @@
     <string name="home_load_retry_after_renew">Shtypni për të provuar sërish pas rinovimit</string>
     <string name="voice_search">Kërko me zë</string>
     <string name="voice_search_prompt">Thoni një kanal ose film</string>
+    <string name="voice_retry_latin">Provo sërish me shkronja latine</string>
+    <string name="voice_retry_latin_detail">Ndoshta the një emër të huaj. Provo sërish me shkronja latine.</string>
+    <string name="voice_retry_native">Provo sërish në shqip</string>
+    <string name="voice_retry_native_detail">Ndoshta the një emër në shqip. Provo sërish në shqip.</string>
 </resources>

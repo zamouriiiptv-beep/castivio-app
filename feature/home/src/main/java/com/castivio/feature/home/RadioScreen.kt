@@ -50,6 +50,7 @@ import com.castivio.core.platform.LoadTrace
 import com.castivio.core.platform.PerfSection
 import com.castivio.domain.Channel
 import com.castivio.domain.MediaItem
+import com.castivio.domain.MediaKind
 import com.castivio.domain.SectionLoad
 import kotlinx.coroutines.delay
 
@@ -130,6 +131,11 @@ fun RadioScreen(
         }
     }
 
+    // The field's listening window: films and shows listen in the app's own letters first, channels and radio in Latin
+    // ones (owner, 2026-12-10, `design/mockups/voice-retry-language-ar.png`).
+    val voice = rememberVoiceSearch(voiceScriptFor(MediaKind.RADIO), model::searchHeard)
+    val voiceRetry = rememberVoiceRetry(model, voice)
+
     // Padded by the cutout and the status bar alone, as the channels' board is: the keyboard the field brings up
     // is drawn over the board and does not shrink it.
     BoxWithConstraints(
@@ -181,7 +187,7 @@ fun RadioScreen(
                 m = m,
                 searchText = typed,
                 onSearch = model::search,
-                onHeard = model::searchHeard,
+                voice = voice,
                 hint = stringResource(R.string.radio_search_hint),
                 order = state.bandOrder,
                 onOrder = model::nextOrder,
@@ -189,21 +195,24 @@ fun RadioScreen(
 
             Spacer(Modifier.height(m.headerGap))
 
-            RadioBoard(
-                state = state,
-                m = m,
-                skeleton = skeleton,
-                model = model,
-                rows = rows,
-                listState = listState,
-                playingUrl = session.status.soundingUrl,
-                favoriteIds = favoriteIds,
-                plate = plate,
-                actions = actions,
-                onPress = session::play,
-                onSource = onSource,
-                modifier = Modifier.weight(1f),
-            )
+            // The retry a voice search that found nothing offers, read by the board's empty state.
+            CompositionLocalProvider(LocalVoiceRetry provides voiceRetry) {
+                RadioBoard(
+                    state = state,
+                    m = m,
+                    skeleton = skeleton,
+                    model = model,
+                    rows = rows,
+                    listState = listState,
+                    playingUrl = session.status.soundingUrl,
+                    favoriteIds = favoriteIds,
+                    plate = plate,
+                    actions = actions,
+                    onPress = session::play,
+                    onSource = onSource,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
 
         // The plate opened, over the board, which goes on playing under it.
