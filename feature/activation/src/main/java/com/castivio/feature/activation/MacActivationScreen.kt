@@ -537,18 +537,16 @@ private fun Header(
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(modifier) {
             Row(
-                // The band is the touch target's height here, so its three controls keep their hit area; every other
-                // screen's band is the frame's own, shorter on a phone. Centred in the taller band, the logo, the title
-                // and the clock sat lower than on the next screen, and jumped on the way there (owner, 2026-12-10,
-                // video). Drawn up by half the difference, they sit where every other header draws them; nothing
-                // below moves.
+                // The one header (owner, 2026-12-10, video): the logo, the title and the clock drawn with their middle
+                // where every screen's header has its middle, so they do not jump on the way to the next screen.
+                // Nothing below moves.
                 Modifier
                     .fillMaxSize()
-                    .offset(y = -(m.header - frame.header) / 2),
+                    .offset(y = frame.bandShift(m.header)),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
             ) {
-                CastivioLockup(markSize = frame.brand, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
+                CastivioLockup(markSize = frame.mark, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
                 // The name, in the middle of the room the lockup and the buttons leave, and
                 // never across either: a longer language's name shrinks to fit rather than
                 // running into Refresh on a short phone (2026-12-01).
@@ -630,7 +628,7 @@ private fun Header(
                     )
                 }
                 CastivioHeaderRule(frame)
-                CastivioClock(fsTime = frame.fsTitle, fsDate = frame.fsChip)
+                CastivioClock(fsTime = frame.clockTime, fsDate = frame.clockDate)
             }
         }
     }

@@ -102,8 +102,6 @@ internal data class SourceMetrics(
      * the same numbers twice agree only until the next edit.
      */
     val frame: CastivioMetrics,
-    /** The way back's circle, the size Home's channel board draws its own (owner, 2026-12-10). */
-    val back: Dp,
     /* what this screen owns: the geometry of a card, and of the footnote under it */
     val gridGap: Dp,
     val cardPad: Dp,
@@ -171,9 +169,6 @@ internal fun sourceMetricsFor(tv: Boolean, width: Dp, height: Dp): SourceMetrics
     val frame = castivioMetrics(width, height, tv)
     return SourceMetrics(
         frame = frame,
-        // The channel board's band (76 of 1080, between 34 and 60) and its circle, four fifths of it: the same way back
-        // at the same size on every screen.
-        back = height.boundedFraction(BOARD_BAND, 34.dp, 60.dp) * BACK_OF_BAND,
         subBand = height.boundedFraction(SUB_BAND, 18.dp, 34.dp),
         gridGap = height.boundedFraction(GRID_GAP, 12.dp, 26.dp),
         cardPad = height.boundedFraction(CARD_PAD, 9.dp, 22.dp),
@@ -195,8 +190,6 @@ internal fun sourceMetricsFor(tv: Boolean, width: Dp, height: Dp): SourceMetrics
  */
 
 private const val SUB_BAND = 34.67f / 720f
-private const val BOARD_BAND = 76f / 1080f
-private const val BACK_OF_BAND = 0.8f
 private const val GRID_GAP = 24f / 720f
 private const val CARD_PAD = 21.33f / 720f
 private const val CARD_GAP = 21.33f / 720f

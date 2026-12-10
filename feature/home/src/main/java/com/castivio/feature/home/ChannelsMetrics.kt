@@ -306,11 +306,14 @@ internal data class ChannelsMetrics(
 internal fun channelsMetricsFor(tv: Boolean, width: Dp, height: Dp): ChannelsMetrics {
     val frame = castivioMetrics(width, height, tv)
 
-    val boardPad = height.boundedFraction(BOARD_PAD, 4.dp, 14.dp)
-    val header = height.boundedFraction(HEADER, 34.dp, 60.dp)
+    // The one header every screen draws (owner, 2026-12-10): the band is the frame's, and its middle is where every
+    // other screen's header has its middle, so the logo, the clock and the way back never move between screens.
+    val boardPad = frame.bandInset
+    val header = frame.band
+    val boardTop = frame.bandCentre - header / 2
     val headerGap = height.boundedFraction(HEADER_GAP, 4.dp, 12.dp)
     val panelPad = width.boundedFraction(PANEL_PAD, 4.dp, 12.dp)
-    val column = height - (boardPad * 2 + header + headerGap + panelPad * 2)
+    val column = height - (boardTop + boardPad + header + headerGap + panelPad * 2)
     val strip = height.boundedFraction(STRIP, Sizing.minTarget(tv), 110.dp)
     val guideGap = height.boundedFraction(GUIDE_GAP, 4.dp, 11.dp)
     val factGap = width.boundedFraction(FACT_GAP, 4.dp, 12.dp)
@@ -320,7 +323,7 @@ internal fun channelsMetricsFor(tv: Boolean, width: Dp, height: Dp): ChannelsMet
         frame = frame,
 
         edge = width.boundedFraction(EDGE, 8.dp, 24.dp),
-        boardTop = boardPad,
+        boardTop = boardTop,
         boardBottom = boardPad,
 
         header = header,
@@ -530,7 +533,6 @@ private const val SECTION_OF_ROOM = 0.06f
  */
 
 private const val EDGE = 22f / 2340f
-private const val BOARD_PAD = 10f / 1080f
 
 /**
  * The header band.
@@ -540,7 +542,6 @@ private const val BOARD_PAD = 10f / 1080f
  * the chip. Four things need less height than six, and the height they give back goes to
  * the category rail and the channel list, which is what the band was taking it from.
  */
-private const val HEADER = 76f / 1080f
 private const val HEADER_GAP = 8f / 1080f
 
 /**

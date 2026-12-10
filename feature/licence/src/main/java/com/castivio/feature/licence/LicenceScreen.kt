@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -186,11 +187,12 @@ private fun Header(
     val frame = m.frame
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Row(
-            modifier,
+            // The one header (owner, 2026-12-10): its middle where every screen's header has its middle.
+            modifier.offset(y = frame.bandShift(m.header)),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
         ) {
-            CastivioLockup(markSize = frame.brand, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
+            CastivioLockup(markSize = frame.mark, wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp)
             Spacer(Modifier.weight(1f))
             CastivioHeaderRule(frame)
             Row(
@@ -233,7 +235,7 @@ private fun Header(
                 )
             }
             CastivioHeaderRule(frame)
-            CastivioClock(fsTime = frame.fsTitle, fsDate = frame.fsChip)
+            CastivioClock(fsTime = frame.clockTime, fsDate = frame.clockDate)
         }
     }
 }

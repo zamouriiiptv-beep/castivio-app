@@ -75,7 +75,35 @@ data class CastivioMetrics(
     val fsLabel: Dp,
     val fsBody: Dp,
     val fsChip: Dp,
-)
+    /* the one header every screen draws (owner, 2026-12-10): the channel board's band, its distance from the top of the
+       surface, and what sits in it. A screen whose own band is taller or lower draws its contents shifted to this one
+       ([bandShift]), so the logo, the clock and the way back never move between screens. */
+    val band: Dp,
+    val bandInset: Dp,
+) {
+    /** The lockup's mark: the brand's size, never taller than the band. */
+    val mark: Dp get() = minOf(brand, band)
+
+    /** The clock's time and date steps, the channel board's. */
+    val clockTime: Dp get() = fsLabel * CLOCK_TIME_OF_LABEL
+    val clockDate: Dp get() = fsBody * CLOCK_DATE_OF_BODY
+
+    /** The way back's drawn circle: four fifths of the band. Its touch target stays the floor's. */
+    val backCircle: Dp get() = band * BACK_OF_BAND
+
+    /**
+     * Where every header's middle is, from the top of the surface: [bandInset], then half of the band or of a touch
+     * target, whichever is taller -- a header whose buttons carry their words is a target tall, and centred any higher its
+     * buttons would leave the screen.
+     */
+    val bandCentre: Dp get() = bandInset + maxOf(band, touchTarget) / 2
+
+    /**
+     * How far a screen whose header band is [bandHeight] tall and starts [top] below the surface's top draws its contents
+     * down (negative: up) so their middle is [bandCentre]. Nothing below the band moves.
+     */
+    fun bandShift(bandHeight: Dp, top: Dp = stageTop): Dp = bandCentre - (top + bandHeight / 2)
+}
 
 /**
  * The metrics for a surface, bounded.
@@ -107,6 +135,8 @@ fun castivioMetrics(width: Dp, height: Dp, isTv: Boolean): CastivioMetrics =
         fsLabel = height.fraction(FS_LABEL, FS_LABEL_MIN, FS_LABEL_MAX),
         fsBody = height.fraction(FS_BODY, FS_BODY_MIN, FS_BODY_MAX),
         fsChip = height.fraction(FS_CHIP, FS_CHIP_MIN, FS_CHIP_MAX),
+        band = height.fraction(BAND, BAND_HEIGHT_MIN, BAND_HEIGHT_MAX),
+        bandInset = height.fraction(BAND_INSET, BAND_INSET_MIN, BAND_INSET_MAX),
     )
 
 /** [castivioMetrics] for a measured surface, asking the device what it is. */
@@ -165,6 +195,11 @@ private const val FS_TITLE = 34.7f / 720f
 private const val FS_LABEL = 21.1f / 720f
 private const val FS_BODY = 18f / 720f
 private const val FS_CHIP = 17.3f / 720f
+private const val BAND = 76f / 1080f
+private const val BAND_INSET = 10f / 1080f
+private const val CLOCK_TIME_OF_LABEL = 1.32f
+private const val CLOCK_DATE_OF_BODY = 0.88f
+private const val BACK_OF_BAND = 0.8f
 
 /* ------------------------------------------------------------------ the bounds
  *
@@ -198,6 +233,10 @@ private val FS_LABEL_MIN = 13.dp
 private val FS_LABEL_MAX = 22.dp
 private val FS_BODY_MIN = 12.dp
 private val FS_BODY_MAX = 19.dp
+private val BAND_HEIGHT_MIN = 34.dp
+private val BAND_HEIGHT_MAX = 60.dp
+private val BAND_INSET_MIN = 4.dp
+private val BAND_INSET_MAX = 14.dp
 private val FS_CHIP_MIN = 11.dp
 private val FS_CHIP_MAX = 18.dp
 

@@ -81,7 +81,7 @@ internal fun HomeHeader(
             horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
         ) {
             CastivioLockup(
-                markSize = frame.brand,
+                markSize = frame.mark,
                 wordSize = (frame.fsTitle.value * LOCKUP_WORD_RATIO).sp,
             )
 
@@ -117,7 +117,7 @@ internal fun HomeHeader(
             }
 
             CastivioHeaderRule(frame)
-            CastivioClock(fsTime = frame.fsTitle, fsDate = frame.fsChip)
+            CastivioClock(fsTime = frame.clockTime, fsDate = frame.clockDate)
         }
     }
 }

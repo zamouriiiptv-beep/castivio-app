@@ -102,7 +102,8 @@ internal fun ChooserHeader(
     CastivioHeader(
         height = m.header,
         gap = m.headGap,
-        modifier = modifier.fillMaxWidth(),
+        // The one header (owner, 2026-12-10): its middle where every screen's header has its middle.
+        modifier = modifier.fillMaxWidth().offset(y = m.frame.bandShift(m.header)),
         subtitleHeight = m.subBand,
         subtitle = subtitle?.let { line ->
             {
@@ -118,7 +119,7 @@ internal fun ChooserHeader(
         },
         lockup = {
             CastivioLockup(
-                markSize = m.brand,
+                markSize = m.frame.mark,
                 wordSize = (m.fsTitle.value * WORD_RATIO).sp,
                 modifier = Modifier.testTag(ActivationTags.HEADER_MARK),
             )
@@ -182,8 +183,8 @@ internal fun ChooserHeader(
                     // The clock, then the way back at the band's far end, at the sizes the channel board draws them
                     // (owner, 2026-12-10): one header on every screen, less the search and the order.
                     CastivioClock(
-                        fsTime = m.frame.fsLabel * CLOCK_OF_LABEL,
-                        fsDate = m.frame.fsBody * DATE_OF_BODY,
+                        fsTime = m.frame.clockTime,
+                        fsDate = m.frame.clockDate,
                         modifier = Modifier.testTag(ActivationTags.HEADER_CLOCK),
                     )
                     CastivioBackButton(
@@ -192,7 +193,7 @@ internal fun ChooserHeader(
                         modifier = Modifier.testTag(backTag),
                         // Drawn as Home draws its own, four fifths of the band (owner, 2026-12-10): at the touch target's
                         // size it was the largest thing in the header. Its hit area is still the target's.
-                        drawnSize = m.back,
+                        drawnSize = m.frame.backCircle,
                         // Pointing right in every language, as Home's does (owner, 2026-12-10): the way back sits at the
                         // right of the band, beside the clock, on every screen, and points where it sits.
                         atEnd = true,
@@ -307,7 +308,3 @@ private const val BADGE_OUT = 0.14f
 private const val BADGE_DROP = 0.04f
 private const val BADGE_CORNER = 0.1f
 private const val BADGE_PAD = 0.05f
-
-/** The channel board's clock: its time and date steps (`CLOCK_OF_LABEL`, `LEGEND_OF_BODY` there). */
-private const val CLOCK_OF_LABEL = 1.32f
-private const val DATE_OF_BODY = 0.88f

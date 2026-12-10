@@ -333,6 +333,8 @@ private fun TitleRow(title: String, icon: ImageVector, m: CastivioMetrics, onBac
         CastivioBackButton(
             contentDescription = stringResource(R.string.prefs_back),
             onClick = onBack,
+            // The one way back's size (owner, 2026-12-10): the circle every header draws, the touch target the floor's.
+            drawnSize = m.backCircle,
         )
         Icon(icon, null, tint = CastivioTheme.colors.onBackground, modifier = Modifier.size(m.fsTitle))
         Text(title, style = castivioTitleStyle(m.fsTitle), color = CastivioTheme.colors.onBackground, maxLines = 1)
