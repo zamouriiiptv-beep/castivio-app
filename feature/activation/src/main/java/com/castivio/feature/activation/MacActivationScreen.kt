@@ -253,7 +253,8 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         headingInset = px(150f),
         headingSize = px(52f),
         headingIcon = px(56f),
-        subTop = px(8f),
+        // More air under the heading on a television, where the column had room to spare at its foot (owner, 2026-12-10).
+        subTop = px(if (tv) 30f else 8f),
         subSize = px(32f),
         kindsTop = px(44f),
         kindHeight = maxOf(px(120f), frame.touchTarget),
