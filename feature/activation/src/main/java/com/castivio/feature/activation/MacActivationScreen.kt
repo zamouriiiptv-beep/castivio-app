@@ -173,6 +173,8 @@ internal data class Metrics(
     /* the licence's chip, on the identifiers' line */
     val trialHeight: Dp,
     val trialSize: Dp,
+    /** How much larger the licence badge is drawn: read from across a room on a television. */
+    val trialScale: Float,
 
     /* adding here, right, below */
     val headingTop: Dp,
@@ -208,6 +210,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
     fun px(drawing: Float): Dp = unit * drawing
     val copy = maxOf(px(66f), frame.touchTarget)
     val idRow = if (tv) line(px(56f)) else copy
+    val badge = if (tv) TV_BADGE else 1f
     return Metrics(
         frame = frame,
         unit = unit,
@@ -243,8 +246,9 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
         idValueSize = px(56f),
         copy = copy,
         copyShown = !tv,
-        trialHeight = px(56f),
-        trialSize = px(26f),
+        trialHeight = px(56f) * badge,
+        trialSize = px(26f) * badge,
+        trialScale = badge,
         headingTop = px(36f),
         headingInset = px(150f),
         headingSize = px(52f),
@@ -773,14 +777,14 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge) {
             .clip(shape)
             .background(if (badge is LicenceBadge.Trial) colors.trialChipBrush else SolidColor(tone.copy(alpha = BADGE_WASH)))
             .border(BorderStroke(1.dp, if (badge is LicenceBadge.Trial) colors.edgeCard else tone.copy(alpha = BADGE_EDGE)), shape)
-            .padding(horizontal = m.unit * TRIAL_PAD)
+            .padding(horizontal = m.unit * TRIAL_PAD * m.trialScale)
             .testTag(ActivationTags.TRIAL),
-        horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP),
+        horizontalArrangement = Arrangement.spacedBy(m.unit * TRIAL_GAP * m.trialScale),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             Modifier
-                .size(m.unit * TRIAL_DOT)
+                .size(m.unit * TRIAL_DOT * m.trialScale)
                 .clip(CircleShape)
                 .background(tone),
         )
@@ -811,6 +815,9 @@ private const val BADGE_EDGE = 0.45f
 private const val TRIAL_PAD = 20f
 private const val TRIAL_GAP = 12f
 private const val TRIAL_DOT = 12f
+
+/** The licence badge on a television, 40% larger: at the drawing's size it was too small from the sofa (owner, 2026-12-10). */
+private const val TV_BADGE = 1.4f
 
 /**
  * The MAC address above and the device key under it, at the right-hand edge with no
