@@ -344,6 +344,9 @@ internal fun MacActivationScreen(
     onOpenLanguage: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier,
+    /** The language list has just closed: the remote returns to its control. */
+    backToLanguage: Boolean = false,
+    onBackAtLanguage: () -> Unit = {},
 ) {
     val tv = CastivioTheme.device.isTv
 
@@ -367,6 +370,8 @@ internal fun MacActivationScreen(
                 onRefresh = onRefresh,
                 onOpenLanguage = onOpenLanguage,
                 onExit = onExit,
+                backToLanguage = backToLanguage,
+                onBackAtLanguage = onBackAtLanguage,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(m.header)
@@ -402,6 +407,7 @@ internal fun MacActivationScreen(
                             onPortal = onPortal,
                             onCopied = onCopied,
                             onKindsPlaced = { kinds = it },
+                            startOnXtream = !backToLanguage,
                             modifier = Modifier
                                 .weight(ADD_WIDTH)
                                 .fillMaxHeight(),
@@ -491,9 +497,18 @@ private fun Header(
     onRefresh: () -> Unit,
     onOpenLanguage: () -> Unit,
     onExit: () -> Unit,
+    backToLanguage: Boolean,
+    onBackAtLanguage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val frame = m.frame
+    val language = remember { FocusRequester() }
+    LaunchedEffect(backToLanguage) {
+        if (backToLanguage) {
+            runCatching { language.requestFocus() }
+            onBackAtLanguage()
+        }
+    }
     val colors = CastivioTheme.colors
     val reading = LocalLayoutDirection.current
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -571,7 +586,9 @@ private fun Header(
                         labelled = true,
                         frame = frame,
                         onClick = onOpenLanguage,
-                        modifier = Modifier.testTag(ActivationTags.ACT_LANGUAGE),
+                        modifier = Modifier
+                            .focusRequester(language)
+                            .testTag(ActivationTags.ACT_LANGUAGE),
                     )
                     CastivioHeaderAction(
                         icon = Icons.AutoMirrored.Rounded.Logout,
@@ -608,6 +625,8 @@ private fun AddHere(
     onPortal: () -> Unit,
     onCopied: (Copied) -> Unit,
     onKindsPlaced: (Rect) -> Unit,
+    /** False when the screen comes back from the language list: the remote is wanted there instead. */
+    startOnXtream: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val colors = CastivioTheme.colors
@@ -635,7 +654,7 @@ private fun AddHere(
         // is left alone, where a focus ring a thumb did not ask for is noise.
         val start = remember { FocusRequester() }
         val tv = CastivioTheme.device.isTv
-        LaunchedEffect(tv) { if (tv) runCatching { start.requestFocus() } }
+        LaunchedEffect(tv) { if (tv && startOnXtream) runCatching { start.requestFocus() } }
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
             Row(
                 Modifier

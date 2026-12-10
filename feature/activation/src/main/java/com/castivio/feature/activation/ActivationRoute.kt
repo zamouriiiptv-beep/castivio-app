@@ -227,6 +227,14 @@ fun ActivationRoute(
     // rather than a step: nothing behind it moves, and back closes it without
     // touching where the user was in the flow.
     var pickingLanguage by rememberSaveable { mutableStateOf(false) }
+    // The remote goes back to the language control once the list closes, picked or not, and
+    // not to Refresh, the first control in the header (owner, 2026-12-10). Saved, because a
+    // new language can recreate the screen under it.
+    var backToLanguage by rememberSaveable { mutableStateOf(false) }
+    fun closeLanguages() {
+        pickingLanguage = false
+        backToLanguage = true
+    }
 
     // Survives rotation and process death; the form text does too, because it lives in
     // the view model. Coming back to a half-typed server URL and finding it gone is the
@@ -302,7 +310,7 @@ fun ActivationRoute(
         when {
             // The overlay is the innermost thing on screen, so it is the first
             // thing back closes. On a television this is the only way out of it.
-            pickingLanguage -> pickingLanguage = false
+            pickingLanguage -> closeLanguages()
             // A running attempt is the thing back cancels, whatever step started it.
             state.busy -> activation.cancel()
             phase is ActivationPhase.Failed -> activation.dismissFailure()
@@ -384,6 +392,8 @@ fun ActivationRoute(
                 onRefresh = identityModel::refresh,
                 onCopied = identityModel::copied,
                 onOpenLanguage = { pickingLanguage = true },
+                backToLanguage = backToLanguage && !pickingLanguage,
+                onBackAtLanguage = { backToLanguage = false },
                 onExit = onExit,
             )
         }
@@ -393,10 +403,10 @@ fun ActivationRoute(
         LanguagePicker(
             selected = language,
             onPick = {
-                pickingLanguage = false
+                closeLanguages()
                 onLanguage(it)
             },
-            onDismiss = { pickingLanguage = false },
+            onDismiss = { closeLanguages() },
         )
     }
 }
@@ -469,6 +479,8 @@ private fun Steps(
     onRefresh: () -> Unit,
     onCopied: (Copied) -> Unit,
     onOpenLanguage: () -> Unit,
+    backToLanguage: Boolean,
+    onBackAtLanguage: () -> Unit,
     /**
      * What every screen's own Back control does: the route's one answer, the same one
      * the back key gets. See `goBack` in [ActivationRoute] for why it is not a step.
@@ -514,6 +526,8 @@ private fun Steps(
                 onRefresh = onRefresh,
                 onCopied = onCopied,
                 onOpenLanguage = onOpenLanguage,
+                backToLanguage = backToLanguage,
+                onBackAtLanguage = onBackAtLanguage,
                 onExit = onExit,
             )
 
