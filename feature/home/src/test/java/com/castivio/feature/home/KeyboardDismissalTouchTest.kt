@@ -19,6 +19,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import androidx.test.platform.app.InstrumentationRegistry
 import com.castivio.core.design.input.KeyboardDismissal
 import com.castivio.core.design.input.typingArea
 import org.junit.Assert.assertEquals
@@ -56,6 +57,8 @@ class KeyboardDismissalTouchTest {
                 }
             }
         }
+        // A phone is in touch mode: out of it, a cleared focus is handed straight back to the first field it finds.
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(true)
         compose.runOnIdle { field.requestFocus() }
         compose.onNodeWithTag("field").assertIsFocused()
 

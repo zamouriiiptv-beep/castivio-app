@@ -1174,14 +1174,13 @@ class PlayerLayoutTest {
         val root = compose.bounds(PlayerTags.ROOT)
         val panel = compose.bounds(PlayerTags.PLAYLIST_PANEL)
         val pill = compose.bounds(PlayerTags.PLAYLIST)
-        val back = compose.bounds(PlayerTags.BACK)
         val expected = playerMetricsFor(false, HANDSET.width, HANDSET.height).playlist
 
         assertEquals("the panel is not at the end edge", root.right.value, panel.right.value, 0.5f)
         assertEquals("the panel is not the width the design gives it", expected.value, panel.width.value, 0.5f)
         assertTrue("the pill ${pill.left}..${pill.right} is under the panel from ${panel.left}", pill.right <= panel.left + TOLERANCE)
-        // The way back is the top bar's last control, at the end edge the panel opens over; Back closes the panel first.
-        assertTrue("the way back is not at the end edge", back.left >= panel.left - TOLERANCE)
+        // The way back is the top bar's last control now (owner, 2026-12-10): it is still on the screen with the list open.
+        compose.onNodeWithTag(PlayerTags.BACK).assertIsDisplayed()
     }
 
     @Test
