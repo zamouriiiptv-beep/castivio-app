@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">ช่องนี้มีคุณภาพสูงกว่าที่อุปกรณ์ของคุณเล่นได้ ลองเวอร์ชัน HD หรือ FHD หากมีในหมวด</string>
     <string name="player_beyond_episode_title">อุปกรณ์ของคุณไม่รองรับคุณภาพของตอนนี้</string>
     <string name="player_beyond_episode_detail">ตอนนี้มีคุณภาพสูงกว่าที่อุปกรณ์ของคุณเล่นได้ ลองหาสำเนา HD หรือ FHD ของซีรีส์ในหมวดอื่น</string>
+    <string name="player_refused_title">ผู้ให้บริการปฏิเสธคำขอ</string>
+    <string name="player_refused_detail">เซิร์ฟเวอร์ของผู้ให้บริการปฏิเสธคำขอนี้ การสมัครสมาชิกของคุณอาจกำลังใช้งานบนอุปกรณ์อื่น หรือหมดอายุแล้ว ลองใช้เครื่องเล่น 2 หรือติดต่อผู้ให้บริการของคุณ</string>
 </resources>

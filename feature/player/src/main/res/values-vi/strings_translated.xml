@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Kênh này có chất lượng cao hơn mức thiết bị của bạn có thể phát. Hãy thử bản HD hoặc FHD nếu danh mục có.</string>
     <string name="player_beyond_episode_title">Thiết bị của bạn không hỗ trợ chất lượng của tập này</string>
     <string name="player_beyond_episode_detail">Tập này có chất lượng cao hơn mức thiết bị của bạn có thể phát. Hãy tìm bản HD hoặc FHD của phim bộ trong danh mục khác.</string>
+    <string name="player_refused_title">Nhà cung cấp đã từ chối yêu cầu</string>
+    <string name="player_refused_detail">Máy chủ của nhà cung cấp đã từ chối yêu cầu này. Gói đăng ký của bạn có thể đang được dùng trên thiết bị khác, hoặc đã hết hạn. Hãy thử Trình phát 2, hoặc liên hệ nhà cung cấp.</string>
 </resources>

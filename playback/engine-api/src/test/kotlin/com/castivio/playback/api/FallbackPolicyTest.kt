@@ -35,6 +35,7 @@ class FallbackPolicyTest {
             PlaybackError.BEYOND_DEVICE,
             PlaybackError.TIMEOUT,
             PlaybackError.UNKNOWN,
+            PlaybackError.REFUSED,
         )
         val cannot = setOf(
             PlaybackError.DRM,
@@ -177,6 +178,10 @@ class FallbackPolicyTest {
         assertTrue(
             "an unidentified failure is the one the machine must not guess at",
             PlaybackError.UNKNOWN in userDecides,
+        )
+        assertTrue(
+            "a refusing provider is not asked again by itself",
+            PlaybackError.REFUSED in userDecides,
         )
         assertTrue(
             "a picture beyond the device goes to the backup by itself",
@@ -558,6 +563,7 @@ class FallbackPolicyTest {
             PlaybackError.NETWORK,
             PlaybackError.NOT_FOUND,
             PlaybackError.PROVIDER_UNAVAILABLE,
+            PlaybackError.REFUSED,
             PlaybackError.PERMISSION,
             PlaybackError.SOURCE,
         )

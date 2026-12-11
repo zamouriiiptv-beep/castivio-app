@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Ky kanal është në cilësi më të lartë se sa mund të luajë pajisja juaj. Provoni versionin HD ose FHD nëse kategoria e ka.</string>
     <string name="player_beyond_episode_title">Pajisja juaj nuk e mbështet cilësinë e këtij episodi</string>
     <string name="player_beyond_episode_detail">Ky episod është në cilësi më të lartë se sa mund të luajë pajisja juaj. Kërkoni një kopje HD ose FHD të serialit në një kategori tjetër.</string>
+    <string name="player_refused_title">Ofruesi e refuzoi kërkesën</string>
+    <string name="player_refused_detail">Serveri i ofruesit tuaj e refuzoi këtë kërkesë. Abonimi juaj mund të jetë në përdorim në një pajisje tjetër, ose ka skaduar. Provoni Luajtësin 2, ose kontaktoni ofruesin tuaj.</string>
 </resources>

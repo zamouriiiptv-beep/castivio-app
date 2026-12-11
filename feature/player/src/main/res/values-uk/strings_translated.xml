@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Якість цього каналу вища, ніж може відтворити ваш пристрій. Спробуйте його версію HD або FHD, якщо вона є в категорії.</string>
     <string name="player_beyond_episode_title">Ваш пристрій не підтримує якість цієї серії</string>
     <string name="player_beyond_episode_detail">Якість цієї серії вища, ніж може відтворити ваш пристрій. Знайдіть копію серіалу в HD або FHD в іншій категорії.</string>
+    <string name="player_refused_title">Провайдер відхилив запит</string>
+    <string name="player_refused_detail">Сервер вашого провайдера відхилив цей запит. Можливо, підписка зараз використовується на іншому пристрої або закінчилася. Спробуйте Плеєр 2 або зверніться до провайдера.</string>
 </resources>

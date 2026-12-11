@@ -230,4 +230,6 @@
     <string name="player_beyond_channel_detail">هذه القناة بجودة أعلى مما يقدر عليه جهازك. جرّب نسختها HD أو FHD إن وُجدت في الباقة.</string>
     <string name="player_beyond_episode_title">جهازك لا يدعم جودة هذه الحلقة</string>
     <string name="player_beyond_episode_detail">هذه الحلقة بجودة أعلى مما يقدر عليه جهازك. ابحث عن نسخة HD أو FHD من المسلسل في باقة أخرى.</string>
+    <string name="player_refused_title">الخادم رفض الطلب</string>
+    <string name="player_refused_detail">خادم مزوّدك رفض فتح هذا الرابط. ربما اشتراكك مستعمل الآن على جهاز آخر، أو انتهى. جرّب المشغّل ٢، أو تواصل مع مزوّدك.</string>
 </resources>

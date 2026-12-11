@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Mas mataas ang kalidad ng channel na ito kaysa sa kayang i-play ng device mo. Subukan ang HD o FHD na bersyon nito kung mayroon sa kategorya.</string>
     <string name="player_beyond_episode_title">Hindi sinusuportahan ng device mo ang kalidad ng episode na ito</string>
     <string name="player_beyond_episode_detail">Mas mataas ang kalidad ng episode na ito kaysa sa kayang i-play ng device mo. Maghanap ng HD o FHD na kopya ng serye sa ibang kategorya.</string>
+    <string name="player_refused_title">Tinanggihan ng provider ang request</string>
+    <string name="player_refused_detail">Tinanggihan ng server ng provider mo ang request na ito. Maaaring ginagamit ang subscription mo sa ibang device, o nag-expire na ito. Subukan ang Player 2, o kontakin ang provider mo.</string>
 </resources>

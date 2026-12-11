@@ -433,6 +433,7 @@ class StreamQualityMonitor(private val traceSink: ((QualityTraceLine) -> Unit)? 
             PlaybackError.NETWORK,
             PlaybackError.NOT_FOUND,
             PlaybackError.PROVIDER_UNAVAILABLE,
+            PlaybackError.REFUSED,
             PlaybackError.SOURCE,
             PlaybackError.TIMEOUT,
         )

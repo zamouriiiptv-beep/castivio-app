@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">このチャンネルはお使いのデバイスで再生できる画質を超えています。カテゴリに HD または FHD 版があればお試しください。</string>
     <string name="player_beyond_episode_title">お使いのデバイスはこのエピソードの画質に対応していません</string>
     <string name="player_beyond_episode_detail">このエピソードはお使いのデバイスで再生できる画質を超えています。別のカテゴリでシリーズの HD または FHD 版を探してください。</string>
+    <string name="player_refused_title">プロバイダーがリクエストを拒否しました</string>
+    <string name="player_refused_detail">プロバイダーのサーバーがこのリクエストを拒否しました。サブスクリプションが別のデバイスで使用中か、期限切れの可能性があります。プレーヤー 2 を試すか、プロバイダーにお問い合わせください。</string>
 </resources>

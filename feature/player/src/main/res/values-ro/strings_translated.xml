@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Acest canal are o calitate mai mare decât poate reda dispozitivul tău. Încearcă versiunea HD sau FHD dacă există în categorie.</string>
     <string name="player_beyond_episode_title">Dispozitivul tău nu acceptă calitatea acestui episod</string>
     <string name="player_beyond_episode_detail">Acest episod are o calitate mai mare decât poate reda dispozitivul tău. Caută o copie HD sau FHD a serialului în altă categorie.</string>
+    <string name="player_refused_title">Furnizorul a refuzat cererea</string>
+    <string name="player_refused_detail">Serverul furnizorului tău a refuzat această cerere. Abonamentul tău poate fi folosit pe alt dispozitiv sau a expirat. Încearcă Player 2 sau contactează furnizorul.</string>
 </resources>

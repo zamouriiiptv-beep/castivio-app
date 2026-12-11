@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Ten kanał ma wyższą jakość, niż Twoje urządzenie może odtworzyć. Wypróbuj jego wersję HD lub FHD, jeśli jest w kategorii.</string>
     <string name="player_beyond_episode_title">Twoje urządzenie nie obsługuje jakości tego odcinka</string>
     <string name="player_beyond_episode_detail">Ten odcinek ma wyższą jakość, niż Twoje urządzenie może odtworzyć. Poszukaj kopii serialu w HD lub FHD w innej kategorii.</string>
+    <string name="player_refused_title">Dostawca odrzucił żądanie</string>
+    <string name="player_refused_detail">Serwer Twojego dostawcy odrzucił to żądanie. Twoja subskrypcja może być używana na innym urządzeniu albo wygasła. Spróbuj Odtwarzacza 2 lub skontaktuj się z dostawcą.</string>
 </resources>

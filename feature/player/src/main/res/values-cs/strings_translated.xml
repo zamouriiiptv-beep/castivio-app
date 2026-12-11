@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Tento kanál má vyšší kvalitu, než vaše zařízení dokáže přehrát. Zkuste jeho verzi HD nebo FHD, pokud ji kategorie má.</string>
     <string name="player_beyond_episode_title">Vaše zařízení nepodporuje kvalitu tohoto dílu</string>
     <string name="player_beyond_episode_detail">Tento díl má vyšší kvalitu, než vaše zařízení dokáže přehrát. Hledejte kopii seriálu v HD nebo FHD v jiné kategorii.</string>
+    <string name="player_refused_title">Poskytovatel požadavek odmítl</string>
+    <string name="player_refused_detail">Server vašeho poskytovatele tento požadavek odmítl. Vaše předplatné se možná právě používá na jiném zařízení, nebo vypršelo. Zkuste Přehrávač 2 nebo kontaktujte poskytovatele.</string>
 </resources>

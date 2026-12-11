@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">此頻道的畫質高於您的裝置可播放的程度。如果分類中有 HD 或 FHD 版本，請嘗試。</string>
     <string name="player_beyond_episode_title">您的裝置不支援此集數的畫質</string>
     <string name="player_beyond_episode_detail">此集數的畫質高於您的裝置可播放的程度。請在其他分類中尋找該劇的 HD 或 FHD 版本。</string>
+    <string name="player_refused_title">服務供應商拒絕了請求</string>
+    <string name="player_refused_detail">你的服務供應商的伺服器拒絕了此請求。你的訂閱可能正在另一部裝置上使用，或已到期。請嘗試播放器 2，或聯絡你的服務供應商。</string>
 </resources>

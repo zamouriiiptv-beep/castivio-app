@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">এই চ্যানেলের মান আপনার ডিভাইস যা চালাতে পারে তার চেয়ে বেশি। বিভাগে থাকলে এর HD বা FHD সংস্করণ চেষ্টা করুন।</string>
     <string name="player_beyond_episode_title">আপনার ডিভাইস এই পর্বের মান সমর্থন করে না</string>
     <string name="player_beyond_episode_detail">এই পর্বের মান আপনার ডিভাইস যা চালাতে পারে তার চেয়ে বেশি। অন্য বিভাগে সিরিজটির HD বা FHD কপি খুঁজুন।</string>
+    <string name="player_refused_title">প্রদানকারী অনুরোধটি প্রত্যাখ্যান করেছে</string>
+    <string name="player_refused_detail">আপনার প্রদানকারীর সার্ভার এই অনুরোধটি প্রত্যাখ্যান করেছে। আপনার সাবস্ক্রিপশন হয়তো অন্য ডিভাইসে চলছে, বা মেয়াদ শেষ হয়েছে। প্লেয়ার ২ চেষ্টা করুন, বা আপনার প্রদানকারীর সাথে যোগাযোগ করুন।</string>
 </resources>

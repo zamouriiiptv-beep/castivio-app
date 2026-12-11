@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Denne kanalen har høyere kvalitet enn enheten din kan spille av. Prøv HD- eller FHD-versjonen hvis kategorien har en.</string>
     <string name="player_beyond_episode_title">Enheten din støtter ikke kvaliteten på denne episoden</string>
     <string name="player_beyond_episode_detail">Denne episoden har høyere kvalitet enn enheten din kan spille av. Se etter en HD- eller FHD-kopi av serien i en annen kategori.</string>
+    <string name="player_refused_title">Leverandøren avviste forespørselen</string>
+    <string name="player_refused_detail">Leverandørens server avviste denne forespørselen. Abonnementet ditt brukes kanskje på en annen enhet, eller det har utløpt. Prøv Spiller 2, eller kontakt leverandøren din.</string>
 </resources>

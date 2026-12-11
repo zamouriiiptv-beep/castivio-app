@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Cette chaîne est dans une qualité supérieure à ce que votre appareil peut lire. Essayez sa version HD ou FHD si la catégorie en propose une.</string>
     <string name="player_beyond_episode_title">Votre appareil ne prend pas en charge la qualité de cet épisode</string>
     <string name="player_beyond_episode_detail">Cet épisode est dans une qualité supérieure à ce que votre appareil peut lire. Cherchez une copie HD ou FHD de la série dans une autre catégorie.</string>
+    <string name="player_refused_title">Votre fournisseur a refusé la demande</string>
+    <string name="player_refused_detail">Le serveur de votre fournisseur a refusé cette demande. Votre abonnement est peut-être utilisé sur un autre appareil, ou il a expiré. Essayez le Lecteur 2, ou contactez votre fournisseur.</string>
 </resources>

@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Saluran ini berkualitas lebih tinggi daripada yang dapat diputar perangkat Anda. Coba versi HD atau FHD-nya jika ada di kategori.</string>
     <string name="player_beyond_episode_title">Perangkat Anda tidak mendukung kualitas episode ini</string>
     <string name="player_beyond_episode_detail">Episode ini berkualitas lebih tinggi daripada yang dapat diputar perangkat Anda. Cari salinan HD atau FHD dari serial ini di kategori lain.</string>
+    <string name="player_refused_title">Penyedia menolak permintaan</string>
+    <string name="player_refused_detail">Server penyedia Anda menolak permintaan ini. Langganan Anda mungkin sedang dipakai di perangkat lain, atau sudah berakhir. Coba Pemutar 2, atau hubungi penyedia Anda.</string>
 </resources>

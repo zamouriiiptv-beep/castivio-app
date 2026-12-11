@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Saluran ini berkualiti lebih tinggi daripada yang boleh dimainkan oleh peranti anda. Cuba versi HD atau FHD jika ada dalam kategori.</string>
     <string name="player_beyond_episode_title">Peranti anda tidak menyokong kualiti episod ini</string>
     <string name="player_beyond_episode_detail">Episod ini berkualiti lebih tinggi daripada yang boleh dimainkan oleh peranti anda. Cari salinan HD atau FHD siri ini dalam kategori lain.</string>
+    <string name="player_refused_title">Pembekal menolak permintaan</string>
+    <string name="player_refused_detail">Pelayan pembekal anda menolak permintaan ini. Langganan anda mungkin sedang digunakan pada peranti lain, atau telah tamat. Cuba Pemain 2, atau hubungi pembekal anda.</string>
 </resources>

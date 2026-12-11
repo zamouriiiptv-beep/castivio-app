@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Bu kanal, cihazınızın oynatabileceğinden daha yüksek kalitede. Kategoride varsa HD veya FHD sürümünü deneyin.</string>
     <string name="player_beyond_episode_title">Cihazınız bu bölümün kalitesini desteklemiyor</string>
     <string name="player_beyond_episode_detail">Bu bölüm, cihazınızın oynatabileceğinden daha yüksek kalitede. Başka bir kategoride dizinin HD veya FHD kopyasını arayın.</string>
+    <string name="player_refused_title">Sağlayıcı isteği reddetti</string>
+    <string name="player_refused_detail">Sağlayıcınızın sunucusu bu isteği reddetti. Aboneliğiniz başka bir cihazda kullanılıyor olabilir ya da süresi dolmuş olabilir. Oynatıcı 2\'yi deneyin veya sağlayıcınızla iletişime geçin.</string>
 </resources>

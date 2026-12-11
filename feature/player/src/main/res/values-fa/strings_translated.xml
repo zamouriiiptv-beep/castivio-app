@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">کیفیت این کانال بالاتر از توان پخش دستگاه شماست. اگر نسخه HD یا FHD آن در دسته وجود دارد، آن را امتحان کنید.</string>
     <string name="player_beyond_episode_title">دستگاه شما از کیفیت این قسمت پشتیبانی نمی‌کند</string>
     <string name="player_beyond_episode_detail">کیفیت این قسمت بالاتر از توان پخش دستگاه شماست. یک نسخه HD یا FHD از سریال را در دسته‌ای دیگر جست‌وجو کنید.</string>
+    <string name="player_refused_title">ارائه‌دهنده درخواست را رد کرد</string>
+    <string name="player_refused_detail">سرور ارائه‌دهنده شما این درخواست را رد کرد. شاید اشتراک شما اکنون روی دستگاه دیگری استفاده می‌شود یا منقضی شده است. پخش‌کننده ۲ را امتحان کنید یا با ارائه‌دهنده خود تماس بگیرید.</string>
 </resources>

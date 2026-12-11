@@ -373,6 +373,8 @@ object FallbackPolicy {
         PlaybackError.BEYOND_DEVICE -> true
         PlaybackError.TIMEOUT -> true
         PlaybackError.UNKNOWN -> true
+        // The provider may refuse how one engine asks and not the other: offered on the card, never taken by itself.
+        PlaybackError.REFUSED -> true
 
         PlaybackError.DRM -> false
         PlaybackError.NETWORK -> false
@@ -414,7 +416,7 @@ object FallbackPolicy {
     // A picture beyond the device goes to the backup by itself again (owner, 2026-12-11): with the loop filter skipped
     // the backup plays a 4K film well after its first seconds, so a card asking first only cost the viewer a press.
     fun decideAutomatically(error: PlaybackError): Boolean =
-        canBackupHelp(error) && error != PlaybackError.UNKNOWN
+        canBackupHelp(error) && error != PlaybackError.UNKNOWN && error != PlaybackError.REFUSED
 
     /**
      * Whether a failure of the primary engine says something about the *source*, which is what
@@ -452,6 +454,7 @@ object FallbackPolicy {
         PlaybackError.NETWORK -> false
         PlaybackError.NOT_FOUND -> false
         PlaybackError.PROVIDER_UNAVAILABLE -> false
+        PlaybackError.REFUSED -> false
         PlaybackError.PERMISSION -> false
         PlaybackError.SOURCE -> false
     }

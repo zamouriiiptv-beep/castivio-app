@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Овај канал је већег квалитета него што ваш уређај може да репродукује. Пробајте његову HD или FHD верзију ако је категорија има.</string>
     <string name="player_beyond_episode_title">Ваш уређај не подржава квалитет ове епизоде</string>
     <string name="player_beyond_episode_detail">Ова епизода је већег квалитета него што ваш уређај може да репродукује. Потражите HD или FHD копију серије у другој категорији.</string>
+    <string name="player_refused_title">Добављач је одбио захтев</string>
+    <string name="player_refused_detail">Сервер вашег добављача је одбио овај захтев. Ваша претплата се можда користи на другом уређају или је истекла. Пробајте Плејер 2 или се обратите добављачу.</string>
 </resources>

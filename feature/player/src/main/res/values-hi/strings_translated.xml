@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">यह चैनल आपके डिवाइस की क्षमता से ज़्यादा क्वालिटी में है। अगर श्रेणी में इसका HD या FHD वर्शन हो तो उसे आज़माएँ।</string>
     <string name="player_beyond_episode_title">आपका डिवाइस इस एपिसोड की क्वालिटी सपोर्ट नहीं करता</string>
     <string name="player_beyond_episode_detail">यह एपिसोड आपके डिवाइस की क्षमता से ज़्यादा क्वालिटी में है। किसी दूसरी श्रेणी में सीरीज़ की HD या FHD कॉपी खोजें।</string>
+    <string name="player_refused_title">प्रदाता ने अनुरोध अस्वीकार किया</string>
+    <string name="player_refused_detail">आपके प्रदाता के सर्वर ने यह अनुरोध अस्वीकार कर दिया। हो सकता है आपकी सदस्यता किसी दूसरे डिवाइस पर चल रही हो, या समाप्त हो गई हो। प्लेयर 2 आज़माएँ, या अपने प्रदाता से संपर्क करें।</string>
 </resources>

@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">此频道的画质高于您的设备可播放的水平。如果分类中有 HD 或 FHD 版本，请尝试。</string>
     <string name="player_beyond_episode_title">您的设备不支持此剧集的画质</string>
     <string name="player_beyond_episode_detail">此剧集的画质高于您的设备可播放的水平。请在其他分类中查找该剧的 HD 或 FHD 版本。</string>
+    <string name="player_refused_title">服务提供商拒绝了请求</string>
+    <string name="player_refused_detail">你的服务提供商的服务器拒绝了此请求。你的订阅可能正在另一台设备上使用，或已到期。请尝试播放器 2，或联系你的服务提供商。</string>
 </resources>

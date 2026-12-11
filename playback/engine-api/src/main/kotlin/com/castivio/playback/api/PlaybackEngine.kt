@@ -448,6 +448,14 @@ enum class PlaybackError {
     PROVIDER_UNAVAILABLE,
 
     /**
+     * The provider's server answered and turned this request down: a 4xx other than 404 and 410 -- a 403, or the private
+     * 460 some providers send (owner, 2026-12-11). The address is right, so "nothing at that address" was the wrong card. A
+     * provider can refuse one client and serve another, so the backup is offered; never taken by itself, because that is
+     * a second request to a provider that has just said no.
+     */
+    REFUSED,
+
+    /**
      * The bytes could not be opened for reading — as distinct from not existing.
      *
      * A `content://` URI whose grant was revoked, a file the process may not read, a

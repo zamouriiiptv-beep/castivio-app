@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Deze zender heeft een hogere kwaliteit dan je apparaat kan afspelen. Probeer de HD- of FHD-versie als de categorie die heeft.</string>
     <string name="player_beyond_episode_title">Je apparaat ondersteunt de kwaliteit van deze aflevering niet</string>
     <string name="player_beyond_episode_detail">Deze aflevering heeft een hogere kwaliteit dan je apparaat kan afspelen. Zoek een HD- of FHD-kopie van de serie in een andere categorie.</string>
+    <string name="player_refused_title">Je provider heeft het verzoek geweigerd</string>
+    <string name="player_refused_detail">De server van je provider heeft dit verzoek geweigerd. Je abonnement wordt misschien op een ander apparaat gebruikt, of is verlopen. Probeer Speler 2, of neem contact op met je provider.</string>
 </resources>

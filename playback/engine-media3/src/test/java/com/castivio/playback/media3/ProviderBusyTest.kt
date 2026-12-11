@@ -31,4 +31,11 @@ class ProviderBusyTest {
         listOf(200, 206, 302, 500, 503).forEach { assertFalse("$it", ProviderBusy.isRefusalStatus(it)) }
         assertFalse(ProviderBusy.isRefusal(java.net.SocketException("reset") as Throwable))
     }
+
+    @Test
+    fun `a turned-down request is any refusal but an empty address`() {
+        listOf(400, 401, 403, 429, 460, 499).forEach { assertTrue("$it", ProviderBusy.isTurnedDownStatus(it)) }
+        listOf(404, 410, 200, 302, 503).forEach { assertFalse("$it", ProviderBusy.isTurnedDownStatus(it)) }
+        assertFalse(ProviderBusy.isTurnedDown(java.net.SocketException("reset") as Throwable))
+    }
 }

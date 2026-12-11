@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Este canal tem uma qualidade superior à que o seu dispositivo consegue reproduzir. Experimente a versão HD ou FHD, se a categoria tiver uma.</string>
     <string name="player_beyond_episode_title">O seu dispositivo não suporta a qualidade deste episódio</string>
     <string name="player_beyond_episode_detail">Este episódio tem uma qualidade superior à que o seu dispositivo consegue reproduzir. Procure uma cópia HD ou FHD da série noutra categoria.</string>
+    <string name="player_refused_title">O seu fornecedor recusou o pedido</string>
+    <string name="player_refused_detail">O servidor do seu fornecedor recusou este pedido. A sua subscrição pode estar a ser usada noutro dispositivo, ou pode ter expirado. Experimente o Player 2 ou contacte o seu fornecedor.</string>
 </resources>

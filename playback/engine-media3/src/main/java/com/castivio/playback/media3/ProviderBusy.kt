@@ -33,6 +33,21 @@ internal object ProviderBusy {
     /** Whether [code] is the provider refusing the request: any 4xx, its own private codes among them. */
     fun isRefusalStatus(code: Int): Boolean = code in 400..499
 
+    /** A refusal that is the provider turning the request down, not saying the address is empty: any 4xx but 404 and 410. */
+    fun isTurnedDownStatus(code: Int): Boolean = isRefusalStatus(code) && code != 404 && code != 410
+
+    /** Whether anything in [error]'s chain is the provider turning the request down -- see [isTurnedDownStatus]. */
+    fun isTurnedDown(error: Throwable): Boolean {
+        var cause: Throwable? = error
+        var depth = 0
+        while (cause != null && depth < MAX_DEPTH) {
+            if (cause is HttpDataSource.InvalidResponseCodeException && isTurnedDownStatus(cause.responseCode)) return true
+            cause = cause.cause
+            depth++
+        }
+        return false
+    }
+
     /** Whether anything in [error]'s chain is the provider refusing the request: any 4xx answer. */
     fun isRefusal(error: Throwable): Boolean {
         var cause: Throwable? = error

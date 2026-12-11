@@ -123,5 +123,6 @@ data class RetryPolicy(
             PlaybackError.NOT_FOUND -> false
             // A refusing provider is not ridden out with more requests.
             PlaybackError.PROVIDER_UNAVAILABLE -> false
+            PlaybackError.REFUSED -> false
         }
 }

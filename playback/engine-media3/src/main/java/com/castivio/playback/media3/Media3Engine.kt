@@ -1817,6 +1817,8 @@ class Media3Engine(
         }
         // The provider answered and said it cannot serve now, which is not "nothing at that address" (owner, 2026-12-09).
         if (ProviderBusy.isBusy(error)) return PlaybackError.PROVIDER_UNAVAILABLE
+        // The provider said no to this request -- a 403, the private 460 -- which is not "nothing at that address" (owner, 2026-12-11).
+        if (ProviderBusy.isTurnedDown(error)) return PlaybackError.REFUSED
         return when (error.errorCode) {
             PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND,
             PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,

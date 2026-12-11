@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">یہ چینل اس معیار سے زیادہ ہے جو آپ کا آلہ چلا سکتا ہے۔ اگر زمرے میں اس کا HD یا FHD ورژن ہو تو اسے آزمائیں۔</string>
     <string name="player_beyond_episode_title">آپ کا آلہ اس قسط کے معیار کو سپورٹ نہیں کرتا</string>
     <string name="player_beyond_episode_detail">یہ قسط اس معیار سے زیادہ ہے جو آپ کا آلہ چلا سکتا ہے۔ کسی اور زمرے میں سیریز کی HD یا FHD کاپی تلاش کریں۔</string>
+    <string name="player_refused_title">فراہم کنندہ نے درخواست مسترد کر دی</string>
+    <string name="player_refused_detail">آپ کے فراہم کنندہ کے سرور نے یہ درخواست مسترد کر دی۔ ممکن ہے آپ کی سبسکرپشن کسی دوسرے آلے پر استعمال ہو رہی ہو، یا ختم ہو گئی ہو۔ پلیئر 2 آزمائیں، یا اپنے فراہم کنندہ سے رابطہ کریں۔</string>
 </resources>

@@ -209,4 +209,6 @@
     <string name="player_beyond_channel_detail">Dieser Sender hat eine höhere Qualität, als dein Gerät abspielen kann. Versuche seine HD- oder FHD-Version, falls die Kategorie eine hat.</string>
     <string name="player_beyond_episode_title">Dein Gerät unterstützt die Qualität dieser Folge nicht</string>
     <string name="player_beyond_episode_detail">Diese Folge hat eine höhere Qualität, als dein Gerät abspielen kann. Suche in einer anderen Kategorie nach einer HD- oder FHD-Kopie der Serie.</string>
+    <string name="player_refused_title">Dein Anbieter hat die Anfrage abgelehnt</string>
+    <string name="player_refused_detail">Der Server deines Anbieters hat diese Anfrage abgelehnt. Dein Abo wird vielleicht gerade auf einem anderen Gerät genutzt oder ist abgelaufen. Versuche Player 2 oder wende dich an deinen Anbieter.</string>
 </resources>
