@@ -44,6 +44,19 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathMeasure
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import com.castivio.core.design.theme.MotionLevel
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -154,13 +167,18 @@ internal fun OpeningFaceContent(
         ) {
             face.artworkUrl?.let { url ->
                 val shape = RoundedCornerShape(Radius.md)
+                val tall = LocalPlayerMetrics.current.spinner * FACE_LOGO_OF_SPINNER
+                // A wide frame (owner, 2026-12-11): most channels' logos are wider than they are tall, and a square left them
+                // small. The same frame for every channel; the logo is fitted inside it whole, at the largest size that fits.
                 Box(
                     Modifier
-                        .size(LocalPlayerMetrics.current.spinner * FACE_LOGO_OF_SPINNER)
+                        .size(width = tall * FACE_FRAME_ASPECT, height = tall)
+                        .loadingRing(state.longWait, Radius.md)
                         .clip(shape)
                         .background(colors.glassFillStrong)
                         .border(BorderStroke(1.dp, colors.cardSurfaceEdge), shape)
-                        .padding(Spacing.sm),
+                        .padding(Spacing.sm)
+                        .testTag(PlayerTags.LOGO_FRAME),
                 ) {
                     ProviderArtwork(url = url, description = null, modifier = Modifier.fillMaxSize())
                 }
@@ -217,11 +235,14 @@ internal fun OpeningFaceContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.md),
             ) {
-                CircularProgressIndicator(
-                    color = colors.focusRing,
-                    trackColor = colors.glassFillStrong,
-                    modifier = Modifier.size(LocalPlayerMetrics.current.spinner),
-                )
+                // With a logo, its frame is what turns; the separate spinner is for a channel that came without one.
+                if (face.artworkUrl == null) {
+                    CircularProgressIndicator(
+                        color = colors.focusRing,
+                        trackColor = colors.glassFillStrong,
+                        modifier = Modifier.size(LocalPlayerMetrics.current.spinner).testTag(PlayerTags.SPINNER),
+                    )
+                }
                 Text(
                     text = stringResource(R.string.player_connecting),
                     style = CastivioType.labelMedium,
@@ -291,6 +312,73 @@ internal fun SlowOffer(state: PlayerState, actions: PlayerActions, saysSlow: Boo
 
 /** The logo's frame as a multiple of the spinner's size, and the slow-provider sentence's fill and edge. */
 private const val FACE_LOGO_OF_SPINNER = 2.2f
+
+/** The logo frame's width over its height: wide, because most channels' logos are. */
+private const val FACE_FRAME_ASPECT = 1.6f
+
+/** The share of the frame's edge the loading ring's lit part covers, and how long it takes to go round once. */
+private const val RING_SHARE = 0.25f
+private const val RING_LAP_MS = 1_600
+
+/**
+ * The loading ring (owner, 2026-12-11): a lit stroke going round the frame's edge while [turning], in place of a spinner of its
+ * own. Drawn just outside the frame, over a faint track of the whole edge.
+ *
+ * At [MotionLevel.DISABLED] nothing moves, so the whole edge is lit instead: still a frame that says it is waiting, without
+ * anything travelling round it.
+ */
+@Composable
+private fun Modifier.loadingRing(turning: Boolean, corner: Dp): Modifier {
+    if (!turning) return this
+    val colors = CastivioTheme.colors
+    val moves = CastivioTheme.motionLevel != MotionLevel.DISABLED
+    val phase = if (moves) {
+        val transition = rememberInfiniteTransition(label = "ring")
+        val value by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(tween(RING_LAP_MS, easing = LinearEasing)),
+            label = "lap",
+        )
+        value
+    } else {
+        null
+    }
+    val track = colors.glassBorder
+    val lit = colors.focusRing
+    return this
+        .drawWithContent {
+            drawContent()
+            val stroke = RING_STROKE.toPx()
+            val inset = -stroke / 2
+            val path = Path().apply {
+                addRoundRect(
+                    RoundRect(
+                        left = inset,
+                        top = inset,
+                        right = size.width - inset,
+                        bottom = size.height - inset,
+                        cornerRadius = CornerRadius(corner.toPx() + stroke / 2),
+                    ),
+                )
+            }
+            drawPath(path, track, style = Stroke(stroke))
+            if (phase == null) {
+                drawPath(path, lit, style = Stroke(stroke))
+            } else {
+                val measure = PathMeasure().apply { setPath(path, false) }
+                val length = measure.length
+                val start = phase * length
+                val end = start + length * RING_SHARE
+                val segment = Path()
+                measure.getSegment(start, minOf(end, length), segment, true)
+                if (end > length) measure.getSegment(0f, end - length, segment, true)
+                drawPath(segment, lit, style = Stroke(stroke, cap = StrokeCap.Round))
+            }
+        }
+}
+
+private val RING_STROKE = 3.dp
 private const val FACE_HINT_FILL = 0.12f
 private const val FACE_HINT_EDGE = 0.38f
 

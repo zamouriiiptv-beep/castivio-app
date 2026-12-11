@@ -187,6 +187,10 @@ internal object PlayerTags {
     /** The sentence that says the provider, and not the application, is the slow part of an opening. */
     const val PROVIDER_SLOW = "player.providerSlow"
 
+    /** The loading screen's logo frame, and what turns while it waits: the ring round the frame, or the spinner without one. */
+    const val LOGO_FRAME = "player.logoFrame"
+    const val SPINNER = "player.spinner"
+
     /** A long opening's line that the provider is slow, and its button to the next channel. */
     const val SLOW_LINE = "player.slowLine"
     const val SLOW_NEXT = "player.slowNext"

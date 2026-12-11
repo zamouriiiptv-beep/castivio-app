@@ -2294,7 +2294,9 @@ class PlayerLayoutTest {
     @Test
     fun `a long opening offers the next channel`() {
         val opening = playingLive().copy(picture = Picture.Opening, longWait = true)
+        compose.mainClock.autoAdvance = false
         compose.show(HANDSET, DeviceClass.Expanded, opening.copy(slowOffer = true), actions = PlayerActions(onStep = {}))
+        compose.mainClock.advanceTimeByFrame()
 
         compose.onAllNodesWithTag(PlayerTags.SLOW_LINE).assertCountEquals(1)
         compose.onAllNodesWithTag(PlayerTags.SLOW_NEXT).assertCountEquals(1)
@@ -2303,7 +2305,9 @@ class PlayerLayoutTest {
     @Test
     fun `a short opening offers nothing`() {
         val opening = playingLive().copy(picture = Picture.Opening, longWait = true)
+        compose.mainClock.autoAdvance = false
         compose.show(HANDSET, DeviceClass.Expanded, opening, actions = PlayerActions(onStep = {}))
+        compose.mainClock.advanceTimeByFrame()
 
         compose.onAllNodesWithTag(PlayerTags.SLOW_LINE).assertCountEquals(0)
         compose.onAllNodesWithTag(PlayerTags.SLOW_NEXT).assertCountEquals(0)
@@ -2428,6 +2432,38 @@ class PlayerLayoutTest {
             longWait = slow,
             providerSlow = slow,
         )
+    }
+
+    /**
+     * A channel with a logo waits in its logo's frame (owner, 2026-12-11): the frame is wide, and it is what turns -- there is no
+     * spinner of its own under it. Without a logo, the spinner stays.
+     */
+    @Test
+    fun `a logo's wide frame is the loading ring`() {
+        compose.mainClock.autoAdvance = false
+        val live = playingLive()
+        val face = OpeningFace(artworkUrl = "http://example.invalid/logo.png", programme = null, programmeHours = null)
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            live.copy(request = live.request.copy(face = face), picture = Picture.Opening, longWait = true),
+        )
+        compose.mainClock.advanceTimeByFrame()
+
+        val frame = compose.bounds(PlayerTags.LOGO_FRAME)
+        assertTrue("wider than tall: $frame", frame.width > frame.height * 1.4f)
+        compose.onAllNodesWithTag(PlayerTags.SPINNER).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.TOAST).assertCountEquals(1)
+    }
+
+    @Test
+    fun `a channel without a logo keeps its spinner`() {
+        compose.mainClock.autoAdvance = false
+        compose.show(HANDSET, DeviceClass.Expanded, openingWithFace(slow = false).copy(longWait = true))
+        compose.mainClock.advanceTimeByFrame()
+
+        compose.onAllNodesWithTag(PlayerTags.LOGO_FRAME).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.SPINNER).assertCountEquals(1)
     }
 
     /** A channel that comes with its face names itself once, says what is on it, and keeps the player's ground under all of it. */
