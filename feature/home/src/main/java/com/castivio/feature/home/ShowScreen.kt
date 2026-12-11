@@ -412,18 +412,21 @@ private fun ShowInfo(show: SeriesSummary, state: ShowState, m: CatalogMetrics, t
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(m.rowGap),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(m.rowGap), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = show.title,
-                    style = castivioTitleStyle(m.frame.fsTitle * TITLE_OF_PANE),
-                    color = colors.onBackground,
-                    maxLines = SHOW_TITLE_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = startEdgeAlign(show.title),
-                    modifier = Modifier.weight(1f),
-                )
-                // The arrow points as every Arabic way back does (owner, 2026-12-11), not at the edge it sits by.
-                PageBack(onClose, Modifier.focusRequester(backFocus), atEnd = false)
+            // The name's row as the page's own (owner, 2026-12-11): the way back at the right, its arrow as the page's,
+            // in every language. Everything under it keeps the reader's direction.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(horizontalArrangement = Arrangement.spacedBy(m.rowGap), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = show.title,
+                        style = castivioTitleStyle(m.frame.fsTitle * TITLE_OF_PANE),
+                        color = colors.onBackground,
+                        maxLines = SHOW_TITLE_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = startEdgeAlign(show.title),
+                        modifier = Modifier.weight(1f),
+                    )
+                    PageBack(onClose, Modifier.focusRequester(backFocus))
+                }
             }
             val panelShape = RoundedCornerShape(Radius.md)
             Column(
