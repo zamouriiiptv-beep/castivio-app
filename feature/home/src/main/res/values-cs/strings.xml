@@ -55,7 +55,7 @@
     <string name="search_none_detail">Zkuste méně písmen nebo část názvu místo celého.</string>
     <string name="search_clear">Vymazat</string>
     <string name="home_no_source_title">Zatím žádné předplatné</string>
-    <string name="home_no_source_detail">Přidejte svého poskytovatele a Castivio jeho kanály, filmy a seriály přenese do tohoto zařízení. Přes Xtream Codes, odkaz M3U nebo aktivaci MAC adresou.</string>
+    <string name="home_no_source_detail">Přidejte své předplatné a Castivio jeho kanály, filmy a seriály přenese do tohoto zařízení. Přes Xtream Codes, odkaz M3U nebo aktivaci MAC adresou.</string>
     <string name="home_add_source">Přidat předplatné</string>
     <string name="home_change_source">Přidat nebo změnit předplatné</string>
     <string name="home_settings">Nastavení</string>

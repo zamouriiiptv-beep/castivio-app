@@ -51,7 +51,7 @@
     <string name="search_none_detail">Próbáljon kevesebb betűt, vagy a név egy részletét az egész helyett.</string>
     <string name="search_clear">Törlés</string>
     <string name="home_no_source_title">Még nincs előfizetés</string>
-    <string name="home_no_source_detail">Adja hozzá a szolgáltatóját, és a Castivio átemeli a csatornáit, filmjeit és sorozatait erre az eszközre. Xtream Codes, M3U hivatkozás vagy MAC-címes aktiválás útján.</string>
+    <string name="home_no_source_detail">Adja hozzá az előfizetését, és a Castivio átemeli a csatornáit, filmjeit és sorozatait erre az eszközre. Xtream Codes, M3U hivatkozás vagy MAC-címes aktiválás útján.</string>
     <string name="home_add_source">Előfizetés hozzáadása</string>
     <string name="home_change_source">Előfizetés hozzáadása vagy módosítása</string>
     <string name="home_settings">Beállítások</string>

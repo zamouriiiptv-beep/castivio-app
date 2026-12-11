@@ -49,7 +49,7 @@
     <string name="search_none_detail">試試少打幾個字，或只輸入名稱的一部分。</string>
     <string name="search_clear">清除</string>
     <string name="home_no_source_title">尚未新增訂閱</string>
-    <string name="home_no_source_detail">新增你的供應商，Castivio 就會把頻道、電影和影集匯入這台裝置。支援 Xtream Codes、M3U 連結或 MAC 位址啟用。</string>
+    <string name="home_no_source_detail">新增你的訂閱，Castivio 就會把頻道、電影和影集匯入這台裝置。支援 Xtream Codes、M3U 連結或 MAC 位址啟用。</string>
     <string name="home_add_source">新增訂閱</string>
     <string name="home_change_source">新增或更換訂閱</string>
     <string name="home_settings">設定</string>

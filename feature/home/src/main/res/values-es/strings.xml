@@ -53,7 +53,7 @@
     <string name="search_none_detail">Prueba con menos letras, o con parte del nombre en lugar del nombre completo.</string>
     <string name="search_clear">Borrar</string>
     <string name="home_no_source_title">Aún no hay suscripción</string>
-    <string name="home_no_source_detail">Añade tu proveedor y Castivio importará sus canales, películas y series a este dispositivo. Xtream Codes, un enlace M3U o activación por dirección MAC.</string>
+    <string name="home_no_source_detail">Añade tu suscripción y Castivio importará sus canales, películas y series a este dispositivo. Xtream Codes, un enlace M3U o activación por dirección MAC.</string>
     <string name="home_add_source">Añadir suscripción</string>
     <string name="home_change_source">Añadir o cambiar la suscripción</string>
     <string name="home_settings">Ajustes</string>

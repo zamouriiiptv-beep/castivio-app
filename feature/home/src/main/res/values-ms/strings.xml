@@ -49,7 +49,7 @@
     <string name="search_none_detail">Cuba huruf yang lebih sedikit, atau sebahagian nama sahaja.</string>
     <string name="search_clear">Kosongkan</string>
     <string name="home_no_source_title">Belum ada langganan</string>
-    <string name="home_no_source_detail">Tambah pembekal anda dan Castivio akan mengimport saluran, filem serta sirinya ke peranti ini. Melalui Xtream Codes, pautan M3U, atau pengaktifan dengan alamat MAC.</string>
+    <string name="home_no_source_detail">Tambah langganan anda dan Castivio akan mengimport saluran, filem serta sirinya ke peranti ini. Melalui Xtream Codes, pautan M3U, atau pengaktifan dengan alamat MAC.</string>
     <string name="home_add_source">Tambah langganan</string>
     <string name="home_change_source">Tambah atau tukar langganan</string>
     <string name="home_settings">Tetapan</string>

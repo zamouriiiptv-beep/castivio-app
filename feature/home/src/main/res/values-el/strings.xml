@@ -51,7 +51,7 @@
     <string name="search_none_detail">Δοκιμάστε λιγότερα γράμματα ή ένα μέρος του ονόματος αντί για ολόκληρο.</string>
     <string name="search_clear">Καθαρισμός</string>
     <string name="home_no_source_title">Δεν υπάρχει συνδρομή ακόμη</string>
-    <string name="home_no_source_detail">Προσθέστε τον πάροχό σας και το Castivio θα εισαγάγει τα κανάλια, τις ταινίες και τις σειρές του σε αυτή τη συσκευή. Μέσω Xtream Codes, συνδέσμου M3U ή ενεργοποίησης με διεύθυνση MAC.</string>
+    <string name="home_no_source_detail">Προσθέστε τη συνδρομή σας και το Castivio θα εισαγάγει τα κανάλια, τις ταινίες και τις σειρές της σε αυτή τη συσκευή. Μέσω Xtream Codes, συνδέσμου M3U ή ενεργοποίησης με διεύθυνση MAC.</string>
     <string name="home_add_source">Προσθήκη συνδρομής</string>
     <string name="home_change_source">Προσθήκη ή αλλαγή συνδρομής</string>
     <string name="home_settings">Ρυθμίσεις</string>

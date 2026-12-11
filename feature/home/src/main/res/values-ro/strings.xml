@@ -53,7 +53,7 @@
     <string name="search_none_detail">Încercați mai puține litere sau o parte din denumire în loc de toată.</string>
     <string name="search_clear">Șterge</string>
     <string name="home_no_source_title">Încă niciun abonament</string>
-    <string name="home_no_source_detail">Adăugați furnizorul dvs. și Castivio îi aduce canalele, filmele și serialele pe acest dispozitiv. Prin Xtream Codes, un link M3U sau activare cu adresa MAC.</string>
+    <string name="home_no_source_detail">Adăugați abonamentul dvs. și Castivio îi aduce canalele, filmele și serialele pe acest dispozitiv. Prin Xtream Codes, un link M3U sau activare cu adresa MAC.</string>
     <string name="home_add_source">Adaugă un abonament</string>
     <string name="home_change_source">Adaugă sau schimbă abonamentul</string>
     <string name="home_settings">Setări</string>

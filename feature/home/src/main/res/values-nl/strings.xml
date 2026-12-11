@@ -51,7 +51,7 @@
     <string name="search_none_detail">Probeer minder letters, of een deel van de naam in plaats van de hele naam.</string>
     <string name="search_clear">Wissen</string>
     <string name="home_no_source_title">Nog geen abonnement</string>
-    <string name="home_no_source_detail">Voeg je provider toe en Castivio importeert de zenders, films en series naar dit apparaat. Xtream Codes, een M3U-link of activering via MAC-adres.</string>
+    <string name="home_no_source_detail">Voeg je abonnement toe en Castivio importeert de zenders, films en series naar dit apparaat. Xtream Codes, een M3U-link of activering via MAC-adres.</string>
     <string name="home_add_source">Abonnement toevoegen</string>
     <string name="home_change_source">Abonnement toevoegen of wijzigen</string>
     <string name="home_settings">Instellingen</string>

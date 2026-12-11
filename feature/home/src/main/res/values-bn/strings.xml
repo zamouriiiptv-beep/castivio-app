@@ -51,7 +51,7 @@
     <string name="search_none_detail">কম অক্ষর দিয়ে দেখুন, কিংবা পুরো নামের বদলে তার একটি অংশ।</string>
     <string name="search_clear">মুছুন</string>
     <string name="home_no_source_title">এখনও কোনো সাবস্ক্রিপশন নেই</string>
-    <string name="home_no_source_detail">আপনার সরবরাহকারী যোগ করুন, Castivio তার চ্যানেল, সিনেমা ও সিরিজ এই ডিভাইসে নিয়ে আসবে। Xtream Codes, M3U লিংক, অথবা MAC ঠিকানা দিয়ে সক্রিয়করণ।</string>
+    <string name="home_no_source_detail">আপনার সাবস্ক্রিপশন যোগ করুন, Castivio তার চ্যানেল, সিনেমা ও সিরিজ এই ডিভাইসে নিয়ে আসবে। Xtream Codes, M3U লিংক, অথবা MAC ঠিকানা দিয়ে সক্রিয়করণ।</string>
     <string name="home_add_source">সাবস্ক্রিপশন যোগ করুন</string>
     <string name="home_change_source">সাবস্ক্রিপশন যোগ বা পরিবর্তন করুন</string>
     <string name="home_settings">সেটিংস</string>

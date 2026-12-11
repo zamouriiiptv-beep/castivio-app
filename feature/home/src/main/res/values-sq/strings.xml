@@ -51,7 +51,7 @@
     <string name="search_none_detail">Provoni më pak shkronja, ose një pjesë të emrit në vend të tij të plotë.</string>
     <string name="search_clear">Pastro</string>
     <string name="home_no_source_title">Ende pa abonim</string>
-    <string name="home_no_source_detail">Shtoni ofruesin tuaj dhe Castivio i sjell kanalet, filmat dhe serialet e tij në këtë pajisje. Me Xtream Codes, një lidhje M3U, ose aktivizim me adresë MAC.</string>
+    <string name="home_no_source_detail">Shtoni abonimin tuaj dhe Castivio i sjell kanalet, filmat dhe serialet e tij në këtë pajisje. Me Xtream Codes, një lidhje M3U, ose aktivizim me adresë MAC.</string>
     <string name="home_add_source">Shto një abonim</string>
     <string name="home_change_source">Shto ose ndrysho abonimin</string>
     <string name="home_settings">Cilësimet</string>

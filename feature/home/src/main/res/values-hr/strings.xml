@@ -53,7 +53,7 @@
     <string name="search_none_detail">Pokušajte s manje slova ili s dijelom naziva umjesto cijelog.</string>
     <string name="search_clear">Očisti</string>
     <string name="home_no_source_title">Još nema pretplate</string>
-    <string name="home_no_source_detail">Dodajte svog davatelja i Castivio će njegove kanale, filmove i serije prenijeti na ovaj uređaj. Putem Xtream Codes, M3U poveznice ili aktivacije MAC adresom.</string>
+    <string name="home_no_source_detail">Dodajte svoju pretplatu i Castivio će njezine kanale, filmove i serije prenijeti na ovaj uređaj. Putem Xtream Codes, M3U poveznice ili aktivacije MAC adresom.</string>
     <string name="home_add_source">Dodaj pretplatu</string>
     <string name="home_change_source">Dodaj ili promijeni pretplatu</string>
     <string name="home_settings">Postavke</string>

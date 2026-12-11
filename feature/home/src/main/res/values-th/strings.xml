@@ -49,7 +49,7 @@
     <string name="search_none_detail">ลองใช้ตัวอักษรน้อยลง หรือใช้เพียงบางส่วนของชื่อแทนชื่อเต็ม</string>
     <string name="search_clear">ล้าง</string>
     <string name="home_no_source_title">ยังไม่มีการสมัครใช้บริการ</string>
-    <string name="home_no_source_detail">เพิ่มผู้ให้บริการของคุณ แล้ว Castivio จะนำเข้าช่อง ภาพยนตร์ และซีรีส์มาไว้ในอุปกรณ์นี้ ผ่าน Xtream Codes ลิงก์ M3U หรือการเปิดใช้งานด้วยที่อยู่ MAC</string>
+    <string name="home_no_source_detail">เพิ่มการสมัครสมาชิกของคุณ แล้ว Castivio จะนำเข้าช่อง ภาพยนตร์ และซีรีส์มาไว้ในอุปกรณ์นี้ ผ่าน Xtream Codes ลิงก์ M3U หรือการเปิดใช้งานด้วยที่อยู่ MAC</string>
     <string name="home_add_source">เพิ่มการสมัคร</string>
     <string name="home_change_source">เพิ่มหรือเปลี่ยนการสมัคร</string>
     <string name="home_settings">การตั้งค่า</string>

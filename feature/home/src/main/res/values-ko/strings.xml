@@ -49,7 +49,7 @@
     <string name="search_none_detail">글자 수를 줄이거나 이름 전체 대신 일부만 입력해 보세요.</string>
     <string name="search_clear">지우기</string>
     <string name="home_no_source_title">아직 구독이 없습니다</string>
-    <string name="home_no_source_detail">공급자를 추가하면 Castivio가 채널, 영화, 시리즈를 이 기기로 가져옵니다. Xtream Codes, M3U 링크 또는 MAC 주소 활성화를 지원합니다.</string>
+    <string name="home_no_source_detail">구독을 추가하면 Castivio가 채널, 영화, 시리즈를 이 기기로 가져옵니다. Xtream Codes, M3U 링크 또는 MAC 주소 활성화를 지원합니다.</string>
     <string name="home_add_source">구독 추가</string>
     <string name="home_change_source">구독 추가 또는 변경</string>
     <string name="home_settings">설정</string>

@@ -51,7 +51,7 @@
     <string name="search_none_detail">Subukan ang mas kaunting titik, o bahagi ng pangalan sa halip na buo.</string>
     <string name="search_clear">I-clear</string>
     <string name="home_no_source_title">Wala pang subscription</string>
-    <string name="home_no_source_detail">Idagdag ang provider mo at iaangkat ng Castivio ang mga channel, pelikula, at serye nito sa device na ito. Sa pamamagitan ng Xtream Codes, M3U link, o pag-activate gamit ang MAC address.</string>
+    <string name="home_no_source_detail">Idagdag ang subscription mo at iaangkat ng Castivio ang mga channel, pelikula, at serye nito sa device na ito. Sa pamamagitan ng Xtream Codes, M3U link, o pag-activate gamit ang MAC address.</string>
     <string name="home_add_source">Magdagdag ng subscription</string>
     <string name="home_change_source">Magdagdag o magpalit ng subscription</string>
     <string name="home_settings">Mga Setting</string>

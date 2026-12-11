@@ -49,7 +49,7 @@
     <string name="search_none_detail">Hãy thử ít ký tự hơn, hoặc một phần của tên thay vì cả tên.</string>
     <string name="search_clear">Xóa</string>
     <string name="home_no_source_title">Chưa có thuê bao</string>
-    <string name="home_no_source_detail">Thêm nhà cung cấp và Castivio sẽ nhập kênh, phim lẻ và phim bộ của họ vào thiết bị này. Qua Xtream Codes, liên kết M3U, hoặc kích hoạt bằng địa chỉ MAC.</string>
+    <string name="home_no_source_detail">Thêm gói đăng ký của bạn và Castivio sẽ nhập kênh, phim lẻ và phim bộ của gói vào thiết bị này. Qua Xtream Codes, liên kết M3U, hoặc kích hoạt bằng địa chỉ MAC.</string>
     <string name="home_add_source">Thêm thuê bao</string>
     <string name="home_change_source">Thêm hoặc đổi thuê bao</string>
     <string name="home_settings">Cài đặt</string>

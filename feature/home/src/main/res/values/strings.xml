@@ -71,7 +71,7 @@
     <!-- Shown before any provider is configured: the one screen that has to lead
          somewhere, because nothing else on Home can work until it does. -->
     <string name="home_no_source_title">No subscription yet</string>
-    <string name="home_no_source_detail">Add your provider and Castivio imports its channels, films and series onto this device. Xtream Codes, an M3U link, or activation by MAC address.</string>
+    <string name="home_no_source_detail">Add your subscription and Castivio imports its channels, films and series onto this device. Xtream Codes, an M3U link, or activation by MAC address.</string>
     <string name="home_add_source">Add a subscription</string>
     <string name="home_change_source">Add or change subscription</string>
     <string name="home_settings">Settings</string>

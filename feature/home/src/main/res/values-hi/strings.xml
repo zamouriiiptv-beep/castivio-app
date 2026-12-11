@@ -51,7 +51,7 @@
     <string name="search_none_detail">कम अक्षर आज़माएँ, या पूरे नाम की जगह उसका कुछ हिस्सा।</string>
     <string name="search_clear">साफ़ करें</string>
     <string name="home_no_source_title">अभी कोई सदस्यता नहीं</string>
-    <string name="home_no_source_detail">अपना प्रदाता जोड़ें और Castivio उसके चैनल, फ़िल्में और सीरीज़ इस डिवाइस पर ले आएगा। Xtream Codes, M3U लिंक, या MAC पते से सक्रियण।</string>
+    <string name="home_no_source_detail">अपनी सदस्यता जोड़ें और Castivio उसके चैनल, फ़िल्में और सीरीज़ इस डिवाइस पर ले आएगा। Xtream Codes, M3U लिंक, या MAC पते से सक्रियण।</string>
     <string name="home_add_source">सदस्यता जोड़ें</string>
     <string name="home_change_source">सदस्यता जोड़ें या बदलें</string>
     <string name="home_settings">सेटिंग्स</string>

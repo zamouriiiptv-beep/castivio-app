@@ -51,7 +51,7 @@
     <string name="search_none_detail">Kokeile vähempiä kirjaimia tai osaa nimestä koko nimen sijaan.</string>
     <string name="search_clear">Tyhjennä</string>
     <string name="home_no_source_title">Ei vielä tilausta</string>
-    <string name="home_no_source_detail">Lisää palveluntarjoajasi, niin Castivio tuo sen kanavat, elokuvat ja sarjat tälle laitteelle. Xtream Codesin, M3U-linkin tai MAC-osoiteaktivoinnin kautta.</string>
+    <string name="home_no_source_detail">Lisää tilauksesi, niin Castivio tuo sen kanavat, elokuvat ja sarjat tälle laitteelle. Xtream Codesin, M3U-linkin tai MAC-osoiteaktivoinnin kautta.</string>
     <string name="home_add_source">Lisää tilaus</string>
     <string name="home_change_source">Lisää tai vaihda tilaus</string>
     <string name="home_settings">Asetukset</string>

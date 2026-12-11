@@ -51,7 +51,7 @@
     <string name="search_none_detail">Daha az harf deneyin ya da adın tamamı yerine bir parçasını yazın.</string>
     <string name="search_clear">Temizle</string>
     <string name="home_no_source_title">Henüz abonelik yok</string>
-    <string name="home_no_source_detail">Sağlayıcınızı ekleyin, Castivio kanallarını, filmlerini ve dizilerini bu cihaza aktarsın. Xtream Codes, M3U bağlantısı ya da MAC adresiyle etkinleştirme.</string>
+    <string name="home_no_source_detail">Aboneliğinizi ekleyin, Castivio kanallarını, filmlerini ve dizilerini bu cihaza aktarsın. Xtream Codes, M3U bağlantısı ya da MAC adresiyle etkinleştirme.</string>
     <string name="home_add_source">Abonelik ekle</string>
     <string name="home_change_source">Abonelik ekle veya değiştir</string>
     <string name="home_settings">Ayarlar</string>

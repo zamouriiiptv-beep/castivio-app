@@ -51,7 +51,7 @@
     <string name="search_none_detail">Prova färre bokstäver, eller en del av namnet i stället för hela.</string>
     <string name="search_clear">Rensa</string>
     <string name="home_no_source_title">Inget abonnemang än</string>
-    <string name="home_no_source_detail">Lägg till din leverantör så hämtar Castivio in dess kanaler, filmer och serier på den här enheten. Via Xtream Codes, en M3U-länk eller aktivering med MAC-adress.</string>
+    <string name="home_no_source_detail">Lägg till ditt abonnemang så hämtar Castivio in dess kanaler, filmer och serier på den här enheten. Via Xtream Codes, en M3U-länk eller aktivering med MAC-adress.</string>
     <string name="home_add_source">Lägg till abonnemang</string>
     <string name="home_change_source">Lägg till eller byt abonnemang</string>
     <string name="home_settings">Inställningar</string>

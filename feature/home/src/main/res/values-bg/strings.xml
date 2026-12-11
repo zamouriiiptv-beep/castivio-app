@@ -51,7 +51,7 @@
     <string name="search_none_detail">Опитайте с по-малко букви или с част от името вместо цялото.</string>
     <string name="search_clear">Изчистване</string>
     <string name="home_no_source_title">Още няма абонамент</string>
-    <string name="home_no_source_detail">Добавете своя доставчик и Castivio ще внесе каналите, филмите и сериалите му на това устройство. Чрез Xtream Codes, връзка M3U или активиране с MAC адрес.</string>
+    <string name="home_no_source_detail">Добавете своя абонамент и Castivio ще внесе каналите, филмите и сериалите му на това устройство. Чрез Xtream Codes, връзка M3U или активиране с MAC адрес.</string>
     <string name="home_add_source">Добавяне на абонамент</string>
     <string name="home_change_source">Добавяне или смяна на абонамент</string>
     <string name="home_settings">Настройки</string>

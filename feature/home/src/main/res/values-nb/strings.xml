@@ -51,7 +51,7 @@
     <string name="search_none_detail">Prøv færre bokstaver, eller en del av navnet i stedet for hele.</string>
     <string name="search_clear">Tøm</string>
     <string name="home_no_source_title">Ingen abonnement ennå</string>
-    <string name="home_no_source_detail">Legg til leverandøren din, så henter Castivio kanalene, filmene og seriene inn på denne enheten. Via Xtream Codes, en M3U-lenke eller aktivering med MAC-adresse.</string>
+    <string name="home_no_source_detail">Legg til abonnementet ditt, så henter Castivio kanalene, filmene og seriene inn på denne enheten. Via Xtream Codes, en M3U-lenke eller aktivering med MAC-adresse.</string>
     <string name="home_add_source">Legg til abonnement</string>
     <string name="home_change_source">Legg til eller bytt abonnement</string>
     <string name="home_settings">Innstillinger</string>

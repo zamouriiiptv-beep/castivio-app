@@ -55,7 +55,7 @@
     <string name="search_none_detail">Попробуйте меньше букв или часть названия вместо целого.</string>
     <string name="search_clear">Очистить</string>
     <string name="home_no_source_title">Подписки пока нет</string>
-    <string name="home_no_source_detail">Добавьте провайдера, и Castivio перенесёт его каналы, фильмы и сериалы на это устройство. Xtream Codes, ссылка M3U или активация по MAC-адресу.</string>
+    <string name="home_no_source_detail">Добавьте подписку, и Castivio перенесёт её каналы, фильмы и сериалы на это устройство. Xtream Codes, ссылка M3U или активация по MAC-адресу.</string>
     <string name="home_add_source">Добавить подписку</string>
     <string name="home_change_source">Добавить или сменить подписку</string>
     <string name="home_settings">Настройки</string>

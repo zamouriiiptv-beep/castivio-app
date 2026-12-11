@@ -55,7 +55,7 @@
     <string name="search_none_detail">Спробуйте менше літер або частину назви замість повної.</string>
     <string name="search_clear">Очистити</string>
     <string name="home_no_source_title">Передплати ще немає</string>
-    <string name="home_no_source_detail">Додайте провайдера, і Castivio перенесе його канали, фільми та серіали на цей пристрій. Xtream Codes, посилання M3U або активація за MAC-адресою.</string>
+    <string name="home_no_source_detail">Додайте підписку, і Castivio перенесе її канали, фільми та серіали на цей пристрій. Xtream Codes, посилання M3U або активація за MAC-адресою.</string>
     <string name="home_add_source">Додати передплату</string>
     <string name="home_change_source">Додати або змінити передплату</string>
     <string name="home_settings">Параметри</string>
