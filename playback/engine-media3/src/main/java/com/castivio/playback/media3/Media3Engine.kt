@@ -713,7 +713,9 @@ class Media3Engine(
         // fills either yet, so today both are empty and the platform's default agent is
         // sent, as before.
         val agent = media.headers.entries.firstOrNull { it.key.equals(USER_AGENT, ignoreCase = true) }
-        http.setUserAgent(media.userAgent ?: agent?.value)
+        // Never OkHttp's own agent (owner, 2026-12-11): a provider refused every film with its private code 460 to this
+        // engine while it served the same films to other players, and the catalogue -- asked with the app's agent -- loads.
+        http.setUserAgent(media.userAgent ?: agent?.value ?: DEFAULT_USER_AGENT)
         http.setDefaultRequestProperties(media.headers.filterKeys { !it.equals(USER_AGENT, ignoreCase = true) })
 
         val item = MediaItem.Builder()
@@ -2055,6 +2057,9 @@ class Media3Engine(
             displayed?.takeIf { it > 0 } ?: coded?.takeIf { it > 0 }
 
         const val USER_AGENT = "User-Agent"
+
+        /** The agent the catalogue is asked with (see NetworkingModule), so a provider sees one player, not two. */
+        const val DEFAULT_USER_AGENT = "Castivio/1.0 (Android TV)"
 
         /**
          * Short on purpose, and shorter than the fallback deadline.
