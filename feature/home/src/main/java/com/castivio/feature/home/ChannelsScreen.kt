@@ -4031,12 +4031,25 @@ private fun PackageHeadingIcon(
 /** The mark before a heading, against the row's height; a channel's logo there is wider than tall, as on its own row. */
 private const val HEADING_MARK_OF_ROW = 0.5f
 private const val HEADING_LOGO_ASPECT = 1.6f
-/** A provider's leading country/group code, e.g. "FR|", "US|" or "UK|". */
-private val COUNTRY_GROUP_PREFIX = Regex("^[A-Za-z0-9_-]{2,12}\\s*\\|\\s*", RegexOption.IGNORE_CASE)
+/**
+ * A provider's leading country/group code, in the shapes providers write it (owner, 2026-12-11): "FR|", "|FR|", "[FR]",
+ * "FR:" and "FR -".
+ *
+ * The bar and the brackets take any short code, as they always have; the colon and the dash take only two to four letters,
+ * because a channel's own name can start with a short word and a dash ("M6 - ...") and that is not a country.
+ */
+private val COUNTRY_GROUP_PREFIX = Regex(
+    "^\\s*(?:\\|?[A-Za-z0-9_-]{2,12}\\s*\\||\\[[A-Za-z0-9_-]{2,12}]|[A-Za-z]{2,4}\\s*:|[A-Za-z]{2,4}\\s+-)\\s*",
+    RegexOption.IGNORE_CASE,
+)
 
 /** The full provider title in All Channels; the shortened title only inside a bouquet. */
-private fun displayChannelTitle(title: String, hideCountryPrefix: Boolean): String =
-    if (hideCountryPrefix) title.replaceFirst(COUNTRY_GROUP_PREFIX, "") else title
+internal fun displayChannelTitle(title: String, hideCountryPrefix: Boolean): String {
+    if (!hideCountryPrefix) return title
+    val shortened = title.replaceFirst(COUNTRY_GROUP_PREFIX, "")
+    // A title that is nothing but its code keeps it: an empty row says less than "FR|".
+    return shortened.ifBlank { title }
+}
 
 /** Stable across a re-import, unlike any group id, so these rows never re-animate. */
 private const val RAIL_ALL = "castivio.rail.all"
