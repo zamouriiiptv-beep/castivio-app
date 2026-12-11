@@ -3,7 +3,7 @@ package com.castivio.domain
 /**
  * The country or language a provider's bouquet is tagged with: `EN` of `|EN| WAR`, of `[FR] Cinéma`, of `NL - Kinderen`, and of
  * `VOD - NETFLIX [ES]`, where the tag closes the name rather than opening it (owner, 2026-12-02, 2026-12-11). Two or three
- * capitals, closed by a bar or a bracket, or followed by a dash; not a colon, because *IT: Chapter Two* is a film and `IT` its
+ * capitals, closed by a bar or a bracket, or followed by a dash or a symbol (`FR ★ `, `ES ✪ `, `BE ❖ `); not a colon, because *IT: Chapter Two* is a film and `IT` its
  * name. Null for a bouquet that has none.
  */
 fun languageTagOf(name: String): String? =
@@ -28,7 +28,7 @@ fun titleInBouquet(title: String, countryBouquet: Boolean): String {
 }
 
 private val HEAD_TAG =
-    Regex("""^\s*(?:[|\[(]\s*([A-Z]{2,3})\s*[|\])]|([A-Z]{2,3})\s*\||([A-Z]{2,3})\s+[-–—])\s*""")
+    Regex("""^\s*(?:[|\[(]\s*([A-Z]{2,3})\s*[|\])]|([A-Z]{2,3})\s*\||([A-Z]{2,3})\s+[-–—]|([A-Z]{2,3})\s*[\p{So}•·])\s*""")
 
 /** A bouquet's tag at the end of its name, in a bracket or between bars: `VOD - NETFLIX [ES]`. */
 private val TAIL_TAG = Regex("""\s*[|\[(]\s*([A-Z]{2,3})\s*[|\])]\s*$""")

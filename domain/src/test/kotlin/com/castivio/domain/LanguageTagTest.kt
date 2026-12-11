@@ -15,6 +15,8 @@ class LanguageTagTest {
         assertEquals("NL", languageTagOf("NL - Kinderen"))
         assertEquals("ES", languageTagOf("VOD - NETFLIX [ES]"))
         assertEquals("ES", languageTagOf("|ES| ✪ MOVISTAR + SERIES"))
+        assertEquals("FR", languageTagOf("FR ◉ NETFLIX"))
+        assertEquals("BE", languageTagOf("BE ❖ DAZN"))
     }
 
     @Test
@@ -34,6 +36,8 @@ class LanguageTagTest {
         assertEquals("The Irishman (2019)", titleInBouquet("NF - The Irishman (2019)", countryBouquet = true))
         assertEquals("Riot Police (2020)", titleInBouquet("Riot Police (2020) ES", countryBouquet = true))
         assertEquals("Blue Lights (2023)", titleInBouquet("Blue Lights (2023) ES ..", countryBouquet = true))
+        assertEquals("La Révolte", titleInBouquet("FR ★ La Révolte", countryBouquet = true))
+        assertEquals("The Outpost - 2020 [HD]", titleInBouquet("ES ★ The Outpost - 2020 [HD]", countryBouquet = true))
     }
 
     @Test

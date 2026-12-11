@@ -16,6 +16,7 @@ class ChannelTitlePrefixTest {
         assertEquals("France 2", inBouquet("FR: France 2"))
         assertEquals("Canal+", inBouquet("FR - Canal+"))
         assertEquals("MBC", inBouquet("AR: MBC"))
+        assertEquals("DAZN PPV 1:", inBouquet("BE ★ DAZN PPV 1:"))
     }
 
     @Test

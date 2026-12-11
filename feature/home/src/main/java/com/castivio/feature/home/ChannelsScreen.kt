@@ -4033,13 +4033,13 @@ private const val HEADING_MARK_OF_ROW = 0.5f
 private const val HEADING_LOGO_ASPECT = 1.6f
 /**
  * A provider's leading country/group code, in the shapes providers write it (owner, 2026-12-11): "FR|", "|FR|", "[FR]",
- * "FR:" and "FR -".
+ * "FR:", "FR -" and a code before a symbol, "BE ★ ".
  *
  * The bar and the brackets take any short code, as they always have; the colon and the dash take only two to four letters,
  * because a channel's own name can start with a short word and a dash ("M6 - ...") and that is not a country.
  */
 private val COUNTRY_GROUP_PREFIX = Regex(
-    "^\\s*(?:\\|?[A-Za-z0-9_-]{2,12}\\s*\\||\\[[A-Za-z0-9_-]{2,12}]|[A-Za-z]{2,4}\\s*:|[A-Za-z]{2,4}\\s+-)\\s*",
+    "^\\s*(?:\\|?[A-Za-z0-9_-]{2,12}\\s*\\||\\[[A-Za-z0-9_-]{2,12}]|[A-Za-z]{2,4}\\s*:|[A-Za-z]{2,4}\\s+-|[A-Za-z]{2,4}\\s*[\\p{So}•·])\\s*",
     RegexOption.IGNORE_CASE,
 )
 
