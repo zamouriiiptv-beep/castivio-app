@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -67,7 +67,9 @@ fun Modifier.castivioStage(metrics: CastivioMetrics): Modifier =
     castivioStage(metrics.edge, metrics.stageTop, metrics.stageBottom)
 
 private fun Modifier.castivioStage(edge: Dp, top: Dp, bottom: Dp): Modifier = composed {
-    val insets = WindowInsets.safeDrawing.asPaddingValues()
+    // The display's cut-out alone, as Home reads it (owner, 2026-12-11, video): the navigation bar is hidden and comes
+    // back over the screen with the keyboard, and a margin that counted it moved the header sideways as the keys opened.
+    val insets = WindowInsets.displayCutout.asPaddingValues()
     val direction = LocalLayoutDirection.current
 
     padding(
@@ -84,7 +86,9 @@ private fun Modifier.castivioStage(edge: Dp, top: Dp, bottom: Dp): Modifier = co
  * on each side -- puts the logo and the clock where Home draws them. Only the header moves; what is under it does not.
  */
 fun Modifier.castivioHomeHeaderInset(metrics: CastivioMetrics): Modifier = composed {
-    val insets = WindowInsets.safeDrawing.asPaddingValues()
+    // The display's cut-out alone, as Home reads it (owner, 2026-12-11, video): the navigation bar is hidden and comes
+    // back over the screen with the keyboard, and a margin that counted it moved the header sideways as the keys opened.
+    val insets = WindowInsets.displayCutout.asPaddingValues()
     val direction = LocalLayoutDirection.current
     padding(
         start = minOf(metrics.edge, insets.calculateStartPadding(direction)),
