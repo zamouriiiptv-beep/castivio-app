@@ -422,7 +422,8 @@ private fun ShowInfo(show: SeriesSummary, state: ShowState, m: CatalogMetrics, t
                     textAlign = startEdgeAlign(show.title),
                     modifier = Modifier.weight(1f),
                 )
-                PageBack(onClose, Modifier.focusRequester(backFocus))
+                // The arrow points as every Arabic way back does (owner, 2026-12-11), not at the edge it sits by.
+                PageBack(onClose, Modifier.focusRequester(backFocus), atEnd = false)
             }
             val panelShape = RoundedCornerShape(Radius.md)
             Column(
@@ -547,8 +548,7 @@ private fun ShowTop(
                         textAlign = startEdgeAlign(show.title),
                         modifier = Modifier.weight(1f),
                     )
-                    // The arrow points the reader's way (owner, 2026-12-11), on a page laid out as in every other language.
-                    CompositionLocalProvider(LocalLayoutDirection provides reading) { PageBack(onBack) }
+                    PageBack(onBack)
                 }
                 ShowFacts(state, waiting, m)
                 // The film page's order: the facts, the two buttons, then the plot (details-backdrop-ar.html).

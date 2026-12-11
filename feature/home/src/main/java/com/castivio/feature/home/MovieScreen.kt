@@ -453,10 +453,7 @@ fun MovieScreen(
         // The way back sits in the top corner opposite the poster, as the reference has it: at the end of
         // the name's row beside the poster, and in the page's corner when the page is a column. The show's page
         // draws the same arrow in the same corner: `PageBack` is the one function that draws it.
-        val back: @Composable (Modifier) -> Unit = { backModifier ->
-            // The arrow points the reader's way (owner, 2026-12-11), on a page laid out as in every other language.
-            CompositionLocalProvider(LocalLayoutDirection provides reading) { PageBack(onBack, backModifier) }
-        }
+        val back: @Composable (Modifier) -> Unit = { backModifier -> PageBack(onBack, backModifier) }
 
         // The film's wide picture behind the whole page, under its scrim -- the show's page's own (`ShowBackdrop`,
         // design/mockups/details-backdrop-ar.html). Nothing until it comes; the page never waits for it.

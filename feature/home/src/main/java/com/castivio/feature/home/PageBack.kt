@@ -11,11 +11,11 @@ import com.castivio.core.design.components.CastivioBackButton
  * The button is the application's one way back (owner, 2026-12-04, `design/mockups/back-unified-ar.png`).
  */
 @Composable
-internal fun PageBack(onBack: () -> Unit, modifier: Modifier = Modifier) {
+internal fun PageBack(onBack: () -> Unit, modifier: Modifier = Modifier, atEnd: Boolean = true) {
     CastivioBackButton(
         contentDescription = stringResource(R.string.show_back),
         onClick = onBack,
         modifier = modifier,
-        atEnd = true,
+        atEnd = atEnd,
     )
 }
