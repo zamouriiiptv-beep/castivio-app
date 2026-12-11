@@ -33,17 +33,23 @@ enum class StreamQuality(val label: String) {
          *
          * | lines | class |
          * |---|---|
-         * | 2160 and up | 4K |
-         * | 1080 and up | FHD |
-         * | 720 and up | HD |
+         * | 2140 and up | 4K |
+         * | 1070 and up | FHD |
+         * | 712 and up | HD |
          * | anything less | SD |
+         *
+         * **A cropped film keeps its class.** A cinema transfer trims a few pixels off each side as
+         * well as the top and bottom: 4K arrives as 3832x1736, full HD as 1916x800. At exactly
+         * 2160 lines that 4K film read 2155 and wore an FHD badge (owner, 2026-12-11), so each
+         * boundary sits 1% under its nominal line count -- room for a crop, nowhere near the
+         * next class down.
          */
         fun of(frame: FrameSize): StreamQuality {
             val lines = maxOf(frame.height, frame.width * 9 / 16)
             return when {
-                lines >= 2_160 -> UHD
-                lines >= 1_080 -> FHD
-                lines >= 720 -> HD
+                lines >= 2_140 -> UHD
+                lines >= 1_070 -> FHD
+                lines >= 712 -> HD
                 else -> SD
             }
         }

@@ -41,12 +41,12 @@ class StreamQualityTest {
 
     @Test
     fun `the boundaries are inclusive at the line count`() {
-        assertEquals(StreamQuality.UHD, quality(3840, 2160))
-        assertEquals(StreamQuality.FHD, quality(3000, 2159 * 1))
-        assertEquals(StreamQuality.FHD, quality(1920, 1080))
-        assertEquals(StreamQuality.HD, quality(1920 - 8, 1079))
-        assertEquals(StreamQuality.HD, quality(1280, 720))
-        assertEquals(StreamQuality.SD, quality(1270, 719))
+        assertEquals(StreamQuality.UHD, quality(3840, 2140))
+        assertEquals(StreamQuality.FHD, quality(3000, 2139))
+        assertEquals(StreamQuality.FHD, quality(1902, 1070))
+        assertEquals(StreamQuality.HD, quality(1900, 1069))
+        assertEquals(StreamQuality.HD, quality(1266, 712))
+        assertEquals(StreamQuality.SD, quality(1260, 711))
     }
 
     @Test
@@ -60,5 +60,12 @@ class StreamQualityTest {
         assertNull(StreamQuality.named("ULTRA"))
         assertNull(StreamQuality.named(null))
         assertNull(StreamQuality.named(""))
+    }
+
+    @Test
+    fun `a cropped cinema transfer keeps its class`() {
+        assertEquals("3832x1736 is 4K", StreamQuality.UHD, quality(3832, 1736))
+        assertEquals("1916x800 is full HD", StreamQuality.FHD, quality(1916, 800))
+        assertEquals("1276x536 is HD", StreamQuality.HD, quality(1276, 536))
     }
 }
