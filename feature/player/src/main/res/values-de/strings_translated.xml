@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Keiner der Player kann diese Kodierung lesen. Probiere eine andere Quelle.</string>
     <string name="player_drm_title">Geschützter Inhalt</string>
     <string name="player_drm_detail">Diese Quelle braucht einen Schutz, den dieses Gerät nicht unterstützt.</string>
-    <string name="player_network_title">Quelle nicht erreichbar</string>
-    <string name="player_network_detail">Unter dieser Adresse antwortet nichts. Prüfe deine Verbindung.</string>
+    <string name="player_network_title">Keine Verbindung</string>
+    <string name="player_network_detail">Prüfe, ob du mit dem Internet verbunden bist, und versuche es erneut.</string>
     <string name="player_not_found_title">Unter dieser Adresse ist nichts</string>
     <string name="player_provider_busy_title">Gerade nicht bei deinem Anbieter verfügbar</string>
     <string name="player_provider_busy_detail">Der Server deines Anbieters kann das gerade nicht streamen. Der Link stimmt; versuche es bald erneut.</string>

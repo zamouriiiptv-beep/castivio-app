@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Walang player na nakakabasa ng encoding na ito. Sumubok ng ibang source.</string>
     <string name="player_drm_title">Protektadong nilalaman</string>
     <string name="player_drm_detail">Kailangan ng source ng proteksyong hindi sinusuportahan ng device na ito.</string>
-    <string name="player_network_title">Hindi maabot ang source</string>
-    <string name="player_network_detail">Walang sumasagot sa address na ito. Tingnan ang koneksyon.</string>
+    <string name="player_network_title">Hindi makakonekta</string>
+    <string name="player_network_detail">Tiyaking nakakonekta ka sa internet, saka subukang muli.</string>
     <string name="player_not_found_title">Walang laman ang address na ito</string>
     <string name="player_provider_busy_title">Hindi available sa provider ngayon</string>
     <string name="player_provider_busy_detail">Hindi ito ma-broadcast ng server ng provider ngayon. Tama ang link; subukan ulit mamaya.</string>

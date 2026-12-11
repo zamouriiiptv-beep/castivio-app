@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Tiada pemain yang membaca pengekodan ini. Cuba sumber lain.</string>
     <string name="player_drm_title">Kandungan dilindungi</string>
     <string name="player_drm_detail">Sumber memerlukan perlindungan yang tidak disokong peranti ini.</string>
-    <string name="player_network_title">Sumber tidak dapat dicapai</string>
-    <string name="player_network_detail">Tiada siapa menjawab di alamat ini. Semak sambungan.</string>
+    <string name="player_network_title">Tidak dapat bersambung</string>
+    <string name="player_network_detail">Pastikan anda bersambung ke internet, kemudian cuba lagi.</string>
     <string name="player_not_found_title">Tiada apa-apa di alamat ini</string>
     <string name="player_provider_busy_title">Tidak tersedia pada pembekal buat masa ini</string>
     <string name="player_provider_busy_detail">Pelayan pembekal tidak dapat menyiarkannya sekarang. Pautan betul; cuba sebentar lagi.</string>

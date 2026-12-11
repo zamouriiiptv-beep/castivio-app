@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">कोई प्लेयर यह एन्कोडिंग नहीं पढ़ता। कोई और स्रोत आज़माएँ।</string>
     <string name="player_drm_title">सुरक्षित सामग्री</string>
     <string name="player_drm_detail">स्रोत को ऐसी सुरक्षा चाहिए जो यह डिवाइस सपोर्ट नहीं करता।</string>
-    <string name="player_network_title">स्रोत उपलब्ध नहीं</string>
-    <string name="player_network_detail">इस पते पर कोई जवाब नहीं देता। कनेक्शन जाँचें।</string>
+    <string name="player_network_title">कनेक्ट नहीं हो सका</string>
+    <string name="player_network_detail">पक्का करें कि आप इंटरनेट से जुड़े हैं, फिर दोबारा कोशिश करें।</string>
     <string name="player_not_found_title">इस पते पर कुछ नहीं है</string>
     <string name="player_provider_busy_title">अभी प्रदाता के पास उपलब्ध नहीं</string>
     <string name="player_provider_busy_detail">प्रदाता का सर्वर अभी इसे प्रसारित नहीं कर सकता। लिंक सही है; थोड़ी देर बाद कोशिश करें।</string>

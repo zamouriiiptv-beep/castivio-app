@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Geen enkele speler kan deze codering lezen. Probeer een andere bron.</string>
     <string name="player_drm_title">Beveiligde inhoud</string>
     <string name="player_drm_detail">Deze bron vraagt een beveiliging die dit apparaat niet ondersteunt.</string>
-    <string name="player_network_title">Bron niet bereikbaar</string>
-    <string name="player_network_detail">Niets reageerde op dat adres. Controleer je verbinding.</string>
+    <string name="player_network_title">Geen verbinding</string>
+    <string name="player_network_detail">Controleer of je met internet bent verbonden en probeer het opnieuw.</string>
     <string name="player_not_found_title">Niets op dat adres</string>
     <string name="player_provider_busy_title">Nu niet beschikbaar bij je provider</string>
     <string name="player_provider_busy_detail">De server van je provider kan dit nu niet streamen. De link klopt; probeer het straks opnieuw.</string>

@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">কোনো প্লেয়ার এই এনকোডিং পড়তে পারে না। অন্য উৎস চেষ্টা করুন।</string>
     <string name="player_drm_title">সুরক্ষিত বিষয়বস্তু</string>
     <string name="player_drm_detail">উৎসের এমন সুরক্ষা দরকার যা এই ডিভাইস সমর্থন করে না।</string>
-    <string name="player_network_title">উৎসে পৌঁছানো যাচ্ছে না</string>
-    <string name="player_network_detail">এই ঠিকানায় কেউ সাড়া দিচ্ছে না। সংযোগ পরীক্ষা করুন।</string>
+    <string name="player_network_title">সংযোগ করা যায়নি</string>
+    <string name="player_network_detail">আপনি ইন্টারনেটে সংযুক্ত আছেন কিনা নিশ্চিত করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="player_not_found_title">এই ঠিকানায় কিছু নেই</string>
     <string name="player_provider_busy_title">এখন সরবরাহকারীর কাছে উপলব্ধ নয়</string>
     <string name="player_provider_busy_detail">সরবরাহকারীর সার্ভার এখন এটি সম্প্রচার করতে পারছে না। লিংক ঠিক আছে; একটু পরে চেষ্টা করুন।</string>

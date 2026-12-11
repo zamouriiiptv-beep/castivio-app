@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">沒有播放器能讀取此編碼。請嘗試其他來源。</string>
     <string name="player_drm_title">受保護的內容</string>
     <string name="player_drm_detail">此來源需要本裝置不支援的保護。</string>
-    <string name="player_network_title">無法連上來源</string>
-    <string name="player_network_detail">此位址沒有回應。請檢查連線。</string>
+    <string name="player_network_title">無法連線</string>
+    <string name="player_network_detail">請確認你已連上網際網路，然後再試一次。</string>
     <string name="player_not_found_title">此位址沒有內容</string>
     <string name="player_provider_busy_title">供應商目前無法提供</string>
     <string name="player_provider_busy_detail">供應商的伺服器現在無法播出此內容。連結是正確的；請稍後再試。</string>

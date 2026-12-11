@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Mikään soitin ei lue tätä koodausta. Kokeile toista lähdettä.</string>
     <string name="player_drm_title">Suojattu sisältö</string>
     <string name="player_drm_detail">Lähde vaatii suojauksen, jota tämä laite ei tue.</string>
-    <string name="player_network_title">Lähdettä ei tavoiteta</string>
-    <string name="player_network_detail">Tästä osoitteesta ei vastaa kukaan. Tarkista yhteys.</string>
+    <string name="player_network_title">Yhteyttä ei saatu</string>
+    <string name="player_network_detail">Varmista, että olet yhteydessä internetiin, ja yritä uudelleen.</string>
     <string name="player_not_found_title">Tässä osoitteessa ei ole mitään</string>
     <string name="player_provider_busy_title">Ei juuri nyt saatavilla palveluntarjoajalla</string>
     <string name="player_provider_busy_detail">Palveluntarjoajan palvelin ei voi lähettää tätä nyt. Linkki on oikein; yritä hetken päästä.</string>

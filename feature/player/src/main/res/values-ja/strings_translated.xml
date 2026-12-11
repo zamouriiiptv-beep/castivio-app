@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">このエンコードを読めるプレーヤーがありません。別のソースをお試しください。</string>
     <string name="player_drm_title">保護されたコンテンツ</string>
     <string name="player_drm_detail">このソースには、このデバイスが対応していない保護が必要です。</string>
-    <string name="player_network_title">ソースに接続できません</string>
-    <string name="player_network_detail">このアドレスから応答がありません。接続を確認してください。</string>
+    <string name="player_network_title">接続できません</string>
+    <string name="player_network_detail">インターネットに接続されているか確認してから、もう一度お試しください。</string>
     <string name="player_not_found_title">このアドレスには何もありません</string>
     <string name="player_provider_busy_title">現在プロバイダーで利用できません</string>
     <string name="player_provider_busy_detail">プロバイダーのサーバーは現在これを配信できません。リンクは正しいので、少し後でお試しください。</string>

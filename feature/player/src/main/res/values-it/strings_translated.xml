@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Nessun lettore legge questa codifica. Prova un\'altra sorgente.</string>
     <string name="player_drm_title">Contenuto protetto</string>
     <string name="player_drm_detail">Questa sorgente richiede una protezione non supportata da questo dispositivo.</string>
-    <string name="player_network_title">Sorgente non raggiungibile</string>
-    <string name="player_network_detail">Nessuna risposta a quell\'indirizzo. Controlla la connessione.</string>
+    <string name="player_network_title">Impossibile connettersi</string>
+    <string name="player_network_detail">Assicurati di essere connesso a Internet, poi riprova.</string>
     <string name="player_not_found_title">Niente a quell\'indirizzo</string>
     <string name="player_provider_busy_title">Non disponibile dal fornitore in questo momento</string>
     <string name="player_provider_busy_detail">Il server del fornitore ora non può trasmetterlo. Il link è corretto; riprova a breve.</string>

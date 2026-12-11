@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Không trình phát nào đọc được mã hóa này. Hãy thử nguồn khác.</string>
     <string name="player_drm_title">Nội dung được bảo vệ</string>
     <string name="player_drm_detail">Nguồn cần một lớp bảo vệ mà thiết bị này không hỗ trợ.</string>
-    <string name="player_network_title">Không truy cập được nguồn</string>
-    <string name="player_network_detail">Không ai trả lời tại địa chỉ này. Hãy kiểm tra kết nối.</string>
+    <string name="player_network_title">Không thể kết nối</string>
+    <string name="player_network_detail">Hãy kiểm tra kết nối internet của bạn rồi thử lại.</string>
     <string name="player_not_found_title">Không có gì tại địa chỉ này</string>
     <string name="player_provider_busy_title">Hiện không có ở nhà cung cấp</string>
     <string name="player_provider_busy_detail">Máy chủ của nhà cung cấp hiện không thể phát nội dung này. Liên kết đúng; hãy thử lại sau ít phút.</string>

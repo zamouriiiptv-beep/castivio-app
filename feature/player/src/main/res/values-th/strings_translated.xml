@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">ไม่มีเครื่องเล่นใดอ่านการเข้ารหัสนี้ได้ ลองแหล่งอื่น</string>
     <string name="player_drm_title">เนื้อหาที่มีการป้องกัน</string>
     <string name="player_drm_detail">แหล่งนี้ต้องใช้การป้องกันที่อุปกรณ์นี้ไม่รองรับ</string>
-    <string name="player_network_title">เข้าถึงแหล่งไม่ได้</string>
-    <string name="player_network_detail">ไม่มีใครตอบที่ที่อยู่นี้ ตรวจสอบการเชื่อมต่อ</string>
+    <string name="player_network_title">เชื่อมต่อไม่ได้</string>
+    <string name="player_network_detail">ตรวจสอบว่าคุณเชื่อมต่ออินเทอร์เน็ตอยู่ แล้วลองอีกครั้ง</string>
     <string name="player_not_found_title">ไม่มีอะไรที่ที่อยู่นี้</string>
     <string name="player_provider_busy_title">ขณะนี้ไม่พร้อมใช้งานที่ผู้ให้บริการ</string>
     <string name="player_provider_busy_detail">เซิร์ฟเวอร์ของผู้ให้บริการออกอากาศสิ่งนี้ไม่ได้ในขณะนี้ ลิงก์ถูกต้อง ลองใหม่อีกสักครู่</string>

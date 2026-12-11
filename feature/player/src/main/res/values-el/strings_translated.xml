@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Κανένα πρόγραμμα δεν διαβάζει αυτή την κωδικοποίηση. Δοκιμάστε άλλη πηγή.</string>
     <string name="player_drm_title">Προστατευμένο περιεχόμενο</string>
     <string name="player_drm_detail">Η πηγή απαιτεί προστασία που αυτή η συσκευή δεν υποστηρίζει.</string>
-    <string name="player_network_title">Η πηγή δεν είναι προσβάσιμη</string>
-    <string name="player_network_detail">Κανείς δεν απαντά σε αυτή τη διεύθυνση. Ελέγξτε τη σύνδεση.</string>
+    <string name="player_network_title">Δεν ήταν δυνατή η σύνδεση</string>
+    <string name="player_network_detail">Βεβαιωθείτε ότι είστε συνδεδεμένοι στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="player_not_found_title">Δεν υπάρχει τίποτα σε αυτή τη διεύθυνση</string>
     <string name="player_provider_busy_title">Μη διαθέσιμο στον πάροχο αυτή τη στιγμή</string>
     <string name="player_provider_busy_detail">Ο διακομιστής του παρόχου δεν μπορεί να το μεταδώσει τώρα. Ο σύνδεσμος είναι σωστός· δοκιμάστε λίγο αργότερα.</string>

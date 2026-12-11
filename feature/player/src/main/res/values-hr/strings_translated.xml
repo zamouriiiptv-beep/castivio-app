@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Nijedan player ne čita ovo kodiranje. Pokušajte drugi izvor.</string>
     <string name="player_drm_title">Zaštićeni sadržaj</string>
     <string name="player_drm_detail">Izvor zahtijeva zaštitu koju ovaj uređaj ne podržava.</string>
-    <string name="player_network_title">Izvor nedostupan</string>
-    <string name="player_network_detail">Na ovoj adresi nitko ne odgovara. Provjerite vezu.</string>
+    <string name="player_network_title">Povezivanje nije uspjelo</string>
+    <string name="player_network_detail">Provjerite jeste li spojeni na internet pa pokušajte ponovno.</string>
     <string name="player_not_found_title">Na ovoj adresi nema ničega</string>
     <string name="player_provider_busy_title">Trenutno nedostupno kod pružatelja</string>
     <string name="player_provider_busy_detail">Poslužitelj pružatelja ovo sada ne može emitirati. Poveznica je ispravna; pokušajte malo kasnije.</string>

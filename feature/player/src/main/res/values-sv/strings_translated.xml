@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Ingen spelare läser den här kodningen. Prova en annan källa.</string>
     <string name="player_drm_title">Skyddat innehåll</string>
     <string name="player_drm_detail">Källan kräver ett skydd som den här enheten inte stöder.</string>
-    <string name="player_network_title">Källan går inte att nå</string>
-    <string name="player_network_detail">Ingen svarar på den här adressen. Kontrollera anslutningen.</string>
+    <string name="player_network_title">Det gick inte att ansluta</string>
+    <string name="player_network_detail">Kontrollera att du är ansluten till internet och försök igen.</string>
     <string name="player_not_found_title">Det finns inget på den här adressen</string>
     <string name="player_provider_busy_title">Inte tillgänglig hos leverantören just nu</string>
     <string name="player_provider_busy_detail">Leverantörens server kan inte sända detta just nu. Länken är rätt; försök lite senare.</string>

@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Ingen afspiller læser denne kodning. Prøv en anden kilde.</string>
     <string name="player_drm_title">Beskyttet indhold</string>
     <string name="player_drm_detail">Kilden kræver en beskyttelse, som denne enhed ikke understøtter.</string>
-    <string name="player_network_title">Kilden kan ikke nås</string>
-    <string name="player_network_detail">Ingen svarer på denne adresse. Tjek forbindelsen.</string>
+    <string name="player_network_title">Kunne ikke oprette forbindelse</string>
+    <string name="player_network_detail">Sørg for, at du har forbindelse til internettet, og prøv igen.</string>
     <string name="player_not_found_title">Der er intet på denne adresse</string>
     <string name="player_provider_busy_title">Ikke tilgængelig hos udbyderen lige nu</string>
     <string name="player_provider_busy_detail">Udbyderens server kan ikke sende dette lige nu. Linket er rigtigt; prøv lidt senere.</string>

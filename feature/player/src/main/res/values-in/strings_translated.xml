@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Tidak ada pemutar yang membaca pengodean ini. Coba sumber lain.</string>
     <string name="player_drm_title">Konten terlindungi</string>
     <string name="player_drm_detail">Sumber memerlukan perlindungan yang tidak didukung perangkat ini.</string>
-    <string name="player_network_title">Sumber tidak terjangkau</string>
-    <string name="player_network_detail">Tidak ada yang menjawab di alamat ini. Periksa koneksi.</string>
+    <string name="player_network_title">Tidak dapat terhubung</string>
+    <string name="player_network_detail">Pastikan Anda terhubung ke internet, lalu coba lagi.</string>
     <string name="player_not_found_title">Tidak ada apa pun di alamat ini</string>
     <string name="player_provider_busy_title">Saat ini tidak tersedia di penyedia</string>
     <string name="player_provider_busy_detail">Server penyedia tidak bisa menyiarkan ini sekarang. Tautannya benar; coba sebentar lagi.</string>

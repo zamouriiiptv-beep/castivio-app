@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Жоден плеєр не читає це кодування. Спробуйте інше джерело.</string>
     <string name="player_drm_title">Захищений вміст</string>
     <string name="player_drm_detail">Джерелу потрібен захист, який цей пристрій не підтримує.</string>
-    <string name="player_network_title">Джерело недоступне</string>
-    <string name="player_network_detail">За цією адресою ніхто не відповідає. Перевірте підключення.</string>
+    <string name="player_network_title">Не вдалося підключитися</string>
+    <string name="player_network_detail">Переконайтеся, що ви підключені до інтернету, і спробуйте ще раз.</string>
     <string name="player_not_found_title">За цією адресою нічого немає</string>
     <string name="player_provider_busy_title">Зараз недоступно у провайдера</string>
     <string name="player_provider_busy_detail">Сервер провайдера зараз не може це транслювати. Посилання правильне; спробуйте трохи пізніше.</string>

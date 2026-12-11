@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Нито един плейър не чете това кодиране. Опитайте друг източник.</string>
     <string name="player_drm_title">Защитено съдържание</string>
     <string name="player_drm_detail">Източникът изисква защита, която това устройство не поддържа.</string>
-    <string name="player_network_title">Източникът е недостъпен</string>
-    <string name="player_network_detail">На този адрес никой не отговаря. Проверете връзката.</string>
+    <string name="player_network_title">Няма връзка</string>
+    <string name="player_network_detail">Уверете се, че сте свързани с интернет, и опитайте отново.</string>
     <string name="player_not_found_title">На този адрес няма нищо</string>
     <string name="player_provider_busy_title">В момента не е достъпно при доставчика</string>
     <string name="player_provider_busy_detail">Сървърът на доставчика не може да го излъчва сега. Връзката е правилна; опитайте малко по-късно.</string>

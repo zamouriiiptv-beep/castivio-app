@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Žádný přehrávač toto kódování nepřečte. Zkuste jiný zdroj.</string>
     <string name="player_drm_title">Chráněný obsah</string>
     <string name="player_drm_detail">Zdroj vyžaduje ochranu, kterou toto zařízení nepodporuje.</string>
-    <string name="player_network_title">Zdroj nedostupný</string>
-    <string name="player_network_detail">Na této adrese nikdo neodpovídá. Zkontrolujte připojení.</string>
+    <string name="player_network_title">Nelze se připojit</string>
+    <string name="player_network_detail">Ověřte, že jste připojeni k internetu, a zkuste to znovu.</string>
     <string name="player_not_found_title">Na této adrese nic není</string>
     <string name="player_provider_busy_title">U poskytovatele teď nedostupné</string>
     <string name="player_provider_busy_detail">Server poskytovatele to teď nemůže vysílat. Odkaz je správný; zkuste to za chvíli.</string>

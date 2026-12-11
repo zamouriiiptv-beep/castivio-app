@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">이 인코딩을 읽을 수 있는 플레이어가 없습니다. 다른 소스를 시도하세요.</string>
     <string name="player_drm_title">보호된 콘텐츠</string>
     <string name="player_drm_detail">이 소스에는 이 기기가 지원하지 않는 보호가 필요합니다.</string>
-    <string name="player_network_title">소스에 연결할 수 없음</string>
-    <string name="player_network_detail">이 주소에서 응답이 없습니다. 연결을 확인하세요.</string>
+    <string name="player_network_title">연결할 수 없음</string>
+    <string name="player_network_detail">인터넷에 연결되어 있는지 확인한 후 다시 시도하세요.</string>
     <string name="player_not_found_title">이 주소에는 아무것도 없습니다</string>
     <string name="player_provider_busy_title">현재 제공업체에서 이용할 수 없음</string>
     <string name="player_provider_busy_detail">제공업체 서버가 지금은 이를 방송할 수 없습니다. 링크는 올바르니 잠시 후 다시 시도하세요.</string>

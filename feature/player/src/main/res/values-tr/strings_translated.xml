@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Hiçbir oynatıcı bu kodlamayı okuyamıyor. Başka bir kaynak deneyin.</string>
     <string name="player_drm_title">Korumalı içerik</string>
     <string name="player_drm_detail">Bu kaynak, bu cihazın desteklemediği bir koruma gerektiriyor.</string>
-    <string name="player_network_title">Bu kaynağa ulaşılamadı</string>
-    <string name="player_network_detail">Bu adreste yanıt veren yok. Bağlantınızı kontrol edin.</string>
+    <string name="player_network_title">Bağlanılamadı</string>
+    <string name="player_network_detail">İnternete bağlı olduğunuzdan emin olun, sonra tekrar deneyin.</string>
     <string name="player_not_found_title">Bu adreste bir şey yok</string>
     <string name="player_provider_busy_title">Şu an sağlayıcınızda mevcut değil</string>
     <string name="player_provider_busy_detail">Sağlayıcınızın sunucusu bunu şu an yayınlayamıyor. Bağlantı doğru; birazdan tekrar deneyin.</string>

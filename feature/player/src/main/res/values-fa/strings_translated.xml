@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">هیچ پخش‌کننده‌ای این رمزگذاری را نمی‌خواند. منبع دیگری را امتحان کنید.</string>
     <string name="player_drm_title">محتوای محافظت‌شده</string>
     <string name="player_drm_detail">منبع به محافظتی نیاز دارد که این دستگاه پشتیبانی نمی‌کند.</string>
-    <string name="player_network_title">منبع در دسترس نیست</string>
-    <string name="player_network_detail">کسی در این نشانی پاسخ نمی‌دهد. اتصال را بررسی کنید.</string>
+    <string name="player_network_title">اتصال برقرار نشد</string>
+    <string name="player_network_detail">مطمئن شوید به اینترنت وصل هستید، سپس دوباره امتحان کنید.</string>
     <string name="player_not_found_title">چیزی در این نشانی نیست</string>
     <string name="player_provider_busy_title">فعلاً نزد ارائه‌دهنده در دسترس نیست</string>
     <string name="player_provider_busy_detail">سرور ارائه‌دهنده اکنون نمی‌تواند این را پخش کند. پیوند درست است؛ کمی بعد امتحان کنید.</string>

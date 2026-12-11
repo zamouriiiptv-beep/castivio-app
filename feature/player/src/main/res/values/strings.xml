@@ -101,8 +101,8 @@
     <string name="player_unsupported_detail">Neither player can read this encoding. Try another source.</string>
     <string name="player_drm_title">Protected content</string>
     <string name="player_drm_detail">This source needs a form of protection this device does not support.</string>
-    <string name="player_network_title">Could not reach this source</string>
-    <string name="player_network_detail">Nothing answered at that address. Check your connection.</string>
+    <string name="player_network_title">Couldn\'t connect</string>
+    <string name="player_network_detail">Make sure you\'re connected to the internet, then try again.</string>
     <string name="player_not_found_title">Nothing at that address</string>
     <string name="player_provider_busy_title">Not available from your provider right now</string>
     <string name="player_provider_busy_detail">Your provider\'s server said it cannot stream this at the moment. The link is fine; try again shortly.</string>

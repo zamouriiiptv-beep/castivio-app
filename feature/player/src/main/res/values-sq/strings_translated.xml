@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Asnjë luajtës nuk e lexon këtë kodim. Provoni një burim tjetër.</string>
     <string name="player_drm_title">Përmbajtje e mbrojtur</string>
     <string name="player_drm_detail">Burimi kërkon një mbrojtje që kjo pajisje nuk e mbështet.</string>
-    <string name="player_network_title">Burimi nuk arrihet</string>
-    <string name="player_network_detail">Askush nuk përgjigjet në këtë adresë. Kontrolloni lidhjen.</string>
+    <string name="player_network_title">Lidhja dështoi</string>
+    <string name="player_network_detail">Sigurohuni që jeni të lidhur me internetin, pastaj provoni përsëri.</string>
     <string name="player_not_found_title">Nuk ka asgjë në këtë adresë</string>
     <string name="player_provider_busy_title">Aktualisht i padisponueshëm te ofruesi</string>
     <string name="player_provider_busy_detail">Serveri i ofruesit nuk mund ta transmetojë tani. Lidhja është e saktë; provoni pak më vonë.</string>

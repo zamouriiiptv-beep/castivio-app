@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Ingen spiller leser denne kodingen. Prøv en annen kilde.</string>
     <string name="player_drm_title">Beskyttet innhold</string>
     <string name="player_drm_detail">Kilden krever en beskyttelse som denne enheten ikke støtter.</string>
-    <string name="player_network_title">Kilden kan ikke nås</string>
-    <string name="player_network_detail">Ingen svarer på denne adressen. Sjekk tilkoblingen.</string>
+    <string name="player_network_title">Kunne ikke koble til</string>
+    <string name="player_network_detail">Sørg for at du er koblet til internett, og prøv igjen.</string>
     <string name="player_not_found_title">Det finnes ingenting på denne adressen</string>
     <string name="player_provider_busy_title">Ikke tilgjengelig hos leverandøren nå</string>
     <string name="player_provider_busy_detail">Leverandørens server kan ikke sende dette nå. Lenken er riktig; prøv litt senere.</string>

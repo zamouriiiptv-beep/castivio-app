@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">کوئی پلیئر یہ انکوڈنگ نہیں پڑھتا۔ کوئی اور ذریعہ آزمائیں۔</string>
     <string name="player_drm_title">محفوظ مواد</string>
     <string name="player_drm_detail">ذریعہ ایسی حفاظت مانگتا ہے جو یہ ڈیوائس سپورٹ نہیں کرتی۔</string>
-    <string name="player_network_title">ذریعہ دستیاب نہیں</string>
-    <string name="player_network_detail">اس پتے پر کوئی جواب نہیں دیتا۔ کنکشن چیک کریں۔</string>
+    <string name="player_network_title">رابطہ نہیں ہو سکا</string>
+    <string name="player_network_detail">یقینی بنائیں کہ آپ انٹرنیٹ سے جڑے ہیں، پھر دوبارہ کوشش کریں۔</string>
     <string name="player_not_found_title">اس پتے پر کچھ نہیں</string>
     <string name="player_provider_busy_title">فی الحال فراہم کنندہ کے پاس دستیاب نہیں</string>
     <string name="player_provider_busy_detail">فراہم کنندہ کا سرور ابھی اسے نشر نہیں کر سکتا۔ لنک درست ہے؛ تھوڑی دیر بعد کوشش کریں۔</string>

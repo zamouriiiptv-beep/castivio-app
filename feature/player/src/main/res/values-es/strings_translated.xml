@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Ningún reproductor puede leer esta codificación. Prueba otra fuente.</string>
     <string name="player_drm_title">Contenido protegido</string>
     <string name="player_drm_detail">Esta fuente necesita una protección que este dispositivo no admite.</string>
-    <string name="player_network_title">No se pudo acceder a esta fuente</string>
-    <string name="player_network_detail">Nada respondió en esa dirección. Revisa tu conexión.</string>
+    <string name="player_network_title">No se pudo conectar</string>
+    <string name="player_network_detail">Comprueba que estás conectado a internet y vuelve a intentarlo.</string>
     <string name="player_not_found_title">No hay nada en esa dirección</string>
     <string name="player_provider_busy_title">No disponible en tu proveedor ahora mismo</string>
     <string name="player_provider_busy_detail">El servidor de tu proveedor no puede emitir esto ahora. El enlace está bien; vuelve a intentarlo pronto.</string>

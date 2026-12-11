@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Niciun player nu citește această codare. Încearcă altă sursă.</string>
     <string name="player_drm_title">Conținut protejat</string>
     <string name="player_drm_detail">Sursa cere o protecție pe care acest dispozitiv nu o suportă.</string>
-    <string name="player_network_title">Sursă inaccesibilă</string>
-    <string name="player_network_detail">Nimeni nu răspunde la această adresă. Verifică conexiunea.</string>
+    <string name="player_network_title">Nu se poate conecta</string>
+    <string name="player_network_detail">Verifică dacă ești conectat la internet, apoi încearcă din nou.</string>
     <string name="player_not_found_title">Nu există nimic la această adresă</string>
     <string name="player_provider_busy_title">Indisponibil momentan la furnizor</string>
     <string name="player_provider_busy_detail">Serverul furnizorului nu poate transmite acum. Linkul este corect; încearcă puțin mai târziu.</string>

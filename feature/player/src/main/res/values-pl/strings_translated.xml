@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Żaden odtwarzacz nie czyta tego kodowania. Spróbuj innego źródła.</string>
     <string name="player_drm_title">Treść chroniona</string>
     <string name="player_drm_detail">Źródło wymaga zabezpieczenia, którego to urządzenie nie obsługuje.</string>
-    <string name="player_network_title">Źródło nieosiągalne</string>
-    <string name="player_network_detail">Pod tym adresem nikt nie odpowiada. Sprawdź połączenie.</string>
+    <string name="player_network_title">Nie można połączyć</string>
+    <string name="player_network_detail">Upewnij się, że masz połączenie z internetem, i spróbuj ponownie.</string>
     <string name="player_not_found_title">Pod tym adresem nic nie ma</string>
     <string name="player_provider_busy_title">Obecnie niedostępne u dostawcy</string>
     <string name="player_provider_busy_detail">Serwer dostawcy nie może teraz tego nadawać. Link jest poprawny; spróbuj za chwilę.</string>

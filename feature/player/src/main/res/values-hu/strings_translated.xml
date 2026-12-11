@@ -75,8 +75,8 @@
     <string name="player_unsupported_detail">Egyik lejátszó sem olvassa ezt a kódolást. Próbáljon másik forrást.</string>
     <string name="player_drm_title">Védett tartalom</string>
     <string name="player_drm_detail">A forrás olyan védelmet igényel, amelyet ez az eszköz nem támogat.</string>
-    <string name="player_network_title">A forrás nem érhető el</string>
-    <string name="player_network_detail">Ezen a címen senki sem válaszol. Ellenőrizze a kapcsolatot.</string>
+    <string name="player_network_title">Nem sikerült csatlakozni</string>
+    <string name="player_network_detail">Ellenőrizd, hogy csatlakozol-e az internethez, majd próbáld újra.</string>
     <string name="player_not_found_title">Ezen a címen nincs semmi</string>
     <string name="player_provider_busy_title">Jelenleg nem elérhető a szolgáltatónál</string>
     <string name="player_provider_busy_detail">A szolgáltató szervere most nem tudja sugározni. A link helyes; próbálja kicsit később.</string>
