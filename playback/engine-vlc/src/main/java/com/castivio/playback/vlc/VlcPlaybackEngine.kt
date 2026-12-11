@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.videolan.libvlc.LibVLC
 import org.videolan.libvlc.Media
 import org.videolan.libvlc.MediaPlayer
+import org.videolan.libvlc.interfaces.IMedia
 
 /**
  * LibVLC implementation of [PlaybackEngine].
@@ -618,7 +619,22 @@ class VlcPlaybackEngine(
     override fun sample(): PlaybackSample? {
         if (isReleased || _state.value is PlaybackState.Idle) return null
         val started = _firstFrameAtMs.value
+        // The picture's size, its codec and the sound, for the statistics panel (owner, 2026-12-11): read from what LibVLC
+        // already holds of the media, nothing asked of the provider. Unknown rather than wrong until the media says.
+        val media = currentMedia?.takeUnless { it.isReleased }
+        val video = runCatching { mediaPlayer.currentVideoTrack }.getOrNull()
+        val audio = media?.let { playing ->
+            runCatching {
+                (0 until playing.trackCount).firstNotNullOfOrNull { playing.getTrack(it) as? IMedia.AudioTrack }
+            }.getOrNull()
+        }
         return PlaybackSample(
+            width = video?.width?.takeIf { it > 0 },
+            height = video?.height?.takeIf { it > 0 },
+            videoCodec = video?.let { vlcCodecName(it.codec, it.profile) },
+            audioCodec = audio?.let { vlcCodecName(it.codec, null) },
+            audioChannels = audio?.channels?.takeIf { it > 0 },
+            audioSampleRate = audio?.rate?.takeIf { it > 0 },
             bufferedMs = 0L,
             // LibVLC does not report its cache as a duration: see [qualityReading].
             bufferKnown = false,
@@ -874,4 +890,24 @@ object LibVlcWarmUp {
     fun build(context: Context) {
         VlcPlaybackEngine.sharedLibVlc(context)
     }
+}
+
+/**
+ * A LibVLC codec as the statistics panel writes one: its common name, Dolby Vision called by its name, and for HEVC its
+ * profile, which is what says whether the picture is 10-bit (`hevc` profile 2 is Main 10). Null for a codec LibVLC did not
+ * name.
+ */
+internal fun vlcCodecName(codec: String?, profile: Int?): String? {
+    val code = codec?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: return null
+    val name = when (code) {
+        "h264", "avc1", "avc" -> "AVC"
+        "hevc", "h265", "hvc1", "hev1" -> "HEVC"
+        "dvhe", "dvh1", "dvav", "dva1" -> "Dolby Vision"
+        "mp4a" -> "AAC"
+        "a52", "ac-3", "ac3" -> "AC-3"
+        "eac3", "ec-3" -> "E-AC-3"
+        "mpga", "mp3" -> "MP3"
+        else -> code.uppercase()
+    }
+    return if (name == "HEVC" && profile == 2) "HEVC Main 10" else name
 }
