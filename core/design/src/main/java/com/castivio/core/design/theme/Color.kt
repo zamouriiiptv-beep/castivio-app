@@ -294,11 +294,12 @@ object Palette {
     val BackdropVoid = Color(0xFF141638)
 
     /**
-     * Inside every frame: a dark navy a step below the page (owner, 2026-12-09, `design/mockups/frame-fill-compare-ar.png`).
-     * The indigo fill made white logos read as bright boxes and the chosen row hard to tell from its panel; on this the
-     * pictures, the logos and the focus carry the colour, and the frame's indigo edge still says where a panel ends.
+     * Inside every frame: a navy a step above the page (owner, 2026-12-11). It was #0D0E26, a step below the page
+     * (2026-12-09), and the boards, which are mostly frames, read as dark; this keeps what that change was for -- the
+     * indigo fill made white logos read as bright boxes and the chosen row hard to tell from its panel -- while the
+     * screens are as light as Home. The frame's indigo edge still says where a panel ends.
      */
-    val FrameNavy = Color(0xFF0D0E26)
+    val FrameNavy = Color(0xFF1A1D45)
 
     /** The slate's page: the same shape, lifted clear of the void. */
 

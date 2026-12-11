@@ -230,7 +230,7 @@ class ThemeColorsTest {
     }
 
 
-    /** One colour inside every frame, Home's included: the dark navy the owner chose (2026-12-09), opaque so nothing shows through. */
+    /** One colour inside every frame, Home's included: the navy the owner chose (2026-12-11), opaque so nothing shows through. */
     @Test
     fun `every frame is filled with the dark navy`() {
         for (ground in listOf(dark)) {
@@ -240,14 +240,14 @@ class ThemeColorsTest {
         }
     }
 
-    /** The fill sits below the page and the indigo edge still stands off it, so a frame is seen by its edge. */
+    /** The fill sits just above the page and the indigo edge still stands off it, so a frame is seen by its edge. */
     @Test
     fun `a frame is seen against the page by its edge`() {
         for ((name, ground) in listOf("dark" to dark)) {
             val page = ground.background
             val edge = over(ground.cardIndigo, 0.5f, page)
             // The page as drawn is the backdrop's indigo, not the theme's near-black ground under it.
-            assertTrue("$name: the fill is darker than the page", Palette.FrameNavy.luminance() < Palette.BackdropVoid.luminance())
+            assertTrue("$name: the fill is lighter than the page", Palette.FrameNavy.luminance() > Palette.BackdropVoid.luminance())
             assertTrue("$name: the edge can be seen (${contrast(edge, page)})", contrast(edge, page) >= 2.2f)
         }
     }
