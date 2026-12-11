@@ -221,7 +221,7 @@ internal fun metricsFor(tv: Boolean, width: Dp, height: Dp): Metrics {
     fun px(drawing: Float): Dp = unit * drawing
     val copy = maxOf(px(66f), frame.touchTarget)
     val idRow = if (tv) line(px(56f)) else copy
-    val badge = if (tv) TV_BADGE else 1f
+    val badge = if (tv) TV_BADGE else PHONE_BADGE
     val metrics = Metrics(
         frame = frame,
         unit = unit,
@@ -967,11 +967,16 @@ private const val BAR_TRACK = 0.12f
 private const val CARD_TITLE = 1.15f
 
 /**
- * The licence badge on a television, 20% larger: at the drawing's size it was too small from
- * the sofa, and at 40% it competed with the Mac. Its text (31) stays under the Mac's label (40)
- * and its height (67) under the Mac's line (76) (owner, 2026-12-10).
+ * The licence card on a television, 40% larger than the drawing (owner, 2026-12-11, raised from 20% to try on the set):
+ * its four lines (about 175 of the drawing's units) fit the identifiers' height (232).
  */
-private const val TV_BADGE = 1.2f
+private const val TV_BADGE = 1.4f
+
+/**
+ * The licence card on a phone, half as large again as the drawing (owner, 2026-12-11): at the drawing's size it read small
+ * beside the Mac. Its four lines (about 185 of the drawing's units) still fit the identifiers' height (232).
+ */
+private const val PHONE_BADGE = 1.5f
 
 /**
  * The MAC address above and the device key under it, at the right-hand edge with no
