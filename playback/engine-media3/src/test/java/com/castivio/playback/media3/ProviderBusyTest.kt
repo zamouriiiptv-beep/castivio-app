@@ -21,4 +21,14 @@ class ProviderBusyTest {
         assertFalse(ProviderBusy.isBusy(java.net.SocketException("reset") as Throwable))
         assertFalse(ProviderBusy.isBusy(RuntimeException(java.io.IOException("x")) as Throwable))
     }
+
+    @Test
+    fun `a provider's own refusal code is a refusal, and is not busy`() {
+        listOf(400, 403, 404, 410, 429, 460, 499).forEach {
+            assertTrue("$it", ProviderBusy.isRefusalStatus(it))
+            assertFalse("$it", ProviderBusy.isBusyStatus(it))
+        }
+        listOf(200, 206, 302, 500, 503).forEach { assertFalse("$it", ProviderBusy.isRefusalStatus(it)) }
+        assertFalse(ProviderBusy.isRefusal(java.net.SocketException("reset") as Throwable))
+    }
 }

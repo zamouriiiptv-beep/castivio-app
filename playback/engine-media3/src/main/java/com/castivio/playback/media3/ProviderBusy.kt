@@ -30,6 +30,21 @@ internal object ProviderBusy {
         return false
     }
 
+    /** Whether [code] is the provider refusing the request: any 4xx, its own private codes among them. */
+    fun isRefusalStatus(code: Int): Boolean = code in 400..499
+
+    /** Whether anything in [error]'s chain is the provider refusing the request: any 4xx answer. */
+    fun isRefusal(error: Throwable): Boolean {
+        var cause: Throwable? = error
+        var depth = 0
+        while (cause != null && depth < MAX_DEPTH) {
+            if (cause is HttpDataSource.InvalidResponseCodeException && isRefusalStatus(cause.responseCode)) return true
+            cause = cause.cause
+            depth++
+        }
+        return false
+    }
+
     /** Whether a playback error is one. The code alone does not say: ExoPlayer files every bad status under one. */
     fun isBusy(error: PlaybackException): Boolean =
         error.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS && isBusy(error as Throwable)
@@ -54,6 +69,9 @@ internal class ProviderBusyPolicy : DefaultLoadErrorHandlingPolicy() {
     private val busyAnswers = HashMap<Long, Int>()
 
     override fun getRetryDelayMsFor(info: LoadErrorHandlingPolicy.LoadErrorInfo): Long {
+        // A refusal is not asked again (owner, 2026-12-11): a provider's own 4xx -- 460 among them, which the default
+        // policy does not know and retried three times in three seconds -- says the same thing every time it is asked.
+        if (ProviderBusy.isRefusal(info.exception)) return C.TIME_UNSET
         if (!ProviderBusy.isBusy(info.exception)) return super.getRetryDelayMsFor(info)
         val id = info.loadEventInfo.loadTaskId
         val seen = synchronized(busyAnswers) { (busyAnswers[id] ?: 0).also { busyAnswers[id] = it + 1 } }
