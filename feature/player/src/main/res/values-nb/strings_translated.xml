@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Denne filmen har høyere kvalitet enn enheten din kan spille av. Se etter en HD- eller FHD-kopi i en annen kategori.</string>
     <string name="player_find_copy">Finn en annen kopi</string>
     <string name="player_play_anyway">Spill av likevel</string>
+    <string name="player_beyond_channel_title">Enheten din støtter ikke kvaliteten på denne kanalen</string>
+    <string name="player_beyond_channel_detail">Denne kanalen har høyere kvalitet enn enheten din kan spille av. Prøv HD- eller FHD-versjonen hvis kategorien har en.</string>
+    <string name="player_beyond_episode_title">Enheten din støtter ikke kvaliteten på denne episoden</string>
+    <string name="player_beyond_episode_detail">Denne episoden har høyere kvalitet enn enheten din kan spille av. Se etter en HD- eller FHD-kopi av serien i en annen kategori.</string>
 </resources>

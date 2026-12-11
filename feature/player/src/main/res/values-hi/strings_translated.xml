@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">यह फ़िल्म आपके डिवाइस की क्षमता से ज़्यादा क्वालिटी में है। किसी दूसरी श्रेणी में इसकी HD या FHD कॉपी खोजें।</string>
     <string name="player_find_copy">दूसरी कॉपी खोजें</string>
     <string name="player_play_anyway">फिर भी चलाएँ</string>
+    <string name="player_beyond_channel_title">आपका डिवाइस इस चैनल की क्वालिटी सपोर्ट नहीं करता</string>
+    <string name="player_beyond_channel_detail">यह चैनल आपके डिवाइस की क्षमता से ज़्यादा क्वालिटी में है। अगर श्रेणी में इसका HD या FHD वर्शन हो तो उसे आज़माएँ।</string>
+    <string name="player_beyond_episode_title">आपका डिवाइस इस एपिसोड की क्वालिटी सपोर्ट नहीं करता</string>
+    <string name="player_beyond_episode_detail">यह एपिसोड आपके डिवाइस की क्षमता से ज़्यादा क्वालिटी में है। किसी दूसरी श्रेणी में सीरीज़ की HD या FHD कॉपी खोजें।</string>
 </resources>

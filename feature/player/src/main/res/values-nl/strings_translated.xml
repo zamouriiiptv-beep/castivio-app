@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Deze film heeft een hogere kwaliteit dan je apparaat kan afspelen. Zoek een HD- of FHD-kopie in een andere categorie.</string>
     <string name="player_find_copy">Andere kopie zoeken</string>
     <string name="player_play_anyway">Toch afspelen</string>
+    <string name="player_beyond_channel_title">Je apparaat ondersteunt de kwaliteit van deze zender niet</string>
+    <string name="player_beyond_channel_detail">Deze zender heeft een hogere kwaliteit dan je apparaat kan afspelen. Probeer de HD- of FHD-versie als de categorie die heeft.</string>
+    <string name="player_beyond_episode_title">Je apparaat ondersteunt de kwaliteit van deze aflevering niet</string>
+    <string name="player_beyond_episode_detail">Deze aflevering heeft een hogere kwaliteit dan je apparaat kan afspelen. Zoek een HD- of FHD-kopie van de serie in een andere categorie.</string>
 </resources>

@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Овај филм је већег квалитета него што ваш уређај може да репродукује. Потражите HD или FHD копију у другој категорији.</string>
     <string name="player_find_copy">Пронађи другу копију</string>
     <string name="player_play_anyway">Ипак пусти</string>
+    <string name="player_beyond_channel_title">Ваш уређај не подржава квалитет овог канала</string>
+    <string name="player_beyond_channel_detail">Овај канал је већег квалитета него што ваш уређај може да репродукује. Пробајте његову HD или FHD верзију ако је категорија има.</string>
+    <string name="player_beyond_episode_title">Ваш уређај не подржава квалитет ове епизоде</string>
+    <string name="player_beyond_episode_detail">Ова епизода је већег квалитета него што ваш уређај може да репродукује. Потражите HD или FHD копију серије у другој категорији.</string>
 </resources>

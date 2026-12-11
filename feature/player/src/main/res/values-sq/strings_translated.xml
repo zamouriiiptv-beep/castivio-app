@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Ky film është në cilësi më të lartë se sa mund të luajë pajisja juaj. Kërkoni një kopje HD ose FHD në një kategori tjetër.</string>
     <string name="player_find_copy">Gjej një kopje tjetër</string>
     <string name="player_play_anyway">Luaje gjithsesi</string>
+    <string name="player_beyond_channel_title">Pajisja juaj nuk e mbështet cilësinë e këtij kanali</string>
+    <string name="player_beyond_channel_detail">Ky kanal është në cilësi më të lartë se sa mund të luajë pajisja juaj. Provoni versionin HD ose FHD nëse kategoria e ka.</string>
+    <string name="player_beyond_episode_title">Pajisja juaj nuk e mbështet cilësinë e këtij episodi</string>
+    <string name="player_beyond_episode_detail">Ky episod është në cilësi më të lartë se sa mund të luajë pajisja juaj. Kërkoni një kopje HD ose FHD të serialit në një kategori tjetër.</string>
 </resources>

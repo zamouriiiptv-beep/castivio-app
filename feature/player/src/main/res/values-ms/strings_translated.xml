@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Filem ini berkualiti lebih tinggi daripada yang boleh dimainkan oleh peranti anda. Cari salinan HD atau FHD dalam kategori lain.</string>
     <string name="player_find_copy">Cari salinan lain</string>
     <string name="player_play_anyway">Main juga</string>
+    <string name="player_beyond_channel_title">Peranti anda tidak menyokong kualiti saluran ini</string>
+    <string name="player_beyond_channel_detail">Saluran ini berkualiti lebih tinggi daripada yang boleh dimainkan oleh peranti anda. Cuba versi HD atau FHD jika ada dalam kategori.</string>
+    <string name="player_beyond_episode_title">Peranti anda tidak menyokong kualiti episod ini</string>
+    <string name="player_beyond_episode_detail">Episod ini berkualiti lebih tinggi daripada yang boleh dimainkan oleh peranti anda. Cari salinan HD atau FHD siri ini dalam kategori lain.</string>
 </resources>

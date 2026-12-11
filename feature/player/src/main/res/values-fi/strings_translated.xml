@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Tämä elokuva on laadultaan parempi kuin laitteesi pystyy toistamaan. Etsi HD- tai FHD-kopio toisesta kategoriasta.</string>
     <string name="player_find_copy">Etsi toinen kopio</string>
     <string name="player_play_anyway">Toista silti</string>
+    <string name="player_beyond_channel_title">Laitteesi ei tue tämän kanavan laatua</string>
+    <string name="player_beyond_channel_detail">Tämä kanava on laadultaan parempi kuin laitteesi pystyy toistamaan. Kokeile sen HD- tai FHD-versiota, jos kategoriassa on sellainen.</string>
+    <string name="player_beyond_episode_title">Laitteesi ei tue tämän jakson laatua</string>
+    <string name="player_beyond_episode_detail">Tämä jakso on laadultaan parempi kuin laitteesi pystyy toistamaan. Etsi sarjan HD- tai FHD-kopio toisesta kategoriasta.</string>
 </resources>

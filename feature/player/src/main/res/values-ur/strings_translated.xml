@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">یہ فلم اس معیار سے زیادہ ہے جو آپ کا آلہ چلا سکتا ہے۔ کسی اور زمرے میں اس کی HD یا FHD کاپی تلاش کریں۔</string>
     <string name="player_find_copy">دوسری کاپی تلاش کریں</string>
     <string name="player_play_anyway">پھر بھی چلائیں</string>
+    <string name="player_beyond_channel_title">آپ کا آلہ اس چینل کے معیار کو سپورٹ نہیں کرتا</string>
+    <string name="player_beyond_channel_detail">یہ چینل اس معیار سے زیادہ ہے جو آپ کا آلہ چلا سکتا ہے۔ اگر زمرے میں اس کا HD یا FHD ورژن ہو تو اسے آزمائیں۔</string>
+    <string name="player_beyond_episode_title">آپ کا آلہ اس قسط کے معیار کو سپورٹ نہیں کرتا</string>
+    <string name="player_beyond_episode_detail">یہ قسط اس معیار سے زیادہ ہے جو آپ کا آلہ چلا سکتا ہے۔ کسی اور زمرے میں سیریز کی HD یا FHD کاپی تلاش کریں۔</string>
 </resources>

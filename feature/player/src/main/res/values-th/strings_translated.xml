@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">ภาพยนตร์เรื่องนี้มีคุณภาพสูงกว่าที่อุปกรณ์ของคุณเล่นได้ ลองหาสำเนา HD หรือ FHD ในหมวดอื่น</string>
     <string name="player_find_copy">หาสำเนาอื่น</string>
     <string name="player_play_anyway">เล่นต่อไป</string>
+    <string name="player_beyond_channel_title">อุปกรณ์ของคุณไม่รองรับคุณภาพของช่องนี้</string>
+    <string name="player_beyond_channel_detail">ช่องนี้มีคุณภาพสูงกว่าที่อุปกรณ์ของคุณเล่นได้ ลองเวอร์ชัน HD หรือ FHD หากมีในหมวด</string>
+    <string name="player_beyond_episode_title">อุปกรณ์ของคุณไม่รองรับคุณภาพของตอนนี้</string>
+    <string name="player_beyond_episode_detail">ตอนนี้มีคุณภาพสูงกว่าที่อุปกรณ์ของคุณเล่นได้ ลองหาสำเนา HD หรือ FHD ของซีรีส์ในหมวดอื่น</string>
 </resources>

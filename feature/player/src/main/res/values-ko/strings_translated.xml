@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">이 영화는 기기에서 재생할 수 있는 것보다 높은 화질입니다. 다른 카테고리에서 HD 또는 FHD 버전을 찾아보세요.</string>
     <string name="player_find_copy">다른 버전 찾기</string>
     <string name="player_play_anyway">그래도 재생</string>
+    <string name="player_beyond_channel_title">기기가 이 채널의 화질을 지원하지 않습니다</string>
+    <string name="player_beyond_channel_detail">이 채널은 기기에서 재생할 수 있는 것보다 높은 화질입니다. 카테고리에 HD 또는 FHD 버전이 있으면 사용해 보세요.</string>
+    <string name="player_beyond_episode_title">기기가 이 에피소드의 화질을 지원하지 않습니다</string>
+    <string name="player_beyond_episode_detail">이 에피소드는 기기에서 재생할 수 있는 것보다 높은 화질입니다. 다른 카테고리에서 시리즈의 HD 또는 FHD 버전을 찾아보세요.</string>
 </resources>

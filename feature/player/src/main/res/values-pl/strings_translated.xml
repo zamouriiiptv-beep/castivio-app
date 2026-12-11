@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Ten film ma wyższą jakość, niż Twoje urządzenie może odtworzyć. Poszukaj kopii HD lub FHD w innej kategorii.</string>
     <string name="player_find_copy">Znajdź inną kopię</string>
     <string name="player_play_anyway">Odtwórz mimo to</string>
+    <string name="player_beyond_channel_title">Twoje urządzenie nie obsługuje jakości tego kanału</string>
+    <string name="player_beyond_channel_detail">Ten kanał ma wyższą jakość, niż Twoje urządzenie może odtworzyć. Wypróbuj jego wersję HD lub FHD, jeśli jest w kategorii.</string>
+    <string name="player_beyond_episode_title">Twoje urządzenie nie obsługuje jakości tego odcinka</string>
+    <string name="player_beyond_episode_detail">Ten odcinek ma wyższą jakość, niż Twoje urządzenie może odtworzyć. Poszukaj kopii serialu w HD lub FHD w innej kategorii.</string>
 </resources>

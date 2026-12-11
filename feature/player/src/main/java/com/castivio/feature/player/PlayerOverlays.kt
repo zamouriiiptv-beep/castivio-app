@@ -87,6 +87,7 @@ import com.castivio.core.design.theme.Spacing
 import com.castivio.data.subtitles.SubtitleQuery
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
+import com.castivio.playback.api.MediaKind
 import com.castivio.playback.api.PlaybackDiagnosis
 import com.castivio.playback.api.PlaybackError
 import com.castivio.playback.api.RefreshMatch
@@ -406,6 +407,7 @@ internal fun BoxScope.Transients(state: PlayerState, actions: PlayerActions, ins
             catchUp = state.request.isCatchUp,
             live = state.request.isLive,
             title = state.request.title,
+            kind = state.request.kind,
         )
 
         else -> Unit
@@ -528,9 +530,10 @@ private fun BoxScope.FailureCard(
     catchUp: Boolean = false,
     live: Boolean = false,
     title: String = "",
+    kind: MediaKind = MediaKind.VOD,
 ) {
     val colors = CastivioTheme.colors
-    val copy = failureCopy(failure.reason, catchUp)
+    val copy = failureCopy(failure.reason, catchUp, kind)
     // A picture beyond the device (owner, 2026-12-11): a film looks for another copy of itself and a channel goes on to the
     // next; either can still be played, stuttering, by the backup. Nothing else -- the same source asked again is the
     // same picture, and the device's answer is the same.
@@ -675,11 +678,15 @@ private data class FailureCopy(val title: Int, val detail: Int)
  * perfectly ordinary MP4 was an unsupported format, and the diagnosis under the card keeps
  * the distinction the copy compresses.
  */
-private fun failureCopy(reason: PlaybackError, catchUp: Boolean = false): FailureCopy = when (reason) {
+private fun failureCopy(reason: PlaybackError, catchUp: Boolean = false, kind: MediaKind = MediaKind.VOD): FailureCopy = when (reason) {
     PlaybackError.UNSUPPORTED_FORMAT ->
         FailureCopy(R.string.player_unsupported_title, R.string.player_unsupported_detail)
-    PlaybackError.BEYOND_DEVICE ->
-        FailureCopy(R.string.player_beyond_title, R.string.player_beyond_detail)
+    // Named for what is on screen (owner, 2026-12-11): a film, a channel, an episode.
+    PlaybackError.BEYOND_DEVICE -> when (kind) {
+        MediaKind.LIVE -> FailureCopy(R.string.player_beyond_channel_title, R.string.player_beyond_channel_detail)
+        MediaKind.SERIES_EPISODE -> FailureCopy(R.string.player_beyond_episode_title, R.string.player_beyond_episode_detail)
+        MediaKind.VOD -> FailureCopy(R.string.player_beyond_title, R.string.player_beyond_detail)
+    }
     PlaybackError.DRM ->
         FailureCopy(R.string.player_drm_title, R.string.player_drm_detail)
     PlaybackError.NETWORK ->

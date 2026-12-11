@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">کیفیت این فیلم بالاتر از توان پخش دستگاه شماست. یک نسخه HD یا FHD از آن را در دسته‌ای دیگر جست‌وجو کنید.</string>
     <string name="player_find_copy">یافتن نسخه دیگر</string>
     <string name="player_play_anyway">به‌هرحال پخش شود</string>
+    <string name="player_beyond_channel_title">دستگاه شما از کیفیت این کانال پشتیبانی نمی‌کند</string>
+    <string name="player_beyond_channel_detail">کیفیت این کانال بالاتر از توان پخش دستگاه شماست. اگر نسخه HD یا FHD آن در دسته وجود دارد، آن را امتحان کنید.</string>
+    <string name="player_beyond_episode_title">دستگاه شما از کیفیت این قسمت پشتیبانی نمی‌کند</string>
+    <string name="player_beyond_episode_detail">کیفیت این قسمت بالاتر از توان پخش دستگاه شماست. یک نسخه HD یا FHD از سریال را در دسته‌ای دیگر جست‌وجو کنید.</string>
 </resources>

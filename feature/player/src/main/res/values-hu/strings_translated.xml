@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Ez a film jobb minőségű, mint amit az eszközöd le tud játszani. Keress HD vagy FHD másolatot egy másik kategóriában.</string>
     <string name="player_find_copy">Másik példány keresése</string>
     <string name="player_play_anyway">Lejátszás mégis</string>
+    <string name="player_beyond_channel_title">Az eszközöd nem támogatja a csatorna minőségét</string>
+    <string name="player_beyond_channel_detail">Ez a csatorna jobb minőségű, mint amit az eszközöd le tud játszani. Próbáld a HD vagy FHD változatát, ha van a kategóriában.</string>
+    <string name="player_beyond_episode_title">Az eszközöd nem támogatja az epizód minőségét</string>
+    <string name="player_beyond_episode_detail">Ez az epizód jobb minőségű, mint amit az eszközöd le tud játszani. Keresd a sorozat HD vagy FHD példányát egy másik kategóriában.</string>
 </resources>

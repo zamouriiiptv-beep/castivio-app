@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Качество этого фильма выше, чем может воспроизвести ваше устройство. Найдите копию HD или FHD в другой категории.</string>
     <string name="player_find_copy">Найти другую копию</string>
     <string name="player_play_anyway">Всё равно воспроизвести</string>
+    <string name="player_beyond_channel_title">Ваше устройство не поддерживает качество этого канала</string>
+    <string name="player_beyond_channel_detail">Качество этого канала выше, чем может воспроизвести ваше устройство. Попробуйте его версию HD или FHD, если она есть в категории.</string>
+    <string name="player_beyond_episode_title">Ваше устройство не поддерживает качество этой серии</string>
+    <string name="player_beyond_episode_detail">Качество этой серии выше, чем может воспроизвести ваше устройство. Найдите копию сериала в HD или FHD в другой категории.</string>
 </resources>

@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Acest film are o calitate mai mare decât poate reda dispozitivul tău. Caută o copie HD sau FHD în altă categorie.</string>
     <string name="player_find_copy">Caută altă copie</string>
     <string name="player_play_anyway">Redă oricum</string>
+    <string name="player_beyond_channel_title">Dispozitivul tău nu acceptă calitatea acestui canal</string>
+    <string name="player_beyond_channel_detail">Acest canal are o calitate mai mare decât poate reda dispozitivul tău. Încearcă versiunea HD sau FHD dacă există în categorie.</string>
+    <string name="player_beyond_episode_title">Dispozitivul tău nu acceptă calitatea acestui episod</string>
+    <string name="player_beyond_episode_detail">Acest episod are o calitate mai mare decât poate reda dispozitivul tău. Caută o copie HD sau FHD a serialului în altă categorie.</string>
 </resources>

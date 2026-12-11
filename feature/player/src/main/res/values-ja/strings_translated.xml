@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">この映画はお使いのデバイスで再生できる画質を超えています。別のカテゴリで HD または FHD 版を探してください。</string>
     <string name="player_find_copy">別のコピーを探す</string>
     <string name="player_play_anyway">それでも再生</string>
+    <string name="player_beyond_channel_title">お使いのデバイスはこのチャンネルの画質に対応していません</string>
+    <string name="player_beyond_channel_detail">このチャンネルはお使いのデバイスで再生できる画質を超えています。カテゴリに HD または FHD 版があればお試しください。</string>
+    <string name="player_beyond_episode_title">お使いのデバイスはこのエピソードの画質に対応していません</string>
+    <string name="player_beyond_episode_detail">このエピソードはお使いのデバイスで再生できる画質を超えています。別のカテゴリでシリーズの HD または FHD 版を探してください。</string>
 </resources>

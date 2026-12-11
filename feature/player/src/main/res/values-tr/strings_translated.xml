@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Bu film, cihazınızın oynatabileceğinden daha yüksek kalitede. Başka bir kategoride HD veya FHD kopyasını arayın.</string>
     <string name="player_find_copy">Başka kopya ara</string>
     <string name="player_play_anyway">Yine de oynat</string>
+    <string name="player_beyond_channel_title">Cihazınız bu kanalın kalitesini desteklemiyor</string>
+    <string name="player_beyond_channel_detail">Bu kanal, cihazınızın oynatabileceğinden daha yüksek kalitede. Kategoride varsa HD veya FHD sürümünü deneyin.</string>
+    <string name="player_beyond_episode_title">Cihazınız bu bölümün kalitesini desteklemiyor</string>
+    <string name="player_beyond_episode_detail">Bu bölüm, cihazınızın oynatabileceğinden daha yüksek kalitede. Başka bir kategoride dizinin HD veya FHD kopyasını arayın.</string>
 </resources>

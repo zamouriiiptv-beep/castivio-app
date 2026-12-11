@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Phim này có chất lượng cao hơn mức thiết bị của bạn có thể phát. Hãy tìm bản HD hoặc FHD trong danh mục khác.</string>
     <string name="player_find_copy">Tìm bản khác</string>
     <string name="player_play_anyway">Vẫn phát</string>
+    <string name="player_beyond_channel_title">Thiết bị của bạn không hỗ trợ chất lượng của kênh này</string>
+    <string name="player_beyond_channel_detail">Kênh này có chất lượng cao hơn mức thiết bị của bạn có thể phát. Hãy thử bản HD hoặc FHD nếu danh mục có.</string>
+    <string name="player_beyond_episode_title">Thiết bị của bạn không hỗ trợ chất lượng của tập này</string>
+    <string name="player_beyond_episode_detail">Tập này có chất lượng cao hơn mức thiết bị của bạn có thể phát. Hãy tìm bản HD hoặc FHD của phim bộ trong danh mục khác.</string>
 </resources>

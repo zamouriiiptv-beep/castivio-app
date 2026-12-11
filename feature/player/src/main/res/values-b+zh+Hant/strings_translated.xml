@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">此電影的畫質高於您的裝置可播放的程度。請在其他分類中尋找它的 HD 或 FHD 版本。</string>
     <string name="player_find_copy">尋找其他版本</string>
     <string name="player_play_anyway">仍要播放</string>
+    <string name="player_beyond_channel_title">您的裝置不支援此頻道的畫質</string>
+    <string name="player_beyond_channel_detail">此頻道的畫質高於您的裝置可播放的程度。如果分類中有 HD 或 FHD 版本，請嘗試。</string>
+    <string name="player_beyond_episode_title">您的裝置不支援此集數的畫質</string>
+    <string name="player_beyond_episode_detail">此集數的畫質高於您的裝置可播放的程度。請在其他分類中尋找該劇的 HD 或 FHD 版本。</string>
 </resources>

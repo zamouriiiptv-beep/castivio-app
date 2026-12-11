@@ -248,4 +248,8 @@
     <string name="player_beyond_detail">This film is in a higher quality than your device can play. Look for an HD or FHD copy of it in another category.</string>
     <string name="player_find_copy">Find another copy</string>
     <string name="player_play_anyway">Play it anyway</string>
+    <string name="player_beyond_channel_title">Your device can\'t play this channel\'s quality</string>
+    <string name="player_beyond_channel_detail">This channel is in a higher quality than your device can play. Try its HD or FHD version if the category has one.</string>
+    <string name="player_beyond_episode_title">Your device can\'t play this episode\'s quality</string>
+    <string name="player_beyond_episode_detail">This episode is in a higher quality than your device can play. Look for an HD or FHD copy of the series in another category.</string>
 </resources>

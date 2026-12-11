@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Tento film má vyššiu kvalitu, než vaše zariadenie dokáže prehrať. Hľadajte kópiu HD alebo FHD v inej kategórii.</string>
     <string name="player_find_copy">Nájsť inú kópiu</string>
     <string name="player_play_anyway">Aj tak prehrať</string>
+    <string name="player_beyond_channel_title">Vaše zariadenie nepodporuje kvalitu tohto kanála</string>
+    <string name="player_beyond_channel_detail">Tento kanál má vyššiu kvalitu, než vaše zariadenie dokáže prehrať. Skúste jeho verziu HD alebo FHD, ak ju kategória má.</string>
+    <string name="player_beyond_episode_title">Vaše zariadenie nepodporuje kvalitu tejto epizódy</string>
+    <string name="player_beyond_episode_detail">Táto epizóda má vyššiu kvalitu, než vaše zariadenie dokáže prehrať. Hľadajte kópiu seriálu v HD alebo FHD v inej kategórii.</string>
 </resources>

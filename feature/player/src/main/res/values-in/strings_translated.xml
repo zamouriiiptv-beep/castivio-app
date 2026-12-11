@@ -205,4 +205,8 @@
     <string name="player_beyond_detail">Film ini berkualitas lebih tinggi daripada yang dapat diputar perangkat Anda. Cari salinan HD atau FHD di kategori lain.</string>
     <string name="player_find_copy">Cari salinan lain</string>
     <string name="player_play_anyway">Tetap putar</string>
+    <string name="player_beyond_channel_title">Perangkat Anda tidak mendukung kualitas saluran ini</string>
+    <string name="player_beyond_channel_detail">Saluran ini berkualitas lebih tinggi daripada yang dapat diputar perangkat Anda. Coba versi HD atau FHD-nya jika ada di kategori.</string>
+    <string name="player_beyond_episode_title">Perangkat Anda tidak mendukung kualitas episode ini</string>
+    <string name="player_beyond_episode_detail">Episode ini berkualitas lebih tinggi daripada yang dapat diputar perangkat Anda. Cari salinan HD atau FHD dari serial ini di kategori lain.</string>
 </resources>
