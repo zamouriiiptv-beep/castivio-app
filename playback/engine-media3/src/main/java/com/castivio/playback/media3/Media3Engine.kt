@@ -50,6 +50,7 @@ import com.castivio.playback.api.AudioDelay
 import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
 import com.castivio.playback.api.DecoderReport
+import com.castivio.playback.api.DeviceLimits
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.FallbackPolicy
 import com.castivio.playback.api.FileEnds
@@ -273,6 +274,8 @@ class Media3Engine(
         // The servers that refused a playlist, kept on the device: see [HlsVerdicts]. Read when first asked about, by
         // which time the storage has read its file off the main thread.
         HlsVerdicts.keepIn(PreferencesHlsKeeper(appContext))
+        // The kinds of picture this device's decoder already failed on: see [DeviceLimits].
+        DeviceLimits.keepIn(PreferencesDeviceLimitsKeeper(appContext))
     }
 
     private var videoFormat: Format? = null
@@ -1455,9 +1458,45 @@ class Media3Engine(
             )
             _diagnosis.value = report
 
+            // A 4K picture the decoder failed on is a limit of this device: the next film of its kind goes to the
+            // backup as soon as its picture is known. See [DeviceLimits].
+            if (reason == PlaybackError.BEYOND_DEVICE && profile == EngineProfile.PRIMARY) {
+                val failed = (error as? ExoPlaybackException)?.rendererFormat
+                    ?.takeIf { it.sampleMimeType?.startsWith("video/") == true } ?: videoFormat
+                failed?.let(::pictureKind)?.let(DeviceLimits::learn)
+            }
+
             Log.w(TAG, "${profile.id} failed: ${error.errorCodeName} -> $reason\n${report.render()}", error)
             _state.value = PlaybackState.Failed(reason, error)
         }
+    }
+
+    /** The kind of [format]'s picture, as [DeviceLimits] learns it. */
+    private fun pictureKind(format: Format): String? = DeviceLimits.kindOf(
+        format.sampleMimeType,
+        format.width,
+        format.height,
+        format.colorInfo?.lumaBitdepth,
+    )
+
+    /**
+     * A picture of a kind this device's decoder already failed on: handed to the backup now, before the decoder is
+     * built, instead of two seconds from now when it fails again (owner, 2026-12-11). The connection is closed at once,
+     * so the provider is asked nothing more by this engine.
+     */
+    private fun leaveForKnownLimit(format: Format) {
+        current = false
+        player.stop()
+        val reason = PlaybackError.BEYOND_DEVICE
+        _diagnosis.value = PlaybackDiagnosis(
+            engine = profile.id,
+            reason = reason,
+            causes = listOf("this device's decoder already failed on ${pictureKind(format)}"),
+            video = format.asReport(),
+            source = openedSource,
+        )
+        Log.i(TAG, "${profile.id} leaves ${pictureKind(format)}: a known limit of this device")
+        _state.value = PlaybackState.Failed(reason)
     }
 
     /**
@@ -1565,6 +1604,13 @@ class Media3Engine(
             format: Format,
             decoderReuseEvaluation: DecoderReuseEvaluation?,
         ) {
+            // A kind of picture this device already failed on: the backup, before a decoder is built for it.
+            if (current && profile == EngineProfile.PRIMARY &&
+                pictureKind(format)?.let(DeviceLimits::isBeyond) == true
+            ) {
+                leaveForKnownLimit(format)
+                return
+            }
             // Null when there was no decoder to keep: one is being built, and says so above.
             val verdict = decoderReuseEvaluation ?: return
             if (!current) return
