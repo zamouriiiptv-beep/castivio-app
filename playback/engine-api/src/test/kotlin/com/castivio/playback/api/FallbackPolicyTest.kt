@@ -179,8 +179,8 @@ class FallbackPolicyTest {
             PlaybackError.UNKNOWN in userDecides,
         )
         assertTrue(
-            "a picture beyond the device is the viewer's to play stuttering or not",
-            PlaybackError.BEYOND_DEVICE in userDecides,
+            "a picture beyond the device goes to the backup by itself",
+            FallbackPolicy.decideAutomatically(PlaybackError.BEYOND_DEVICE),
         )
     }
 

@@ -411,8 +411,10 @@ object FallbackPolicy {
     fun sourceSentNothing(marks: OpeningMarks): Boolean =
         marks.serverAnsweredMs != null && marks.firstBytesMs == null && marks.bytesReceived == 0L
 
+    // A picture beyond the device goes to the backup by itself again (owner, 2026-12-11): with the loop filter skipped
+    // the backup plays a 4K film well after its first seconds, so a card asking first only cost the viewer a press.
     fun decideAutomatically(error: PlaybackError): Boolean =
-        canBackupHelp(error) && error != PlaybackError.UNKNOWN && error != PlaybackError.BEYOND_DEVICE
+        canBackupHelp(error) && error != PlaybackError.UNKNOWN
 
     /**
      * Whether a failure of the primary engine says something about the *source*, which is what
