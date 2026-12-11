@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Player: a slow source says so and offers the next channel; a failed one offers it too (owner, 2026-12-11). Phone landscape 1000x462. -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Player slow and failed</title><style>
+body{margin:0;background:#05040E;color:#F4F2FA;font-family:"Noto Sans Arabic","DejaVu Sans",sans-serif;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cap{font-size:19px;align-self:stretch;line-height:1.6}
+.s{width:1000px;height:462px;position:relative;overflow:hidden;border-radius:18px;background:#000}
+.bar{position:absolute;top:16px;height:56px;border-radius:18px;background:rgba(10,12,30,.55);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;direction:ltr;padding:0 14px;gap:16px;box-sizing:border-box}
+.c{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:19px}
+.title b{font-size:17px;font-family:"DejaVu Sans"}.live{display:inline-block;margin-top:4px;font-size:12px;background:#1fb38a;border-radius:12px;padding:2px 10px}
+.bottom{position:absolute;left:34px;right:34px;bottom:12px;height:104px;border-radius:18px;background:rgba(10,12,30,.55);border:1px solid rgba(255,255,255,.12)}
+.mid{position:absolute;left:0;right:0;top:120px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid rgba(255,255,255,.15);border-top-color:#7b6cff}
+.slow{font-size:17px;color:#cfcbe6}
+.btn{border-radius:26px;padding:10px 26px;font-size:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);display:flex;gap:10px;align-items:center}
+.btn.f{border:2px solid #7b6cff;box-shadow:0 0 0 3px rgba(123,108,255,.35)}
+.card{position:absolute;left:250px;right:250px;top:92px;border-radius:22px;background:rgba(20,16,49,.92);border:1px solid rgba(255,255,255,.14);padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.card h3{margin:0;font-size:19px}.card p{margin:0;font-size:15px;color:#cfcbe6;text-align:center}
+.row{display:flex;gap:14px;margin-top:8px}
+</style></head><body>
+<div class="cap">١) القناة بطيئة: بعد حوالي 6 ثوانٍ من الانتظار تظهر جملة تحت الدائرة، وزر «القناة التالية». الانتظار يستمر إن لم يضغط المستخدم شيئًا.</div>
+<div class="s">
+<div class="bar" style="left:34px;width:300px"><div class="title"><b>[AR] MBC 3</b><br><span class="live">مباشر</span></div></div>
+<div class="bar" style="right:34px;width:250px;justify-content:flex-end"><div class="c">♡</div><div class="c">⚙</div><div class="c">→</div></div>
+<div class="mid"><div class="spin"></div><div class="slow">المزوّد بطيء في الاستجابة…</div><div class="btn f">⏭ القناة التالية</div></div>
+<div class="bottom"></div></div>
+
+<div class="cap">٢) القناة لم تُفتح: بطاقة الخطأ فيها زر «القناة التالية» بجانب «إعادة المحاولة»، والريموت على «القناة التالية».</div>
+<div class="s">
+<div class="bar" style="left:34px;width:300px"><div class="title"><b>[AR] MBC 3</b><br><span class="live">مباشر</span></div></div>
+<div class="bar" style="right:34px;width:250px;justify-content:flex-end"><div class="c">♡</div><div class="c">⚙</div><div class="c">→</div></div>
+<div class="card"><h3>تعذّر الوصول إلى المصدر</h3><p>لم يردّ أحد على هذا العنوان. تحقّق من اتصالك.</p>
+<div class="row"><div class="btn f">⏭ القناة التالية</div><div class="btn">↻ إعادة المحاولة</div></div></div>
+<div class="bottom"></div></div>
+
+<div class="cap">٣) فيلم أو حلقة لم تُفتح: نفس البطاقة، و«رجوع» إلى صفحة الفيلم بدل «القناة التالية».</div>
+<div class="s">
+<div class="bar" style="left:34px;width:300px"><div class="title"><b>FR - The Night Manager</b></div></div>
+<div class="bar" style="right:34px;width:250px;justify-content:flex-end"><div class="c">♡</div><div class="c">⚙</div><div class="c">→</div></div>
+<div class="card"><h3>تعذّر الوصول إلى المصدر</h3><p>لم يردّ أحد على هذا العنوان. تحقّق من اتصالك.</p>
+<div class="row"><div class="btn f">→ رجوع</div><div class="btn">↻ إعادة المحاولة</div></div></div>
+<div class="bottom"></div></div>
+</body></html>
