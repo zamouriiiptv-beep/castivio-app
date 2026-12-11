@@ -30,6 +30,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -379,12 +384,21 @@ internal fun MacActivationScreen(
     var origin by remember { mutableStateOf(Offset.Zero) }
 
     BoxWithConstraints(modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInRoot() }) {
-        val m = metricsFor(tv, maxWidth, maxHeight)
+        // Home's margins on the whole page, not on its header alone (owner, 2026-12-11): the display's cut-out *and* the
+        // frame's edge at each side, so the page lines up with Home and the room in its middle closes up. The drawing is
+        // measured in the width that leaves.
+        val cut = WindowInsets.displayCutout.asPaddingValues()
+        val direction = LocalLayoutDirection.current
+        val frameEdge = metricsFor(tv, maxWidth, maxHeight).frame.edge
+        val homeExtra = minOf(frameEdge, cut.calculateStartPadding(direction)) +
+            minOf(frameEdge, cut.calculateEndPadding(direction))
+        val m = metricsFor(tv, maxWidth - homeExtra, maxHeight)
         Column(
             Modifier
                 .fillMaxSize()
                 .testTag(ActivationTags.STAGE)
-                .castivioStage(m.frame),
+                .castivioStage(m.frame)
+                .castivioHomeHeaderInset(m.frame),
         ) {
             Header(
                 m = m,
@@ -544,8 +558,7 @@ private fun Header(
                 // Nothing below moves.
                 Modifier
                     .fillMaxSize()
-                    .offset(y = frame.bandShift(m.header))
-                    .castivioHomeHeaderInset(frame),
+                    .offset(y = frame.bandShift(m.header)),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(frame.chipPad),
             ) {
