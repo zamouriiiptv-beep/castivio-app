@@ -181,6 +181,17 @@ object FallbackPolicy {
     const val OPENING_CEILING_MS: Long = 30_000
 
     /**
+     * Whether a picture is heavier than a processor decodes smoothly (owner, 2026-12-11): more than Full HD. Where the
+     * device's own decoder fails on one, the backup can only stutter through it, so the viewer is asked instead.
+     * An unknown size (zero or less) is not.
+     */
+    fun tooHeavyForSoftware(width: Int, height: Int): Boolean =
+        width > 0 && height > 0 && width.toLong() * height > FULL_HD_PIXELS
+
+    /** 1920 x 1088, the coded size of a Full HD picture. */
+    const val FULL_HD_PIXELS: Long = 1920L * 1088
+
+    /**
      * The least a **backup** is given, counted from its own start, to show its first picture.
      *
      * The bound it is waited on is [OPENING_CEILING_MS] from the press, and this is the floor under it, for a source

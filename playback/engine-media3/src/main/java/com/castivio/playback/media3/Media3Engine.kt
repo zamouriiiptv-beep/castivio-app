@@ -51,6 +51,7 @@ import com.castivio.playback.api.DecoderHealth
 import com.castivio.playback.api.DecoderHealthLog
 import com.castivio.playback.api.DecoderReport
 import com.castivio.playback.api.EngineId
+import com.castivio.playback.api.FallbackPolicy
 import com.castivio.playback.api.FileEnds
 import com.castivio.playback.api.FinalAddresses
 import com.castivio.playback.api.FormatReport
@@ -282,6 +283,10 @@ class Media3Engine(
      * a decoding failure that follows is named for what it is -- beyond this device -- and not as a broken stream.
      */
     private var videoBeyondDevice = false
+
+    /** The device's decoder refused the picture beforehand, or the picture is too heavy to be decoded in software. */
+    private fun pictureBeyondDevice(): Boolean =
+        videoBeyondDevice || videoFormat?.let { FallbackPolicy.tooHeavyForSoftware(it.width, it.height) } == true
     private var audioFormat: Format? = null
 
     /**
@@ -1790,7 +1795,7 @@ class Media3Engine(
     ): PlaybackError {
         if (decoderFailure != null) {
             // A video decoder that would not even start on a picture it had already said is beyond it.
-            val beyond = profile == EngineProfile.PRIMARY && videoBeyondDevice && decoderFailure.mimeType?.startsWith("video/") == true
+            val beyond = profile == EngineProfile.PRIMARY && pictureBeyondDevice() && decoderFailure.mimeType?.startsWith("video/") == true
             return if (beyond) PlaybackError.BEYOND_DEVICE else PlaybackError.DECODER_INIT
         }
         // The provider answered and said it cannot serve now, which is not "nothing at that address" (owner, 2026-12-09).
@@ -1839,11 +1844,12 @@ class Media3Engine(
             PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED,
             -> PlaybackError.DECODER_INIT
 
-            // The device's own decoder said beforehand that the picture is beyond it, and then it was: no other copy
-            // of the same decoder helps, and the backup can only decode it in software, stuttering (owner, 2026-12-11).
+            // The device's own decoder could not do the picture -- it said so beforehand, or it is heavier than the
+            // processor decodes smoothly (owner, 2026-12-11): no other copy of the same decoder helps, and the backup can
+            // only decode it in software, stuttering. A lighter picture still goes to the backup by itself.
             PlaybackException.ERROR_CODE_DECODING_FAILED,
             PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
-            -> if (profile == EngineProfile.PRIMARY && videoBeyondDevice && (error as? ExoPlaybackException)?.rendererFormat?.sampleMimeType?.startsWith("audio/") != true) {
+            -> if (profile == EngineProfile.PRIMARY && pictureBeyondDevice() && (error as? ExoPlaybackException)?.rendererFormat?.sampleMimeType?.startsWith("audio/") != true) {
                 PlaybackError.BEYOND_DEVICE
             } else {
                 PlaybackError.DECODING

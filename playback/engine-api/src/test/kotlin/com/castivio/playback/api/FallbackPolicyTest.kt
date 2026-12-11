@@ -676,4 +676,15 @@ class FallbackPolicyTest {
         assertFalse(FallbackPolicy.sourceSentNothing(OpeningMarks(serverAnsweredMs = 210, firstBytesMs = 300, bytesReceived = 4096)))
         assertFalse(FallbackPolicy.sourceSentNothing(OpeningMarks(serverAnsweredMs = 210, bytesReceived = 188)))
     }
+
+    @Test
+    fun `a picture above Full HD is too heavy for software, and Full HD or an unknown size is not`() {
+        assertTrue(FallbackPolicy.tooHeavyForSoftware(3840, 2076))
+        assertTrue(FallbackPolicy.tooHeavyForSoftware(3832, 1736))
+        assertTrue(FallbackPolicy.tooHeavyForSoftware(2560, 1440))
+        assertFalse(FallbackPolicy.tooHeavyForSoftware(1920, 1080))
+        assertFalse(FallbackPolicy.tooHeavyForSoftware(1920, 1088))
+        assertFalse(FallbackPolicy.tooHeavyForSoftware(1280, 720))
+        assertFalse(FallbackPolicy.tooHeavyForSoftware(-1, -1))
+    }
 }
