@@ -1895,6 +1895,31 @@ class PlayerPathTest {
         assertEquals(0, allowance.spentToday())
     }
 
+    /**
+     * Taken, dropped, and the sheet opened again: the results it was taken from are back, not a download long finished
+     * (owner, 2026-12-11).
+     */
+    @Test
+    fun `the sheet reopened after a download shows its results again`() = playerTest {
+        val model = model()
+        model.open(vodRequest())
+        runCurrent()
+        hunt.offers = SubtitleResult.Found(listOf(offer("road-ar.srt"), offer("road-ar-2.srt")))
+        hunt.track = SubtitleResult.Found(track())
+        model.findSubtitles(SubtitleLanguage.Arabic)
+        runCurrent()
+
+        model.useSubtitle(offer("road-ar.srt"))
+        runCurrent()
+        model.clearDownloadedSubtitle()
+        model.openSheet(Sheet.SubtitleSearch)
+        runCurrent()
+
+        val stage = model.state.value?.subtitleSearch?.hunt
+        assertTrue("the sheet still said it was downloading: $stage", stage is SubtitleHunt.Offers && stage.offers.size == 2)
+        assertEquals("the reopened sheet searched again", 1, hunt.searches.size)
+    }
+
     /** A completed one costs exactly one, and the state says so afterwards. */
     @Test
     fun `a completed download spends one`() = playerTest {

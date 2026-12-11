@@ -1716,6 +1716,9 @@ class PlayerViewModel @Inject constructor(
             return
         }
 
+        // The list the press was made in, to come back to once the file is here: reopened, the sheet shows it again
+        // instead of a download that ended long ago (owner, 2026-12-11).
+        (current.subtitleSearch.hunt as? SubtitleHunt.Offers)?.let { offersShown = it }
         _state.value = current.copy(
             subtitleSearch = current.subtitleSearch.copy(hunt = SubtitleHunt.Fetching(offer)),
         )
@@ -1767,13 +1770,16 @@ class PlayerViewModel @Inject constructor(
                         subtitleSpeed = speed,
                         cues = emptyList(),
                         sheet = null,
-                        subtitleSearch = spending(),
+                        subtitleSearch = spending().copy(hunt = offersShown ?: SubtitleHunt.Idle),
                     )
                     startCaptions()
                 }
             }
         }
     }
+
+    /** The results the last download was chosen from, shown again when the sheet is reopened. */
+    private var offersShown: SubtitleHunt.Offers? = null
 
     /** The search as it stands, with the day's tally read back from where it is kept. */
     private fun spending(): SubtitleSearch =
