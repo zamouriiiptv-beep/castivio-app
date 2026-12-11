@@ -547,7 +547,8 @@ private fun ShowTop(
                         textAlign = startEdgeAlign(show.title),
                         modifier = Modifier.weight(1f),
                     )
-                    PageBack(onBack)
+                    // The arrow points the reader's way (owner, 2026-12-11), on a page laid out as in every other language.
+                    CompositionLocalProvider(LocalLayoutDirection provides reading) { PageBack(onBack) }
                 }
                 ShowFacts(state, waiting, m)
                 // The film page's order: the facts, the two buttons, then the plot (details-backdrop-ar.html).
