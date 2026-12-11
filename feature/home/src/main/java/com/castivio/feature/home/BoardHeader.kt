@@ -60,7 +60,7 @@ internal fun BoardHeader(
             )
         }
     } else {
-        { SortChip(order, m, onOrder) }
+        { SortChip(order, m, onClick = onOrder) }
     }
     BoardBand(
         m = m,
