@@ -67,6 +67,9 @@
     <string name="player_error_title">چلایا نہیں جا سکا</string>
     <string name="player_error_detail">مرکزی پلیئر یہ انکوڈنگ سپورٹ نہیں کرتا۔ بیک اپ پلیئر کوشش کر سکتا ہے۔</string>
     <string name="player_error_retry">دوبارہ کوشش کریں</string>
+    <string name="player_slow_source">آپ کا فراہم کنندہ آہستہ جواب دے رہا ہے…</string>
+    <string name="player_next_channel">اگلا چینل</string>
+    <string name="player_error_back">واپس</string>
     <string name="player_error_backup">بیک اپ پلیئر استعمال کریں</string>
     <string name="player_unsupported_title">فارمیٹ سپورٹ نہیں</string>
     <string name="player_unsupported_detail">کوئی پلیئر یہ انکوڈنگ نہیں پڑھتا۔ کوئی اور ذریعہ آزمائیں۔</string>

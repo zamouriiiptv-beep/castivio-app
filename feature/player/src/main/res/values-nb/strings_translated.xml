@@ -67,6 +67,9 @@
     <string name="player_error_title">Kan ikke spilles av</string>
     <string name="player_error_detail">Hovedspilleren støtter ikke denne kodingen. Reservespilleren kan prøve.</string>
     <string name="player_error_retry">Prøv igjen</string>
+    <string name="player_slow_source">Leverandøren svarer sakte…</string>
+    <string name="player_next_channel">Neste kanal</string>
+    <string name="player_error_back">Tilbake</string>
     <string name="player_error_backup">Bruk reservespilleren</string>
     <string name="player_unsupported_title">Formatet støttes ikke</string>
     <string name="player_unsupported_detail">Ingen spiller leser denne kodingen. Prøv en annen kilde.</string>

@@ -187,6 +187,14 @@ internal object PlayerTags {
     /** The sentence that says the provider, and not the application, is the slow part of an opening. */
     const val PROVIDER_SLOW = "player.providerSlow"
 
+    /** A long opening's line that the provider is slow, and its button to the next channel. */
+    const val SLOW_LINE = "player.slowLine"
+    const val SLOW_NEXT = "player.slowNext"
+
+    /** The failure card's way on: the next channel on a channel, back to the page on a film. */
+    const val ERROR_NEXT = "player.errorNext"
+    const val ERROR_BACK = "player.errorBack"
+
     /** The "+10 s" mark a jump raises over the picture, and the only proof a viewer gets. */
     const val JUMP_MARK = "player.jumpMark"
     const val LOCK_PILL = "player.lockPill"

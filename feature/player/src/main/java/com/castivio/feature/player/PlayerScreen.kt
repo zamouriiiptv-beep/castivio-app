@@ -185,7 +185,7 @@ private fun PlayerStage(
                 when {
                     state.locked -> LockPill(state, actions, inset)
 
-                    state.picture is Picture.Opening -> OpeningOverlay(state, inset)
+                    state.picture is Picture.Opening -> OpeningOverlay(state, actions, inset)
 
                     else -> {
                         // Inside the picture's box like the chrome, and outside the `controls`
@@ -462,7 +462,7 @@ private const val ACADEMY = 4f / 3f
  * picture, with nothing turning in between.
  */
 @Composable
-private fun OpeningOverlay(state: PlayerState, inset: androidx.compose.ui.unit.Dp) {
+private fun OpeningOverlay(state: PlayerState, actions: PlayerActions, inset: androidx.compose.ui.unit.Dp) {
     Box(
         Modifier
             .fillMaxSize()
@@ -472,10 +472,22 @@ private fun OpeningOverlay(state: PlayerState, inset: androidx.compose.ui.unit.D
         val face = state.request.face?.takeIf { state.request.isLive }
         if (face != null) {
             // A channel that came with its logo and its programme: all of it centred. No bar along the top (owner, 2026-12-04).
-            OpeningFaceContent(state, face, Modifier.align(Alignment.Center))
+            OpeningFaceContent(state, face, Modifier.align(Alignment.Center)) {
+                // The face already says the provider is slow when the server has not answered; the offer does not say it twice.
+                if (state.slowOffer) SlowOffer(state, actions, saysSlow = !state.providerSlow)
+            }
         } else {
             OpeningTitle(state, Modifier.align(Alignment.TopStart))
-            if (state.longWait) OpeningSpinner(Modifier.align(Alignment.Center))
+            if (state.longWait) {
+                androidx.compose.foundation.layout.Column(
+                    Modifier.align(Alignment.Center),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(com.castivio.core.design.theme.Spacing.lg),
+                ) {
+                    OpeningSpinner()
+                    if (state.slowOffer) SlowOffer(state, actions, saysSlow = true)
+                }
+            }
         }
     }
 }

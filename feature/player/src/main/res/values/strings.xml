@@ -93,6 +93,9 @@
     <string name="player_error_title">This would not play</string>
     <string name="player_error_detail">The main player does not support this encoding. The backup player can try it.</string>
     <string name="player_error_retry">Try again</string>
+    <string name="player_slow_source">Your provider is slow to respond…</string>
+    <string name="player_next_channel">Next channel</string>
+    <string name="player_error_back">Back</string>
     <string name="player_error_backup">Use the backup player</string>
     <string name="player_unsupported_title">Format not supported</string>
     <string name="player_unsupported_detail">Neither player can read this encoding. Try another source.</string>

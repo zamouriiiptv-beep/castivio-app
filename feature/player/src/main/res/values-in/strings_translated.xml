@@ -67,6 +67,9 @@
     <string name="player_error_title">Tidak bisa diputar</string>
     <string name="player_error_detail">Pemutar utama tidak mendukung pengodean ini. Pemutar cadangan bisa mencoba.</string>
     <string name="player_error_retry">Coba lagi</string>
+    <string name="player_slow_source">Penyedia Anda lambat merespons…</string>
+    <string name="player_next_channel">Saluran berikutnya</string>
+    <string name="player_error_back">Kembali</string>
     <string name="player_error_backup">Gunakan pemutar cadangan</string>
     <string name="player_unsupported_title">Format tidak didukung</string>
     <string name="player_unsupported_detail">Tidak ada pemutar yang membaca pengodean ini. Coba sumber lain.</string>

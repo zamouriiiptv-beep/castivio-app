@@ -67,6 +67,9 @@
     <string name="player_error_title">Nije moguće reproducirati</string>
     <string name="player_error_detail">Glavni player ne podržava ovo kodiranje. Rezervni player može pokušati.</string>
     <string name="player_error_retry">Pokušaj ponovno</string>
+    <string name="player_slow_source">Pružatelj usluge sporo odgovara…</string>
+    <string name="player_next_channel">Sljedeći kanal</string>
+    <string name="player_error_back">Natrag</string>
     <string name="player_error_backup">Koristi rezervni player</string>
     <string name="player_unsupported_title">Format nije podržan</string>
     <string name="player_unsupported_detail">Nijedan player ne čita ovo kodiranje. Pokušajte drugi izvor.</string>

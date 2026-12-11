@@ -784,6 +784,7 @@ class PlayerViewModel @Inject constructor(
         _state.value = current.copy(
             picture = card,
             longWait = false,
+            slowOffer = false,
             providerSlow = false,
             diagnosis = engine?.diagnosis?.value ?: timeoutDiagnosis(card) ?: current.diagnosis,
         )
@@ -849,6 +850,7 @@ class PlayerViewModel @Inject constructor(
                     _state.value = settled.copy(
                         picture = Picture.Failed(reason = PlaybackError.SOURCE, canTryBackup = false),
                         longWait = false,
+                        slowOffer = false,
                         providerSlow = false,
                         diagnosis = engine?.diagnosis?.value ?: settled.diagnosis,
                     )
@@ -882,6 +884,7 @@ class PlayerViewModel @Inject constructor(
             // The spinner belongs to the opening and goes with it: to the picture, to a card,
             // to the end of a source that ended before it began.
             longWait = settled.longWait && picture is Picture.Opening,
+            slowOffer = settled.slowOffer && picture is Picture.Opening,
             providerSlow = settled.providerSlow && picture is Picture.Opening,
             // Falls back to what is already on the state, because a healthy engine has no
             // diagnosis and must not erase the one belonging to the failure that put us
@@ -1021,6 +1024,7 @@ class PlayerViewModel @Inject constructor(
             _state.value = current.copy(
                 picture = card,
                 longWait = false,
+                slowOffer = false,
                 providerSlow = false,
                 // `timeoutDiagnosis` belongs here as much as it does on the engine-state
                 // path, and leaving it out left the one failure with no evidence at all.
@@ -1064,6 +1068,7 @@ class PlayerViewModel @Inject constructor(
             diagnosis = report,
             attempt = if (hadPicture) beginWait(since = System.nanoTime()) else current.attempt,
             longWait = current.longWait && !hadPicture,
+            slowOffer = current.slowOffer && !hadPicture,
             providerSlow = current.providerSlow && !hadPicture,
         )
         start(current.request, EngineId.BACKUP)
@@ -1171,6 +1176,7 @@ class PlayerViewModel @Inject constructor(
             picture = Picture.Opening,
             attempt = beginWait(since = pressed),
             longWait = false,
+            slowOffer = false,
             providerSlow = false,
         )
         start(current.request, EngineId.BACKUP)
@@ -1230,6 +1236,7 @@ class PlayerViewModel @Inject constructor(
             engine = on,
             attempt = beginWait(since = pressed),
             longWait = false,
+            slowOffer = false,
             providerSlow = false,
             evidence = null,
         )
@@ -1361,6 +1368,7 @@ class PlayerViewModel @Inject constructor(
             _state.value = current.copy(
                 picture = Picture.Opening,
                 longWait = false,
+                slowOffer = false,
                 providerSlow = false,
                 behindLiveMs = 0,
                 timeShift = current.timeShift.copy(open = false, shifted = false, failed = false),
@@ -1403,6 +1411,7 @@ class PlayerViewModel @Inject constructor(
                 picture = Picture.Opening,
                 attempt = beginWait(since = asked),
                 longWait = false,
+                slowOffer = false,
                 providerSlow = false,
             )
             start(current.request, engineId)
@@ -2081,6 +2090,7 @@ class PlayerViewModel @Inject constructor(
             picture = Picture.Opening,
             attempt = beginWait(since = asked),
             longWait = false,
+            slowOffer = false,
             providerSlow = false,
             positionMs = 0,
         )
@@ -2263,6 +2273,14 @@ class PlayerViewModel @Inject constructor(
             val now = _state.value ?: return@launch
             if (now.attempt == mine && now.picture is Picture.Opening) {
                 _state.value = now.copy(longWait = true)
+            } else {
+                return@launch
+            }
+            // Still nothing after a while longer: the screen says the wait is the provider's and offers a way out of it.
+            delay(SLOW_OFFER_MS - SPINNER_DELAY_MS)
+            val later = _state.value ?: return@launch
+            if (later.attempt == mine && later.picture is Picture.Opening) {
+                _state.value = later.copy(slowOffer = true)
             }
         }
         return mine
@@ -2739,6 +2757,13 @@ class PlayerViewModel @Inject constructor(
          * has no answer in it.
          */
         const val PROVIDER_SLOW_MS = 2_500L
+
+        /**
+         * How long an opening may go without a frame before the loading screen says the provider is slow and offers the next
+         * channel (owner, 2026-12-11): long enough that a channel which is merely slow to start opens before it, short enough
+         * that nobody watches a spinner for half a minute with nothing to press.
+         */
+        const val SLOW_OFFER_MS = 6_000L
 
         /** Close enough to call a seek landed: three ticks of ordinary playback. */
         const val SEEK_TOLERANCE_MS = 750L

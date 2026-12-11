@@ -67,6 +67,9 @@
     <string name="player_error_title">Lecture impossible</string>
     <string name="player_error_detail">Le lecteur principal ne gère pas ce codage. Le lecteur de secours peut essayer.</string>
     <string name="player_error_retry">Réessayer</string>
+    <string name="player_slow_source">Votre fournisseur répond lentement…</string>
+    <string name="player_next_channel">Chaîne suivante</string>
+    <string name="player_error_back">Retour</string>
     <string name="player_error_backup">Utiliser le lecteur de secours</string>
     <string name="player_unsupported_title">Format non pris en charge</string>
     <string name="player_unsupported_detail">Aucun lecteur ne lit ce codage. Essayez une autre source.</string>

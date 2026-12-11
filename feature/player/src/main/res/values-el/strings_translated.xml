@@ -67,6 +67,9 @@
     <string name="player_error_title">Δεν γίνεται αναπαραγωγή</string>
     <string name="player_error_detail">Το κύριο πρόγραμμα δεν υποστηρίζει αυτή την κωδικοποίηση. Το εφεδρικό μπορεί να δοκιμάσει.</string>
     <string name="player_error_retry">Δοκιμή ξανά</string>
+    <string name="player_slow_source">Ο πάροχος αποκρίνεται αργά…</string>
+    <string name="player_next_channel">Επόμενο κανάλι</string>
+    <string name="player_error_back">Πίσω</string>
     <string name="player_error_backup">Χρήση εφεδρικού προγράμματος</string>
     <string name="player_unsupported_title">Μη υποστηριζόμενη μορφή</string>
     <string name="player_unsupported_detail">Κανένα πρόγραμμα δεν διαβάζει αυτή την κωδικοποίηση. Δοκιμάστε άλλη πηγή.</string>

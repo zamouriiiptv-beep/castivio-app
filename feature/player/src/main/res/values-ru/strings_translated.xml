@@ -67,6 +67,9 @@
     <string name="player_error_title">Не удалось воспроизвести</string>
     <string name="player_error_detail">Основной плеер не поддерживает эту кодировку. Резервный плеер может попробовать.</string>
     <string name="player_error_retry">Повторить</string>
+    <string name="player_slow_source">Провайдер медленно отвечает…</string>
+    <string name="player_next_channel">Следующий канал</string>
+    <string name="player_error_back">Назад</string>
     <string name="player_error_backup">Использовать резервный плеер</string>
     <string name="player_unsupported_title">Формат не поддерживается</string>
     <string name="player_unsupported_detail">Ни один плеер не читает эту кодировку. Попробуйте другой источник.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">Wiedergabe nicht möglich</string>
     <string name="player_error_detail">Der Hauptplayer unterstützt diese Kodierung nicht. Der Ersatzplayer kann es versuchen.</string>
     <string name="player_error_retry">Erneut versuchen</string>
+    <string name="player_slow_source">Dein Anbieter antwortet langsam…</string>
+    <string name="player_next_channel">Nächster Sender</string>
+    <string name="player_error_back">Zurück</string>
     <string name="player_error_backup">Ersatzplayer verwenden</string>
     <string name="player_unsupported_title">Format nicht unterstützt</string>
     <string name="player_unsupported_detail">Keiner der Player kann diese Kodierung lesen. Probiere eine andere Quelle.</string>

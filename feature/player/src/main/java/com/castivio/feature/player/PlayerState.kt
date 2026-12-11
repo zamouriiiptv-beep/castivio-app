@@ -57,6 +57,14 @@ data class PlayerState(
      * [picture] is [Picture.Opening], and carried and cleared exactly as [longWait] is.
      */
     val providerSlow: Boolean = false,
+    /**
+     * Whether this opening has gone on for [PlayerViewModel.SLOW_OFFER_MS] without a frame.
+     *
+     * The loading screen then says the wait is the provider's and, on a channel, offers the next one, so the viewer is never
+     * left watching a spinner with nothing to do. Only ever true while [picture] is [Picture.Opening], and carried and
+     * cleared exactly as [longWait] is.
+     */
+    val slowOffer: Boolean = false,
     /** Which engine is actually playing. Shown only as a small badge, and only for the backup. */
     val engine: EngineId = EngineId.PRIMARY,
     /** The engine the viewer chose for this channel by hand, or null for automatic -- see [EngineMemory.chosen]. */

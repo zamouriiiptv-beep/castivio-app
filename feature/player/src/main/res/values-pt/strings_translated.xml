@@ -67,6 +67,9 @@
     <string name="player_error_title">Não foi possível reproduzir</string>
     <string name="player_error_detail">O player principal não suporta esta codificação. O player reserva pode tentar.</string>
     <string name="player_error_retry">Tentar de novo</string>
+    <string name="player_slow_source">Seu provedor está demorando para responder…</string>
+    <string name="player_next_channel">Próximo canal</string>
+    <string name="player_error_back">Voltar</string>
     <string name="player_error_backup">Usar o player reserva</string>
     <string name="player_unsupported_title">Formato não suportado</string>
     <string name="player_unsupported_detail">Nenhum player lê esta codificação. Tente outra fonte.</string>

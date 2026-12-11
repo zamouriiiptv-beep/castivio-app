@@ -67,6 +67,9 @@
     <string name="player_error_title">Nu se poate reda</string>
     <string name="player_error_detail">Playerul principal nu suportă această codare. Playerul de rezervă poate încerca.</string>
     <string name="player_error_retry">Reîncearcă</string>
+    <string name="player_slow_source">Furnizorul răspunde lent…</string>
+    <string name="player_next_channel">Canalul următor</string>
+    <string name="player_error_back">Înapoi</string>
     <string name="player_error_backup">Folosește playerul de rezervă</string>
     <string name="player_unsupported_title">Format neacceptat</string>
     <string name="player_unsupported_detail">Niciun player nu citește această codare. Încearcă altă sursă.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">پخش ممکن نیست</string>
     <string name="player_error_detail">پخش‌کننده اصلی از این رمزگذاری پشتیبانی نمی‌کند. پخش‌کننده پشتیبان می‌تواند امتحان کند.</string>
     <string name="player_error_retry">تلاش دوباره</string>
+    <string name="player_slow_source">ارائه‌دهنده کند پاسخ می‌دهد…</string>
+    <string name="player_next_channel">کانال بعدی</string>
+    <string name="player_error_back">بازگشت</string>
     <string name="player_error_backup">استفاده از پخش‌کننده پشتیبان</string>
     <string name="player_unsupported_title">قالب پشتیبانی نمی‌شود</string>
     <string name="player_unsupported_detail">هیچ پخش‌کننده‌ای این رمزگذاری را نمی‌خواند. منبع دیگری را امتحان کنید.</string>

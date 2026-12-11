@@ -67,6 +67,9 @@
     <string name="player_error_title">Nedá sa prehrať</string>
     <string name="player_error_detail">Hlavný prehrávač toto kódovanie nepodporuje. Záložný prehrávač to môže skúsiť.</string>
     <string name="player_error_retry">Skúsiť znova</string>
+    <string name="player_slow_source">Poskytovateľ odpovedá pomaly…</string>
+    <string name="player_next_channel">Ďalší kanál</string>
+    <string name="player_error_back">Späť</string>
     <string name="player_error_backup">Použiť záložný prehrávač</string>
     <string name="player_unsupported_title">Nepodporovaný formát</string>
     <string name="player_unsupported_detail">Žiadny prehrávač toto kódovanie neprečíta. Skúste iný zdroj.</string>

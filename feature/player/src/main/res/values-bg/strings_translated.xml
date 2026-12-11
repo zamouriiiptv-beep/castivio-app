@@ -67,6 +67,9 @@
     <string name="player_error_title">Не може да се пусне</string>
     <string name="player_error_detail">Основният плейър не поддържа това кодиране. Резервният плейър може да опита.</string>
     <string name="player_error_retry">Нов опит</string>
+    <string name="player_slow_source">Доставчикът отговаря бавно…</string>
+    <string name="player_next_channel">Следващ канал</string>
+    <string name="player_error_back">Назад</string>
     <string name="player_error_backup">Използвай резервния плейър</string>
     <string name="player_unsupported_title">Неподдържан формат</string>
     <string name="player_unsupported_detail">Нито един плейър не чете това кодиране. Опитайте друг източник.</string>

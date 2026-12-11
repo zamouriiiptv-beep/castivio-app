@@ -67,6 +67,9 @@
     <string name="player_error_title">Kan ikke afspilles</string>
     <string name="player_error_detail">Hovedafspilleren understøtter ikke denne kodning. Reserveafspilleren kan prøve.</string>
     <string name="player_error_retry">Prøv igen</string>
+    <string name="player_slow_source">Din udbyder svarer langsomt…</string>
+    <string name="player_next_channel">Næste kanal</string>
+    <string name="player_error_back">Tilbage</string>
     <string name="player_error_backup">Brug reserveafspilleren</string>
     <string name="player_unsupported_title">Formatet understøttes ikke</string>
     <string name="player_unsupported_detail">Ingen afspiller læser denne kodning. Prøv en anden kilde.</string>

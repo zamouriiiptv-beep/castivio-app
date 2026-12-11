@@ -67,6 +67,9 @@
     <string name="player_error_title">Tidak dapat dimainkan</string>
     <string name="player_error_detail">Pemain utama tidak menyokong pengekodan ini. Pemain sandaran boleh mencuba.</string>
     <string name="player_error_retry">Cuba lagi</string>
+    <string name="player_slow_source">Pembekal anda lambat bertindak balas…</string>
+    <string name="player_next_channel">Saluran seterusnya</string>
+    <string name="player_error_back">Kembali</string>
     <string name="player_error_backup">Guna pemain sandaran</string>
     <string name="player_unsupported_title">Format tidak disokong</string>
     <string name="player_unsupported_detail">Tiada pemain yang membaca pengekodan ini. Cuba sumber lain.</string>

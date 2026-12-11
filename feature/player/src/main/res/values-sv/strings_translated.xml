@@ -67,6 +67,9 @@
     <string name="player_error_title">Kan inte spelas upp</string>
     <string name="player_error_detail">Huvudspelaren stöder inte den här kodningen. Reservspelaren kan försöka.</string>
     <string name="player_error_retry">Försök igen</string>
+    <string name="player_slow_source">Leverantören svarar långsamt…</string>
+    <string name="player_next_channel">Nästa kanal</string>
+    <string name="player_error_back">Tillbaka</string>
     <string name="player_error_backup">Använd reservspelaren</string>
     <string name="player_unsupported_title">Format stöds inte</string>
     <string name="player_unsupported_detail">Ingen spelare läser den här kodningen. Prova en annan källa.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">Không thể phát</string>
     <string name="player_error_detail">Trình phát chính không hỗ trợ mã hóa này. Trình phát dự phòng có thể thử.</string>
     <string name="player_error_retry">Thử lại</string>
+    <string name="player_slow_source">Nhà cung cấp phản hồi chậm…</string>
+    <string name="player_next_channel">Kênh tiếp theo</string>
+    <string name="player_error_back">Quay lại</string>
     <string name="player_error_backup">Dùng trình phát dự phòng</string>
     <string name="player_unsupported_title">Định dạng không được hỗ trợ</string>
     <string name="player_unsupported_detail">Không trình phát nào đọc được mã hóa này. Hãy thử nguồn khác.</string>

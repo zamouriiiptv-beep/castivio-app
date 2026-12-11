@@ -67,6 +67,9 @@
     <string name="player_error_title">Hindi ma-play</string>
     <string name="player_error_detail">Hindi sinusuportahan ng pangunahing player ang encoding na ito. Maaaring subukan ng backup player.</string>
     <string name="player_error_retry">Subukang muli</string>
+    <string name="player_slow_source">Mabagal tumugon ang iyong provider…</string>
+    <string name="player_next_channel">Susunod na channel</string>
+    <string name="player_error_back">Bumalik</string>
     <string name="player_error_backup">Gamitin ang backup player</string>
     <string name="player_unsupported_title">Hindi suportadong format</string>
     <string name="player_unsupported_detail">Walang player na nakakabasa ng encoding na ito. Sumubok ng ibang source.</string>

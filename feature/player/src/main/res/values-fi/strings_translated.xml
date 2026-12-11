@@ -67,6 +67,9 @@
     <string name="player_error_title">Toisto ei onnistu</string>
     <string name="player_error_detail">Pääsoitin ei tue tätä koodausta. Varasoitin voi yrittää.</string>
     <string name="player_error_retry">Yritä uudelleen</string>
+    <string name="player_slow_source">Palveluntarjoaja vastaa hitaasti…</string>
+    <string name="player_next_channel">Seuraava kanava</string>
+    <string name="player_error_back">Takaisin</string>
     <string name="player_error_backup">Käytä varasoitinta</string>
     <string name="player_unsupported_title">Muotoa ei tueta</string>
     <string name="player_unsupported_detail">Mikään soitin ei lue tätä koodausta. Kokeile toista lähdettä.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">Није могуће пустити</string>
     <string name="player_error_detail">Главни плејер не подржава ово кодирање. Резервни плејер може да покуша.</string>
     <string name="player_error_retry">Покушај поново</string>
+    <string name="player_slow_source">Провајдер споро одговара…</string>
+    <string name="player_next_channel">Следећи канал</string>
+    <string name="player_error_back">Назад</string>
     <string name="player_error_backup">Користи резервни плејер</string>
     <string name="player_unsupported_title">Формат није подржан</string>
     <string name="player_unsupported_detail">Ниједан плејер не чита ово кодирање. Покушајте други извор.</string>

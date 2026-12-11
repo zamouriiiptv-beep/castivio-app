@@ -2255,6 +2255,60 @@ class PlayerLayoutTest {
         compose.onAllNodesWithTag(PlayerTags.ERROR_RETRY).assertCountEquals(1)
     }
 
+    /** A channel that would not open offers the next one first (owner, 2026-12-11), and taking it steps forward. */
+    @Test
+    fun `a dead channel offers the next one`() {
+        val steps = mutableListOf<Int>()
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingLive().copy(picture = Picture.Failed(PlaybackError.UNKNOWN, canTryBackup = false)),
+            actions = PlayerActions(onStep = { steps += it }),
+        )
+
+        compose.onAllNodesWithTag(PlayerTags.ERROR_NEXT).assertCountEquals(1)
+        compose.onAllNodesWithTag(PlayerTags.ERROR_BACK).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.ERROR_RETRY).assertCountEquals(1)
+        compose.onNodeWithTag(PlayerTags.ERROR_NEXT).performClick()
+        assertEquals(listOf(1), steps)
+    }
+
+    /** A film that would not open goes back to its page instead: there is no next film to offer. */
+    @Test
+    fun `a dead film offers the way back`() {
+        var back = 0
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingFilm().copy(picture = Picture.Failed(PlaybackError.UNKNOWN, canTryBackup = false)),
+            actions = PlayerActions(onStep = {}, onBack = { back++ }),
+        )
+
+        compose.onAllNodesWithTag(PlayerTags.ERROR_NEXT).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.ERROR_BACK).assertCountEquals(1)
+        compose.onNodeWithTag(PlayerTags.ERROR_BACK).performClick()
+        assertEquals(1, back)
+    }
+
+    /** A long opening says the provider is slow and offers the next channel; a short one says nothing of the kind. */
+    @Test
+    fun `a long opening offers the next channel`() {
+        val opening = playingLive().copy(picture = Picture.Opening, longWait = true)
+        compose.show(HANDSET, DeviceClass.Expanded, opening.copy(slowOffer = true), actions = PlayerActions(onStep = {}))
+
+        compose.onAllNodesWithTag(PlayerTags.SLOW_LINE).assertCountEquals(1)
+        compose.onAllNodesWithTag(PlayerTags.SLOW_NEXT).assertCountEquals(1)
+    }
+
+    @Test
+    fun `a short opening offers nothing`() {
+        val opening = playingLive().copy(picture = Picture.Opening, longWait = true)
+        compose.show(HANDSET, DeviceClass.Expanded, opening, actions = PlayerActions(onStep = {}))
+
+        compose.onAllNodesWithTag(PlayerTags.SLOW_LINE).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.SLOW_NEXT).assertCountEquals(0)
+    }
+
     /* ---------------------------------------------------------------- the loading */
 
     /**

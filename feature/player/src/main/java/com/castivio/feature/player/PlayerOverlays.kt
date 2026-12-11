@@ -44,6 +44,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -133,7 +136,12 @@ internal fun OpeningSpinner(modifier: Modifier = Modifier) {
  * The name is the title of the request, so it is the screen's one [PlayerTags.TITLE] here as it is without a face.
  */
 @Composable
-internal fun OpeningFaceContent(state: PlayerState, face: OpeningFace, modifier: Modifier = Modifier) {
+internal fun OpeningFaceContent(
+    state: PlayerState,
+    face: OpeningFace,
+    modifier: Modifier = Modifier,
+    extra: @Composable () -> Unit = {},
+) {
     val colors = CastivioTheme.colors
     Column(
         modifier,
@@ -239,6 +247,45 @@ internal fun OpeningFaceContent(state: PlayerState, face: OpeningFace, modifier:
                     .testTag(PlayerTags.PROVIDER_SLOW),
             )
         }
+        extra()
+    }
+}
+
+/**
+ * What a long opening offers (owner, 2026-12-11): after [PlayerViewModel.SLOW_OFFER_MS] without a frame, a line that says
+ * the provider is slow and, on a channel that can be stepped from, the next channel -- focused, so a remote's OK takes it.
+ *
+ * The wait goes on behind it: nothing here gives up on the channel, and the line and the button go the moment its first
+ * frame arrives. A film has no next one to offer, so it is told only why it is waiting; its way out is the back it already has.
+ */
+@Composable
+internal fun SlowOffer(state: PlayerState, actions: PlayerActions, saysSlow: Boolean) {
+    val colors = CastivioTheme.colors
+    val step = actions.onStep.takeIf { state.request.isLive && !state.request.isCatchUp }
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.md),
+    ) {
+        if (saysSlow) {
+            Text(
+                text = stringResource(R.string.player_slow_source),
+                style = CastivioType.labelMedium,
+                color = colors.warning,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.testTag(PlayerTags.SLOW_LINE),
+            )
+        }
+        if (step != null) {
+            val focus = remember { FocusRequester() }
+            CardButton(
+                icon = CastivioIcons.Next,
+                text = stringResource(R.string.player_next_channel),
+                tag = PlayerTags.SLOW_NEXT,
+                onClick = { step(1) },
+                modifier = Modifier.focusRequester(focus),
+            )
+            LaunchedEffect(focus) { runCatching { focus.requestFocus() } }
+        }
     }
 }
 
@@ -263,7 +310,7 @@ internal fun BoxScope.Transients(state: PlayerState, actions: PlayerActions, ins
                 stringResource(R.string.player_attempt, picture.attempt, picture.of),
         )
 
-        is Picture.Failed -> FailureCard(picture, state.diagnosis, actions, catchUp = state.request.isCatchUp)
+        is Picture.Failed -> FailureCard(picture, state.diagnosis, actions, catchUp = state.request.isCatchUp, live = state.request.isLive)
 
         else -> Unit
     }
@@ -383,9 +430,15 @@ private fun BoxScope.FailureCard(
     diagnosis: PlaybackDiagnosis?,
     actions: PlayerActions,
     catchUp: Boolean = false,
+    live: Boolean = false,
 ) {
     val colors = CastivioTheme.colors
     val copy = failureCopy(failure.reason, catchUp)
+    // The way on, first and focused (owner, 2026-12-11): a channel offers the next one, a film or a programme goes back to
+    // where it was chosen. Retrying the same dead source is the second choice, not the first.
+    val step = actions.onStep.takeIf { live && !catchUp }
+    val goesBack = !live || catchUp
+    val first = remember { FocusRequester() }
 
     Column(
         Modifier
@@ -415,6 +468,24 @@ private fun BoxScope.FailureCard(
             Modifier.padding(top = Spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
+            if (step != null) {
+                CardButton(
+                    icon = CastivioIcons.Next,
+                    text = stringResource(R.string.player_next_channel),
+                    tag = PlayerTags.ERROR_NEXT,
+                    onClick = { step(1) },
+                    modifier = Modifier.focusRequester(first),
+                )
+            } else if (goesBack) {
+                CardButton(
+                    icon = CastivioIcons.ArrowBack,
+                    text = stringResource(R.string.player_error_back),
+                    tag = PlayerTags.ERROR_BACK,
+                    onClick = actions.onBack,
+                    modifier = Modifier.focusRequester(first),
+                    mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl,
+                )
+            }
             if (failure.canTryBackup) {
                 CardButton(
                     icon = CastivioIcons.Engine,
@@ -430,6 +501,7 @@ private fun BoxScope.FailureCard(
                 onClick = actions.onRetry,
             )
         }
+        if (step != null || goesBack) LaunchedEffect(first) { runCatching { first.requestFocus() } }
 
         DiagnosisBlock(diagnosis)
     }
@@ -520,11 +592,18 @@ private fun failureCopy(reason: PlaybackError, catchUp: Boolean = false): Failur
 }
 
 @Composable
-private fun CardButton(icon: ImageVector, text: String, tag: String, onClick: () -> Unit) {
+private fun CardButton(
+    icon: ImageVector,
+    text: String,
+    tag: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    mirrored: Boolean = false,
+) {
     val colors = CastivioTheme.colors
     val target = Sizing.minTarget(CastivioTheme.device.isTv)
     Row(
-        Modifier
+        modifier
             .defaultMinSize(minWidth = target, minHeight = target)
             .clip(RoundedCornerShape(Radius.pill))
             .background(colors.glassFillStrong)
@@ -535,7 +614,12 @@ private fun CardButton(icon: ImageVector, text: String, tag: String, onClick: ()
         horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, contentDescription = null, tint = colors.onBackground, modifier = Modifier.size(Sizing.iconMd))
+        Icon(
+            icon,
+            contentDescription = null,
+            tint = colors.onBackground,
+            modifier = Modifier.scale(scaleX = if (mirrored) -1f else 1f, scaleY = 1f).size(Sizing.iconMd),
+        )
         Text(text, style = CastivioType.labelMedium, color = colors.onBackground, maxLines = 1)
     }
 }

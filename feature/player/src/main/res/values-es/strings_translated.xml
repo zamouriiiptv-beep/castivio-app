@@ -67,6 +67,9 @@
     <string name="player_error_title">No se pudo reproducir</string>
     <string name="player_error_detail">El reproductor principal no admite esta codificación. El de respaldo puede intentarlo.</string>
     <string name="player_error_retry">Reintentar</string>
+    <string name="player_slow_source">Tu proveedor tarda en responder…</string>
+    <string name="player_next_channel">Canal siguiente</string>
+    <string name="player_error_back">Atrás</string>
     <string name="player_error_backup">Usar el reproductor de respaldo</string>
     <string name="player_unsupported_title">Formato no compatible</string>
     <string name="player_unsupported_detail">Ningún reproductor puede leer esta codificación. Prueba otra fuente.</string>

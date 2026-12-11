@@ -67,6 +67,9 @@
     <string name="player_error_title">재생할 수 없음</string>
     <string name="player_error_detail">기본 플레이어가 이 인코딩을 지원하지 않습니다. 예비 플레이어로 시도할 수 있습니다.</string>
     <string name="player_error_retry">다시 시도</string>
+    <string name="player_slow_source">제공업체의 응답이 느립니다…</string>
+    <string name="player_next_channel">다음 채널</string>
+    <string name="player_error_back">뒤로</string>
     <string name="player_error_backup">예비 플레이어 사용</string>
     <string name="player_unsupported_title">지원되지 않는 형식</string>
     <string name="player_unsupported_detail">이 인코딩을 읽을 수 있는 플레이어가 없습니다. 다른 소스를 시도하세요.</string>

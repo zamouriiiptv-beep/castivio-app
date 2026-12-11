@@ -67,6 +67,9 @@
     <string name="player_error_title">Afspelen lukte niet</string>
     <string name="player_error_detail">De hoofdspeler ondersteunt deze codering niet. De reservespeler kan het proberen.</string>
     <string name="player_error_retry">Opnieuw proberen</string>
+    <string name="player_slow_source">Je provider reageert traag…</string>
+    <string name="player_next_channel">Volgende zender</string>
+    <string name="player_error_back">Terug</string>
     <string name="player_error_backup">Reservespeler gebruiken</string>
     <string name="player_unsupported_title">Formaat niet ondersteund</string>
     <string name="player_unsupported_detail">Geen enkele speler kan deze codering lezen. Probeer een andere bron.</string>

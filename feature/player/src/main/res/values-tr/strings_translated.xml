@@ -67,6 +67,9 @@
     <string name="player_error_title">Oynatılamadı</string>
     <string name="player_error_detail">Ana oynatıcı bu kodlamayı desteklemiyor. Yedek oynatıcı deneyebilir.</string>
     <string name="player_error_retry">Tekrar dene</string>
+    <string name="player_slow_source">Sağlayıcınız yavaş yanıt veriyor…</string>
+    <string name="player_next_channel">Sonraki kanal</string>
+    <string name="player_error_back">Geri</string>
     <string name="player_error_backup">Yedek oynatıcıyı kullan</string>
     <string name="player_unsupported_title">Biçim desteklenmiyor</string>
     <string name="player_unsupported_detail">Hiçbir oynatıcı bu kodlamayı okuyamıyor. Başka bir kaynak deneyin.</string>

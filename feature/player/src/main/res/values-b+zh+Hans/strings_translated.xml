@@ -67,6 +67,9 @@
     <string name="player_error_title">无法播放</string>
     <string name="player_error_detail">主播放器不支持此编码。备用播放器可以尝试。</string>
     <string name="player_error_retry">重试</string>
+    <string name="player_slow_source">服务商响应缓慢…</string>
+    <string name="player_next_channel">下一个频道</string>
+    <string name="player_error_back">返回</string>
     <string name="player_error_backup">使用备用播放器</string>
     <string name="player_unsupported_title">不支持的格式</string>
     <string name="player_unsupported_detail">没有播放器能读取此编码。请尝试其他来源。</string>

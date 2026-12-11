@@ -82,6 +82,9 @@
     <string name="player_error_title">تعذّر التشغيل</string>
     <string name="player_error_detail">المشغّل الأساسي لا يدعم هذا الترميز. يمكن للمشغّل الاحتياطي تجربته.</string>
     <string name="player_error_retry">إعادة المحاولة</string>
+    <string name="player_slow_source">المزوّد بطيء في الاستجابة…</string>
+    <string name="player_next_channel">القناة التالية</string>
+    <string name="player_error_back">رجوع</string>
     <string name="player_error_backup">جرّب المشغّل الاحتياطي</string>
     <string name="player_unsupported_title">صيغة غير مدعومة</string>
     <string name="player_unsupported_detail">لا يستطيع أيّ من المشغّلين قراءة هذا الترميز. جرّب مصدرًا آخر.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">Nuk mund të luhet</string>
     <string name="player_error_detail">Luajtësi kryesor nuk e mbështet këtë kodim. Luajtësi rezervë mund të provojë.</string>
     <string name="player_error_retry">Riprovo</string>
+    <string name="player_slow_source">Ofruesi po përgjigjet ngadalë…</string>
+    <string name="player_next_channel">Kanali tjetër</string>
+    <string name="player_error_back">Prapa</string>
     <string name="player_error_backup">Përdor luajtësin rezervë</string>
     <string name="player_unsupported_title">Format i pambështetur</string>
     <string name="player_unsupported_detail">Asnjë luajtës nuk e lexon këtë kodim. Provoni një burim tjetër.</string>

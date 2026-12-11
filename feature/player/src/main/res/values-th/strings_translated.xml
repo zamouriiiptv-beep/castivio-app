@@ -67,6 +67,9 @@
     <string name="player_error_title">เล่นไม่ได้</string>
     <string name="player_error_detail">เครื่องเล่นหลักไม่รองรับการเข้ารหัสนี้ เครื่องเล่นสำรองลองได้</string>
     <string name="player_error_retry">ลองอีกครั้ง</string>
+    <string name="player_slow_source">ผู้ให้บริการตอบสนองช้า…</string>
+    <string name="player_next_channel">ช่องถัดไป</string>
+    <string name="player_error_back">กลับ</string>
     <string name="player_error_backup">ใช้เครื่องเล่นสำรอง</string>
     <string name="player_unsupported_title">ไม่รองรับรูปแบบนี้</string>
     <string name="player_unsupported_detail">ไม่มีเครื่องเล่นใดอ่านการเข้ารหัสนี้ได้ ลองแหล่งอื่น</string>

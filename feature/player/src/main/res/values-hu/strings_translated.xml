@@ -67,6 +67,9 @@
     <string name="player_error_title">Nem játszható le</string>
     <string name="player_error_detail">A fő lejátszó nem támogatja ezt a kódolást. A tartalék lejátszó megpróbálhatja.</string>
     <string name="player_error_retry">Újra</string>
+    <string name="player_slow_source">A szolgáltató lassan válaszol…</string>
+    <string name="player_next_channel">Következő csatorna</string>
+    <string name="player_error_back">Vissza</string>
     <string name="player_error_backup">Tartalék lejátszó használata</string>
     <string name="player_unsupported_title">Nem támogatott formátum</string>
     <string name="player_unsupported_detail">Egyik lejátszó sem olvassa ezt a kódolást. Próbáljon másik forrást.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">চালানো গেল না</string>
     <string name="player_error_detail">প্রধান প্লেয়ার এই এনকোডিং সমর্থন করে না। ব্যাকআপ প্লেয়ার চেষ্টা করতে পারে।</string>
     <string name="player_error_retry">আবার চেষ্টা করুন</string>
+    <string name="player_slow_source">আপনার প্রদানকারী ধীরে সাড়া দিচ্ছে…</string>
+    <string name="player_next_channel">পরের চ্যানেল</string>
+    <string name="player_error_back">ফিরে যান</string>
     <string name="player_error_backup">ব্যাকআপ প্লেয়ার ব্যবহার করুন</string>
     <string name="player_unsupported_title">ফরম্যাট সমর্থিত নয়</string>
     <string name="player_unsupported_detail">কোনো প্লেয়ার এই এনকোডিং পড়তে পারে না। অন্য উৎস চেষ্টা করুন।</string>

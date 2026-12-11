@@ -67,6 +67,9 @@
     <string name="player_error_title">चल नहीं सका</string>
     <string name="player_error_detail">मुख्य प्लेयर यह एन्कोडिंग सपोर्ट नहीं करता। बैकअप प्लेयर कोशिश कर सकता है।</string>
     <string name="player_error_retry">फिर कोशिश करें</string>
+    <string name="player_slow_source">आपका प्रदाता धीरे जवाब दे रहा है…</string>
+    <string name="player_next_channel">अगला चैनल</string>
+    <string name="player_error_back">वापस</string>
     <string name="player_error_backup">बैकअप प्लेयर इस्तेमाल करें</string>
     <string name="player_unsupported_title">फ़ॉर्मैट सपोर्ट नहीं</string>
     <string name="player_unsupported_detail">कोई प्लेयर यह एन्कोडिंग नहीं पढ़ता। कोई और स्रोत आज़माएँ।</string>

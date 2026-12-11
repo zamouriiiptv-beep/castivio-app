@@ -4218,6 +4218,51 @@ class PlayerPathTest {
         assertFalse("the first frame ends it", model.now().longWait)
     }
 
+    /**
+     * Six seconds without a frame offer the next channel (owner, 2026-12-11), and the wait goes on behind the offer: it is
+     * the picture, or a card, that takes it away, never the offer itself.
+     */
+    @Test
+    fun `a long opening offers a way out and goes on waiting`() = playerTest {
+        val model = model()
+        model.open(liveRequest())
+        runCurrent()
+
+        advanceTimeBy(PlayerViewModel.SLOW_OFFER_MS - 300)
+        runCurrent()
+        assertTrue(model.now().longWait)
+        assertFalse("not before its moment", model.now().slowOffer)
+
+        advanceTimeBy(500)
+        runCurrent()
+        assertTrue("still opening: ${model.now().picture}", model.now().picture is Picture.Opening)
+        assertTrue("six seconds without a frame offer a way out", model.now().slowOffer)
+
+        engines.last.renderFirstFrame()
+        runCurrent()
+        assertTrue(model.now().picture is Picture.Playing)
+        assertFalse("the first frame ends it", model.now().slowOffer)
+    }
+
+    /** The offer belongs to the opening it was made for: the next channel starts without one. */
+    @Test
+    fun `the next channel starts without the last one's offer`() = playerTest {
+        engines.primaryReusable = true
+        val model = model()
+        model.open(liveRequest())
+        runCurrent()
+        advanceTimeBy(PlayerViewModel.SLOW_OFFER_MS + 200)
+        runCurrent()
+        assertTrue(model.now().slowOffer)
+
+        model.switchTo(secondChannel())
+        runCurrent()
+        assertFalse("a new opening has not waited yet", model.now().slowOffer)
+        advanceTimeBy(PlayerViewModel.SPINNER_DELAY_MS + 200)
+        runCurrent()
+        assertFalse("its spinner is not its offer", model.now().slowOffer)
+    }
+
     /** A timer started for the last channel cannot put a spinner on the next one early. */
     @Test
     fun `a timer left over from the last channel does nothing to the next`() = playerTest {

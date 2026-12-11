@@ -67,6 +67,9 @@
     <string name="player_error_title">Nie można odtworzyć</string>
     <string name="player_error_detail">Główny odtwarzacz nie obsługuje tego kodowania. Zapasowy odtwarzacz może spróbować.</string>
     <string name="player_error_retry">Spróbuj ponownie</string>
+    <string name="player_slow_source">Dostawca odpowiada powoli…</string>
+    <string name="player_next_channel">Następny kanał</string>
+    <string name="player_error_back">Wstecz</string>
     <string name="player_error_backup">Użyj zapasowego odtwarzacza</string>
     <string name="player_unsupported_title">Format nieobsługiwany</string>
     <string name="player_unsupported_detail">Żaden odtwarzacz nie czyta tego kodowania. Spróbuj innego źródła.</string>

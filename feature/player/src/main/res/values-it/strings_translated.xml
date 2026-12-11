@@ -67,6 +67,9 @@
     <string name="player_error_title">Riproduzione non riuscita</string>
     <string name="player_error_detail">Il lettore principale non supporta questa codifica. Il lettore di riserva può provarci.</string>
     <string name="player_error_retry">Riprova</string>
+    <string name="player_slow_source">Il tuo provider risponde lentamente…</string>
+    <string name="player_next_channel">Canale successivo</string>
+    <string name="player_error_back">Indietro</string>
     <string name="player_error_backup">Usa il lettore di riserva</string>
     <string name="player_unsupported_title">Formato non supportato</string>
     <string name="player_unsupported_detail">Nessun lettore legge questa codifica. Prova un\'altra sorgente.</string>

@@ -67,6 +67,9 @@
     <string name="player_error_title">再生できません</string>
     <string name="player_error_detail">メインプレーヤーはこのエンコードに対応していません。予備プレーヤーで試せます。</string>
     <string name="player_error_retry">再試行</string>
+    <string name="player_slow_source">プロバイダーの応答が遅れています…</string>
+    <string name="player_next_channel">次のチャンネル</string>
+    <string name="player_error_back">戻る</string>
     <string name="player_error_backup">予備プレーヤーを使う</string>
     <string name="player_unsupported_title">非対応の形式</string>
     <string name="player_unsupported_detail">このエンコードを読めるプレーヤーがありません。別のソースをお試しください。</string>
