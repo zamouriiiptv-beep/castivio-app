@@ -287,6 +287,23 @@ class Media3Engine(
     /** The device's decoder refused the picture beforehand, or the picture is too heavy to be decoded in software. */
     private fun pictureBeyondDevice(): Boolean =
         videoBeyondDevice || videoFormat?.let { FallbackPolicy.tooHeavyForSoftware(it.width, it.height) } == true
+
+    /**
+     * The same question asked of the failure itself, which carries the picture the video renderer had and what the device
+     * said of it. Other Mommy reached the backup by itself, with no card (owner, 2026-12-11): the decoder can fail before
+     * the tracks are reported, so neither of the fields above was set yet -- the exception was the only witness.
+     */
+    private fun failureBeyondDevice(error: PlaybackException): Boolean {
+        val renderer = (error as? ExoPlaybackException)?.takeIf { it.type == ExoPlaybackException.TYPE_RENDERER } ?: return false
+        val format = renderer.rendererFormat ?: return false
+        if (format.sampleMimeType?.startsWith("video/") != true) return false
+        return renderer.rendererFormatSupport == C.FORMAT_EXCEEDS_CAPABILITIES ||
+            FallbackPolicy.tooHeavyForSoftware(format.width, format.height)
+    }
+
+    /** A video picture this device cannot do, by what was learnt while opening or by what the failure says. */
+    private fun beyondDevice(error: PlaybackException): Boolean =
+        profile == EngineProfile.PRIMARY && (pictureBeyondDevice() || failureBeyondDevice(error))
     private var audioFormat: Format? = null
 
     /**
@@ -1795,7 +1812,7 @@ class Media3Engine(
     ): PlaybackError {
         if (decoderFailure != null) {
             // A video decoder that would not even start on a picture it had already said is beyond it.
-            val beyond = profile == EngineProfile.PRIMARY && pictureBeyondDevice() && decoderFailure.mimeType?.startsWith("video/") == true
+            val beyond = decoderFailure.mimeType?.startsWith("video/") == true && beyondDevice(error)
             return if (beyond) PlaybackError.BEYOND_DEVICE else PlaybackError.DECODER_INIT
         }
         // The provider answered and said it cannot serve now, which is not "nothing at that address" (owner, 2026-12-09).
@@ -1828,7 +1845,7 @@ class Media3Engine(
 
             PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
             PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED,
-            -> PlaybackError.DECODER_INIT
+            -> if (failureBeyondDevice(error) && profile == EngineProfile.PRIMARY) PlaybackError.BEYOND_DEVICE else PlaybackError.DECODER_INIT
 
             // The decoder never refused anything: it decoded the frame, and the platform's
             // AudioTrack refused to take the result. On a real device this is overwhelmingly
@@ -1849,7 +1866,7 @@ class Media3Engine(
             // only decode it in software, stuttering. A lighter picture still goes to the backup by itself.
             PlaybackException.ERROR_CODE_DECODING_FAILED,
             PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
-            -> if (profile == EngineProfile.PRIMARY && pictureBeyondDevice() && (error as? ExoPlaybackException)?.rendererFormat?.sampleMimeType?.startsWith("audio/") != true) {
+            -> if (beyondDevice(error) && (error as? ExoPlaybackException)?.rendererFormat?.sampleMimeType?.startsWith("audio/") != true) {
                 PlaybackError.BEYOND_DEVICE
             } else {
                 PlaybackError.DECODING
