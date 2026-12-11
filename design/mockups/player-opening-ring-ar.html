@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Player opening: the logo's own frame is the loading ring, instead of a separate spinner under it (owner, 2026-12-11). Phone landscape 1000x462. -->
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Opening ring</title><style>
+body{margin:0;background:#05040E;color:#F4F2FA;font-family:"Noto Sans Arabic","DejaVu Sans",sans-serif;padding:24px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.cap{font-size:19px;align-self:stretch;line-height:1.6}
+.row{display:flex;gap:20px}
+.s{width:1000px;height:462px;position:relative;overflow:hidden;border-radius:18px;background:#05040E;border:1px solid #222}
+.mid{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.face{display:flex;direction:ltr;align-items:center;gap:22px}
+.logo{position:relative;width:132px;height:132px}
+.logo .in{position:absolute;inset:6px;border-radius:20px;background:#1c1b29;display:flex;align-items:center;justify-content:center}
+.tf1{width:104px;height:104px;border-radius:50%;background:linear-gradient(90deg,#0a3df0,#7a2a8a 50%,#e2001a);display:flex;align-items:center;justify-content:center;color:#fff;font:900 34px "DejaVu Sans";letter-spacing:3px}
+.logo svg{position:absolute;inset:0}
+.name{font:600 22px "DejaVu Sans"}
+.t{font-size:16px;color:#bdb8d6}
+.slow{font-size:16px;color:#f0b44c}
+.btn{border-radius:26px;padding:9px 24px;font-size:16px;border:2px solid #7b6cff;background:rgba(255,255,255,.08);box-shadow:0 0 0 4px rgba(123,108,255,.25);display:flex;gap:10px;align-items:center}
+.lbl{position:absolute;top:12px;right:16px;font-size:15px;color:#8d88a8}
+</style></head><body>
+<div class="cap"><b>إطار الشعار هو دائرة التحميل:</b> خط مضيء بلون التطبيق يدور حول إطار الشعار، بدل الدائرة المنفصلة تحته. يظهر بعد ثانيتين بلا صورة كما الآن، ويختفي مع أول صورة.</div>
+
+<div class="s"><div class="lbl">بعد ثانيتين</div><div class="mid">
+  <div class="face">
+    <div class="logo">
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b6cff" stop-opacity="0"/><stop offset="1" stop-color="#9d8fff"/></linearGradient></defs>
+        <rect x="2" y="2" width="128" height="128" rx="24" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/>
+        <rect x="2" y="2" width="128" height="128" rx="24" fill="none" stroke="#8f80ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="120 392" stroke-dashoffset="-60" style="filter:drop-shadow(0 0 6px #7b6cff)"/>
+      </svg>
+      <div class="in"><div class="tf1">TF1</div></div>
+    </div>
+    <div class="name">FR| TF1 4K</div>
+  </div>
+  <div class="t">جارٍ الاتصال بالقناة…</div>
+</div></div>
+
+<div class="s"><div class="lbl">بعد 6 ثوانٍ</div><div class="mid">
+  <div class="face">
+    <div class="logo">
+      <svg width="132" height="132" viewBox="0 0 132 132">
+        <rect x="2" y="2" width="128" height="128" rx="24" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/>
+        <rect x="2" y="2" width="128" height="128" rx="24" fill="none" stroke="#8f80ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="120 392" stroke-dashoffset="-260" style="filter:drop-shadow(0 0 6px #7b6cff)"/>
+      </svg>
+      <div class="in"><div class="tf1">TF1</div></div>
+    </div>
+    <div class="name">FR| TF1 4K</div>
+  </div>
+  <div class="slow">المزوّد بطيء في الاستجابة…</div>
+  <div class="btn">القناة التالية <span style="font-family:'DejaVu Sans'">⏭</span></div>
+</div></div>
+
+<div class="cap" style="font-size:16px;color:#bdb8d6">الخط يدور حول الإطار باستمرار (الصورة لحظة ثابتة منه). القناة بلا شعار تبقى بالدائرة الحالية.</div>
+</body></html>
