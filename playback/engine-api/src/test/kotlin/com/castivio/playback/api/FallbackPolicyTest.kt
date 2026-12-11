@@ -180,8 +180,8 @@ class FallbackPolicyTest {
             PlaybackError.UNKNOWN in userDecides,
         )
         assertTrue(
-            "a refusing provider is not asked again by itself",
-            PlaybackError.REFUSED in userDecides,
+            "a refusal gets its one more chance on the backup by itself",
+            FallbackPolicy.decideAutomatically(PlaybackError.REFUSED),
         )
         assertTrue(
             "a picture beyond the device goes to the backup by itself",

@@ -227,6 +227,12 @@ class PlayerViewModel @Inject constructor(
     private var backupTried = false
 
     /**
+     * The primary handed this source over because the provider turned it down (owner, 2026-12-11). If the backup fails as
+     * well, the card says the provider refused -- what happened -- and not whatever the backup made of the same refusal.
+     */
+    private var refusedByProvider = false
+
+    /**
      * Why the primary gave this source up, and how far it had got, once it has. Null for an open the
      * primary did not give up: one that opened on it, or that the memory sent straight to the backup.
      *
@@ -388,6 +394,7 @@ class PlayerViewModel @Inject constructor(
         timeFrom(pressOf(request, openedAt), openedAt, releasedAt = System.nanoTime())
 
         backupTried = false
+        refusedByProvider = false
         handover = null
         timedOut = false
         reopenOnReturn = false
@@ -864,10 +871,12 @@ class PlayerViewModel @Inject constructor(
                 // failure that did not identify itself is a guess, and it was that guess
                 // which made the backup button unreachable in every case where it mattered.
                 if (!backupTried && FallbackPolicy.decideAutomatically(playback.reason)) {
+                    if (playback.reason == PlaybackError.REFUSED) refusedByProvider = true
                     fallOver(playback.reason)
                     return
                 }
-                noteFailure(playback.reason)
+                val reason = if (backupTried && refusedByProvider) PlaybackError.REFUSED else playback.reason
+                noteFailure(reason)
                 val untried = !backupTried && engineId == EngineId.PRIMARY
                 Picture.Failed(
                     // Reported as it happened. There is no second mapping that turns an
@@ -875,8 +884,8 @@ class PlayerViewModel @Inject constructor(
                     // renamed everything unclassified to "format not supported", and it is
                     // the reason a perfectly ordinary MP4 was described as an unplayable
                     // codec.
-                    reason = playback.reason,
-                    canTryBackup = untried && FallbackPolicy.canBackupHelp(playback.reason),
+                    reason = reason,
+                    canTryBackup = untried && FallbackPolicy.canBackupHelp(reason),
                 )
             }
         }

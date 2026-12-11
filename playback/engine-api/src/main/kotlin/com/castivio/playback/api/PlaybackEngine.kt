@@ -450,8 +450,8 @@ enum class PlaybackError {
     /**
      * The provider's server answered and turned this request down: a 4xx other than 404 and 410 -- a 403, or the private
      * 460 some providers send (owner, 2026-12-11). The address is right, so "nothing at that address" was the wrong card. A
-     * provider can refuse one client and serve another, so the backup is offered; never taken by itself, because that is
-     * a second request to a provider that has just said no.
+     * provider can refuse one client and serve another, so it is given to the backup by itself (owner, 2026-12-11: "a
+     * second chance for the film"): one request more, and no retry beyond it.
      */
     REFUSED,
 
