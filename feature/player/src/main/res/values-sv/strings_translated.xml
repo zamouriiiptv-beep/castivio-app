@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Återställ</string>
     <string name="player_archive_missing_title">Det här programmet finns inte i arkivet</string>
     <string name="player_archive_missing_detail">Leverantören listar det, men det finns ingen inspelning. Gå tillbaka och välj ett annat program.</string>
+    <string name="player_beyond_title">Din enhet stöder inte kvaliteten på den här filmen</string>
+    <string name="player_beyond_detail">Den här filmen har högre kvalitet än din enhet kan spela upp. Leta efter en HD- eller FHD-kopia i en annan kategori.</string>
+    <string name="player_find_copy">Hitta en annan kopia</string>
+    <string name="player_play_anyway">Spela ändå</string>
 </resources>

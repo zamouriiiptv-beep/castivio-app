@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Zurücksetzen</string>
     <string name="player_archive_missing_title">Diese Sendung ist nicht im Archiv</string>
     <string name="player_archive_missing_detail">Der Anbieter listet sie, hat aber keine Aufnahme. Geh zurück und wähle eine andere Sendung.</string>
+    <string name="player_beyond_title">Dein Gerät unterstützt die Qualität dieses Films nicht</string>
+    <string name="player_beyond_detail">Dieser Film hat eine höhere Qualität, als dein Gerät abspielen kann. Suche in einer anderen Kategorie nach einer HD- oder FHD-Kopie.</string>
+    <string name="player_find_copy">Andere Kopie suchen</string>
+    <string name="player_play_anyway">Trotzdem abspielen</string>
 </resources>

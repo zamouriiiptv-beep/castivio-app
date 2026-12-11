@@ -32,6 +32,7 @@ class FallbackPolicyTest {
             PlaybackError.DECODING,
             PlaybackError.CONTAINER,
             PlaybackError.UNSUPPORTED_FORMAT,
+            PlaybackError.BEYOND_DEVICE,
             PlaybackError.TIMEOUT,
             PlaybackError.UNKNOWN,
         )
@@ -176,6 +177,10 @@ class FallbackPolicyTest {
         assertTrue(
             "an unidentified failure is the one the machine must not guess at",
             PlaybackError.UNKNOWN in userDecides,
+        )
+        assertTrue(
+            "a picture beyond the device is the viewer's to play stuttering or not",
+            PlaybackError.BEYOND_DEVICE in userDecides,
         )
     }
 
@@ -544,6 +549,7 @@ class FallbackPolicyTest {
             PlaybackError.DECODING,
             PlaybackError.CONTAINER,
             PlaybackError.UNSUPPORTED_FORMAT,
+            PlaybackError.BEYOND_DEVICE,
         )
         val passing = setOf(
             PlaybackError.TIMEOUT,

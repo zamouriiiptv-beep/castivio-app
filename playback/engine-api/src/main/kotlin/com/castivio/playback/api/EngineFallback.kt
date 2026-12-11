@@ -358,6 +358,8 @@ object FallbackPolicy {
         PlaybackError.DECODING -> true
         PlaybackError.CONTAINER -> true
         PlaybackError.UNSUPPORTED_FORMAT -> true
+        // It plays there, in software and likely stuttering: offered on the card, never taken for the viewer.
+        PlaybackError.BEYOND_DEVICE -> true
         PlaybackError.TIMEOUT -> true
         PlaybackError.UNKNOWN -> true
 
@@ -399,7 +401,7 @@ object FallbackPolicy {
         marks.serverAnsweredMs != null && marks.firstBytesMs == null && marks.bytesReceived == 0L
 
     fun decideAutomatically(error: PlaybackError): Boolean =
-        canBackupHelp(error) && error != PlaybackError.UNKNOWN
+        canBackupHelp(error) && error != PlaybackError.UNKNOWN && error != PlaybackError.BEYOND_DEVICE
 
     /**
      * Whether a failure of the primary engine says something about the *source*, which is what
@@ -428,6 +430,8 @@ object FallbackPolicy {
         PlaybackError.DECODING -> true
         PlaybackError.CONTAINER -> true
         PlaybackError.UNSUPPORTED_FORMAT -> true
+        // The device's decoder does not grow: a film it cannot take today it cannot take tomorrow.
+        PlaybackError.BEYOND_DEVICE -> true
 
         PlaybackError.TIMEOUT -> false
         PlaybackError.UNKNOWN -> false

@@ -490,6 +490,16 @@ enum class PlaybackError {
      */
     UNSUPPORTED_FORMAT,
 
+    /**
+     * The device has a decoder for this format and says the picture is beyond it: a 4K or 10-bit picture on a phone
+     * whose video chip stops at 1080 (owner, 2026-12-11).
+     *
+     * Only from the decoder's own verdict on the stream's format, read when its tracks are known and before a frame is
+     * asked of it -- never inferred from a name or a failure. Not switched to the backup by the machine: the backup
+     * decodes it in software, and on such a device that is a picture that stutters. The viewer is told, and chooses.
+     */
+    BEYOND_DEVICE,
+
     /** Protected content this device cannot get keys for. */
     DRM,
 

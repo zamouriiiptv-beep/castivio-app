@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Đặt lại</string>
     <string name="player_archive_missing_title">Chương trình này không có trong kho lưu trữ</string>
     <string name="player_archive_missing_detail">Nhà cung cấp có liệt kê nhưng không có bản ghi. Hãy quay lại và chọn chương trình khác.</string>
+    <string name="player_beyond_title">Thiết bị của bạn không hỗ trợ chất lượng của phim này</string>
+    <string name="player_beyond_detail">Phim này có chất lượng cao hơn mức thiết bị của bạn có thể phát. Hãy tìm bản HD hoặc FHD trong danh mục khác.</string>
+    <string name="player_find_copy">Tìm bản khác</string>
+    <string name="player_play_anyway">Vẫn phát</string>
 </resources>

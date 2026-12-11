@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Poništi</string>
     <string name="player_archive_missing_title">Ova emisija nije u arhivi</string>
     <string name="player_archive_missing_detail">Pružatelj je navodi, ali snimke nema. Vratite se i odaberite drugu emisiju.</string>
+    <string name="player_beyond_title">Vaš uređaj ne podržava kvalitetu ovog filma</string>
+    <string name="player_beyond_detail">Ovaj film je veće kvalitete nego što vaš uređaj može reproducirati. Potražite HD ili FHD kopiju u drugoj kategoriji.</string>
+    <string name="player_find_copy">Pronađi drugu kopiju</string>
+    <string name="player_play_anyway">Ipak reproduciraj</string>
 </resources>

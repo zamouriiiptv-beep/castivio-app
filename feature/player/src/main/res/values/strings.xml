@@ -244,4 +244,8 @@
     <string name="player_audio_sync">Audio sync</string>
     <string name="player_audio_delay">Delay</string>
     <string name="player_audio_delay_reset">Reset</string>
+    <string name="player_beyond_title">Your device can\'t play this film\'s quality</string>
+    <string name="player_beyond_detail">This film is in a higher quality than your device can play. Look for an HD or FHD copy of it in another category.</string>
+    <string name="player_find_copy">Find another copy</string>
+    <string name="player_play_anyway">Play it anyway</string>
 </resources>

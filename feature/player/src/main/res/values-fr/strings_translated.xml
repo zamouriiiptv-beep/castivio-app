@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Réinitialiser</string>
     <string name="player_archive_missing_title">Ce programme n\'est pas dans l\'archive</string>
     <string name="player_archive_missing_detail">Le fournisseur le liste mais n\'en a aucun enregistrement. Revenez et choisissez un autre programme.</string>
+    <string name="player_beyond_title">Votre appareil ne prend pas en charge la qualité de ce film</string>
+    <string name="player_beyond_detail">Ce film est dans une qualité supérieure à ce que votre appareil peut lire. Cherchez une copie HD ou FHD dans une autre catégorie.</string>
+    <string name="player_find_copy">Chercher une autre copie</string>
+    <string name="player_play_anyway">Le lire quand même</string>
 </resources>

@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Ripristina</string>
     <string name="player_archive_missing_title">Questo programma non è nell\'archivio</string>
     <string name="player_archive_missing_detail">Il fornitore lo elenca ma non ne ha la registrazione. Torna indietro e prova un altro programma.</string>
+    <string name="player_beyond_title">Il tuo dispositivo non supporta la qualità di questo film</string>
+    <string name="player_beyond_detail">Questo film ha una qualità superiore a quella che il tuo dispositivo può riprodurre. Cerca una copia HD o FHD in un\'altra categoria.</string>
+    <string name="player_find_copy">Cerca un\'altra copia</string>
+    <string name="player_play_anyway">Riproduci comunque</string>
 </resources>

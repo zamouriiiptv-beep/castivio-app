@@ -2290,6 +2290,31 @@ class PlayerLayoutTest {
         assertEquals(1, back)
     }
 
+    /**
+     * A film beyond the device (owner, 2026-12-11) looks for another copy of itself, first and by name without its
+     * tags, and can still be played anyway by the backup. Retrying the same decoder on the same picture is not offered.
+     */
+    @Test
+    fun `a film beyond the device looks for another copy`() {
+        var asked: String? = null
+        var backup = 0
+        compose.show(
+            HANDSET,
+            DeviceClass.Expanded,
+            playingFilm().copy(picture = Picture.Failed(PlaybackError.BEYOND_DEVICE, canTryBackup = true)),
+            actions = PlayerActions(onFindCopy = { asked = it }, onTryBackup = { backup++ }, onBack = {}),
+        )
+
+        compose.onAllNodesWithTag(PlayerTags.ERROR_FIND_COPY).assertCountEquals(1)
+        compose.onAllNodesWithTag(PlayerTags.ERROR_BACKUP).assertCountEquals(1)
+        compose.onAllNodesWithTag(PlayerTags.ERROR_RETRY).assertCountEquals(0)
+        compose.onAllNodesWithTag(PlayerTags.ERROR_BACK).assertCountEquals(0)
+        compose.onNodeWithTag(PlayerTags.ERROR_FIND_COPY).performClick()
+        assertEquals(false, asked.isNullOrBlank())
+        compose.onNodeWithTag(PlayerTags.ERROR_BACKUP).performClick()
+        assertEquals(1, backup)
+    }
+
     /** A long opening says the provider is slow and offers the next channel; a short one says nothing of the kind. */
     @Test
     fun `a long opening offers the next channel`() {

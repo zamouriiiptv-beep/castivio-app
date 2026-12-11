@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Resetuj</string>
     <string name="player_archive_missing_title">Tego programu nie ma w archiwum</string>
     <string name="player_archive_missing_detail">Dostawca go wymienia, ale nie ma nagrania. Wróć i wybierz inny program.</string>
+    <string name="player_beyond_title">Twoje urządzenie nie obsługuje jakości tego filmu</string>
+    <string name="player_beyond_detail">Ten film ma wyższą jakość, niż Twoje urządzenie może odtworzyć. Poszukaj kopii HD lub FHD w innej kategorii.</string>
+    <string name="player_find_copy">Znajdź inną kopię</string>
+    <string name="player_play_anyway">Odtwórz mimo to</string>
 </resources>

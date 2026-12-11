@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Ресетуј</string>
     <string name="player_archive_missing_title">Ова емисија није у архиви</string>
     <string name="player_archive_missing_detail">Добављач је наводи, али снимка нема. Вратите се и изаберите другу емисију.</string>
+    <string name="player_beyond_title">Ваш уређај не подржава квалитет овог филма</string>
+    <string name="player_beyond_detail">Овај филм је већег квалитета него што ваш уређај може да репродукује. Потражите HD или FHD копију у другој категорији.</string>
+    <string name="player_find_copy">Пронађи другу копију</string>
+    <string name="player_play_anyway">Ипак пусти</string>
 </resources>

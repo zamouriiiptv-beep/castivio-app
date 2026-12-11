@@ -112,6 +112,7 @@ data class RetryPolicy(
             // than an `else`, so a new reason has to be classified deliberately.
             PlaybackError.UNKNOWN -> false
             PlaybackError.UNSUPPORTED_FORMAT -> false
+            PlaybackError.BEYOND_DEVICE -> false
             PlaybackError.DECODER_INIT -> false
             PlaybackError.DECODING -> false
             PlaybackError.CONTAINER -> false

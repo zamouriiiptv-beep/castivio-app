@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">بازنشانی</string>
     <string name="player_archive_missing_title">این برنامه در آرشیو نیست</string>
     <string name="player_archive_missing_detail">ارائه‌دهنده آن را فهرست کرده، اما ضبطی وجود ندارد. برگردید و برنامه دیگری انتخاب کنید.</string>
+    <string name="player_beyond_title">دستگاه شما از کیفیت این فیلم پشتیبانی نمی‌کند</string>
+    <string name="player_beyond_detail">کیفیت این فیلم بالاتر از توان پخش دستگاه شماست. یک نسخه HD یا FHD از آن را در دسته‌ای دیگر جست‌وجو کنید.</string>
+    <string name="player_find_copy">یافتن نسخه دیگر</string>
+    <string name="player_play_anyway">به‌هرحال پخش شود</string>
 </resources>

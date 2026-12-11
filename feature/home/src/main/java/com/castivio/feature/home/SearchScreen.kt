@@ -55,9 +55,12 @@ fun CatalogSearchScreen(
      */
     restrictTo: MediaKind? = null,
     modifier: Modifier = Modifier,
+    /** A name to search for as the screen opens -- a film's, from the player's "another copy" -- or null for an empty field. */
+    initialQuery: String? = null,
     model: SearchViewModel = hiltViewModel(),
 ) {
     LaunchedEffect(restrictTo) { model.restrictTo(restrictTo) }
+    LaunchedEffect(initialQuery) { initialQuery?.let(model::type) }
 
     val state by model.state.collectAsStateWithLifecycle()
     val colors = CastivioTheme.colors

@@ -275,6 +275,13 @@ class Media3Engine(
     }
 
     private var videoFormat: Format? = null
+
+    /**
+     * Whether the device's own decoder said the chosen picture is more than it can do (owner, 2026-12-11): a 4K HEVC
+     * Main 10 film on a phone whose decoder stops at 1080p. Read from the track support Media3 already worked out, so
+     * a decoding failure that follows is named for what it is -- beyond this device -- and not as a broken stream.
+     */
+    private var videoBeyondDevice = false
     private var audioFormat: Format? = null
 
     /**
@@ -677,6 +684,7 @@ class Media3Engine(
         _firstFrameAtMs.value = null
         _tracks.value = TrackSet()
         videoFormat = null
+        videoBeyondDevice = false
         audioFormat = null
         hasVideoTrack = null
         audioOnlyOpen = media.audioOnly
@@ -1283,7 +1291,10 @@ class Media3Engine(
                     // precisely the failure whose format the report has to carry.
                     when (group.type) {
                         C.TRACK_TYPE_AUDIO -> if (selected || audioFormat == null) audioFormat = format
-                        C.TRACK_TYPE_VIDEO -> if (selected || videoFormat == null) videoFormat = format
+                        C.TRACK_TYPE_VIDEO -> {
+                            if (selected || videoFormat == null) videoFormat = format
+                            if (selected && group.getTrackSupport(i) == C.FORMAT_EXCEEDS_CAPABILITIES) videoBeyondDevice = true
+                        }
                     }
                 }
             }
@@ -1775,7 +1786,11 @@ class Media3Engine(
         error: PlaybackException,
         decoderFailure: MediaCodecRenderer.DecoderInitializationException?,
     ): PlaybackError {
-        if (decoderFailure != null) return PlaybackError.DECODER_INIT
+        if (decoderFailure != null) {
+            // A video decoder that would not even start on a picture it had already said is beyond it.
+            val beyond = profile == EngineProfile.PRIMARY && videoBeyondDevice && decoderFailure.mimeType?.startsWith("video/") == true
+            return if (beyond) PlaybackError.BEYOND_DEVICE else PlaybackError.DECODER_INIT
+        }
         // The provider answered and said it cannot serve now, which is not "nothing at that address" (owner, 2026-12-09).
         if (ProviderBusy.isBusy(error)) return PlaybackError.PROVIDER_UNAVAILABLE
         return when (error.errorCode) {
@@ -1822,9 +1837,15 @@ class Media3Engine(
             PlaybackException.ERROR_CODE_AUDIO_TRACK_WRITE_FAILED,
             -> PlaybackError.DECODER_INIT
 
+            // The device's own decoder said beforehand that the picture is beyond it, and then it was: no other copy
+            // of the same decoder helps, and the backup can only decode it in software, stuttering (owner, 2026-12-11).
             PlaybackException.ERROR_CODE_DECODING_FAILED,
             PlaybackException.ERROR_CODE_DECODING_FORMAT_EXCEEDS_CAPABILITIES,
-            -> PlaybackError.DECODING
+            -> if (profile == EngineProfile.PRIMARY && videoBeyondDevice && (error as? ExoPlaybackException)?.rendererFormat?.sampleMimeType?.startsWith("audio/") != true) {
+                PlaybackError.BEYOND_DEVICE
+            } else {
+                PlaybackError.DECODING
+            }
 
             // The only code that means what the word means.
             PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED,

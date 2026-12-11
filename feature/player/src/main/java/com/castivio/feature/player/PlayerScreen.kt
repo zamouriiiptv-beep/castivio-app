@@ -576,6 +576,12 @@ data class PlayerActions(
      */
     val onStep: ((Int) -> Unit)? = null,
     /**
+     * Look for another copy of this film, by its name: the catalogue's search, opened on it. Offered by the card of a film
+     * whose picture is beyond the device, where a copy in HD is the way on (owner, 2026-12-11). Null where nothing hosts
+     * a search.
+     */
+    val onFindCopy: ((String) -> Unit)? = null,
+    /**
      * Open the list of channels, or close it where it is open, or null where there is none to open.
      *
      * The playlist pill is this press and is drawn only where it can act: a film has no list, and a channel

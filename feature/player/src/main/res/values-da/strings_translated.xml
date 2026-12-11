@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Nulstil</string>
     <string name="player_archive_missing_title">Dette program er ikke i arkivet</string>
     <string name="player_archive_missing_detail">Udbyderen viser det, men der er ingen optagelse. Gå tilbage, og vælg et andet program.</string>
+    <string name="player_beyond_title">Din enhed understøtter ikke kvaliteten af denne film</string>
+    <string name="player_beyond_detail">Denne film er i en højere kvalitet, end din enhed kan afspille. Søg efter en HD- eller FHD-kopi i en anden kategori.</string>
+    <string name="player_find_copy">Find en anden kopi</string>
+    <string name="player_play_anyway">Afspil alligevel</string>
 </resources>

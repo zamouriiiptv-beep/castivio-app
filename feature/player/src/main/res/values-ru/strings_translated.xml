@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Сбросить</string>
     <string name="player_archive_missing_title">Этой передачи нет в архиве</string>
     <string name="player_archive_missing_detail">Провайдер её указывает, но записи нет. Вернитесь и выберите другую передачу.</string>
+    <string name="player_beyond_title">Ваше устройство не поддерживает качество этого фильма</string>
+    <string name="player_beyond_detail">Качество этого фильма выше, чем может воспроизвести ваше устройство. Найдите копию HD или FHD в другой категории.</string>
+    <string name="player_find_copy">Найти другую копию</string>
+    <string name="player_play_anyway">Всё равно воспроизвести</string>
 </resources>

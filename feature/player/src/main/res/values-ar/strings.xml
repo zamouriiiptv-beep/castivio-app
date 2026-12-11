@@ -222,4 +222,8 @@
     <string name="player_audio_sync">مزامنة الصوت</string>
     <string name="player_audio_delay">التأخير</string>
     <string name="player_audio_delay_reset">إعادة الضبط</string>
+    <string name="player_beyond_title">جهازك لا يدعم جودة هذا الفيلم</string>
+    <string name="player_beyond_detail">هذا الفيلم بجودة أعلى مما يقدر عليه جهازك. ابحث عن نسخة HD أو FHD منه في باقة أخرى.</string>
+    <string name="player_find_copy">ابحث عن نسخة أخرى</string>
+    <string name="player_play_anyway">شغّله على أي حال</string>
 </resources>

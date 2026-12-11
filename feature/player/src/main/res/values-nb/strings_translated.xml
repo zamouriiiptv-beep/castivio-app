@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Tilbakestill</string>
     <string name="player_archive_missing_title">Dette programmet finnes ikke i arkivet</string>
     <string name="player_archive_missing_detail">Leverandøren viser det, men det finnes ingen opptak. Gå tilbake og velg et annet program.</string>
+    <string name="player_beyond_title">Enheten din støtter ikke kvaliteten på denne filmen</string>
+    <string name="player_beyond_detail">Denne filmen har høyere kvalitet enn enheten din kan spille av. Se etter en HD- eller FHD-kopi i en annen kategori.</string>
+    <string name="player_find_copy">Finn en annen kopi</string>
+    <string name="player_play_anyway">Spill av likevel</string>
 </resources>

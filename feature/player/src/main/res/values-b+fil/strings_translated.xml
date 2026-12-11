@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">I-reset</string>
     <string name="player_archive_missing_title">Wala sa archive ang programang ito</string>
     <string name="player_archive_missing_detail">Nakalista ito sa provider, pero walang recording. Bumalik at pumili ng ibang programa.</string>
+    <string name="player_beyond_title">Hindi sinusuportahan ng device mo ang kalidad ng pelikulang ito</string>
+    <string name="player_beyond_detail">Mas mataas ang kalidad ng pelikulang ito kaysa sa kayang i-play ng device mo. Maghanap ng HD o FHD na kopya nito sa ibang kategorya.</string>
+    <string name="player_find_copy">Maghanap ng ibang kopya</string>
+    <string name="player_play_anyway">I-play pa rin</string>
 </resources>

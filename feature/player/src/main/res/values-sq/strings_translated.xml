@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Rivendos</string>
     <string name="player_archive_missing_title">Ky emision nuk është në arkiv</string>
     <string name="player_archive_missing_detail">Ofruesi e liston, por nuk ka regjistrim. Kthehuni dhe zgjidhni një emision tjetër.</string>
+    <string name="player_beyond_title">Pajisja juaj nuk e mbështet cilësinë e këtij filmi</string>
+    <string name="player_beyond_detail">Ky film është në cilësi më të lartë se sa mund të luajë pajisja juaj. Kërkoni një kopje HD ose FHD në një kategori tjetër.</string>
+    <string name="player_find_copy">Gjej një kopje tjetër</string>
+    <string name="player_play_anyway">Luaje gjithsesi</string>
 </resources>

@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Нулиране</string>
     <string name="player_archive_missing_title">Това предаване не е в архива</string>
     <string name="player_archive_missing_detail">Доставчикът го посочва, но няма запис. Върнете се и изберете друго предаване.</string>
+    <string name="player_beyond_title">Устройството ви не поддържа качеството на този филм</string>
+    <string name="player_beyond_detail">Този филм е с по-високо качество, отколкото устройството ви може да възпроизведе. Потърсете HD или FHD копие в друга категория.</string>
+    <string name="player_find_copy">Намери друго копие</string>
+    <string name="player_play_anyway">Пусни въпреки това</string>
 </resources>

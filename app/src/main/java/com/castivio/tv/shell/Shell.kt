@@ -307,6 +307,10 @@ fun ShellScreen(
     // answering with films is answering a question they did not ask. The restriction goes
     // into the query rather than over its result -- see `CatalogRepository.search`.
     var searchKind by remember { mutableStateOf<CatalogKind?>(null) }
+    // The name the search opens on, from the player's "another copy" of a film beyond the device; null for an empty field.
+    var searchFor by remember { mutableStateOf<String?>(null) }
+    // The name a film beyond the device asked for is typed once; leaving the search forgets it.
+    LaunchedEffect(dest) { if (dest != Dest.Search) searchFor = null }
 
     // **What the Channels board is playing in its preview plate, if anything.**
     //
@@ -815,7 +819,7 @@ fun ShellScreen(
                     )
                     Dest.Favourites -> FavouritesScreen()
                     Dest.Library -> LibraryScreen(onOpenSection = { dest = it })
-                    Dest.Search -> CatalogSearchScreen(onPlay = play, restrictTo = searchKind)
+                    Dest.Search -> CatalogSearchScreen(onPlay = play, restrictTo = searchKind, initialQuery = searchFor)
                     // Settings (design/mockups/settings-ar.html): what the shell owns -- the motion level, the hidden items,
                     // the lock's password, the licence -- goes in; the languages, the pictures' cache and the help pages are
                     // the feature's own. The developer's doors are this build's alone.
@@ -891,6 +895,13 @@ fun ShellScreen(
                         request = o.request,
                         opener = playerOpener,
                         onLeave = { overlay = o.back },
+                        // A film beyond the device looks for another copy of itself: the whole catalogue's search, on its name.
+                        onFindCopy = { name ->
+                            searchKind = null
+                            searchFor = name
+                            overlay = null
+                            dest = Dest.Search
+                        },
                         onCollapse = if (o.request == livePreview) collapse else null,
                         onPulseChange = { pulse = it },
                         // Only for a live channel that was started from somewhere to step from -- see `Zapping` --

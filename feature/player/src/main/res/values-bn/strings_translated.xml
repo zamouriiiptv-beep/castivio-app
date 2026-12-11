@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">রিসেট</string>
     <string name="player_archive_missing_title">এই অনুষ্ঠান আর্কাইভে নেই</string>
     <string name="player_archive_missing_detail">সরবরাহকারী এটি তালিকায় রাখে, কিন্তু রেকর্ডিং নেই। ফিরে গিয়ে অন্য অনুষ্ঠান বেছে নিন।</string>
+    <string name="player_beyond_title">আপনার ডিভাইস এই সিনেমার মান সমর্থন করে না</string>
+    <string name="player_beyond_detail">এই সিনেমার মান আপনার ডিভাইস যা চালাতে পারে তার চেয়ে বেশি। অন্য বিভাগে এর HD বা FHD কপি খুঁজুন।</string>
+    <string name="player_find_copy">অন্য কপি খুঁজুন</string>
+    <string name="player_play_anyway">তবুও চালান</string>
 </resources>

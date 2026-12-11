@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Herstellen</string>
     <string name="player_archive_missing_title">Dit programma staat niet in het archief</string>
     <string name="player_archive_missing_detail">De provider vermeldt het maar heeft geen opname. Ga terug en probeer een ander programma.</string>
+    <string name="player_beyond_title">Je apparaat ondersteunt de kwaliteit van deze film niet</string>
+    <string name="player_beyond_detail">Deze film heeft een hogere kwaliteit dan je apparaat kan afspelen. Zoek een HD- of FHD-kopie in een andere categorie.</string>
+    <string name="player_find_copy">Andere kopie zoeken</string>
+    <string name="player_play_anyway">Toch afspelen</string>
 </resources>

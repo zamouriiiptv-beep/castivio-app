@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Sıfırla</string>
     <string name="player_archive_missing_title">Bu program arşivde yok</string>
     <string name="player_archive_missing_detail">Sağlayıcı listeliyor ama kaydı yok. Geri dönüp başka bir program deneyin.</string>
+    <string name="player_beyond_title">Cihazınız bu filmin kalitesini desteklemiyor</string>
+    <string name="player_beyond_detail">Bu film, cihazınızın oynatabileceğinden daha yüksek kalitede. Başka bir kategoride HD veya FHD kopyasını arayın.</string>
+    <string name="player_find_copy">Başka kopya ara</string>
+    <string name="player_play_anyway">Yine de oynat</string>
 </resources>

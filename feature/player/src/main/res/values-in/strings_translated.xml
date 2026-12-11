@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Atur ulang</string>
     <string name="player_archive_missing_title">Acara ini tidak ada di arsip</string>
     <string name="player_archive_missing_detail">Penyedia mencantumkannya, tetapi tidak ada rekamannya. Kembali dan pilih acara lain.</string>
+    <string name="player_beyond_title">Perangkat Anda tidak mendukung kualitas film ini</string>
+    <string name="player_beyond_detail">Film ini berkualitas lebih tinggi daripada yang dapat diputar perangkat Anda. Cari salinan HD atau FHD di kategori lain.</string>
+    <string name="player_find_copy">Cari salinan lain</string>
+    <string name="player_play_anyway">Tetap putar</string>
 </resources>

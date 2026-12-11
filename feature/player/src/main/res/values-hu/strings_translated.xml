@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Visszaállítás</string>
     <string name="player_archive_missing_title">Ez a műsor nincs az archívumban</string>
     <string name="player_archive_missing_detail">A szolgáltató felsorolja, de nincs felvétel. Lépjen vissza, és válasszon másik műsort.</string>
+    <string name="player_beyond_title">Az eszközöd nem támogatja a film minőségét</string>
+    <string name="player_beyond_detail">Ez a film jobb minőségű, mint amit az eszközöd le tud játszani. Keress HD vagy FHD másolatot egy másik kategóriában.</string>
+    <string name="player_find_copy">Másik példány keresése</string>
+    <string name="player_play_anyway">Lejátszás mégis</string>
 </resources>

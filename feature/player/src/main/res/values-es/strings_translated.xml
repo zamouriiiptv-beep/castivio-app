@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Restablecer</string>
     <string name="player_archive_missing_title">Este programa no está en el archivo</string>
     <string name="player_archive_missing_detail">El proveedor lo muestra pero no tiene grabación. Vuelve y prueba otro programa.</string>
+    <string name="player_beyond_title">Tu dispositivo no admite la calidad de esta película</string>
+    <string name="player_beyond_detail">Esta película tiene una calidad mayor de la que tu dispositivo puede reproducir. Busca una copia HD o FHD en otra categoría.</string>
+    <string name="player_find_copy">Buscar otra copia</string>
+    <string name="player_play_anyway">Reproducir de todos modos</string>
 </resources>

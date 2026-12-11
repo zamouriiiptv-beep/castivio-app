@@ -157,6 +157,7 @@ internal object PlayerTags {
      * control it can name.
      */
     const val ERROR_BACKUP = "player.errorBackup"
+    const val ERROR_FIND_COPY = "player.errorFindCopy"
 
     /**
      * The evidence block and its Copy button.

@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Resetează</string>
     <string name="player_archive_missing_title">Această emisiune nu este în arhivă</string>
     <string name="player_archive_missing_detail">Furnizorul o listează, dar nu există înregistrare. Revino și alege altă emisiune.</string>
+    <string name="player_beyond_title">Dispozitivul tău nu acceptă calitatea acestui film</string>
+    <string name="player_beyond_detail">Acest film are o calitate mai mare decât poate reda dispozitivul tău. Caută o copie HD sau FHD în altă categorie.</string>
+    <string name="player_find_copy">Caută altă copie</string>
+    <string name="player_play_anyway">Redă oricum</string>
 </resources>

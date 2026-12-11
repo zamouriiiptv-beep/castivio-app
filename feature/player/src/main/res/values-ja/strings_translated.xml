@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">リセット</string>
     <string name="player_archive_missing_title">この番組はアーカイブにありません</string>
     <string name="player_archive_missing_detail">プロバイダーには掲載されていますが、録画がありません。戻って別の番組を選んでください。</string>
+    <string name="player_beyond_title">お使いのデバイスはこの映画の画質に対応していません</string>
+    <string name="player_beyond_detail">この映画はお使いのデバイスで再生できる画質を超えています。別のカテゴリで HD または FHD 版を探してください。</string>
+    <string name="player_find_copy">別のコピーを探す</string>
+    <string name="player_play_anyway">それでも再生</string>
 </resources>

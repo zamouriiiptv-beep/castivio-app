@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">重置</string>
     <string name="player_archive_missing_title">回看中没有此节目</string>
     <string name="player_archive_missing_detail">提供商列出了此节目，但没有录像。请返回并选择其他节目。</string>
+    <string name="player_beyond_title">您的设备不支持此电影的画质</string>
+    <string name="player_beyond_detail">此电影的画质高于您的设备可播放的水平。请在其他分类中查找它的 HD 或 FHD 版本。</string>
+    <string name="player_find_copy">查找其他版本</string>
+    <string name="player_play_anyway">仍然播放</string>
 </resources>

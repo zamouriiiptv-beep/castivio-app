@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Obnovit</string>
     <string name="player_archive_missing_title">Tento pořad není v archivu</string>
     <string name="player_archive_missing_detail">Poskytovatel ho uvádí, ale záznam neexistuje. Vraťte se a vyberte jiný pořad.</string>
+    <string name="player_beyond_title">Vaše zařízení nepodporuje kvalitu tohoto filmu</string>
+    <string name="player_beyond_detail">Tento film má vyšší kvalitu, než vaše zařízení dokáže přehrát. Hledejte kopii HD nebo FHD v jiné kategorii.</string>
+    <string name="player_find_copy">Najít jinou kopii</string>
+    <string name="player_play_anyway">Přesto přehrát</string>
 </resources>

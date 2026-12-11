@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Επαναφορά</string>
     <string name="player_archive_missing_title">Αυτή η εκπομπή δεν υπάρχει στο αρχείο</string>
     <string name="player_archive_missing_detail">Ο πάροχος την αναφέρει, αλλά δεν υπάρχει εγγραφή. Επιστρέψτε και επιλέξτε άλλη εκπομπή.</string>
+    <string name="player_beyond_title">Η συσκευή σας δεν υποστηρίζει την ποιότητα αυτής της ταινίας</string>
+    <string name="player_beyond_detail">Αυτή η ταινία έχει υψηλότερη ποιότητα από όση μπορεί να αναπαράγει η συσκευή σας. Αναζητήστε αντίγραφο HD ή FHD σε άλλη κατηγορία.</string>
+    <string name="player_find_copy">Βρείτε άλλο αντίγραφο</string>
+    <string name="player_play_anyway">Αναπαραγωγή ούτως ή άλλως</string>
 </resources>

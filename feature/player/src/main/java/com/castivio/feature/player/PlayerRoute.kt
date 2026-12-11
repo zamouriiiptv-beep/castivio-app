@@ -92,6 +92,8 @@ fun PlayerRoute(
     request: PlayerRequest,
     onLeave: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens the catalogue's search on a name: what a film beyond the device offers. See [PlayerActions.onFindCopy]. */
+    onFindCopy: ((String) -> Unit)? = null,
     /**
      * Which shape to draw. See [PlayerMode].
      *
@@ -423,6 +425,7 @@ fun PlayerRoute(
                 // The steps are the channel keys' own, on the screen: the same list, the same order, the same
                 // locks, asked of the shell by the same callback.
                 onStep = onChannelStep,
+                onFindCopy = onFindCopy,
                 // The playlist opens the list of channels and, where it is open, closes it. It exists exactly when the
                 // shell has rows to give; going back to the board is Back's, and nothing else's.
                 onPlaylist = channelList?.let {

@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">ری سیٹ</string>
     <string name="player_archive_missing_title">یہ پروگرام آرکائیو میں نہیں</string>
     <string name="player_archive_missing_detail">فراہم کنندہ اسے دکھاتا ہے، لیکن ریکارڈنگ نہیں ہے۔ واپس جائیں اور کوئی اور پروگرام چنیں۔</string>
+    <string name="player_beyond_title">آپ کا آلہ اس فلم کے معیار کو سپورٹ نہیں کرتا</string>
+    <string name="player_beyond_detail">یہ فلم اس معیار سے زیادہ ہے جو آپ کا آلہ چلا سکتا ہے۔ کسی اور زمرے میں اس کی HD یا FHD کاپی تلاش کریں۔</string>
+    <string name="player_find_copy">دوسری کاپی تلاش کریں</string>
+    <string name="player_play_anyway">پھر بھی چلائیں</string>
 </resources>

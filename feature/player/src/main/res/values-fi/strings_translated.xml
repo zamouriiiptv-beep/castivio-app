@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Nollaa</string>
     <string name="player_archive_missing_title">Tämä ohjelma ei ole arkistossa</string>
     <string name="player_archive_missing_detail">Palveluntarjoaja listaa sen, mutta tallennetta ei ole. Palaa ja valitse toinen ohjelma.</string>
+    <string name="player_beyond_title">Laitteesi ei tue tämän elokuvan laatua</string>
+    <string name="player_beyond_detail">Tämä elokuva on laadultaan parempi kuin laitteesi pystyy toistamaan. Etsi HD- tai FHD-kopio toisesta kategoriasta.</string>
+    <string name="player_find_copy">Etsi toinen kopio</string>
+    <string name="player_play_anyway">Toista silti</string>
 </resources>

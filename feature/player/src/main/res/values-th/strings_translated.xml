@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">รีเซ็ต</string>
     <string name="player_archive_missing_title">รายการนี้ไม่อยู่ในคลัง</string>
     <string name="player_archive_missing_detail">ผู้ให้บริการแสดงรายการนี้แต่ไม่มีการบันทึก กลับไปแล้วเลือกรายการอื่น</string>
+    <string name="player_beyond_title">อุปกรณ์ของคุณไม่รองรับคุณภาพของภาพยนตร์เรื่องนี้</string>
+    <string name="player_beyond_detail">ภาพยนตร์เรื่องนี้มีคุณภาพสูงกว่าที่อุปกรณ์ของคุณเล่นได้ ลองหาสำเนา HD หรือ FHD ในหมวดอื่น</string>
+    <string name="player_find_copy">หาสำเนาอื่น</string>
+    <string name="player_play_anyway">เล่นต่อไป</string>
 </resources>

@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Set semula</string>
     <string name="player_archive_missing_title">Rancangan ini tiada dalam arkib</string>
     <string name="player_archive_missing_detail">Pembekal menyenaraikannya, tetapi tiada rakaman. Kembali dan pilih rancangan lain.</string>
+    <string name="player_beyond_title">Peranti anda tidak menyokong kualiti filem ini</string>
+    <string name="player_beyond_detail">Filem ini berkualiti lebih tinggi daripada yang boleh dimainkan oleh peranti anda. Cari salinan HD atau FHD dalam kategori lain.</string>
+    <string name="player_find_copy">Cari salinan lain</string>
+    <string name="player_play_anyway">Main juga</string>
 </resources>

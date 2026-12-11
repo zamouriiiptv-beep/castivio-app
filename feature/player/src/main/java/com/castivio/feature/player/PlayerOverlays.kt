@@ -84,6 +84,7 @@ import com.castivio.core.design.theme.CastivioType
 import com.castivio.core.design.theme.Radius
 import com.castivio.core.design.theme.Sizing
 import com.castivio.core.design.theme.Spacing
+import com.castivio.data.subtitles.SubtitleQuery
 import com.castivio.playback.api.AspectMode
 import com.castivio.playback.api.EngineId
 import com.castivio.playback.api.PlaybackDiagnosis
@@ -398,7 +399,14 @@ internal fun BoxScope.Transients(state: PlayerState, actions: PlayerActions, ins
                 stringResource(R.string.player_attempt, picture.attempt, picture.of),
         )
 
-        is Picture.Failed -> FailureCard(picture, state.diagnosis, actions, catchUp = state.request.isCatchUp, live = state.request.isLive)
+        is Picture.Failed -> FailureCard(
+            picture,
+            state.diagnosis,
+            actions,
+            catchUp = state.request.isCatchUp,
+            live = state.request.isLive,
+            title = state.request.title,
+        )
 
         else -> Unit
     }
@@ -519,13 +527,20 @@ private fun BoxScope.FailureCard(
     actions: PlayerActions,
     catchUp: Boolean = false,
     live: Boolean = false,
+    title: String = "",
 ) {
     val colors = CastivioTheme.colors
     val copy = failureCopy(failure.reason, catchUp)
+    // A picture beyond the device (owner, 2026-12-11): a film looks for another copy of itself and a channel goes on to the
+    // next; either can still be played, stuttering, by the backup. Nothing else -- the same source asked again is the
+    // same picture, and the device's answer is the same.
+    val beyond = failure.reason == PlaybackError.BEYOND_DEVICE
+    val findCopy = actions.onFindCopy.takeIf { beyond && !live }
+    val copyName = remember(title) { SubtitleQuery.parse(title).title.ifBlank { title } }
     // The way on, first and focused (owner, 2026-12-11): a channel offers the next one, a film or a programme goes back to
     // where it was chosen. Retrying the same dead source is the second choice, not the first.
     val step = actions.onStep.takeIf { live && !catchUp }
-    val goesBack = !live || catchUp
+    val goesBack = (!live || catchUp) && findCopy == null
     val first = remember { FocusRequester() }
 
     Column(
@@ -556,7 +571,15 @@ private fun BoxScope.FailureCard(
             Modifier.padding(top = Spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
         ) {
-            if (step != null) {
+            if (findCopy != null) {
+                CardButton(
+                    icon = CastivioIcons.Search,
+                    text = stringResource(R.string.player_find_copy),
+                    tag = PlayerTags.ERROR_FIND_COPY,
+                    onClick = { findCopy(copyName) },
+                    modifier = Modifier.focusRequester(first),
+                )
+            } else if (step != null) {
                 CardButton(
                     icon = CastivioIcons.Next,
                     text = stringResource(R.string.player_next_channel),
@@ -576,20 +599,22 @@ private fun BoxScope.FailureCard(
             }
             if (failure.canTryBackup) {
                 CardButton(
-                    icon = CastivioIcons.Engine,
-                    text = stringResource(R.string.player_error_backup),
+                    icon = if (beyond) CastivioIcons.Play else CastivioIcons.Engine,
+                    text = stringResource(if (beyond) R.string.player_play_anyway else R.string.player_error_backup),
                     tag = PlayerTags.ERROR_BACKUP,
                     onClick = actions.onTryBackup,
                 )
             }
-            CardButton(
-                icon = CastivioIcons.Retry,
-                text = stringResource(R.string.player_error_retry),
-                tag = PlayerTags.ERROR_RETRY,
-                onClick = actions.onRetry,
-            )
+            if (!beyond) {
+                CardButton(
+                    icon = CastivioIcons.Retry,
+                    text = stringResource(R.string.player_error_retry),
+                    tag = PlayerTags.ERROR_RETRY,
+                    onClick = actions.onRetry,
+                )
+            }
         }
-        if (step != null || goesBack) LaunchedEffect(first) { runCatching { first.requestFocus() } }
+        if (findCopy != null || step != null || goesBack) LaunchedEffect(first) { runCatching { first.requestFocus() } }
 
         DiagnosisBlock(diagnosis)
     }
@@ -653,6 +678,8 @@ private data class FailureCopy(val title: Int, val detail: Int)
 private fun failureCopy(reason: PlaybackError, catchUp: Boolean = false): FailureCopy = when (reason) {
     PlaybackError.UNSUPPORTED_FORMAT ->
         FailureCopy(R.string.player_unsupported_title, R.string.player_unsupported_detail)
+    PlaybackError.BEYOND_DEVICE ->
+        FailureCopy(R.string.player_beyond_title, R.string.player_beyond_detail)
     PlaybackError.DRM ->
         FailureCopy(R.string.player_drm_title, R.string.player_drm_detail)
     PlaybackError.NETWORK ->

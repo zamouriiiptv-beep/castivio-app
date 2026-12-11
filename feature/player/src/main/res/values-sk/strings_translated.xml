@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">Obnoviť</string>
     <string name="player_archive_missing_title">Táto relácia nie je v archíve</string>
     <string name="player_archive_missing_detail">Poskytovateľ ju uvádza, ale záznam neexistuje. Vráťte sa a vyberte inú reláciu.</string>
+    <string name="player_beyond_title">Vaše zariadenie nepodporuje kvalitu tohto filmu</string>
+    <string name="player_beyond_detail">Tento film má vyššiu kvalitu, než vaše zariadenie dokáže prehrať. Hľadajte kópiu HD alebo FHD v inej kategórii.</string>
+    <string name="player_find_copy">Nájsť inú kópiu</string>
+    <string name="player_play_anyway">Aj tak prehrať</string>
 </resources>

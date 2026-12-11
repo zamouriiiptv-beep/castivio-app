@@ -201,4 +201,8 @@
     <string name="player_audio_delay_reset">रीसेट</string>
     <string name="player_archive_missing_title">यह कार्यक्रम आर्काइव में नहीं है</string>
     <string name="player_archive_missing_detail">प्रदाता इसे दिखाता है, लेकिन रिकॉर्डिंग नहीं है। वापस जाएँ और कोई और कार्यक्रम चुनें।</string>
+    <string name="player_beyond_title">आपका डिवाइस इस फ़िल्म की क्वालिटी सपोर्ट नहीं करता</string>
+    <string name="player_beyond_detail">यह फ़िल्म आपके डिवाइस की क्षमता से ज़्यादा क्वालिटी में है। किसी दूसरी श्रेणी में इसकी HD या FHD कॉपी खोजें।</string>
+    <string name="player_find_copy">दूसरी कॉपी खोजें</string>
+    <string name="player_play_anyway">फिर भी चलाएँ</string>
 </resources>
