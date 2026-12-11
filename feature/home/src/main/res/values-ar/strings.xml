@@ -49,7 +49,7 @@
     <!-- ============================================================ لوحة البداية -->
 
     <string name="home_no_source_title">لا يوجد اشتراك بعد</string>
-    <string name="home_no_source_detail">أضف مزوّدك ليستورد Castivio قنواته وأفلامه ومسلسلاته إلى هذا الجهاز. عبر Xtream Codes أو رابط M3U أو التفعيل بعنوان MAC.</string>
+    <string name="home_no_source_detail">أضف اشتراكك ليستورد Castivio قنواته وأفلامه ومسلسلاته إلى هذا الجهاز. عبر Xtream Codes أو رابط M3U أو التفعيل بعنوان MAC.</string>
     <string name="home_add_source">إضافة اشتراك</string>
     <string name="home_change_source">إضافة أو تغيير الاشتراك</string>
     <string name="home_settings">الإعدادات</string>
