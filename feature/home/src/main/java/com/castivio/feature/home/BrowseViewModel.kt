@@ -13,6 +13,7 @@ import com.castivio.domain.Channel
 import com.castivio.domain.EarlyCategories
 import com.castivio.domain.HiddenItems
 import com.castivio.domain.HiddenNow
+import com.castivio.domain.languageTagOf
 import com.castivio.domain.MediaGroup
 import com.castivio.domain.MediaItem
 import com.castivio.domain.ProviderSource
@@ -65,10 +66,11 @@ data class BrowseState(
     val categoryNames: Map<String, String> = emptyMap(),
     val selectedGroup: String? = null,
     /**
-     * Whether a provider's bouquet is open, rather than "all" or the viewer's own lists: inside one a film's card leaves the
-     * tag at the head of its title off -- see `titleInBouquet` (owner, 2026-12-11).
+     * Whether the open bouquet names its country -- `|EN| WAR`, `VOD - NETFLIX [ES]` -- rather than being "all", the viewer's
+     * own lists or a bouquet with none: inside one a film's card leaves the provider's tag off its title -- see
+     * `titleInBouquet` (owner, 2026-12-11). Read here, once per bouquet, rather than from the name on every card.
      */
-    val inBouquet: Boolean = false,
+    val countryBouquet: Boolean = false,
     /**
      * The order the rows are read in.
      *
@@ -410,7 +412,7 @@ class BrowseViewModel @Inject constructor(
             groups = available,
             categoryNames = available.associate { it.id to it.name },
             selectedGroup = asked.groupId,
-            inBouquet = asked.groupId?.let { id -> available.any { it.id == id } } ?: false,
+            countryBouquet = asked.groupId?.let { id -> available.firstOrNull { it.id == id }?.name }?.let(::languageTagOf) != null,
             sort = asked.sort,
             bouquetSort = around.bouquets,
             bandOrder = if (current == CatalogSection.Live) around.bouquets else asked.sort,

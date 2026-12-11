@@ -1,31 +1,51 @@
 package com.castivio.domain
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The title a film's or a show's card shows: without the provider's tag inside a bouquet, whole everywhere else. */
+/** A bouquet's country tag, and the title a card shows: without the provider's tag inside a bouquet that names its country. */
 class LanguageTagTest {
 
     @Test
-    fun `inside a bouquet the tag at the head is left off`() {
-        assertEquals("Water For Elephants (2011)", titleInBouquet("EN - Water For Elephants (2011)", inBouquet = true))
-        assertEquals("Dune", titleInBouquet("|EN| Dune", inBouquet = true))
-        assertEquals("Dune", titleInBouquet("[FR] Dune", inBouquet = true))
-        assertEquals("حريم السلطان", titleInBouquet("AR - حريم السلطان", inBouquet = true))
-        assertEquals("The Irishman (2019)", titleInBouquet("NF - The Irishman (2019)", inBouquet = true))
+    fun `a bouquet's tag is read at its head or its end`() {
+        assertEquals("EN", languageTagOf("|EN| WAR"))
+        assertEquals("FR", languageTagOf("[FR] Cinéma"))
+        assertEquals("AR", languageTagOf("AR| مسلسلات"))
+        assertEquals("NL", languageTagOf("NL - Kinderen"))
+        assertEquals("ES", languageTagOf("VOD - NETFLIX [ES]"))
+        assertEquals("ES", languageTagOf("|ES| ✪ MOVISTAR + SERIES"))
     }
 
     @Test
-    fun `a film's own name is not a tag`() {
-        assertEquals("IT: Chapter Two", titleInBouquet("IT: Chapter Two", inBouquet = true))
-        assertEquals("Dune", titleInBouquet("Dune", inBouquet = true))
-        assertEquals("Up - The Story", titleInBouquet("Up - The Story", inBouquet = true))
-        assertEquals("EN -", titleInBouquet("EN -", inBouquet = true))
+    fun `a bouquet without one has none`() {
+        assertNull(languageTagOf("TOP IMDB/OSCAR MOVIES"))
+        assertNull(languageTagOf("4K NETFLIX MOVIES"))
+        assertNull(languageTagOf("ENGLISH REALITY SERIES"))
+        assertNull(languageTagOf("VOD - ACTION"))
+        assertNull(languageTagOf("IT: Chapter Two"))
     }
 
     @Test
-    fun `outside a bouquet the title is whole`() {
-        assertEquals("NF - The Irishman (2019)", titleInBouquet("NF - The Irishman (2019)", inBouquet = false))
-        assertEquals("EN - Dune", titleInBouquet("EN - Dune", inBouquet = false))
+    fun `inside a bouquet that names its country the title's tag is left off`() {
+        assertEquals("Water For Elephants (2011)", titleInBouquet("EN - Water For Elephants (2011)", countryBouquet = true))
+        assertEquals("Dune", titleInBouquet("|EN| Dune", countryBouquet = true))
+        assertEquals("حريم السلطان", titleInBouquet("AR - حريم السلطان", countryBouquet = true))
+        assertEquals("The Irishman (2019)", titleInBouquet("NF - The Irishman (2019)", countryBouquet = true))
+        assertEquals("Riot Police (2020)", titleInBouquet("Riot Police (2020) ES", countryBouquet = true))
+        assertEquals("Blue Lights (2023)", titleInBouquet("Blue Lights (2023) ES ..", countryBouquet = true))
+    }
+
+    @Test
+    fun `a title's own words are not a tag`() {
+        assertEquals("IT: Chapter Two", titleInBouquet("IT: Chapter Two", countryBouquet = true))
+        assertEquals("The Challenge UK (2023) (GB)", titleInBouquet("The Challenge UK (2023) (GB)", countryBouquet = true))
+        assertEquals("EN -", titleInBouquet("EN -", countryBouquet = true))
+    }
+
+    @Test
+    fun `all, the favourites and a bouquet without a country keep the whole title`() {
+        assertEquals("EN - Dune", titleInBouquet("EN - Dune", countryBouquet = false))
+        assertEquals("Riot Police (2020) ES", titleInBouquet("Riot Police (2020) ES", countryBouquet = false))
     }
 }

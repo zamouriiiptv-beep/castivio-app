@@ -266,7 +266,7 @@ private fun MoviesPane(
                 onShowAll = { model.choose(null) },
                 onClearSearch = { model.search("") },
             ) {
-                MovieWall(rows, m, columns, cardWidth, poster, gridState, onOpenMovie, state.inBouquet)
+                MovieWall(rows, m, columns, cardWidth, poster, gridState, onOpenMovie, state.countryBouquet)
             }
         }
     }
@@ -285,8 +285,8 @@ private fun MovieWall(
     poster: Dp,
     gridState: LazyGridState,
     onOpenMovie: (Movie) -> Unit,
-    /** Whether a provider's bouquet is open, inside which a card leaves the tag off a film's title -- see [BrowseState.inBouquet]. */
-    inBouquet: Boolean = false,
+    /** Whether the open bouquet names its country, inside which a card leaves the tag off a film's title -- see [BrowseState.countryBouquet]. */
+    countryBouquet: Boolean = false,
 ) {
     val titleStep = filmTitleStep(m)
     // The posters of the next rows are asked for as the wall moves, so they are on the device when their cards arrive.
@@ -311,7 +311,7 @@ private fun MovieWall(
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 MediaCard(
                     // The film's own "EN - " left off inside an `|EN|` bouquet, and kept everywhere else.
-                    title = remember(movie.title, inBouquet) { titleInBouquet(movie.title, inBouquet) },
+                    title = remember(movie.title, countryBouquet) { titleInBouquet(movie.title, countryBouquet) },
                     shape = CardShape.Poster,
                     artworkSeed = index,
                     onClick = { onOpenMovie(movie) },
