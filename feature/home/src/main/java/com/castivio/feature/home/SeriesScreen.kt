@@ -267,7 +267,7 @@ private fun SeriesPane(
                 onShowAll = { model.choose(null) },
                 onClearSearch = { model.search("") },
             ) {
-                ShowWall(shows, m, columns, cardWidth, poster, gridState, onOpenShow, prefetch, state.bouquetTag)
+                ShowWall(shows, m, columns, cardWidth, poster, gridState, onOpenShow, prefetch, state.inBouquet)
             }
         }
     }
@@ -284,8 +284,8 @@ private fun ShowWall(
     gridState: LazyGridState,
     onOpenShow: (SeriesSummary) -> Unit,
     prefetch: ShowPrefetchViewModel? = null,
-    /** The open bouquet's language tag, which a card leaves off a show's title -- see [BrowseState.bouquetTag]. */
-    bouquetTag: String? = null,
+    /** Whether a provider's bouquet is open, inside which a card leaves the tag off a show's title -- see [BrowseState.inBouquet]. */
+    inBouquet: Boolean = false,
 ) {
     val titleStep = filmTitleStep(m)
     // The covers of the next rows are asked for as the wall moves, so they are on the device when their cards arrive.
@@ -321,7 +321,7 @@ private fun ShowWall(
             ) {
                 MediaCard(
                     // The show's own "EN - " left off inside an `|EN|` bouquet, and kept everywhere else.
-                    title = remember(show.title, bouquetTag) { titleInBouquet(show.title, bouquetTag) },
+                    title = remember(show.title, inBouquet) { titleInBouquet(show.title, inBouquet) },
                     shape = CardShape.Poster,
                     artworkSeed = index,
                     onClick = { onOpenShow(show) },

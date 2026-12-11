@@ -23,7 +23,6 @@ import com.castivio.domain.SectionRun
 import com.castivio.domain.SeriesSummary
 import com.castivio.domain.SortOrder
 import com.castivio.domain.SourceRepository
-import com.castivio.domain.languageTagOf
 import com.castivio.domain.searchTermOf
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.Locale
@@ -66,11 +65,10 @@ data class BrowseState(
     val categoryNames: Map<String, String> = emptyMap(),
     val selectedGroup: String? = null,
     /**
-     * The language tag of the bouquet that is open -- `EN` of `|EN| WAR` -- or null in one with none, in "all", and in the
-     * viewer's own lists. A film's card leaves the same tag off its title -- see `titleInBouquet` (owner, 2026-12-02).
-     * Read here, once per bouquet, rather than from the name on every card.
+     * Whether a provider's bouquet is open, rather than "all" or the viewer's own lists: inside one a film's card leaves the
+     * tag at the head of its title off -- see `titleInBouquet` (owner, 2026-12-11).
      */
-    val bouquetTag: String? = null,
+    val inBouquet: Boolean = false,
     /**
      * The order the rows are read in.
      *
@@ -412,7 +410,7 @@ class BrowseViewModel @Inject constructor(
             groups = available,
             categoryNames = available.associate { it.id to it.name },
             selectedGroup = asked.groupId,
-            bouquetTag = asked.groupId?.let { id -> available.firstOrNull { it.id == id }?.name }?.let(::languageTagOf),
+            inBouquet = asked.groupId?.let { id -> available.any { it.id == id } } ?: false,
             sort = asked.sort,
             bouquetSort = around.bouquets,
             bandOrder = if (current == CatalogSection.Live) around.bouquets else asked.sort,
