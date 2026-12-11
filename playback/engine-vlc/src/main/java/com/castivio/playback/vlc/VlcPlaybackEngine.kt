@@ -822,6 +822,11 @@ class VlcPlaybackEngine(
                         // the media's own options.
                         "--audio-time-stretch",
                         "--http-reconnect",
+                        // Where the device's decoder refuses and the processor decodes (owner, 2026-12-11), the edge
+                        // smoothing is skipped: a picture too heavy for it -- 4K or 8K HEVC Main 10 on a phone -- then
+                        // keeps up instead of dropping frames that leave the next ones grey. The device's own decoder
+                        // never reads this option, so everything it plays is unchanged.
+                        "--avcodec-skiploopfilter=4",
                     ),
                 ).also { shared = it }
             }
