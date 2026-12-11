@@ -93,6 +93,10 @@ data class SubtitleSearch(
      */
     val spentToday: Int = 0,
     val dailyLimit: Int = 0,
+    /** The played work's ids at TMDB and IMDb, either null, or null as a whole when it has neither. See [asked]. */
+    val ids: Pair<Long?, Long?>? = null,
+    /** The text the player put in the box with [ids]; the ids are asked by only while the box still reads it. */
+    val idsFor: String = "",
 ) {
     /** The codes to send. Empty for [SubtitleLanguage.Any], which means no filter. */
     val codes: List<String> get() = listOfNotNull(language.code.takeIf { it.isNotBlank() })
@@ -119,5 +123,10 @@ data class SubtitleSearch(
      * `Pursuit 2025` gets a search for 2025 — not a search that quietly kept the year the
      * filename claimed because that is where the state was really held.
      */
-    val asked: SubtitleQuery get() = SubtitleQuery.parse(query)
+    val asked: SubtitleQuery
+        get() = SubtitleQuery.parse(query).let { parsed ->
+            // The work's ids hold only for the text the player put in the box: a viewer who types another name is asking
+            // for another work, and the ids of this one would answer for it.
+            if (ids != null && query == idsFor) parsed.copy(tmdbId = ids.first, imdbId = ids.second) else parsed
+        }
 }

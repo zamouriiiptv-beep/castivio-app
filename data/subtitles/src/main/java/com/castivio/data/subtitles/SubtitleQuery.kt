@@ -55,6 +55,15 @@ data class SubtitleQuery(
     val episode: Int? = null,
     val year: Int? = null,
     /**
+     * The work's id at TMDB, when the provider sent one -- the show's for an episode.
+     *
+     * Asked by before any name is: an id finds the work whatever the provider wrote in front of its name, a tag of any
+     * shape included, which no rule about names can promise (owner, 2026-12-11). Null leaves the search to the name.
+     */
+    val tmdbId: Long? = null,
+    /** The work's id at IMDb as a number (`133093` of `tt0133093`), the show's for an episode. Used as [tmdbId] is. */
+    val imdbId: Long? = null,
+    /**
      * The title without its subtitle: "Blade Runner" of "Blade Runner: The Final Cut".
      *
      * The last thing tried before giving up. A catalogue lists a work under one of the two
@@ -115,11 +124,18 @@ data class SubtitleQuery(
      * case is one request and the "no subtitles available" that a viewer finally sees has
      * three genuine attempts behind it rather than one.
      */
-    fun attempts(): List<SubtitleQuery> = listOfNotNull(
-        this,
-        copy(year = null).takeIf { year != null },
-        copy(title = base, base = base, year = null).takeIf { base != title },
-    ).filterNot { it.isBlank }
+    fun attempts(): List<SubtitleQuery> {
+        val named = copy(tmdbId = null, imdbId = null)
+        return listOfNotNull(
+            this.takeIf { hasIds },
+            named,
+            named.copy(year = null).takeIf { year != null },
+            named.copy(title = base, base = base, year = null).takeIf { base != title },
+        ).filterNot { it.isBlank && !it.hasIds }
+    }
+
+    /** Whether the work is known by an id, which is then asked by before its name. */
+    val hasIds: Boolean get() = tmdbId != null || imdbId != null
 
     companion object {
 
@@ -370,7 +386,7 @@ data class SubtitleQuery(
         private val ARABIC_EPISODE = Regex("""الحلقة\s*(\d{1,3})""")
 
         private val LANGUAGE_TAG = Regex(
-            """^\s*(?:[|\[(]\s*[A-Z]{2,3}(?:[-_ ]SUBS)?\s*[|)\]]|[A-Z]{2,3}(?:[-_ ]SUBS)?\s*[-–—|])\s*""",
+            """^\s*(?:[|\[(]\s*[A-Z]{2,3}(?:[-_ ]SUBS)?\s*[|)\]]|[A-Z]{2,3}(?:[-_ ]SUBS)?\s*[-–—|]|(?-i:[A-Z]{2,3})\s*[^\p{L}\p{N}\s:/'’&.,!?()\[\]"#@$%*+=_-]+)\s*""",
             RegexOption.IGNORE_CASE,
         )
 

@@ -208,7 +208,9 @@ fun MovieScreen(
     }
     val favorite = movie.id in ids
     val state by model.state.collectAsStateWithLifecycle()
-    val selection = remember(movie) { movie.asSelection() }
+    val selection = remember(movie, known?.tmdbId, known?.imdbId) {
+        movie.asSelection()?.copy(tmdbId = known?.tmdbId, imdbId = known?.imdbId)
+    }
     val playFocus = remember { FocusRequester() }
     LaunchedEffect(movie.id) { runCatching { playFocus.requestFocus() } }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl

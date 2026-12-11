@@ -92,4 +92,23 @@ class SubtitleSearchTest {
     /** The state as the player builds it when a film is opened. */
     private fun searching(title: String) =
         SubtitleSearch(available = true, query = SubtitleQuery.of(title).text)
+
+    @Test
+    fun `the work's ids are asked by while the box reads what the player put there`() {
+        val search = SubtitleSearch(available = true, query = "Glass Onion 2022", ids = 661374L to null, idsFor = "Glass Onion 2022")
+        assertEquals(661374L, search.asked.tmdbId)
+    }
+
+    @Test
+    fun `a name typed over the box is asked for without the ids`() {
+        val search = SubtitleSearch(available = true, query = "Knives Out", ids = 661374L to null, idsFor = "Glass Onion 2022")
+        assertEquals(null, search.asked.tmdbId)
+    }
+
+    @Test
+    fun `an IMDb id is read as a number and no id is none`() {
+        assertEquals(null to 133093L, subtitleIds(null, "tt0133093"))
+        assertEquals(null, subtitleIds(null, null))
+        assertEquals(null, subtitleIds(0L, "x"))
+    }
 }

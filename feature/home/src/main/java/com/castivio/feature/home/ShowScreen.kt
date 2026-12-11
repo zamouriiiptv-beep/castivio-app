@@ -167,7 +167,7 @@ fun ShowScreen(
     val start: (Episode) -> Unit = { episode ->
         episode.asSelection()?.let { selection ->
             model.started(episode.id)
-            onPlay(selection)
+            onPlay(selection.copy(tmdbId = state.details?.tmdbId, imdbId = state.details?.imdbId))
         }
     }
 

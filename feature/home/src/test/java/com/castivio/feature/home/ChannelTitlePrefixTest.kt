@@ -36,4 +36,11 @@ class ChannelTitlePrefixTest {
     fun `all channels keeps the provider's whole title`() {
         assertEquals("[FR] TF1 FHD", displayChannelTitle("[FR] TF1 FHD", hideCountryPrefix = false))
     }
+
+    @Test
+    fun `a code followed by any sign is a tag, and a word is not`() {
+        assertEquals("beIN SPORTS 1", displayChannelTitle("FR \u27a4 beIN SPORTS 1", hideCountryPrefix = true))
+        assertEquals("The #1 Show", displayChannelTitle("The #1 Show", hideCountryPrefix = true))
+        assertEquals("AC/DC TV", displayChannelTitle("AC/DC TV", hideCountryPrefix = true))
+    }
 }

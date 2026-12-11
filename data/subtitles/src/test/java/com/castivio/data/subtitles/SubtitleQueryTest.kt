@@ -332,4 +332,9 @@ class SubtitleQueryTest {
         assertEquals("502", SubtitleQuery.parse("502").title)
         assertEquals(true, SubtitleQuery.parse("   ").isBlank)
     }
+
+    @Test
+    fun `a tag followed by any sign is not searched for`() {
+        assertEquals("Glass Onion A Knives Out Mystery", SubtitleQuery.parse("EN \u2605 Glass Onion A Knives Out Mystery").title)
+    }
 }

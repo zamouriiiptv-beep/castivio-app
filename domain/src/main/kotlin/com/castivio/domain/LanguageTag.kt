@@ -28,7 +28,7 @@ fun titleInBouquet(title: String, countryBouquet: Boolean): String {
 }
 
 private val HEAD_TAG =
-    Regex("""^\s*(?:[|\[(]\s*([A-Z]{2,3})\s*[|\])]|([A-Z]{2,3})\s*\||([A-Z]{2,3})\s+[-–—]|([A-Z]{2,3})\s*[\p{So}•·])\s*""")
+    Regex("""^\s*(?:[|\[(]\s*([A-Z]{2,3})\s*[|\])]|([A-Z]{2,3})\s*\||([A-Z]{2,3})\s+[-–—]|([A-Z]{2,3})\s*[^\p{L}\p{N}\s:/'’&.,!?()\[\]"#@$%*+=_-]+)\s*""")
 
 /** A bouquet's tag at the end of its name, in a bracket or between bars: `VOD - NETFLIX [ES]`. */
 private val TAIL_TAG = Regex("""\s*[|\[(]\s*([A-Z]{2,3})\s*[|\])]\s*$""")

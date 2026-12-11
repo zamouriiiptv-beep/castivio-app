@@ -417,6 +417,8 @@ class PlayerViewModel @Inject constructor(
                 // day is used up while the stored count for today is zero.
                 spentToday = allowance.spentToday(),
                 dailyLimit = allowance.dailyLimit,
+                ids = subtitleIds(request.tmdbId, request.imdbId),
+                idsFor = looking.text,
             )
         }
         evidence.reset()
@@ -2786,4 +2788,11 @@ class PlayerViewModel @Inject constructor(
         /** The step the two buttons take. Small enough to judge, large enough to feel. */
         const val SUBTITLE_STEP_MS = 500L
     }
+}
+
+/** A work's ids as the subtitle search asks by them: IMDb's as a number, and null when there is neither. */
+internal fun subtitleIds(tmdbId: Long?, imdbId: String?): Pair<Long?, Long?>? {
+    val tmdb = tmdbId?.takeIf { it > 0 }
+    val imdb = imdbId?.trim()?.removePrefix("tt")?.toLongOrNull()?.takeIf { it > 0 }
+    return if (tmdb == null && imdb == null) null else tmdb to imdb
 }

@@ -194,7 +194,8 @@ class OpenSubtitlesApi(
         if (!credentials.configured) return@call SubtitleResult.Refused(SubtitleFailure.NOT_CONFIGURED)
 
         for (attempt in query.attempts()) {
-            val feature = resolve(attempt)
+            // An attempt with ids is asked by them: nothing to resolve, the id is the work.
+            val feature = if (attempt.hasIds) null else resolve(attempt)
             val found = when (val outcome = ask(hash, attempt, languages, feature)) {
                 is SubtitleResult.Refused -> return@call outcome
                 is SubtitleResult.Found -> outcome.value
@@ -290,6 +291,13 @@ class OpenSubtitlesApi(
             .addPathSegment("subtitles")
             .apply {
                 when {
+                    feature == null && query.hasIds -> {
+                        // A show's ids for an episode, beside its season and episode, as for a resolved series.
+                        val prefix = if (query.isEpisode) "parent_" else ""
+                        query.tmdbId?.let { addQueryParameter(prefix + "tmdb_id", it.toString()) }
+                            ?: query.imdbId?.let { addQueryParameter(prefix + "imdb_id", it.toString()) }
+                    }
+
                     feature == null -> {
                         addQueryParameter("query", query.title)
                         query.year?.let { addQueryParameter("year", it.toString()) }
@@ -312,7 +320,7 @@ class OpenSubtitlesApi(
             val body = it.body?.string() ?: return SubtitleResult.Refused(SubtitleFailure.UNREADABLE)
             val offers = offers(body)
             return SubtitleResult.Found(
-                if (feature == null) {
+                if (feature == null && !query.hasIds) {
                     SubtitleMatch.relevant(query, offers)
                 } else {
                     SubtitleMatch.ofFeature(query, offers)

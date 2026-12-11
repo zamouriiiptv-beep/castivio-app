@@ -139,6 +139,50 @@ class OpenSubtitlesApiTest {
         assertEquals("2", sent?.queryParameter("episode_number"))
     }
 
+    /**
+     * A film the provider gave an id is asked for by it, with no catalogue lookup and no name: the name may carry a tag of
+     * any shape, and the id finds the work through it (owner, 2026-12-11).
+     */
+    @Test
+    fun `a film with an id is asked for by its id`() = runTest {
+        server.enqueue(MockResponse().setBody(TWO_RESULTS))
+
+        val query = SubtitleQuery.parse("EN \u2605 Glass Onion 2022").copy(tmdbId = 661374L)
+        val result = api(WORKING).search(null, query, emptyList())
+
+        val sent = server.takeRequest().requestUrl
+        assertEquals("/subtitles", sent?.encodedPath?.substringAfterLast("/")?.let { "/$it" })
+        assertEquals("661374", sent?.queryParameter("tmdb_id"))
+        assertEquals(null, sent?.queryParameter("query"))
+        assertEquals(2, result.found().size)
+    }
+
+    /** An episode is asked for by its show's id, beside its season and episode. */
+    @Test
+    fun `an episode with an id is asked for by its show's id`() = runTest {
+        server.enqueue(MockResponse().setBody("""{"data":[]}"""))
+
+        val query = SubtitleQuery.parse("Friends S05E02").copy(imdbId = 108778L)
+        api(WORKING).search(null, query, emptyList())
+
+        val sent = server.takeRequest().requestUrl
+        assertEquals("108778", sent?.queryParameter("parent_imdb_id"))
+        assertEquals("5", sent?.queryParameter("season_number"))
+        assertEquals("2", sent?.queryParameter("episode_number"))
+    }
+
+    /** An id that finds nothing leaves the search to the name, as it was before the id. */
+    @Test
+    fun `an id that finds nothing falls back to the name`() = runTest {
+        server.enqueue(MockResponse().setBody("""{"data":[]}"""))
+        rung("""{"data":[]}""")
+
+        api(WORKING).search(null, SubtitleQuery.parse("The Road").copy(tmdbId = 1L), emptyList())
+
+        assertEquals("1", server.takeRequest().requestUrl?.queryParameter("tmdb_id"))
+        assertEquals("The Road", subtitleRequest()?.queryParameter("query"))
+    }
+
     /* ------------------------------------------------------- results for something else */
 
     /**

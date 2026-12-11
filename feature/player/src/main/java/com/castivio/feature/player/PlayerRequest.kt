@@ -78,6 +78,13 @@ data class PlayerRequest(
      * provider; the player knows nothing of either and only asks. See [TimeShiftHandle] and `PlayerViewModel.openTimeShift`.
      */
     val timeShift: TimeShiftHandle? = null,
+    /**
+     * The film's id at TMDB, or its show's for an episode, when the provider sent one -- what the subtitle search asks by
+     * before the name. Null for a channel and for whatever the provider gave no id.
+     */
+    val tmdbId: Long? = null,
+    /** The same at IMDb (`tt0133093`). See [tmdbId]. */
+    val imdbId: String? = null,
 ) {
 
     /**

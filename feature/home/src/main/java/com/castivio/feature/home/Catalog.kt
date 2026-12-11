@@ -172,6 +172,10 @@ internal fun hoursOf(startMs: Long, stopMs: Long, zone: TimeZone, locale: Locale
 data class CatalogSelection(
     val url: String,
     val title: String,
+    /** The film's id at TMDB, or its show's for an episode, once the page has its details. What the subtitle search asks by. */
+    val tmdbId: Long? = null,
+    /** The same at IMDb. */
+    val imdbId: String? = null,
     /** Decides the engine's buffering profile, and whether a timeline is drawn at all. */
     val live: Boolean,
     val subtitle: String? = null,

@@ -52,4 +52,14 @@ class LanguageTagTest {
         assertEquals("EN - Dune", titleInBouquet("EN - Dune", countryBouquet = false))
         assertEquals("Riot Police (2020) ES", titleInBouquet("Riot Police (2020) ES", countryBouquet = false))
     }
+
+    @Test
+    fun `a tag followed by any sign is a tag, without listing the signs`() {
+        assertEquals("Glass Onion", titleInBouquet("EN \u2605 Glass Onion", countryBouquet = true))
+        assertEquals("Dune", titleInBouquet("EN \u00bb Dune", countryBouquet = true))
+        assertEquals("Dune", titleInBouquet("EN \u27a4 Dune", countryBouquet = true))
+        assertEquals("AC/DC: Live", titleInBouquet("AC/DC: Live", countryBouquet = true))
+        assertEquals("AT&T", titleInBouquet("AT&T", countryBouquet = true))
+        assertEquals("M*A*S*H", titleInBouquet("M*A*S*H", countryBouquet = true))
+    }
 }

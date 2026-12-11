@@ -1068,6 +1068,8 @@ private fun CatalogSelection.asPlayerRequest(timeShifts: TimeShiftSources? = nul
     archiveOf = archiveOf,
     face = if (live && (artworkUrl != null || programme != null)) OpeningFace(artworkUrl, programme, programmeHours) else null,
     timeShift = timeShiftHandle(timeShifts),
+    tmdbId = tmdbId,
+    imdbId = imdbId,
 )
 
 /**

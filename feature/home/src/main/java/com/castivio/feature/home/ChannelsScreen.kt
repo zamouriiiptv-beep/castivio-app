@@ -4039,7 +4039,7 @@ private const val HEADING_LOGO_ASPECT = 1.6f
  * because a channel's own name can start with a short word and a dash ("M6 - ...") and that is not a country.
  */
 private val COUNTRY_GROUP_PREFIX = Regex(
-    "^\\s*(?:\\|?[A-Za-z0-9_-]{2,12}\\s*\\||\\[[A-Za-z0-9_-]{2,12}]|[A-Za-z]{2,4}\\s*:|[A-Za-z]{2,4}\\s+-|[A-Za-z]{2,4}\\s*[\\p{So}•·])\\s*",
+    "^\\s*(?:\\|?[A-Za-z0-9_-]{2,12}\\s*\\||\\[[A-Za-z0-9_-]{2,12}]|[A-Za-z]{2,4}\\s*:|[A-Za-z]{2,4}\\s+-|(?-i:[A-Z]{2,4})\\s*[^\\p{L}\\p{N}\\s:/'’&.,!?()\\[\\]\"#@\$%*+=_-]+)\\s*",
     RegexOption.IGNORE_CASE,
 )
 
