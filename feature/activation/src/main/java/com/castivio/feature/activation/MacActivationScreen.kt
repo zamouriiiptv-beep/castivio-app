@@ -1008,8 +1008,9 @@ private fun Identifiers(
         ) {
             val badge = identity.licenceBadge
             if (badge != null) {
-                // In the middle of the space left of the Mac, its words in the reading direction.
-                Box(Modifier.weight(1f), contentAlignment = Alignment.TopCenter) {
+                // In the middle of the space between the QR card and the Mac, its words in the reading direction: the
+                // column starts a card gap after the QR card, so the card is drawn half a gap back (owner, 2026-12-11).
+                Box(Modifier.weight(1f).offset(x = -m.cardGap / 2), contentAlignment = Alignment.TopCenter) {
                     CompositionLocalProvider(LocalLayoutDirection provides reading) {
                         // As tall as the Mac's line and the key's together, so the side across from the key is not
                         // left empty (owner, 2026-12-10, `design/mockups/licence-card-days-ar.png`).
