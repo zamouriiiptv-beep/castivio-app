@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -857,13 +858,16 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
         )
         is LicenceBadge.Ended -> badge.endedAtMs?.let { datedLine(R.string.licence_card_ended_on, it, strong) }
     }
-    val lineStyle = text(CastivioType.bodyMedium, m.trialSize, FontWeight.Normal)
+    // Closer lines on a television, where the card's four lines must fit the Mac's and the key's height (owner, 2026-12-12).
+    val leading = if (m.copyShown) LEADING else TV_CARD_LEADING
+    val lineStyle = text(CastivioType.bodyMedium, m.trialSize, FontWeight.Normal, leading)
     // No frame and no wash (owner, 2026-12-10, `design/mockups/licence-card-days-ar.png`): the
     // state, the days left, the day it ends and a bar of what is left, centred in the space
     // between the activation card and the Mac. The bar is as wide as the widest line.
     Column(
         Modifier
-            .height(height)
+            // At least that height, and taller rather than cut: the day it ends was cut off on a television.
+            .heightIn(min = height)
             .width(IntrinsicSize.Max)
             .testTag(ActivationTags.TRIAL),
         verticalArrangement = Arrangement.spacedBy(m.unit * CARD_LINE_GAP * m.trialScale, Alignment.CenterVertically),
@@ -881,7 +885,7 @@ private fun LicenceChip(m: Metrics, badge: LicenceBadge, height: Dp) {
             )
             Text(
                 text = title,
-                style = text(CastivioType.bodyMedium, m.trialSize * CARD_TITLE, FontWeight.Bold),
+                style = text(CastivioType.bodyMedium, m.trialSize * CARD_TITLE, FontWeight.Bold, leading),
                 color = tone,
                 maxLines = 1,
             )
@@ -980,10 +984,16 @@ private const val BAR_TRACK = 0.12f
 private const val CARD_TITLE = 1.15f
 
 /**
- * The licence card on a television, 40% larger than the drawing (owner, 2026-12-11, raised from 20% to try on the set):
- * its four lines (about 175 of the drawing's units) fit the identifiers' height (232).
+ * The licence card on a television, 25% larger than the drawing (owner, 2026-12-12: at 40% the day it ends was cut off),
+ * with its lines closer: four lines of about 157 of the drawing's units, inside the Mac's and the key's 165.
  */
-private const val TV_BADGE = 1.4f
+private const val TV_BADGE = 1.25f
+
+/**
+ * The card's line height on a television: closer than the screen's other lines, so its four lines fit the Mac's and the
+ * key's height (about 125 of the drawing's units at 1x) and the day it ends is not cut (owner, 2026-12-12).
+ */
+private const val TV_CARD_LEADING = 1.15f
 
 /**
  * The licence card on a phone, half as large again as the drawing (owner, 2026-12-11): at the drawing's size it read small
