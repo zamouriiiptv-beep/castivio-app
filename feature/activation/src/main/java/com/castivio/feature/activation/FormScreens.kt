@@ -1664,8 +1664,14 @@ internal fun m3uSpread(width: Dp, band: Dp, tv: Boolean, device: Boolean = false
     // a band too short even for that drops to the compact panel.
     val block = device && band >= PANEL_FIXED + DEVICE_BLOCK + button
     val full = band >= PANEL_FIXED + (if (device) (if (block) DEVICE_BLOCK else DEVICE_LINE) else 0.dp) + button
-    val chrome = m3uChrome(full = full).let { base ->
-        if (device) base.copy(device = if (block) DEVICE_BLOCK else DEVICE_LINE) else base
+    // Where even the line does not fit at full spacing, the portal still keeps its name field, as the M3U form does on
+    // the same television (owner, 2026-12-12): the full panel at the compact panel's gaps, which give back more than
+    // the line takes.
+    val tight = device && !full && band >= PANEL_FIXED - TIGHT_SAVING + DEVICE_LINE + button
+    val chrome = when {
+        tight -> m3uChrome(full = true).tightened().copy(device = DEVICE_LINE)
+        device -> m3uChrome(full = full).copy(device = if (block) DEVICE_BLOCK else DEVICE_LINE)
+        else -> m3uChrome(full = full)
     }
 
     // The three cards only where the column can draw them properly. Three names at
@@ -1710,7 +1716,25 @@ internal fun pitchNeeds(chrome: M3uChrome): Dp =
 
 /** What the panel costs: its fixed parts at this density, plus the button it ends on. */
 internal fun panelNeeds(chrome: M3uChrome, button: Dp): Dp =
-    (if (chrome.full) PANEL_FIXED else PANEL_FIXED_COMPACT) + chrome.device + button
+    (if (chrome.full) PANEL_FIXED - savingOf(chrome) else PANEL_FIXED_COMPACT) + chrome.device + button
+
+/** The full panel at the compact panel's gaps: see [m3uSpread]. */
+private fun M3uChrome.tightened(): M3uChrome = m3uChrome(full = false).let { compact ->
+    copy(
+        pad = compact.pad,
+        headGap = compact.headGap,
+        fieldGap = compact.fieldGap,
+        actionGap = compact.actionGap,
+        noteGap = compact.noteGap,
+    )
+}
+
+/** What a full panel's gaps give back against full spacing: none at full spacing, [TIGHT_SAVING] tightened. */
+private fun savingOf(chrome: M3uChrome): Dp {
+    val wide = m3uChrome(full = true)
+    return (wide.pad - chrome.pad) + (wide.headGap - chrome.headGap) + (wide.fieldGap - chrome.fieldGap) +
+        (wide.actionGap - chrome.actionGap) + (wide.noteGap - chrome.noteGap)
+}
 
 /**
  * The source form's frame, from the surface and the band it is given.
@@ -2038,6 +2062,12 @@ internal val DEVICE_BLOCK: Dp = 112.dp
 /** The device address as one line, where the band or the frame is short. */
 internal val DEVICE_LINE: Dp = 28.dp
 private val PANEL_FIXED_COMPACT: Dp = 188.dp
+
+/**
+ * What the compact gaps give back on the full panel: 4 + 12 + 8 + 12 + 8. The padding is counted once though it is drawn
+ * twice, so the sum is never more than the screen has.
+ */
+private val TIGHT_SAVING: Dp = 44.dp
 
 /** Label row 18 (`labelSmall` carries "optional"), `Spacing.xs`, a box at the touch floor. */
 private val FRAME_NAME_FIELD: Dp = 70.dp

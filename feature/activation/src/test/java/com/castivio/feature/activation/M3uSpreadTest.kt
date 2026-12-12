@@ -401,6 +401,20 @@ class M3uSpreadTest {
         assertTrue("it fits", panelNeeds(s.chrome, s.button) <= 470.dp)
     }
 
+    /**
+     * Where even the one line does not fit at full spacing, the portal keeps its name at the compact gaps, as the M3U
+     * form keeps it on the same television (owner, 2026-12-12), and Connect stays on the screen.
+     */
+    @Test
+    fun `a band short of the line at full spacing still keeps the name`() {
+        val button = m3uSpread(1157.dp, 600.dp, tv = true, device = true).button
+        val band = panelNeeds(m3uChrome(full = true).copy(device = DEVICE_LINE), button) - 10.dp
+        val s = m3uSpread(1157.dp, band, tv = true, device = true)
+        assertTrue("the name is kept", s.chrome.full && s.chrome.name)
+        assertEquals(DEVICE_LINE.value, s.chrome.device.value, 0.01f)
+        assertTrue("it fits: ${panelNeeds(s.chrome, s.button)} of $band", panelNeeds(s.chrome, s.button) <= band)
+    }
+
     /** The portal's television draws its three cards under the picture, inside the band. */
     @Test
     fun `a television draws the portal's cards and they stay in the band`() {
